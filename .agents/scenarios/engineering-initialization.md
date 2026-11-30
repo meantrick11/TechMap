@@ -1,6 +1,6 @@
 # Engineering Initialization
 
-> 状态：V0.1 冻结版（2026-11-30），待真实工作验证。已有架构基线，建立可持续开发、测试、构建、交付和运行的工程基础；不是业务 Feature 研发。获得初始化授权后执行实际工程初始化，未授权前只做设计和约束。
+> 在架构基线之后建立可运行的工程基础。
 >
 > 组合：[Architecture Design](../workflows/architecture-design/WORKFLOW.md)（条件）→ [Technical Design](../workflows/technical-design/WORKFLOW.md)（条件）→ [Implementation Planning](../workflows/implementation-plan/WORKFLOW.md) → [Implementation](../workflows/implementation/WORKFLOW.md) → [Verification](../workflows/verification/WORKFLOW.md) → [Delivery](../workflows/delivery/WORKFLOW.md)（条件）→ [Consolidation](../workflows/consolidation/WORKFLOW.md)。
 >

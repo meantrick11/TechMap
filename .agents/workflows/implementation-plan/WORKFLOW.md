@@ -1,6 +1,6 @@
 # Implementation Planning Workflow V0.1
 
-> 状态：V0.1 冻结版（2026-11-29；2026-11-30 Scenario 兼容修订），待真实实施验证。将已确认的有效实施依据和必要的 SPEC/设计结论转化为可执行、可协调、可验证的 plan 与 task contract；不在本阶段编写完整业务代码。
+> 将有效实施依据转化为可执行、可验证的 plan 与 task contract。
 
 ## 1. Purpose & Deliverables
 

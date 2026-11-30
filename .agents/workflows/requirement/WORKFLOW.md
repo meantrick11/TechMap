@@ -1,6 +1,6 @@
 # Requirement Definition Workflow V0.4
 
-> 状态：可执行，待真实需求验证。本版精简为交付物、上下文、工作环节、资源、质量门禁和交接；专业方法由项目 Skill、Template 和参考资源承担。
+> 与用户共同形成功能架构、详细需求与确认基线。
 
 ## 1. Purpose & Deliverables
 

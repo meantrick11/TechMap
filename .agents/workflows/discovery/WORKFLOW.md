@@ -1,6 +1,6 @@
 # Discovery Workflow V0.1
 
-> 状态：V0.1 冻结版（2026-11-30），待真实探索验证。Discovery 是 Human-Agent 协作探索与认知形成过程，将模糊想法、问题、机会或初步产品构想转化为有依据的项目认知，为 Product Definition 提供输入；不提前建立正式产品、领域或架构设计基线。
+> 将模糊想法、问题或机会转化为有依据的项目认知。
 
 ## 1. Purpose & Deliverables
 

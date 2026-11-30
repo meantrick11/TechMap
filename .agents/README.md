@@ -2,6 +2,8 @@
 
 `.agents/` 保存项目执行方法和上下文导航，不存放产品事实、具体工作项结论或原始验证证据。Agent 从根目录 [AGENTS.md](../AGENTS.md) 启动，按 [Routing](routing.md) 选择执行路径，再由 [Context Protocol](context-protocol.md) 控制按需加载。
 
+当前 `.agents/` 文档为 V0.1 设计基线，尚未经过真实项目端到端验证；各 Workflow 的可用状态见 [Workflow 状态索引](workflows/index.md)。
+
 ## 组成与关系
 
 | 组成 | 职责 | 入口 |

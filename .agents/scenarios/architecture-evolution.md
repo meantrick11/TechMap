@@ -1,6 +1,6 @@
 # Architecture Evolution
 
-> 状态：V0.1 冻结版（2026-11-30），待真实工作验证。处理已有系统的架构、质量属性、技术债、扩展性或迁移演进；支持“只做架构决策”和“演进交付”两种停止点，不强制推倒重来。
+> 处理已有系统的架构、质量属性、技术债与迁移演进。
 >
 > 组合：[Architecture Design](../workflows/architecture-design/WORKFLOW.md) → [Requirement](../workflows/requirement/WORKFLOW.md)（条件）→ [Technical Design](../workflows/technical-design/WORKFLOW.md) → [Implementation Planning](../workflows/implementation-plan/WORKFLOW.md) → [Implementation](../workflows/implementation/WORKFLOW.md) → [Verification](../workflows/verification/WORKFLOW.md) → [Delivery](../workflows/delivery/WORKFLOW.md)（条件）→ [Consolidation](../workflows/consolidation/WORKFLOW.md)。
 >

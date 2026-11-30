@@ -1,6 +1,6 @@
 # Technical Design Workflow V0.1
 
-> 状态：可执行，待真实技术设计验证；已做 Scenario 入口兼容修订（接受非 Requirement 的有效实施依据）。专业方法由项目 Skill、SPEC/Review 模板和经过检查的技术资料承担。
+> 基于有效实施依据形成技术方案、SPEC 与设计评审。
 
 ## 1. Purpose & Deliverables
 

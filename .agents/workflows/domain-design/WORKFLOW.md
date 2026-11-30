@@ -1,6 +1,6 @@
 # Domain Design Workflow V0.1
 
-> 状态：V0.1 冻结版（2026-11-30），待真实验证。把产品认知转化为对业务世界的结构化理解，定义领域概念、统一语言、对象、关系、语义、业务规则、生命周期和领域边界；根据领域性质选择 DDD/Event Storming、Ontology/Taxonomy 或事件/过程/状态建模范式，不默认以 DDD 组织所有领域；不进行数据库、ORM Entity、API Schema、软件模块或技术架构设计。
+> 把产品认知转化为领域概念、关系、规则与边界。
 
 ## 1. Purpose & Deliverables
 

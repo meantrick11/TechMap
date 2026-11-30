@@ -1,6 +1,6 @@
 # Maintenance
 
-> 状态：V0.1 冻结版（2026-11-30），待真实工作验证。处理已有系统上的 Bug Fix 和行为保持型 Refactoring；不是业务 Feature 研发。两种模式共享编排，验证标准不同。允许从未知根因、不完整复现信息或用户报告的异常现象开始。
+> 处理 Bug Fix 与行为保持型 Refactoring。
 >
 > 组合：影响/复现 → [Technical Design](../workflows/technical-design/WORKFLOW.md)（条件）→ [Implementation Planning](../workflows/implementation-plan/WORKFLOW.md)（条件）→ [Implementation](../workflows/implementation/WORKFLOW.md) → [Verification](../workflows/verification/WORKFLOW.md) → [Delivery](../workflows/delivery/WORKFLOW.md)（条件）→ [Consolidation](../workflows/consolidation/WORKFLOW.md)。
 >

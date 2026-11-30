@@ -1,6 +1,6 @@
 # Implementation Workflow V0.1
 
-> 状态：V0.1 可执行（已补充任务级开发与测试闭环；已做 Scenario 入口兼容修订），待真实验证。执行已确认的 plan 与 Task Contract，完成代码、测试和配置变更，进行任务级与集成验证，维护执行记录；不重新定义需求或技术设计。
+> 按 plan 与 Task Contract 完成代码、测试和执行记录。
 
 ## 1. Purpose & Deliverables
 

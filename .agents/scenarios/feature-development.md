@@ -1,6 +1,6 @@
 # Feature Development
 
-> 状态：V0.1 冻结版（2026-11-30），待真实工作验证。实现一个完整 Feature 或小型功能修改；覆盖需求、设计、计划、实施、验证、交付和必要归并。不是所有 Feature 都需要相同深度，但必要的专业工作和质量门禁不得跳过。
+> 实现完整 Feature 或小型功能修改。
 >
 > 组合：[Requirement](../workflows/requirement/WORKFLOW.md) → [Technical Design](../workflows/technical-design/WORKFLOW.md)（条件）→ [Implementation Planning](../workflows/implementation-plan/WORKFLOW.md) → [Implementation](../workflows/implementation/WORKFLOW.md) → [Verification](../workflows/verification/WORKFLOW.md) → [Delivery](../workflows/delivery/WORKFLOW.md)（条件）→ [Consolidation](../workflows/consolidation/WORKFLOW.md)。
 >

@@ -1,6 +1,6 @@
 # Architecture Design Workflow V0.1
 
-> 状态：V0.1 冻结版（2026-11-30），待真实验证。做项目级技术底座设计：系统整体架构、工程基础设计和架构约束；不面向单个 Requirement 编写 Development SPEC，不默认执行工程初始化或编写业务代码。
+> 做项目级技术底座设计：系统架构、工程基础与架构约束。
 
 ## 1. Purpose & Deliverables
 

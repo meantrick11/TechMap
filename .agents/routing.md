@@ -1,6 +1,6 @@
 # Routing
 
-> 状态：V0.1 冻结版（2026-11-30；入口整合修订），待真实任务验证。Routing 负责识别用户想完成什么、当前项目/工作项处于什么状态、应选择哪条执行路径，以及执行授权范围；不执行专业工作，不重复 Scenario 的阶段编排或 Workflow 的专业步骤和质量门禁。
+> 识别用户意图、工作项和项目状态，选择 Direct / Workflow / Scenario / Resume 路径与授权范围。
 
 ## 1. Purpose & Boundaries
 

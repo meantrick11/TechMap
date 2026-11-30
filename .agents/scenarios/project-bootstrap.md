@@ -1,6 +1,6 @@
 # Project Bootstrap
 
-> 状态：V0.1 冻结版（2026-11-30），待真实工作验证。Greenfield 场景：把模糊想法/问题转化为产品、领域和架构设计基线，为后续工程初始化和 Feature 研发提供依据；不包含工程初始化或首个 Feature 实施。
+> 把模糊想法转化为产品、领域和架构设计基线。
 >
 > 组合：[Discovery](../workflows/discovery/WORKFLOW.md) → [Product Definition](../workflows/product-definition/WORKFLOW.md) → [Domain Design](../workflows/domain-design/WORKFLOW.md)（条件）→ [Architecture Design](../workflows/architecture-design/WORKFLOW.md)。各 Workflow 的专业步骤和质量门禁以其自身文档为准。
 >

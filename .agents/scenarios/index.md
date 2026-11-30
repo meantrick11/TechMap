@@ -1,6 +1,6 @@
 # Scenario 索引
 
-> 状态：V0.1 冻结版（2026-11-30），待真实工作验证。Scenario 根据实际工作场景组合已有 Workflow，决定起始阶段、裁剪、循环、回退、交接、授权和停止条件；不重复 Workflow 的专业步骤、质量门禁和 Skill 使用细节。
+> 组合 Workflow，决定起始阶段、裁剪、循环、回退与停止条件。
 
 Routing 见 [routing.md](../routing.md)；本索引只列可用场景和通用约定，不复制路由判断逻辑。Routing 选择 Scenario 后，具体起始阶段、裁剪、循环、回退和交接由对应 Scenario 文件决定。
 
