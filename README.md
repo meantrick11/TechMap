@@ -1,15 +1,29 @@
 # TechMap
 
-> TechMap 项目实例，基于 AI-Native Project Template v0.2.0 建立。
+> Technology Cognitive Universe · 技术认知宇宙
 
-**当前阶段：项目初始化。** 产品、领域、架构和技术栈尚未建立；当前仓库只保留通用 Agent 执行体系、工程基线和项目工作区结构，没有业务代码。
+**当前阶段：`project-bootstrap` / Product Definition 进行中。已归并旧版设计基线 V0.1（2026-11-29），尚未达到 Product Definition Baseline；尚无系统架构、技术栈和业务代码。**
+
+TechMap 旨在通过可探索、多尺度、跨领域的技术空间，帮助用户建立计算机与软件技术的全局认知，理解技术是什么、位于哪里、为何有关，并找到深入学习的入口。
+
+我们负责组织知识，而不是重复生产详细教程。技术百科、学习路线、知识图谱和资源导航是同一认知系统的不同表现。
+
+当前主要设计方向是三维宇宙式探索；尚未验证其相对于二维的认知优势。
+
+## 核心系统
+
+- [知识实体系统](docs/domain/entity-system.md)：什么知识值得存在，以及承载什么。
+- [知识组织系统](docs/domain/organization-system.md)：知识如何归属、聚合、递归和连接。
+- [宇宙观察系统](docs/domain/observation-system.md)：用户在不同尺度、焦点、上下文下看到什么。
+
+阅读顺序：[文档索引](docs/README.md) → [产品愿景](docs/product/vision.md) → [宇宙模型](docs/domain/universe-model.md) → 三个核心系统 → [待决问题](docs/discovery/open-questions.md) → [验证计划](docs/discovery/validation-plan.md)。
 
 ## 当前状态
 
-- 已记录模板采用决策：[docs/decisions/decision-log.md](docs/decisions/decision-log.md)
-- 尚未建立产品定义、领域模型、系统架构或模块约定
-- 尚无真实工作项、业务代码或测试
-- 下一步：按 `project-bootstrap` Scenario 从 Discovery 开始建立 TechMap 项目设计基线
+- 已登记模板采用决策（ADR-001）与旧版设计基线归并决策（ADR-002）
+- 已建立产品愿景、领域概念基线、待决问题与验证计划（V0.1，状态见文档）
+- 尚无系统架构、技术选型、业务代码或测试
+- 下一步：按 Product Definition Workflow 补全产品定义基线
 
 ## 入口
 
