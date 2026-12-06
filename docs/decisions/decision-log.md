@@ -17,9 +17,12 @@
 | D007 | 2026-11-29 | 提议 | 分类、组成、基础、依赖、技术联系五类关系 | 保留语义，控制关系复杂度（原文：暂定） | `docs/domain/organization-system.md` |
 | D008 | 2026-11-29 | 接受 | 分类与组成优先空间表达，其他关系按需画线 | 降低视觉杂乱（原文：初步共识） | `docs/domain/organization-system.md` |
 | D009 | 2026-11-29 | 接受 | 上下文筛选优先点亮原有实体与关系 | 避免主题星团重叠、空间重排（原文：初步共识） | `docs/domain/observation-system.md` |
-| D010 | 2026-11-29 | 提议 | 3D 为主要探索方向，保留对照验证 | 连续空间探索有潜在认知收益（原文：暂定） | `docs/domain/observation-system.md`、`docs/discovery/validation-plan.md` |
-| D011 | 2026-11-29 | 提议 | 首个实验以 AI 为主、外围领域薄覆盖 | 可验证全局、基础与跨域关系（原文：暂定） | `docs/discovery/validation-plan.md` |
+| D010 | 2026-11-29 | 接受 | 3D 为 MVP 默认探索形态，保留 2D 对照验证 | 2026-12-01 用户确认 MVP 直接采用 3D；认知收益仍待 V07 验证（原文：暂定） | `docs/domain/observation-system.md`、`docs/discovery/validation-plan.md`、`docs/product/positioning.md` |
+| D011 | 2026-11-29 | 接受 | 首个实验以 AI 为主、外围领域薄覆盖 | 2026-12-01 用户确认 MVP 为一个宇宙概览 + AI 细分领域（原文：暂定） | `docs/discovery/validation-plan.md`、`docs/product/positioning.md` |
 | D012 | 2026-11-29 | 接受 | 当前不预设技术栈与软件架构 | 先澄清领域概念及验证假设（原文：当前范围） | `docs/product/vision.md`、`docs/discovery/open-questions.md` |
+| D013 | 2026-12-01 | 接受 | MVP = 3D 宇宙概览 + AI 细分领域；暂不做账户体系与细分功能需求 | 先验证"全局定位 + 关系理解"闭环，避免范围膨胀；替代方案：先做 2D/全领域/账户体系 | `docs/product/positioning.md`、`docs/product/capabilities.md`、`work/active/INIT-001-techmap-baseline-adoption/product-definition.md` |
+| D014 | 2026-12-01 | 接受 | 定位为"技术认知地图"，主要用户为技术入门者/转型者 | 与路线图、百科、图工具区分；用户确认其余建议 | `docs/product/vision.md`、`docs/product/positioning.md` |
+| D015 | 2026-12-06 | 接受 | 首版优先检验宇宙范围、主位置与关系规则；计算机领域保留宏观骨架，只深入 AI；节点和关系由用户审核后准入；具体教程与推荐资源后置 | 补充 D013 的首版侧重点；先形成可迁移的候选规则，AI 分区与五类关系充分性仍待评审 | `docs/product/positioning.md`、`docs/product/capabilities.md`、`work/active/INIT-002-techmap-domain-design/` |
 
 ## ADR-001：采用 AI-Native Project Template v0.2.0
 

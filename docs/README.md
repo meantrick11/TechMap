@@ -1,6 +1,6 @@
 # Project Context：项目文档地图
 
-`docs/` 保存跨工作项仍需持续使用的项目认知、约束与设计依据，按知识职责组织。TechMap 已登记模板采用决策（ADR-001）并归并旧版设计基线 V0.1（ADR-002）：已有产品愿景、领域概念基线、待决问题和验证计划；尚无架构、技术选型和业务代码。目录存在不代表阶段已完成。
+`docs/` 保存跨工作项仍需持续使用的项目认知、约束与设计依据，按知识职责组织。TechMap 已登记模板采用决策（ADR-001）并归并旧版设计基线 V0.1（ADR-002）：已有产品定义基线（定位、用户、范围、能力地图）、产品愿景、领域概念基线、待决问题和验证计划；尚无架构、技术选型和业务代码。目录存在不代表阶段已完成。
 
 创建权威文档后，把入口链接补入下表对应行。本表是 `docs/` 的发现入口和导航视图，不在各目录另建第二份索引，也不另立执行规则；具体读写边界、质量门禁和产物路径以对应 Workflow、Context Protocol 和 `docs/standards/README.md` 为准。
 
@@ -8,7 +8,7 @@
 
 | 目录 | 维护什么 | 入口与创建时机 |
 |---|---|---|
-| `product/` | 产品愿景、定位、价值、目标用户、范围、原则，以及已确认的能力地图、功能架构和信息架构 | 首个已确认产品基线出现时按主题创建，如 `vision.md`、`positioning.md`、`capabilities.md`；在本行登记入口。当前：[vision.md](product/vision.md)（V0.1；核心定位共识，产品形式待验证） |
+| `product/` | 产品愿景、定位、价值、目标用户、范围、原则，以及已确认的能力地图、功能架构和信息架构 | 首个已确认产品基线出现时按主题创建，如 `vision.md`、`positioning.md`、`capabilities.md`；在本行登记入口。当前：[vision.md](product/vision.md)（核心定位共识；3D 为 MVP 形态，收益待验证）、[positioning.md](product/positioning.md)（定位/用户/原则/范围，2026-12-01 已确认）、[capabilities.md](product/capabilities.md)（能力地图/模块，基线） |
 | `domain/` | 统一语言、领域概念/对象、关系语义、业务规则/不变量、生命周期/事件、子域与限界上下文 | 首个已确认领域基线出现时创建，如 `ubiquitous-language.md`、`domain-model.md`、`boundaries.md`；在本行登记入口。当前：[universe-model.md](domain/universe-model.md)、[entity-system.md](domain/entity-system.md)、[organization-system.md](domain/organization-system.md)、[observation-system.md](domain/observation-system.md)（概念基线，共识/暂定混合，非正式领域模型） |
 | `architecture/` | 系统上下文、边界、结构、关键机制、质量属性约束、部署运行方式和关键架构视图 | 首个已确认架构基线出现时创建，如 `overview.md`、`system-context.md`、`deployment.md`；在本行登记入口 |
 | `modules/` | 已确认的模块职责、接口约定、依赖规则和复用边界 | 首个已确认模块约定出现时创建，可按模块分文件或使用 `module-map.md`；在本行登记入口 |

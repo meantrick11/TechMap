@@ -1,0 +1,26 @@
+# INIT-002 TechMap 领域设计（AI 细分领域 + 宇宙概览）
+
+| 项目 | 内容 |
+|---|---|
+| Scenario | `project-bootstrap` |
+| 当前阶段 | Domain Design（Draft / In Review） |
+| 有效依据 | Product Definition Baseline（`INIT-001/product-definition.md`，2026-12-01）+ `docs/domain/` 概念基线 + 用户授权（2026-12-01） |
+| 最后完成门禁 | Product Definition Baseline 已确认；Domain Design 门禁未满足 |
+| 产物 | `domain-design.md`（Draft/In Review） |
+| 阻塞/待确认 | 计算机领域宏观区域与 AI 星系划分（Q04）、区域/实体/分类/组成边界（Q03）、五类关系是否足够（Q05）、AI 沙盒判例待用户确认 |
+| 下一步 | 先评审宏观区域与 AI 子领域，再用代表性判例评审主位置和关系 → 建立 Domain Design Baseline → 回流 `docs/domain/` |
+| 授权状态 | Domain Design 已授权；Architecture、技术选型、工程初始化未授权 |
+
+## 阶段判定
+
+| 层 | 状态 | 依据 |
+|---|---|---|
+| Product Definition | 基线已确认（2026-12-01），首版侧重点已补充（2026-12-06） | `INIT-001/product-definition.md`；D015 确认先检验范围、聚合和关系规则 |
+| Domain Design | 草稿完成（In Review） | `domain-design.md`：统一语言、概念模型、关系语义、规则、生命周期、AI 沙盒 |
+| Architecture | 未开始 | 未选技术栈 |
+| 工程初始化 | 未开始 | 无业务代码 |
+
+## 记录
+
+- 2026-12-01：建立工作项；完成轻量 Domain Design 草稿，聚焦 AI 细分领域与 3D 承载所需的实体/区域/关系边界；提交用户评审。
+- 2026-12-06：用户确认首版以计算机领域宏观骨架为外围，只深入 AI 星系；先检验区域划分、实体主位置和关系语义。候选节点及关系由 Agent 推荐、用户审核后准入。具体 AI 分区与五类关系是否足够尚未确认，现有 AI 沙盒判例仍属草稿。
