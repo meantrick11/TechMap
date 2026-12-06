@@ -1,12 +1,12 @@
 # Git Standards
 
-> 状态：V0.1 冻结版（2026-11-30），项目可适配。采用 Conventional Commits 1.0.0 的格式和语义；GitHub Flow 作为推荐协作方式，个人项目可简化。具体分支保护、审查要求、合并策略和发布频率由项目决定。
+> TechMap 当前适用的提交与版本约定，采用 Conventional Commits 1.0.0 的格式和语义。分支来源、合并、测试部署和发布流程见 [分支管理规范](git-branches.md)；其中部分分支和运行环境尚未建立。
 
 ## 1. 适用范围与项目适配
 
 - 适用于代码、测试、配置、文档和模板变更。
-- 默认约定可继承或调整；项目可在本文件补充分支模型、审查门槛、合并策略、签名和发布节奏。
-- 个人项目可以简化分支和 PR 流程；团队项目可以加强保护和审查，但不应强制无关的企业审批。
+- 本文件负责提交、通用历史保护和版本格式；项目分支模型、合并门禁与发布分支流向由 [分支管理规范](git-branches.md) 负责。
+- 审查与检查按变更风险及实际工具能力实施；不得把尚未配置的远端规则或 CI 描述为已生效。
 
 ## 2. 提交格式
 
@@ -42,7 +42,7 @@
 | `revert` | 回滚已有提交 |
 | `style` | 格式化或非语义样式变更 |
 
-项目可以裁剪类型；新增类型应在项目适配中说明。
+TechMap 调整提交类型时，应在本规范中说明。
 
 ## 4. 提交信息质量
 
@@ -71,22 +71,14 @@
 
 ## 6. 分支与协作
 
-推荐 GitHub Flow：
-
-1. 从默认分支创建短期、描述性分支。
-2. 在分支上完成隔离、完整的变更。
-3. 通过 PR/MR 请求评审和必要检查。
-4. 评审通过后合并到默认分支。
-5. 删除已完成分支。
-
-个人项目可以简化为 trunk 或短期分支，不强制 PR。团队项目应保护默认分支，并按风险设置评审和检查要求。部署/发布不属于 GitHub Flow 的必选步骤；由项目 Delivery 流程负责。
+创建、切换、合并、回流或删除分支时，按 [TechMap Git 分支管理规范](git-branches.md) 判断分支来源、目标和门禁；不要套用“所有工作分支均从默认分支创建”的通用规则。具体部署与发布执行由 Delivery Workflow 负责。
 
 ## 7. 历史保护
 
 - 不对共享或受保护分支强制推送。
 - 不重写已发布历史；需要撤销共享变更时优先使用 `revert`。
 - 本地整理历史可以使用 rebase，但不得影响他人已基于其工作的提交。
-- merge、squash 或 rebase 合并策略由项目选择；一旦采用，应保持一致并写入项目适配。
+- 各类分支的 merge、squash 与修复回流策略见 [分支管理规范](git-branches.md#6-合并保护与异常)。
 
 ## 8. 版本与标签
 
@@ -98,7 +90,7 @@
 - 正式版本推荐使用 annotated tag。
 - 标签应指向已验证的提交；不移动或重写已发布标签。
 - 版本号、标签和发布产物应一致；具体发布流程由 Delivery 负责。
-- 不使用版本化发布的项目可以不启用 SemVer 和标签要求，但应在项目适配中说明。
+- TechMap 的 `release/*`、`hotfix/*` 与 Tag 创建时机见 [分支管理规范](git-branches.md#4-正常版本流程)；首次版本化发布前不把示例 Tag 当作已发布事实。
 
 ## 9. 密钥与历史事故
 
@@ -108,7 +100,7 @@
 
 ## 10. 自动化（按需）
 
-- commitlint、Git hooks、CI 检查属于按需工具，本模板不默认安装或配置。
+- commitlint、Git hooks、CI 检查属于按需工具；未实际配置前不视为已生效。
 - 使用 commitlint 时，推荐 `@commitlint/config-conventional`；其类型、长度等规则由项目调整。
 - 工具失败不应被绕过；如无法执行，说明原因和替代验证。
 - 工具配置和依赖应纳入版本控制；工具本身不改变本标准的要求。
@@ -119,7 +111,7 @@
 |---|---|---|---|
 | Conventional Commits | 1.0.0 | https://www.conventionalcommits.org/en/v1.0.0/ | CC BY 3.0；参考并改写为项目规则，不复制全文 |
 | Semantic Versioning | 2.0.0 | https://semver.org/ | CC BY 3.0；参考并改写，不复制全文 |
-| GitHub Flow | GitHub Docs | https://docs.github.com/en/get-started/using-github/github-flow | 参考协作流程，不复制全文 |
+| GitFlow | Atlassian Git Tutorials | https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow | 参考分支职责；具体规则由 TechMap 自定，不复制全文 |
 | Git commit message guidance | Pro Git / git-scm docs | https://git-scm.com/book/en/v2/Distributed-Git-Contributing-to-a-Project | 参考提交信息实践，不复制全文 |
 | commitlint | 当前项目按需版本 | https://commitlint.js.org/ | MIT；按需工具，保留许可 |
 

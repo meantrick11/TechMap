@@ -61,3 +61,4 @@
 | 查找产物结构 | [.agents/templates/README.md](.agents/templates/README.md) |
 | 查找长期项目认知和权威归属 | [docs/README.md](docs/README.md) |
 | 定位工作项、状态和恢复规则 | [work/README.md](work/README.md) |
+| 创建、合并或清理 Git 分支 | [工程规范索引](docs/standards/README.md)，按需读取分支规范 |
