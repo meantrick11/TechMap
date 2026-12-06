@@ -1,8 +1,8 @@
 # Agent Bootstrap Protocol
 
-> 本仓库提供通用项目上下文与 Agent 执行体系；TechMap 的产品愿景与领域概念基线已建立，系统架构与业务实现尚未建立。本文件是 Agent 的统一启动入口和核心行为原则，不是项目规则全集；具体路径、场景、专业步骤、质量门禁和上下文规则由对应权威文档负责。
+> 本仓库提供项目上下文与 Agent 执行体系；TechMap 的产品定义基线与领域概念基线已建立，系统架构与业务实现尚未建立。本文件是 Agent 的统一启动入口和核心行为原则，不是项目规则全集；具体路径、场景、专业步骤、质量门禁和上下文规则由对应权威文档负责。
 
-> **项目状态**：`project-bootstrap` / Product Definition 进行中。已有产品愿景与领域概念基线（V0.1），尚无架构与技术栈。项目认知入口：[docs/README.md](docs/README.md)。
+> **项目状态**：`project-bootstrap` / Domain Design 评审中。Product Definition Baseline 已确认，领域模型尚未形成正式基线；尚无架构与技术栈。项目认知入口：[docs/README.md](docs/README.md)。
 
 ## 1. Project Entry
 
@@ -11,7 +11,7 @@
 | [README.md](README.md) | 面向人的项目与体系介绍 |
 | [AGENTS.md](AGENTS.md) | Agent 启动入口、核心行为原则和导航 |
 | [.agents/](.agents/README.md) | 执行体系地图：Routing、Scenario、Workflow、Context Protocol、Skill、Template |
-| [docs/](docs/README.md) | 长期项目认知、规则、架构、标准和决策；当前待项目填写 |
+| [docs/](docs/README.md) | 长期项目认知、规则、架构、标准和决策；产品定义与领域概念已有基线 |
 | [work/](work/README.md) | 当前工作项目标、契约、计划、任务、状态和证据 |
 | 代码 / 配置 / 测试 / 运行环境 | 实际实现和运行行为 |
 

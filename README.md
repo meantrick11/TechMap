@@ -2,13 +2,13 @@
 
 > Technology Cognitive Universe · 技术认知宇宙
 
-**当前阶段：`project-bootstrap` / Product Definition 进行中。已归并旧版设计基线 V0.1（2026-11-29），尚未达到 Product Definition Baseline；尚无系统架构、技术栈和业务代码。**
+**当前阶段：`project-bootstrap` / Domain Design 评审中。Product Definition Baseline 已确认，领域模型尚未形成正式基线；尚无系统架构、技术栈和业务代码。**
 
 TechMap 旨在通过可探索、多尺度、跨领域的技术空间，帮助用户建立计算机与软件技术的全局认知，理解技术是什么、位于哪里、为何有关，并找到深入学习的入口。
 
 我们负责组织知识，而不是重复生产详细教程。技术百科、学习路线、知识图谱和资源导航是同一认知系统的不同表现。
 
-当前主要设计方向是三维宇宙式探索；尚未验证其相对于二维的认知优势。
+MVP 已确认采用三维宇宙式探索；尚未验证其相对于二维的认知优势。
 
 ## 核心系统
 
@@ -20,10 +20,9 @@ TechMap 旨在通过可探索、多尺度、跨领域的技术空间，帮助用
 
 ## 当前状态
 
-- 已登记模板采用决策（ADR-001）与旧版设计基线归并决策（ADR-002）
-- 已建立产品愿景、领域概念基线、待决问题与验证计划（V0.1，状态见文档）
+- 已确认产品定义基线；领域设计草稿正在评审，市场与价值假设仍待验证
 - 尚无系统架构、技术选型、业务代码或测试
-- 下一步：按 Product Definition Workflow 补全产品定义基线
+- 下一步：评审领域模型，形成 Domain Design Baseline；架构设计尚未授权
 
 ## 入口
 
@@ -37,12 +36,9 @@ TechMap 旨在通过可探索、多尺度、跨领域的技术空间，帮助用
 | [.agents/workflows/index.md](.agents/workflows/index.md) | 11 个专业阶段及状态 |
 | [docs/standards/README.md](docs/standards/README.md) | 工程与 Git 标准索引 |
 
-## 模板基线
+## 执行体系来源
 
-- 模板：AI-Native Project Template v0.2.0 — Integrated Foundation
-- 模板提交：`d08a534d70bd9c9a94cf3fef3473d185274fe177`
-- 采用范围：`AGENTS.md`、`.agents/`、`docs/` 结构、`docs/standards/` 通用基线、`work/` 管理规则
-- 模板状态：已通过静态结构、链接和模拟路径检查，尚未经过真实项目端到端验证；TechMap 不以模板状态代替本项目的实际验证
+项目执行体系的来源、采用范围和当时的验证状态见 [ADR-001](docs/decisions/decision-log.md)。
 
 ## 仓库边界
 
