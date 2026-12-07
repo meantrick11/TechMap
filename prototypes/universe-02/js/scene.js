@@ -1,0 +1,1115 @@
+import * as THREE from "three";
+import { OrbitControls } from "../vendor/three/OrbitControls.js";
+import {
+  buildUniverseIndex,
+  depthForRatio,
+  edgeLabel,
+} from "./universe.js";
+
+const COLORS = {
+  ai: 0x6c8cff,
+  "data-retrieval": 0x4cc9f0,
+  "ai-engineering": 0xf4a261,
+};
+const FAMILY_COLORS = {
+  Classification: 0x90be6d,
+  Association: 0x4cc9f0,
+  Composition: 0xffd166,
+  Foundation: 0xb5179e,
+  Dependency: 0xf4a261,
+};
+const DEPTH_LABELS = ["宇宙", "领域", "子领域", "技术", "细节"];
+const DEPTH_DISTANCE = [1, 0.78, 0.58, 0.4, 0.28];
+
+function makeGlowTexture() {
+  const size = 128;
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  const gradient = ctx.createRadialGradient(
+    size / 2,
+    size / 2,
+    0,
+    size / 2,
+    size / 2,
+    size / 2,
+  );
+  gradient.addColorStop(0, "rgba(255,255,255,1)");
+  gradient.addColorStop(0.25, "rgba(255,255,255,0.85)");
+  gradient.addColorStop(0.6, "rgba(255,255,255,0.2)");
+  gradient.addColorStop(1, "rgba(255,255,255,0)");
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, size, size);
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+}
+
+function makeFieldTexture() {
+  const size = 256;
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  const gradient = ctx.createRadialGradient(
+    size / 2,
+    size / 2,
+    size * 0.05,
+    size / 2,
+    size / 2,
+    size / 2,
+  );
+  gradient.addColorStop(0, "rgba(255,255,255,0.55)");
+  gradient.addColorStop(0.35, "rgba(255,255,255,0.18)");
+  gradient.addColorStop(0.75, "rgba(255,255,255,0.04)");
+  gradient.addColorStop(1, "rgba(255,255,255,0)");
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, size, size);
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+}
+
+function roundRect(ctx, x, y, width, height, radius) {
+  const r = Math.min(radius, width / 2, height / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + width, y, x + width, y + height, r);
+  ctx.arcTo(x + width, y + height, x, y + height, r);
+  ctx.arcTo(x, y + height, x, y, r);
+  ctx.arcTo(x, y, x + width, y, r);
+  ctx.closePath();
+}
+
+function makeLabel(text, { fontSize = 22, worldHeight = 20, color = "#eef4ff" } = {}) {
+  const dpr = 2;
+  const font = `${fontSize}px "Microsoft YaHei", "PingFang SC", sans-serif`;
+  const measure = document.createElement("canvas").getContext("2d");
+  measure.font = font;
+  const textWidth = Math.ceil(measure.measureText(text).width);
+  const padding = 10;
+  const width = textWidth + padding * 2;
+  const height = fontSize + padding * 2;
+
+  const canvas = document.createElement("canvas");
+  canvas.width = width * dpr;
+  canvas.height = height * dpr;
+  const ctx = canvas.getContext("2d");
+  ctx.scale(dpr, dpr);
+  ctx.font = font;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "rgba(5,7,15,0.78)";
+  roundRect(ctx, 0, 0, width, height, 8);
+  ctx.fill();
+  ctx.fillStyle = color;
+  ctx.fillText(text, width / 2, height / 2 + 1);
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.minFilter = THREE.LinearFilter;
+  texture.magFilter = THREE.LinearFilter;
+  const material = new THREE.SpriteMaterial({
+    map: texture,
+    transparent: true,
+    depthTest: false,
+    depthWrite: false,
+  });
+  const sprite = new THREE.Sprite(material);
+  const baseWidth = worldHeight * (width / height);
+  sprite.scale.set(baseWidth, worldHeight, 1);
+  sprite.renderOrder = 30;
+  sprite.userData.baseScale = { x: baseWidth, y: worldHeight };
+  return sprite;
+}
+
+function circleTexture() {
+  const size = 64;
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#ffffff";
+  ctx.beginPath();
+  ctx.arc(size / 2, size / 2, size * 0.32, 0, Math.PI * 2);
+  ctx.fill();
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+}
+
+export function createUniverse(container, index, callbacks = {}) {
+  const { onSelect = () => {}, onDepthChange = () => {} } = callbacks;
+  const width = container.clientWidth || window.innerWidth;
+  const height = container.clientHeight || window.innerHeight;
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x05070f);
+  scene.fog = new THREE.FogExp2(0x05070f, 0.00045);
+
+  const camera = new THREE.PerspectiveCamera(55, width / height, 1, 12000);
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(width, height);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.domElement.style.cursor = "grab";
+  container.append(renderer.domElement);
+
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.08;
+  controls.rotateSpeed = 0.72;
+  controls.zoomSpeed = 0.85;
+  controls.panSpeed = 0.7;
+  controls.screenSpacePanning = true;
+  controls.minPolarAngle = Math.PI * 0.04;
+  controls.maxPolarAngle = Math.PI * 0.96;
+
+  const glowTexture = makeGlowTexture();
+  const fieldTexture = makeFieldTexture();
+  const dotTexture = circleTexture();
+  const universe = new THREE.Group();
+  scene.add(universe);
+
+  const stars = new THREE.Points(
+    (() => {
+      const geometry = new THREE.BufferGeometry();
+      const count = 1500;
+      const positions = new Float32Array(count * 3);
+      for (let i = 0; i < count; i += 1) {
+        const radius = 1000 + Math.random() * 3000;
+        const theta = Math.random() * Math.PI * 2;
+        const phi = Math.acos(2 * Math.random() - 1);
+        positions[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
+        positions[i * 3 + 1] = radius * Math.cos(phi);
+        positions[i * 3 + 2] = radius * Math.sin(phi) * Math.sin(theta);
+      }
+      geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+      return geometry;
+    })(),
+    new THREE.PointsMaterial({
+      color: 0x8ea8ff,
+      size: 1.25,
+      transparent: true,
+      opacity: 0.45,
+      depthWrite: false,
+    }),
+  );
+  scene.add(stars);
+
+  function rootIdOf(nodeId) {
+    let current = index.nodeById.get(nodeId);
+    while (current?.parentId) current = index.nodeById.get(current.parentId);
+    return current?.id ?? "ai";
+  }
+
+  function colorOf(nodeId) {
+    return COLORS[rootIdOf(nodeId)] ?? 0x8fa7ff;
+  }
+
+  const nodeVisuals = new Map();
+  const nodeLabels = [];
+  for (const node of index.nodes) {
+    const isAgg = index.isAggregate(node.id);
+    const position = index.positionOf(node.id);
+    const color = colorOf(node.id);
+    const depth = index.depthOf(node.id);
+    const meta = index.aggregateMeta.get(node.id);
+    let field = null;
+    let star = null;
+    let hit = null;
+    let dust = null;
+
+    if (isAgg) {
+      field = new THREE.Sprite(
+        new THREE.SpriteMaterial({
+          map: fieldTexture,
+          color,
+          transparent: true,
+          opacity: 0.12,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+        }),
+      );
+      field.position.copy(new THREE.Vector3(meta.center.x, meta.center.y, meta.center.z));
+      const size = Math.max(140, meta.radius * 2.1);
+      field.scale.set(size, size, 1);
+      field.userData = { kind: "node", id: node.id };
+      universe.add(field);
+    }
+
+    if (node.kind === "aggregate") {
+      hit = new THREE.Sprite(
+        new THREE.SpriteMaterial({
+          map: dotTexture,
+          transparent: true,
+          opacity: 0,
+          depthWrite: false,
+        }),
+      );
+      hit.position.copy(new THREE.Vector3(position.x, position.y, position.z));
+      hit.scale.set(26, 26, 1);
+      hit.userData = { kind: "node", id: node.id };
+      universe.add(hit);
+    }
+
+    if (node.kind === "entity") {
+      dust = new THREE.Sprite(
+        new THREE.SpriteMaterial({
+          map: glowTexture,
+          color,
+          transparent: true,
+          opacity: 0.4,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+        }),
+      );
+      dust.position.copy(new THREE.Vector3(position.x, position.y, position.z));
+      dust.scale.set(9, 9, 1);
+      universe.add(dust);
+
+      star = new THREE.Sprite(
+        new THREE.SpriteMaterial({
+          map: glowTexture,
+          color,
+          transparent: true,
+          opacity: 0.95,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+        }),
+      );
+      star.position.copy(new THREE.Vector3(position.x, position.y, position.z));
+      const starSize = isAgg ? 34 : 24;
+      star.scale.set(starSize, starSize, 1);
+      star.userData = { kind: "node", id: node.id };
+      const core = new THREE.Sprite(
+        new THREE.SpriteMaterial({
+          map: dotTexture,
+          color: 0xffffff,
+          transparent: true,
+          opacity: 0.85,
+          depthWrite: false,
+        }),
+      );
+      core.position.copy(star.position);
+      core.scale.set(4, 4, 1);
+      star.userData.core = core;
+      universe.add(core);
+      universe.add(star);
+    }
+
+    let labelPosition;
+    let fontSize;
+    let worldHeight;
+    if (isAgg) {
+      const offset = Math.min(meta.radius * 0.35, 150) + 24;
+      labelPosition = new THREE.Vector3(meta.center.x, meta.center.y + offset, meta.center.z);
+      fontSize = depth === 0 ? 38 : depth === 1 ? 30 : 26;
+      worldHeight = depth === 0 ? 40 : depth === 1 ? 32 : 27;
+    } else {
+      labelPosition = new THREE.Vector3(position.x, position.y + 22, position.z);
+      fontSize = depth <= 2 ? 22 : 18;
+      worldHeight = depth <= 2 ? 20 : 16;
+    }
+    const label = makeLabel(node.name, {
+      fontSize,
+      worldHeight,
+      color: isAgg ? "#ffffff" : "#eef4ff",
+    });
+    label.position.copy(labelPosition);
+    label.userData.baseVisible = false;
+    label.userData.basePriority = isAgg ? 2 : 3;
+    universe.add(label);
+    nodeLabels.push({ sprite: label, nodeId: node.id });
+
+    nodeVisuals.set(node.id, {
+      node,
+      isAgg,
+      depth,
+      field,
+      star,
+      hit,
+      dust,
+      core: star?.userData.core ?? null,
+      label,
+    });
+  }
+
+  const relationGroup = new THREE.Group();
+  universe.add(relationGroup);
+  let relationVisuals = new Map();
+  let pickableRelations = [];
+
+  const ringTexture = (() => {
+    const size = 128;
+    const canvas = document.createElement("canvas");
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext("2d");
+    ctx.strokeStyle = "rgba(255,255,255,0.95)";
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.arc(size / 2, size / 2, size / 2 - 8, 0, Math.PI * 2);
+    ctx.stroke();
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    return texture;
+  })();
+  const selectionRing = new THREE.Sprite(
+    new THREE.SpriteMaterial({
+      map: ringTexture,
+      transparent: true,
+      opacity: 0.8,
+      depthTest: false,
+      depthWrite: false,
+    }),
+  );
+  selectionRing.visible = false;
+  selectionRing.renderOrder = 40;
+  universe.add(selectionRing);
+
+  const points = index.nodes.map((node) => index.positionOf(node.id));
+  const box = new THREE.Box3();
+  for (const point of points) box.expandByPoint(new THREE.Vector3(point.x, point.y, point.z));
+  const center = box.getCenter(new THREE.Vector3());
+  const size = box.getSize(new THREE.Vector3());
+  const radius = Math.max(size.x, size.y, size.z) / 2 + 120;
+  const fovRadians = (camera.fov * Math.PI) / 180;
+  const fitDistance = (radius / Math.sin(fovRadians / 2)) * 1.05;
+  const homePosition = center
+    .clone()
+    .add(new THREE.Vector3(0.35, 0.3, 1).normalize().multiplyScalar(fitDistance));
+  controls.target.copy(center);
+  camera.position.copy(homePosition);
+  camera.lookAt(center);
+  controls.minDistance = fitDistance * 0.12;
+  controls.maxDistance = fitDistance * 2.4;
+
+  const raycaster = new THREE.Raycaster();
+  const pointer = new THREE.Vector2();
+  let pointerDown = null;
+  let cameraAnimation = null;
+  let currentDepth = 0;
+  let depthFloor = 0;
+  let state = index.getScaleState(0);
+  let selection = null;
+  let highlight = null;
+  let showAllRelations = false;
+  let relationFilter = "all";
+
+  function selectionLabel() {
+    if (!selection) return null;
+    if (selection.kind === "node") return nodeVisuals.get(selection.id)?.label ?? null;
+    if (selection.kind === "lens") return null;
+    if (selection.kind === "edge") {
+      return relationVisuals.get(selection.id)?.label ?? null;
+    }
+    return null;
+  }
+
+  function ancestorSet(id) {
+    const set = new Set();
+    let current = index.nodeById.get(id);
+    while (current) {
+      set.add(current.id);
+      current = current.parentId ? index.nodeById.get(current.parentId) : null;
+    }
+    return set;
+  }
+
+  function highlightContext(ids) {
+    const context = new Set();
+    for (const id of ids) {
+      for (const ancestor of ancestorSet(id)) context.add(ancestor);
+    }
+    return context;
+  }
+
+  function visibleNodeFor(id) {
+    return index.representativeId(id, currentDepth);
+  }
+
+  function applyHighlight() {
+    if (!highlight) return;
+    const context = highlightContext(highlight.entityIds);
+    highlight.contextIds = context;
+  }
+
+  function updateScales() {
+    const canvasRect = renderer.domElement.getBoundingClientRect();
+    const uiBoxes = [".topbar", ".inspector", ".bottombar", ".legend"]
+      .map((selector) => document.querySelector(selector))
+      .filter((node) => node && node.offsetParent !== null)
+      .map((node) => {
+        const rect = node.getBoundingClientRect();
+        return { left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom };
+      });
+
+    const selectedLabel = selectionLabel();
+    const selected = selectedLabel;
+    const entries = [];
+
+    for (const visual of nodeVisuals.values()) {
+      const label = visual.label;
+      if (label.userData.baseVisible !== true) {
+        label.visible = false;
+        continue;
+      }
+      let priority = label.userData.basePriority ?? 3;
+      if (highlight?.entityIds?.has(visual.node.id)) priority = 1;
+      if (highlight?.contextIds?.has(visual.node.id) && !highlight?.entityIds?.has(visual.node.id)) {
+        priority = 5;
+      }
+      if (selected && label === selected) priority = 0;
+      const distance = camera.position.distanceTo(label.position);
+      const factor = Math.min(1.6, Math.max(0.06, distance / fitDistance));
+      const base = label.userData.baseScale;
+      label.scale.set(base.x * factor, base.y * factor, 1);
+      entries.push({ sprite: label, priority, base });
+    }
+
+    for (const visual of relationVisuals.values()) {
+      const label = visual.label;
+      if (label.userData.baseVisible !== true) {
+        label.visible = false;
+        continue;
+      }
+      const distance = camera.position.distanceTo(label.position);
+      const factor = Math.min(1.6, Math.max(0.06, distance / fitDistance));
+      const base = label.userData.baseScale;
+      label.scale.set(base.x * factor, base.y * factor, 1);
+      entries.push({ sprite: label, priority: selected && label === selected ? 0 : 4, base });
+    }
+
+    entries.sort((a, b) => a.priority - b.priority);
+    const kept = [...uiBoxes];
+    for (const entry of entries) {
+      const sprite = entry.sprite;
+      const projected = sprite.position.clone().project(camera);
+      const x = canvasRect.left + (projected.x * 0.5 + 0.5) * canvasRect.width;
+      const y = canvasRect.top + (-projected.y * 0.5 + 0.5) * canvasRect.height;
+      const distance = camera.position.distanceTo(sprite.position);
+      const h = (sprite.scale.y / (2 * distance * Math.tan(fovRadians / 2))) * canvasRect.height;
+      const w = h * (sprite.userData.baseScale.x / sprite.userData.baseScale.y);
+      const box = { left: x - w / 2, right: x + w / 2, top: y - h / 2, bottom: y + h / 2 };
+      const outside =
+        projected.z > 1 ||
+        projected.z < -1 ||
+        box.right < canvasRect.left ||
+        box.left > canvasRect.right ||
+        box.bottom < canvasRect.top ||
+        box.top > canvasRect.bottom;
+      const overlaps = kept.some(
+        (other) =>
+          box.left < other.right &&
+          box.right > other.left &&
+          box.top < other.bottom &&
+          box.bottom > other.top,
+      );
+      if (outside || overlaps) {
+        sprite.visible = false;
+        continue;
+      }
+      sprite.visible = true;
+      kept.push(box);
+    }
+  }
+
+  function clearRelationVisuals() {
+    for (const visual of relationVisuals.values()) {
+      relationGroup.remove(visual.line, visual.cone, visual.label);
+      visual.line.geometry.dispose();
+      visual.line.material.dispose();
+      visual.cone.geometry.dispose();
+      visual.cone.material.dispose();
+      visual.label.material.map?.dispose();
+      visual.label.material.dispose();
+    }
+    relationVisuals = new Map();
+    pickableRelations = [];
+  }
+
+  function rebuildRelations() {
+    clearRelationVisuals();
+    if (!state.edges.length) {
+      updateScales();
+      return;
+    }
+
+    for (const edge of state.edges) {
+      if (relationFilter !== "all" && edge.family !== relationFilter) continue;
+      const highlighted =
+        highlight &&
+        edge.relations.some((relation) => highlight.relationIds.has(relation.id));
+      if (!showAllRelations && !highlighted) continue;
+
+      const from = index.positionOf(edge.from);
+      const to = index.positionOf(edge.to);
+      if (!from || !to) continue;
+      const fromVector = new THREE.Vector3(from.x, from.y, from.z);
+      const toVector = new THREE.Vector3(to.x, to.y, to.z);
+      const color = FAMILY_COLORS[edge.family] ?? 0x9fb3d9;
+      const material = edge.projected
+        ? new THREE.LineDashedMaterial({
+            color,
+            transparent: true,
+            opacity: highlighted ? 0.85 : 0.14,
+            dashSize: 6,
+            gapSize: 5,
+            depthWrite: false,
+          })
+        : new THREE.LineBasicMaterial({
+            color,
+            transparent: true,
+            opacity: highlighted ? 0.9 : 0.18,
+            depthWrite: false,
+          });
+      const geometry = new THREE.BufferGeometry().setFromPoints([fromVector, toVector]);
+      const line = new THREE.Line(geometry, material);
+      if (edge.projected) line.computeLineDistances();
+      line.userData = { kind: "edge", id: edge.id };
+      relationGroup.add(line);
+      pickableRelations.push(line);
+
+      const midpoint = fromVector.clone().lerp(toVector, 0.55);
+      const direction = toVector.clone().sub(fromVector);
+      const length = direction.length();
+      const cone = new THREE.Mesh(
+        new THREE.ConeGeometry(3, 9, 10),
+        new THREE.MeshBasicMaterial({
+          color,
+          transparent: true,
+          opacity: highlighted ? 0.8 : 0.12,
+        }),
+      );
+      cone.position.copy(toVector).sub(direction.clone().normalize().multiplyScalar(5));
+      cone.quaternion.setFromUnitVectors(
+        new THREE.Vector3(0, 1, 0),
+        direction.clone().normalize(),
+      );
+      relationGroup.add(cone);
+
+      const label = makeLabel(edgeLabel(edge), {
+        fontSize: 17,
+        worldHeight: 14,
+        color: highlighted ? "#e8f2ff" : "#a9b9d8",
+      });
+      label.position.copy(midpoint).add(new THREE.Vector3(0, 12, 0));
+      label.userData.baseVisible = true;
+      label.userData.basePriority = 4;
+      relationGroup.add(label);
+
+      relationVisuals.set(edge.id, {
+        edge,
+        line,
+        cone,
+        label,
+        midpoint,
+        from: fromVector,
+        to: toVector,
+      });
+    }
+    updateScales();
+  }
+
+  function applyDepth(nextDepth, { notify = true } = {}) {
+    currentDepth = Math.min(4, Math.max(0, nextDepth));
+    state = index.getScaleState(currentDepth);
+    applyHighlight();
+
+    for (const visual of nodeVisuals.values()) {
+      const visible = state.visibleNodeIds.has(visual.node.id);
+      const collapsed = visual.isAgg && visual.depth === currentDepth;
+      const expanded = visual.isAgg && visual.depth < currentDepth;
+      const inHighlight =
+        !highlight ||
+        highlight.entityIds.has(visual.node.id) ||
+        highlight.contextIds?.has(visual.node.id);
+
+      if (visual.field) {
+        visual.field.visible = visible && visual.isAgg;
+        if (visible) {
+          visual.field.material.opacity = highlight
+            ? inHighlight
+              ? 0.22
+              : 0.01
+            : collapsed
+              ? 0.3
+              : expanded
+                ? 0.14
+                : 0.34;
+        }
+      }
+
+      if (visual.dust) {
+        visual.dust.visible = true;
+        const dustSize = currentDepth === 0 ? 11 : currentDepth <= 2 ? 9 : 6;
+        visual.dust.scale.set(dustSize, dustSize, 1);
+        visual.dust.material.opacity = highlight
+          ? highlight.entityIds.has(visual.node.id)
+            ? 0.75
+            : highlight.contextIds?.has(visual.node.id)
+              ? 0.18
+              : 0.03
+          : currentDepth === 0
+            ? 0.52
+            : currentDepth <= 2
+              ? 0.36
+              : 0.16;
+      }
+
+      if (visual.hit) {
+        visual.hit.visible = visible;
+      }
+
+      if (visual.star) {
+        visual.star.visible = visible && visual.node.kind === "entity";
+        visual.star.material.opacity = highlight && !inHighlight ? 0.06 : 0.95;
+        const size = visual.isAgg ? 32 : 22;
+        const selected = selection?.kind === "node" && selection.id === visual.node.id;
+        const scale = selected ? 1.3 : highlight?.entityIds?.has(visual.node.id) ? 1.12 : 1;
+        visual.star.scale.set(size * scale, size * scale, 1);
+        if (visual.core) {
+          visual.core.visible = visual.star.visible;
+          visual.core.material.opacity = highlight && !inHighlight ? 0.04 : 0.9;
+          visual.core.scale.set(4 * scale, 4 * scale, 1);
+        }
+      }
+
+      visual.label.userData.baseVisible = visible;
+      visual.label.userData.basePriority = visual.isAgg ? 2 : 3;
+      visual.label.material.opacity = highlight
+        ? highlight.entityIds.has(visual.node.id)
+          ? 1
+          : highlight.contextIds?.has(visual.node.id)
+            ? 0.45
+            : 0.12
+        : 1;
+      visual.label.visible = visible;
+    }
+
+    rebuildRelations();
+    updateScales();
+
+    if (selectionRing.visible) {
+      applySelectionRing();
+    }
+    if (notify) onDepthChange(currentDepth, state, DEPTH_LABELS[currentDepth]);
+    window.__universeState = {
+      depth: currentDepth,
+      label: DEPTH_LABELS[currentDepth],
+      visibleNodes: state.visibleNodes.map((node) => node.id),
+      visibleEntities: state.visibleEntities.map((node) => node.id),
+      edgeIds: state.edges.flatMap((edge) => edge.relations.map((relation) => relation.id)),
+      cameraDistance: Number(
+        camera.position.distanceTo(controls.target).toFixed(1),
+      ),
+      fitDistance: Number(fitDistance.toFixed(1)),
+      ratio: Number(
+        (
+          camera.position.distanceTo(controls.target) / fitDistance
+        ).toFixed(3),
+      ),
+      depthFloor,
+      selection: selection
+        ? selection.kind === "edge"
+          ? { kind: "edge", id: selection.id, relationIds: relationVisuals.get(selection.id)?.edge.relations.map((relation) => relation.id) }
+          : { kind: selection.kind, id: selection.id }
+        : null,
+      highlight: highlight
+        ? { entityIds: [...highlight.entityIds], relationIds: [...highlight.relationIds] }
+        : null,
+    };
+  }
+
+  function selectNode(id, { expand = false, focus = true } = {}) {
+    const node = index.nodeById.get(id);
+    if (!node) return;
+    const nodeDepth = index.depthOf(id);
+    if (expand && index.isAggregate(id)) {
+      depthFloor = Math.max(depthFloor, Math.min(4, nodeDepth + 1));
+      applyDepth(Math.max(currentDepth, depthFloor));
+    }
+    if (nodeDepth > depthFloor) {
+      depthFloor = nodeDepth;
+      applyDepth(Math.max(currentDepth, depthFloor));
+    }
+    const relationIds = new Set(index.relationsFor(id).map((relation) => relation.id));
+    const entityIds = new Set([id]);
+    for (const relation of index.relationsFor(id)) {
+      const other = relation.from === id ? relation.to : relation.from;
+      entityIds.add(other);
+    }
+    highlight = { entityIds, relationIds, contextIds: highlightContext(entityIds) };
+    selection = { kind: "node", id };
+    applyDepth(Math.max(currentDepth, depthFloor), { notify: true });
+    if (focus) focusNode(id);
+    onSelect({ kind: "node", id, node });
+  }
+
+  function selectAggregate(id, { focus = true } = {}) {
+    const node = index.nodeById.get(id);
+    if (!node) return;
+    const nodeDepth = index.depthOf(id);
+    depthFloor = Math.max(depthFloor, Math.min(4, nodeDepth + 1));
+    if (node.kind === "entity") {
+      const relationIds = new Set(
+        index.relationsFor(id).map((relation) => relation.id),
+      );
+      const entityIds = new Set([id]);
+      for (const relation of index.relationsFor(id)) {
+        entityIds.add(relation.from === id ? relation.to : relation.from);
+      }
+      for (const child of index.childrenByNode.get(id) ?? []) {
+        if (child.kind === "entity") entityIds.add(child.id);
+      }
+      highlight = {
+        entityIds,
+        relationIds,
+        contextIds: highlightContext(entityIds),
+      };
+    } else {
+      highlight = null;
+    }
+    selection = { kind: "node", id };
+    applyDepth(Math.max(currentDepth, depthFloor), { notify: true });
+    if (focus) focusNode(id, Math.min(4, nodeDepth + 1));
+    onSelect({ kind: "node", id, node });
+  }
+
+  function selectLens(id, { focus = true } = {}) {
+    const lens = index.lensById.get(id);
+    if (!lens) return;
+    const lensState = index.getLensState(lens);
+    depthFloor = Math.max(depthFloor, lensState.requiredDepth);
+    applyDepth(Math.max(currentDepth, depthFloor));
+    highlight = {
+      entityIds: new Set(lensState.entityIds),
+      relationIds: new Set(lensState.relationIds),
+      contextIds: highlightContext(lensState.entityIds),
+    };
+    selection = { kind: "lens", id };
+    applyDepth(Math.max(currentDepth, depthFloor), { notify: true });
+    if (focus) focusLens(lensState.entityIds, lensState.requiredDepth);
+    onSelect({ kind: "lens", id, lens });
+  }
+
+  function selectEdge(id, { focus = true } = {}) {
+    const visual = relationVisuals.get(id);
+    if (!visual) return;
+    highlight = {
+      entityIds: new Set([visual.edge.from, visual.edge.to]),
+      relationIds: new Set(visual.edge.relations.map((relation) => relation.id)),
+      contextIds: highlightContext([visual.edge.from, visual.edge.to]),
+    };
+    selection = { kind: "edge", id };
+    applyDepth(currentDepth, { notify: true });
+    if (focus) focusOn(visual.midpoint, Math.max(280, visual.from.distanceTo(visual.to) * 1.1));
+    onSelect({ kind: "edge", id, edge: visual.edge });
+  }
+
+  function clearSelection() {
+    selection = null;
+    highlight = null;
+    selectionRing.visible = false;
+    applyDepth(currentDepth, { notify: true });
+    onSelect(null);
+  }
+
+  function focusNode(id, desiredDepth = null) {
+    const node = index.nodeById.get(id);
+    if (!node) return;
+    const nodeDepth = index.depthOf(id);
+    if (index.isAggregate(id)) {
+      const meta = index.aggregateMeta.get(id);
+      const target = new THREE.Vector3(meta.center.x, meta.center.y, meta.center.z);
+      const depth = desiredDepth ?? Math.min(4, nodeDepth + 1);
+      const distance = Math.max(420, fitDistance * DEPTH_DISTANCE[depth]);
+      focusOn(target, distance);
+    } else {
+      const point = index.positionOf(id);
+      focusOn(
+        new THREE.Vector3(point.x, point.y, point.z),
+        Math.max(280, fitDistance * DEPTH_DISTANCE[nodeDepth]),
+      );
+    }
+  }
+
+  function focusLens(entityIds, requiredDepth = 4) {
+    const points = entityIds.map((id) => index.positionOf(id)).filter(Boolean);
+    if (!points.length) return;
+    const target = points.reduce(
+      (sum, point) => ({ x: sum.x + point.x, y: sum.y + point.y, z: sum.z + point.z }),
+      { x: 0, y: 0, z: 0 },
+    );
+    target.x /= points.length;
+    target.y /= points.length;
+    target.z /= points.length;
+    const radius = Math.max(
+      120,
+      ...points.map((point) =>
+        Math.hypot(point.x - target.x, point.y - target.y, point.z - target.z),
+      ),
+    );
+    focusOn(
+      new THREE.Vector3(target.x, target.y, target.z),
+      Math.max(420, radius * 2.6, fitDistance * DEPTH_DISTANCE[requiredDepth]),
+    );
+  }
+
+  function focusOn(target, distance, duration = 650) {
+    if (
+      !target ||
+      !Number.isFinite(target.x) ||
+      !Number.isFinite(target.y) ||
+      !Number.isFinite(target.z) ||
+      !Number.isFinite(distance)
+    ) {
+      return;
+    }
+    const direction = camera.position.clone().sub(controls.target).normalize();
+    if (direction.lengthSq() < 0.001) direction.set(0.35, 0.3, 1).normalize();
+    cameraAnimation = {
+      start: performance.now(),
+      duration,
+      fromTarget: controls.target.clone(),
+      toTarget: target.clone(),
+      fromCamera: camera.position.clone(),
+      toCamera: target.clone().add(direction.multiplyScalar(distance)),
+    };
+  }
+
+  function resetView() {
+    cameraAnimation = {
+      start: performance.now(),
+      duration: 800,
+      fromTarget: controls.target.clone(),
+      toTarget: center.clone(),
+      fromCamera: camera.position.clone(),
+      toCamera: homePosition.clone(),
+    };
+  }
+
+  function applySelectionRing() {
+    if (!selection) {
+      selectionRing.visible = false;
+      return;
+    }
+    if (selection.kind === "node") {
+      const visual = nodeVisuals.get(selection.id);
+      if (!visual) return;
+      const point = index.positionOf(selection.id);
+      const position = visual.isAgg
+        ? new THREE.Vector3(
+            index.aggregateMeta.get(visual.node.id).center.x,
+            index.aggregateMeta.get(visual.node.id).center.y,
+            index.aggregateMeta.get(visual.node.id).center.z,
+          )
+        : new THREE.Vector3(point.x, point.y, point.z);
+      selectionRing.position.copy(position);
+      const size = visual.isAgg ? Math.min(90, index.aggregateMeta.get(visual.node.id).radius * 0.35) : 30;
+      selectionRing.scale.set(size, size, 1);
+    } else if (selection.kind === "edge") {
+      const visual = relationVisuals.get(selection.id);
+      if (!visual) return;
+      selectionRing.position.copy(visual.midpoint);
+      selectionRing.scale.set(26, 26, 1);
+    } else {
+      selectionRing.visible = false;
+      return;
+    }
+    selectionRing.visible = true;
+  }
+
+  function applyHighlightOpacity() {
+    // selection ring is updated separately; this hook keeps the visual path explicit.
+    applySelectionRing();
+  }
+
+  function updateDepthFromCamera() {
+    const distanceValue = camera.position.distanceTo(controls.target);
+    if (!Number.isFinite(distanceValue) || !Number.isFinite(fitDistance)) return;
+    const ratio = distanceValue / fitDistance;
+    const auto = depthForRatio(ratio);
+    const next = Math.max(auto, depthFloor);
+    if (next !== currentDepth) {
+      applyDepth(next);
+    }
+  }
+
+  function pick(event) {
+    const rect = renderer.domElement.getBoundingClientRect();
+    pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+    pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+    raycaster.setFromCamera(pointer, camera);
+
+    const starTargets = [...nodeVisuals.values()]
+      .flatMap((visual) => [visual.star, visual.hit])
+      .filter((sprite) => sprite?.visible);
+    const starHits = raycaster.intersectObjects(starTargets, false);
+    if (starHits.length) {
+      return { kind: "node", id: starHits[0].object.userData.id };
+    }
+
+    const fieldTargets = [...nodeVisuals.values()]
+      .filter((visual) => visual.field?.visible)
+      .map((visual) => visual.field);
+    const fieldHits = raycaster.intersectObjects(fieldTargets, false);
+    if (fieldHits.length) {
+      return { kind: "node", id: fieldHits[0].object.userData.id };
+    }
+
+    const relationHits = raycaster.intersectObjects(
+      pickableRelations.filter((line) => line.visible),
+      false,
+    );
+    if (relationHits.length) {
+      return { kind: "edge", id: relationHits[0].object.userData.id };
+    }
+    return null;
+  }
+
+  controls.addEventListener("start", () => {
+    cameraAnimation = null;
+  });
+  controls.addEventListener("change", updateDepthFromCamera);
+
+  renderer.domElement.addEventListener("wheel", () => {
+    depthFloor = 0;
+  }, { passive: true });
+
+  renderer.domElement.addEventListener("pointerdown", (event) => {
+    pointerDown = { x: event.clientX, y: event.clientY };
+    renderer.domElement.style.cursor = "grabbing";
+  });
+  renderer.domElement.addEventListener("pointermove", (event) => {
+    if (pointerDown) return;
+    renderer.domElement.style.cursor = pick(event) ? "pointer" : "grab";
+  });
+  renderer.domElement.addEventListener("pointerup", (event) => {
+    renderer.domElement.style.cursor = "grab";
+    if (!pointerDown) return;
+    const moved = Math.hypot(event.clientX - pointerDown.x, event.clientY - pointerDown.y);
+    pointerDown = null;
+    if (moved > 5 || event.button !== 0) return;
+    const hit = pick(event);
+    if (!hit) {
+      clearSelection();
+      return;
+    }
+    if (hit.kind === "edge") {
+      selectEdge(hit.id);
+      return;
+    }
+    if (
+      index.isAggregate(hit.id) &&
+      index.depthOf(hit.id) === currentDepth
+    ) {
+      selectAggregate(hit.id);
+    } else {
+      selectNode(hit.id);
+    }
+  });
+  renderer.domElement.addEventListener("pointerleave", () => {
+    pointerDown = null;
+    renderer.domElement.style.cursor = "grab";
+  });
+
+  const resizeObserver = new ResizeObserver(() => {
+    const nextWidth = container.clientWidth;
+    const nextHeight = container.clientHeight;
+    if (!nextWidth || !nextHeight) return;
+    camera.aspect = nextWidth / nextHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(nextWidth, nextHeight);
+  });
+  resizeObserver.observe(container);
+
+  function setShowAllRelations(value) {
+    showAllRelations = Boolean(value);
+    rebuildRelations();
+  }
+  function setRelationFilter(value) {
+    relationFilter = value;
+    rebuildRelations();
+  }
+  function reset() {
+    selection = null;
+    highlight = null;
+    depthFloor = 0;
+    selectionRing.visible = false;
+    applyDepth(0);
+    resetView();
+    onSelect(null);
+  }
+  function back() {
+    if (selection) {
+      clearSelection();
+      return;
+    }
+    if (currentDepth > 0) {
+      depthFloor = Math.max(0, currentDepth - 1);
+      applyDepth(depthFloor);
+      return;
+    }
+    reset();
+  }
+  function zoom(factor) {
+    const offset = camera.position.clone().sub(controls.target).multiplyScalar(factor);
+    camera.position.copy(controls.target).add(offset);
+    controls.update();
+    updateDepthFromCamera();
+  }
+
+  applyDepth(0);
+
+  renderer.setAnimationLoop((now) => {
+    if (cameraAnimation) {
+      const progress = Math.min(1, (now - cameraAnimation.start) / cameraAnimation.duration);
+      const eased = progress * progress * (3 - 2 * progress);
+      controls.target.lerpVectors(cameraAnimation.fromTarget, cameraAnimation.toTarget, eased);
+      camera.position.lerpVectors(cameraAnimation.fromCamera, cameraAnimation.toCamera, eased);
+      if (progress >= 1) cameraAnimation = null;
+    }
+    controls.update();
+    applySelectionRing();
+    updateScales();
+    renderer.render(scene, camera);
+  });
+
+  return {
+    selectNode,
+    selectAggregate,
+    selectLens,
+    selectEdge,
+    clearSelection,
+    reset,
+    back,
+    zoom,
+    setShowAllRelations,
+    setRelationFilter,
+    getState: () => window.__universeState,
+    project(id) {
+      const visual = nodeVisuals.get(id);
+      if (!visual) return null;
+      const point = visual.isAgg
+        ? index.aggregateMeta.get(id).center
+        : index.positionOf(id);
+      const projected = new THREE.Vector3(point.x, point.y, point.z).project(camera);
+      const rect = renderer.domElement.getBoundingClientRect();
+      if (
+        !Number.isFinite(projected.x) ||
+        !Number.isFinite(projected.y) ||
+        !Number.isFinite(projected.z)
+      ) {
+        return null;
+      }
+      return {
+        x: rect.left + (projected.x * 0.5 + 0.5) * rect.width,
+        y: rect.top + (-projected.y * 0.5 + 0.5) * rect.height,
+        z: projected.z,
+      };
+    },
+  };
+}

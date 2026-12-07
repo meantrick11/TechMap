@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TechMap Universe · Concept MVP</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./vendor/three/three.module.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="scene-container" aria-label="实体优先的技术宇宙"></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <p class="eyebrow">TECHMAP · CONCEPT MVP</p>
+        <h1>实体宇宙</h1>
+      </div>
+      <div class="search-wrap">
+        <input
+          id="search"
+          type="search"
+          autocomplete="off"
+          aria-label="搜索技术、聚合或透镜"
+          placeholder="搜索 BERT、RAG、YOLO 或 机器学习…"
+        />
+        <div id="search-results" hidden></div>
+      </div>
+      <div class="top-actions">
+        <span class="badge">候选样本</span>
+      </div>
+    </header>
+
+    <aside id="inspector" class="inspector" aria-live="polite">
+      <p class="eyebrow">FROM STARS TO GALAXIES</p>
+      <h2>远看星系，近看实体</h2>
+      <p class="muted">
+        默认只显示实体聚合出的星系。滚轮拉近后逐级展开实体；点击或搜索后点亮相关关系。
+      </p>
+      <div class="intro-list">
+        <div><strong>星体</strong><span>具有独立身份的技术实体，视觉上是轻量亮点。</span></div>
+        <div><strong>星系</strong><span>实体自然聚合出的柔光区域，不是硬框或大节点。</span></div>
+        <div><strong>关系</strong><span>点亮后才展开的骨架；跨层线会投影并保留来源。</span></div>
+      </div>
+      <p class="hint">试试搜索 <button class="inline-link" data-search="RAG">RAG</button>、<button class="inline-link" data-search="BERT">BERT</button> 或 <button class="inline-link" data-search="YOLO">YOLO</button>。</p>
+    </aside>
+
+    <div id="legend" class="legend">
+      <span><i class="dot ai"></i>AI</span>
+      <span><i class="dot data"></i>数据与检索</span>
+      <span><i class="dot engineering"></i>AI 工程</span>
+      <span class="legend-note">虚线 = 跨层投影</span>
+    </div>
+
+    <footer class="bottombar">
+      <div class="scale-info">
+        <span id="depth-label">尺度：宇宙</span>
+        <span id="counts">0 个可见节点</span>
+      </div>
+      <div class="controls">
+        <label class="check"><input id="show-relations" type="checkbox" /> 显示全部关系</label>
+        <select id="relation-filter" aria-label="筛选关系家族">
+          <option value="all">全部家族</option>
+          <option value="Classification">Classification</option>
+          <option value="Association">Association</option>
+          <option value="Composition">Composition</option>
+          <option value="Foundation">Foundation</option>
+          <option value="Dependency">Dependency</option>
+        </select>
+        <button id="zoom-out" type="button" aria-label="拉远">−</button>
+        <button id="zoom-in" type="button" aria-label="拉近">＋</button>
+        <button id="back" type="button">返回</button>
+        <button id="reset" type="button">回到宇宙</button>
+      </div>
+    </footer>
+
+    <div id="loading" class="loading">加载实体宇宙……</div>
+    <div id="error" class="error" hidden></div>
+
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>
