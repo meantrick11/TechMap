@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { OrbitControls } from "../vendor/three/OrbitControls.js";
+import { buildAggregationIndex, getFocusState } from "./aggregation.js";
 
 const TOP_LEVEL_COLORS = {
   "region-ai": 0x6c8cff,
@@ -17,27 +18,6 @@ const FAMILY_COLORS = {
   Classification: 0x90be6d,
   Composition: 0xffd166,
 };
-
-function topLevelRegionId(regionId, regionById) {
-  let current = regionById.get(regionId);
-  while (current?.parentId) current = regionById.get(current.parentId);
-  return current?.id ?? "region-ai";
-}
-
-function regionColor(regionId, regionById) {
-  const rootId = topLevelRegionId(regionId, regionById);
-  return TOP_LEVEL_COLORS[rootId] ?? 0x8fa7ff;
-}
-
-function regionDepth(regionId, regionById) {
-  let depth = 0;
-  let current = regionById.get(regionId);
-  while (current?.parentId) {
-    depth += 1;
-    current = regionById.get(current.parentId);
-  }
-  return depth;
-}
 
 function makeGlowTexture() {
   const size = 128;
@@ -143,7 +123,6 @@ function makeLabel(
   sprite.scale.set(baseWidth, worldHeight, 1);
   sprite.renderOrder = 30;
   sprite.userData.labelText = text;
-  sprite.userData.baseOpacity = 1;
   sprite.userData.baseScale = { x: baseWidth, y: worldHeight };
   return sprite;
 }
@@ -167,7 +146,19 @@ export function createUniverse({
   layout,
   onSelect = () => {},
   onScaleChange = () => {},
+  onFocusChange = () => {},
 }) {
+  const aggregation = buildAggregationIndex(knowledge);
+  const regionById = aggregation.regionById;
+  const entityById = aggregation.entityById;
+  const positionOf = (id) => {
+    const point = layout.positions[id];
+    if (!point) throw new Error(`缺少布局坐标：${id}`);
+    return new THREE.Vector3(point.x, point.y, point.z);
+  };
+  const rootColor = (regionId) =>
+    TOP_LEVEL_COLORS[aggregation.rootRegionId(regionId)] ?? 0x8fa7ff;
+
   const width = container.clientWidth || window.innerWidth;
   const height = container.clientHeight || window.innerHeight;
 
@@ -195,7 +186,6 @@ export function createUniverse({
 
   const glowTexture = makeGlowTexture();
   const ringTexture = makeRingTexture();
-
   const universe = new THREE.Group();
   scene.add(universe);
 
@@ -227,28 +217,11 @@ export function createUniverse({
   );
   scene.add(stars);
 
-  const regionById = new Map(
-    knowledge.regions.map((region) => [region.id, region]),
-  );
-  const entityById = new Map(
-    knowledge.entities.map((entity) => [entity.id, entity]),
-  );
-  const relationById = new Map(
-    knowledge.relations.map((relation) => [relation.id, relation]),
-  );
-  const positionOf = (id) => {
-    const point = layout.positions[id];
-    if (!point) throw new Error(`缺少布局坐标：${id}`);
-    return new THREE.Vector3(point.x, point.y, point.z);
-  };
-
   const regionNodes = new Map();
   const entityNodes = new Map();
-  const relationObjects = new Map();
-  const labelEntries = [];
-  const pickableEntities = [];
-  const pickableRegions = [];
-  const pickableRelations = [];
+  const regionLinks = new Map();
+  const regionLabelEntries = [];
+  const entityLabelEntries = [];
 
   const regionLinkGroup = new THREE.Group();
   regionLinkGroup.name = "region-hierarchy";
@@ -256,16 +229,18 @@ export function createUniverse({
 
   for (const region of knowledge.regions) {
     const position = positionOf(region.id);
-    const color = regionColor(region.id, regionById);
-    const depth = regionDepth(region.id, regionById);
-    const markerSize = depth === 0 ? 66 : depth === 1 ? 42 : 30;
+    const depth = aggregation.ancestorIds(region.id).length;
+    const descendantCount = aggregation.descendantCount(region.id);
+    const directCount = aggregation.directChildCount(region.id);
+    const markerSize = 28 + Math.min(54, Math.sqrt(descendantCount) * 10);
+    const color = rootColor(region.id);
 
     const marker = new THREE.Sprite(
       new THREE.SpriteMaterial({
         map: glowTexture,
         color,
         transparent: true,
-        opacity: depth === 0 ? 0.62 : 0.42,
+        opacity: 0.6,
         depthWrite: false,
         blending: THREE.AdditiveBlending,
       }),
@@ -275,54 +250,79 @@ export function createUniverse({
     marker.userData = { kind: "region", id: region.id };
     universe.add(marker);
 
-    const label = makeLabel(region.name, {
+    const hitTarget = new THREE.Mesh(
+      new THREE.SphereGeometry(markerSize * 0.55, 16, 16),
+      new THREE.MeshBasicMaterial({
+        transparent: true,
+        opacity: 0,
+        depthWrite: false,
+        colorWrite: false,
+      }),
+    );
+    hitTarget.position.copy(position);
+    hitTarget.userData = { kind: "region", id: region.id };
+    universe.add(hitTarget);
+
+    const labelText =
+      directCount > 0 ? `${region.name} · ${directCount}` : region.name;
+    const label = makeLabel(labelText, {
       fontSize: depth === 0 ? 30 : 22,
       color: depth === 0 ? "#ffffff" : "#cdd8f5",
       worldHeight: depth === 0 ? 30 : 22,
       background:
         depth === 0 ? "rgba(8,12,24,0.78)" : "rgba(8,12,24,0.62)",
     });
-    label.position.copy(position).add(new THREE.Vector3(0, markerSize * 0.42 + 12, 0));
-    label.userData.level = depth === 0 ? 0 : 1;
+    label.position
+      .copy(position)
+      .add(new THREE.Vector3(0, markerSize * 0.42 + 12, 0));
     universe.add(label);
-    labelEntries.push({ sprite: label, level: label.userData.level });
+    regionLabelEntries.push({ sprite: label });
 
     regionNodes.set(region.id, {
       data: region,
       marker,
+      hitTarget,
       label,
       position,
-      markerSize,
       depth,
+      markerSize,
+      descendantCount,
+      directCount,
+      role: "context",
     });
-    pickableRegions.push(marker);
+  }
 
-    if (region.parentId && regionById.has(region.parentId)) {
-      const parentPosition = positionOf(region.parentId);
-      const geometry = new THREE.BufferGeometry().setFromPoints([
-        parentPosition,
-        position,
-      ]);
-      const material = new THREE.LineDashedMaterial({
-        color: 0x6b7a99,
-        transparent: true,
-        opacity: 0.3,
-        dashSize: 7,
-        gapSize: 6,
-        depthWrite: false,
-      });
-      const line = new THREE.Line(geometry, material);
-      line.computeLineDistances();
-      regionLinkGroup.add(line);
-    }
+  for (const region of knowledge.regions) {
+    if (!region.parentId || !regionById.has(region.parentId)) continue;
+    const parentPosition = positionOf(region.parentId);
+    const position = positionOf(region.id);
+    const geometry = new THREE.BufferGeometry().setFromPoints([
+      parentPosition,
+      position,
+    ]);
+    const material = new THREE.LineDashedMaterial({
+      color: 0x6b7a99,
+      transparent: true,
+      opacity: 0.28,
+      dashSize: 7,
+      gapSize: 6,
+      depthWrite: false,
+    });
+    const line = new THREE.Line(geometry, material);
+    line.computeLineDistances();
+    regionLinkGroup.add(line);
+    regionLinks.set(region.id, {
+      line,
+      parentId: region.parentId,
+      childId: region.id,
+    });
   }
 
   for (const entity of knowledge.entities) {
     const position = positionOf(entity.id);
-    const color = regionColor(entity.anchorRegionId, regionById);
-    const geometry = makeEntityGeometry(entity.nature);
+    const color = rootColor(entity.anchorRegionId);
     const mesh = new THREE.Mesh(
-      geometry,
+      makeEntityGeometry(entity.nature),
       new THREE.MeshBasicMaterial({ color }),
     );
     mesh.position.copy(position);
@@ -350,9 +350,8 @@ export function createUniverse({
       background: "rgba(5,7,15,0.72)",
     });
     label.position.copy(position).add(new THREE.Vector3(0, 18, 0));
-    label.userData.level = 2;
     universe.add(label);
-    labelEntries.push({ sprite: label, level: 2 });
+    entityLabelEntries.push({ sprite: label });
 
     entityNodes.set(entity.id, {
       data: entity,
@@ -361,69 +360,13 @@ export function createUniverse({
       label,
       position,
     });
-    pickableEntities.push(mesh);
   }
 
-  for (const relation of knowledge.relations) {
-    const fromNode = entityNodes.get(relation.from);
-    const toNode = entityNodes.get(relation.to);
-    if (!fromNode || !toNode) continue;
-
-    const from = fromNode.position;
-    const to = toNode.position;
-    const color = FAMILY_COLORS[relation.family] ?? 0x9fb3d9;
-    const geometry = new THREE.BufferGeometry().setFromPoints([from, to]);
-    const material = new THREE.LineBasicMaterial({
-      color,
-      transparent: true,
-      opacity: 0.78,
-      depthWrite: false,
-    });
-    const line = new THREE.Line(geometry, material);
-    line.userData = { kind: "relation", id: relation.id };
-    universe.add(line);
-    pickableRelations.push(line);
-
-    const direction = to.clone().sub(from);
-    const length = direction.length();
-    const headLength = Math.min(13, length * 0.18);
-    const headWidth = headLength * 0.52;
-    const cone = new THREE.Mesh(
-      new THREE.ConeGeometry(headWidth, headLength, 14),
-      new THREE.MeshBasicMaterial({ color }),
-    );
-    cone.position
-      .copy(to)
-      .sub(direction.clone().normalize().multiplyScalar(headLength / 2));
-    cone.quaternion.setFromUnitVectors(
-      new THREE.Vector3(0, 1, 0),
-      direction.clone().normalize(),
-    );
-    universe.add(cone);
-
-    const midpoint = from.clone().lerp(to, 0.55);
-    const label = makeLabel(relation.predicate, {
-      fontSize: 19,
-      color: "#d8e8ff",
-      worldHeight: 15,
-      background: "rgba(5,7,15,0.76)",
-      padding: 7,
-    });
-    label.position.copy(midpoint).add(new THREE.Vector3(0, 11, 0));
-    label.userData.level = 3;
-    universe.add(label);
-    labelEntries.push({ sprite: label, level: 3 });
-
-    relationObjects.set(relation.id, {
-      data: relation,
-      line,
-      cone,
-      label,
-      midpoint,
-      from,
-      to,
-    });
-  }
+  const relationGroup = new THREE.Group();
+  relationGroup.name = "relations";
+  universe.add(relationGroup);
+  let relationVisuals = new Map();
+  let pickableRelationLines = [];
 
   const selectionRing = new THREE.Sprite(
     new THREE.SpriteMaterial({
@@ -440,21 +383,20 @@ export function createUniverse({
   universe.add(selectionRing);
 
   const box = new THREE.Box3();
-  for (const region of knowledge.regions) {
-    box.expandByPoint(positionOf(region.id));
-  }
-  for (const entity of knowledge.entities) {
-    box.expandByPoint(positionOf(entity.id));
-  }
+  for (const region of knowledge.regions) box.expandByPoint(positionOf(region.id));
+  for (const entity of knowledge.entities) box.expandByPoint(positionOf(entity.id));
   const center = box.getCenter(new THREE.Vector3());
   const size = box.getSize(new THREE.Vector3());
   const radius = Math.max(size.x, size.y, size.z) / 2 + 90;
   const fovRadians = (camera.fov * Math.PI) / 180;
   const fitDistance = (radius / Math.sin(fovRadians / 2)) * 0.95;
-
   const homePosition = center
     .clone()
-    .add(new THREE.Vector3(0.42, 0.32, 1).normalize().multiplyScalar(fitDistance));
+    .add(
+      new THREE.Vector3(0.42, 0.32, 1)
+        .normalize()
+        .multiplyScalar(fitDistance),
+    );
   controls.target.copy(center);
   camera.position.copy(homePosition);
   camera.lookAt(center);
@@ -465,180 +407,454 @@ export function createUniverse({
   raycaster.params.Line.threshold = 6;
   const pointer = new THREE.Vector2();
   let pointerDown = null;
-  let selected = null;
+  let focusRegionId = null;
+  let selection = null;
+  let currentState = getFocusState(aggregation, focusRegionId);
   let cameraAnimation = null;
   let lastScale = "";
 
-  function updatePointer(event) {
-    const rect = renderer.domElement.getBoundingClientRect();
-    pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
-    pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+  function nodePosition(node) {
+    if (node.kind === "entity") return entityNodes.get(node.id)?.position;
+    return regionNodes.get(node.id)?.position;
   }
 
-  function pick(event) {
-    updatePointer(event);
-    raycaster.setFromCamera(pointer, camera);
+  function nodeLabel(node) {
+    if (node.kind === "entity") return entityById.get(node.id)?.name ?? node.id;
+    return regionById.get(node.id)?.name ?? node.id;
+  }
 
-    const entityHits = raycaster.intersectObjects(pickableEntities, false);
-    if (entityHits.length > 0) {
-      return {
-        kind: "entity",
-        id: entityHits[0].object.userData.id,
-        position: entityHits[0].point,
-      };
+  function updateLabelScale(sprite) {
+    const baseScale = sprite.userData.baseScale;
+    if (!baseScale) return;
+    const labelDistance = camera.position.distanceTo(sprite.position);
+    const factor = Math.min(
+      1.5,
+      Math.max(0.05, labelDistance / fitDistance),
+    );
+    sprite.scale.set(baseScale.x * factor, baseScale.y * factor, 1);
+  }
+
+  function overlap(a, b) {
+    return (
+      a.left < b.right &&
+      a.right > b.left &&
+      a.top < b.bottom &&
+      a.bottom > b.top
+    );
+  }
+
+  function labelBox(sprite) {
+    const projected = sprite.position.clone().project(camera);
+    const canvasRect = renderer.domElement.getBoundingClientRect();
+    const x =
+      canvasRect.left + (projected.x * 0.5 + 0.5) * canvasRect.width;
+    const y =
+      canvasRect.top + (-projected.y * 0.5 + 0.5) * canvasRect.height;
+    const distance = camera.position.distanceTo(sprite.position);
+    const height =
+      (sprite.scale.y /
+        (2 * distance * Math.tan(fovRadians / 2))) *
+      canvasRect.height;
+    const baseScale = sprite.userData.baseScale;
+    const width = height * (baseScale.x / baseScale.y);
+    return {
+      left: x - width / 2,
+      right: x + width / 2,
+      top: y - height / 2,
+      bottom: y + height / 2,
+      z: projected.z,
+    };
+  }
+
+  function selectedLabelSprite() {
+    if (!selection) return null;
+    if (selection.kind === "entity") {
+      return entityNodes.get(selection.id)?.label ?? null;
     }
-
-    const relationHits = raycaster.intersectObjects(pickableRelations, false);
-    if (relationHits.length > 0) {
-      const relation = relationById.get(relationHits[0].object.userData.id);
-      return {
-        kind: "relation",
-        id: relation.id,
-        position: relationObjects.get(relation.id)?.midpoint,
-      };
+    if (selection.kind === "region") {
+      return regionNodes.get(selection.id)?.label ?? null;
     }
-
-    const regionHits = raycaster.intersectObjects(pickableRegions, false);
-    if (regionHits.length > 0) {
-      const regionId = regionHits[0].object.userData.id;
-      return {
-        kind: "region",
-        id: regionId,
-        position: regionNodes.get(regionId)?.position,
-      };
+    if (selection.kind === "relation") {
+      return relationVisuals.get(`relation:${selection.id}`)?.label ?? null;
     }
-
+    if (selection.kind === "summary") {
+      return relationVisuals.get(selection.edge.id)?.label ?? null;
+    }
     return null;
   }
 
-  function setCursor(event) {
-    const hit = pick(event);
-    renderer.domElement.style.cursor = hit ? "pointer" : "grab";
+  function updateLabels() {
+    const canvasRect = renderer.domElement.getBoundingClientRect();
+    const uiBoxes = [
+      ".demo-header",
+      ".inspector",
+      ".legend",
+      ".reset-button",
+    ]
+      .map((selector) => document.querySelector(selector))
+      .filter((node) => node && node.offsetParent !== null)
+      .map((node) => {
+        const rect = node.getBoundingClientRect();
+        return {
+          left: rect.left,
+          right: rect.right,
+          top: rect.top,
+          bottom: rect.bottom,
+        };
+      });
+
+    const selected = selectedLabelSprite();
+    const focusLabel = focusRegionId
+      ? (regionNodes.get(focusRegionId)?.label ?? null)
+      : null;
+    const entries = [];
+
+    for (const entry of regionLabelEntries) {
+      const sprite = entry.sprite;
+      if (sprite.userData.baseVisible !== true) {
+        sprite.visible = false;
+        continue;
+      }
+      if (
+        sprite === focusLabel &&
+        selection &&
+        selection.kind !== "region"
+      ) {
+        sprite.visible = false;
+        continue;
+      }
+      updateLabelScale(sprite);
+      entries.push({
+        sprite,
+        priority:
+          sprite === selected ? 0 : (sprite.userData.basePriority ?? 5),
+      });
+    }
+
+    for (const entry of entityLabelEntries) {
+      const sprite = entry.sprite;
+      if (sprite.userData.baseVisible !== true) {
+        sprite.visible = false;
+        continue;
+      }
+      updateLabelScale(sprite);
+      entries.push({
+        sprite,
+        priority:
+          sprite === selected ? 0 : (sprite.userData.basePriority ?? 1),
+      });
+    }
+
+    for (const visual of relationVisuals.values()) {
+      const sprite = visual.label;
+      if (sprite.userData.baseVisible !== true) {
+        sprite.visible = false;
+        continue;
+      }
+      updateLabelScale(sprite);
+      entries.push({
+        sprite,
+        priority:
+          sprite === selected ? 0 : (sprite.userData.basePriority ?? 3),
+      });
+    }
+
+    entries.sort((a, b) => a.priority - b.priority);
+    const kept = [...uiBoxes];
+
+    for (const entry of entries) {
+      const box = labelBox(entry.sprite);
+      const outside =
+        box.z > 1 ||
+        box.z < -1 ||
+        box.right < canvasRect.left ||
+        box.left > canvasRect.right ||
+        box.bottom < canvasRect.top ||
+        box.top > canvasRect.bottom;
+      if (outside || kept.some((other) => overlap(box, other))) {
+        entry.sprite.visible = false;
+        continue;
+      }
+      entry.sprite.visible = true;
+      kept.push(box);
+    }
+  }
+
+  function updateScaleLabel() {
+    const selectedEntityLike =
+      selection &&
+      (selection.kind === "entity" ||
+        selection.kind === "relation" ||
+        selection.kind === "summary");
+    const scale = selectedEntityLike
+      ? "实体"
+      : focusRegionId
+        ? "区域"
+        : "宇宙";
+    if (scale !== lastScale) {
+      lastScale = scale;
+      onScaleChange(scale);
+    }
+  }
+
+  function clearRelationVisuals() {
+    for (const visual of relationVisuals.values()) {
+      relationGroup.remove(visual.line, visual.cone, visual.label);
+      visual.line.geometry.dispose();
+      visual.line.material.dispose();
+      visual.cone.geometry.dispose();
+      visual.cone.material.dispose();
+      visual.label.material.map?.dispose();
+      visual.label.material.dispose();
+    }
+    relationVisuals = new Map();
+    pickableRelationLines = [];
+  }
+
+  function rebuildRelations() {
+    clearRelationVisuals();
+
+    for (const edge of currentState.edges) {
+      const fromPosition = nodePosition(edge.from);
+      const toPosition = nodePosition(edge.to);
+      if (!fromPosition || !toPosition) continue;
+
+      const color = FAMILY_COLORS[edge.family] ?? 0x9fb3d9;
+      const isSummary = edge.kind === "summary";
+      const geometry = new THREE.BufferGeometry().setFromPoints([
+        fromPosition,
+        toPosition,
+      ]);
+      const material = isSummary
+        ? new THREE.LineDashedMaterial({
+            color,
+            transparent: true,
+            opacity: 0.55,
+            dashSize: 6,
+            gapSize: 5,
+            depthWrite: false,
+          })
+        : new THREE.LineBasicMaterial({
+            color,
+            transparent: true,
+            opacity: 0.8,
+            depthWrite: false,
+          });
+      const line = new THREE.Line(geometry, material);
+      if (isSummary) line.computeLineDistances();
+      line.userData = { edgeId: edge.id };
+      relationGroup.add(line);
+      pickableRelationLines.push(line);
+
+      const direction = toPosition.clone().sub(fromPosition);
+      const length = direction.length();
+      const headLength = Math.min(12, length * 0.16);
+      const cone = new THREE.Mesh(
+        new THREE.ConeGeometry(headLength * 0.52, headLength, 14),
+        new THREE.MeshBasicMaterial({
+          color,
+          transparent: true,
+          opacity: isSummary ? 0.7 : 0.9,
+        }),
+      );
+      cone.position
+        .copy(toPosition)
+        .sub(direction.clone().normalize().multiplyScalar(headLength / 2));
+      cone.quaternion.setFromUnitVectors(
+        new THREE.Vector3(0, 1, 0),
+        direction.clone().normalize(),
+      );
+      relationGroup.add(cone);
+
+      const midpoint = fromPosition.clone().lerp(toPosition, 0.55);
+      const countSuffix =
+        edge.relations.length > 1 ? ` ×${edge.relations.length}` : "";
+      const label = makeLabel(`${edge.predicate}${countSuffix}`, {
+        fontSize: 19,
+        color: isSummary ? "#b9c8e8" : "#d8e8ff",
+        worldHeight: 15,
+        background: "rgba(5,7,15,0.76)",
+        padding: 7,
+      });
+      label.position.copy(midpoint).add(new THREE.Vector3(0, 11, 0));
+      label.userData.baseVisible = true;
+      label.userData.basePriority = 3;
+      relationGroup.add(label);
+
+      relationVisuals.set(edge.id, {
+        edge,
+        line,
+        cone,
+        label,
+        midpoint,
+        fromPosition,
+        toPosition,
+      });
+    }
+  }
+
+  const roleOpacity = (role) => {
+    if (role === "focus") return { marker: 0.92, label: 1 };
+    if (role === "child") return { marker: 0.62, label: 0.95 };
+    if (role === "universe") return { marker: 0.6, label: 0.95 };
+    return { marker: 0.22, label: 0.42 };
+  };
+
+  function applyFocusState() {
+    currentState = getFocusState(aggregation, focusRegionId);
+    const visibleRegionIds = currentState.visibleRegionIds;
+    const visibleEntityIds = currentState.visibleEntityIds;
+
+    for (const [id, node] of regionNodes) {
+      const visible = visibleRegionIds.has(id);
+      node.marker.visible = visible;
+      node.label.visible = visible;
+      node.label.userData.baseVisible = visible;
+      if (!visible) {
+        node.label.userData.basePriority = 5;
+        continue;
+      }
+
+      let role = "context";
+      if (!focusRegionId) role = "universe";
+      else if (id === focusRegionId) role = "focus";
+      else if (node.data.parentId === focusRegionId) role = "child";
+
+      node.role = role;
+      const opacity = roleOpacity(role);
+      node.marker.material.opacity = opacity.marker;
+      node.label.material.opacity = opacity.label;
+      node.label.userData.basePriority =
+        role === "universe" || role === "focus"
+          ? 0
+          : role === "child"
+            ? 2
+            : 5;
+      const scale = role === "focus" ? 1.12 : role === "context" ? 0.9 : 1;
+      node.marker.scale.set(
+        node.markerSize * scale,
+        node.markerSize * scale,
+        1,
+      );
+    }
+
+    for (const [id, node] of entityNodes) {
+      const visible = visibleEntityIds.has(id);
+      node.mesh.visible = visible;
+      node.glow.visible = visible;
+      node.label.visible = visible;
+      node.label.userData.baseVisible = visible;
+      node.label.userData.basePriority = 1;
+      if (!visible) continue;
+      node.mesh.scale.setScalar(1);
+      node.glow.material.opacity = 0.5;
+      node.label.material.opacity = 1;
+    }
+
+    for (const link of regionLinks.values()) {
+      const visible =
+        visibleRegionIds.has(link.parentId) &&
+        visibleRegionIds.has(link.childId);
+      link.line.visible = visible;
+      if (!visible) continue;
+      link.line.material.opacity =
+        link.childId === focusRegionId ||
+        link.parentId === focusRegionId
+          ? 0.4
+          : 0.16;
+    }
+
+    rebuildRelations();
+    updateLabels();
+    updateScaleLabel();
+    onFocusChange(currentState.breadcrumb);
+
+    if (
+      selection &&
+      (selection.kind === "relation" || selection.kind === "summary")
+    ) {
+      const visual =
+        relationVisuals.get(
+          selection.kind === "summary"
+            ? selection.edge.id
+            : `relation:${selection.id}`,
+        ) ?? null;
+      if (!visual) {
+        selection = null;
+        selectionRing.visible = false;
+        onSelect(null);
+      } else {
+        applySelectionVisuals();
+      }
+    }
   }
 
   function resetSelectionVisuals() {
     for (const node of entityNodes.values()) {
       node.mesh.scale.setScalar(1);
       node.glow.material.opacity = 0.5;
-      node.label.userData.forceVisible = false;
+      node.label.material.opacity = node.label.visible ? 1 : 0;
     }
     for (const node of regionNodes.values()) {
-      node.marker.scale.set(node.markerSize, node.markerSize, 1);
-      node.marker.material.opacity = node.depth === 0 ? 0.62 : 0.42;
-      node.label.userData.forceVisible = false;
+      const opacity = roleOpacity(node.role);
+      node.marker.material.opacity = opacity.marker;
+      node.label.material.opacity = opacity.label;
+      const scale =
+        node.role === "focus" ? 1.12 : node.role === "context" ? 0.9 : 1;
+      node.marker.scale.set(
+        node.markerSize * scale,
+        node.markerSize * scale,
+        1,
+      );
     }
-    for (const node of relationObjects.values()) {
-      node.line.material.opacity = 0.78;
-      node.cone.scale.setScalar(1);
-      node.label.userData.forceVisible = false;
+    for (const visual of relationVisuals.values()) {
+      visual.line.material.opacity =
+        visual.edge.kind === "summary" ? 0.55 : 0.8;
+      visual.cone.scale.setScalar(1);
+      visual.label.material.opacity = 1;
     }
     selectionRing.visible = false;
   }
 
-  function select(selection, { focus = true } = {}) {
-    selected = selection;
-    resetSelectionVisuals();
-
-    if (!selection) {
-      onSelect(null);
-      return;
-    }
-
-    let position = null;
-    let distance = 320;
+  function applySelectionVisuals() {
+    if (!selection) return;
 
     if (selection.kind === "entity") {
       const node = entityNodes.get(selection.id);
-      if (!node) return;
+      if (!node || !node.mesh.visible) return;
       node.mesh.scale.setScalar(1.38);
       node.glow.material.opacity = 0.82;
-      node.label.userData.forceVisible = true;
-      position = node.position;
-      const neighborDistances = knowledge.relations
-        .filter(
-          (relation) =>
-            relation.from === selection.id || relation.to === selection.id,
-        )
-        .map((relation) => {
-          const otherId =
-            relation.from === selection.id ? relation.to : relation.from;
-          return (
-            entityNodes.get(otherId)?.position.distanceTo(position) ?? 0
-          );
-        });
-      distance = Math.max(
-        320,
-        Math.max(0, ...neighborDistances) * 1.3,
-      );
-      for (const relation of knowledge.relations.filter(
-        (candidate) =>
-          candidate.from === selection.id || candidate.to === selection.id,
-      )) {
-        const otherId =
-          relation.from === selection.id ? relation.to : relation.from;
-        const otherNode = entityNodes.get(otherId);
-        if (otherNode) otherNode.label.userData.forceVisible = true;
-        const relationNode = relationObjects.get(relation.id);
-        if (relationNode) relationNode.label.userData.forceVisible = true;
-      }
-      selectionRing.position.copy(position);
+      node.label.material.opacity = 1;
+      selectionRing.position.copy(node.position);
       selectionRing.scale.set(34, 34, 1);
     } else if (selection.kind === "region") {
       const node = regionNodes.get(selection.id);
-      if (!node) return;
-      node.marker.scale.set(node.markerSize * 1.15, node.markerSize * 1.15, 1);
-      node.marker.material.opacity = 0.88;
-      node.label.userData.forceVisible = true;
-      position = node.position;
-      const childDistances = [
-        ...knowledge.regions
-          .filter((region) => region.parentId === selection.id)
-          .map((region) => regionNodes.get(region.id)?.position),
-        ...knowledge.entities
-          .filter((entity) => entity.anchorRegionId === selection.id)
-          .map((entity) => entityNodes.get(entity.id)?.position),
-      ]
-        .filter(Boolean)
-        .map((childPosition) => childPosition.distanceTo(position));
-      distance = Math.max(
-        node.depth === 0 ? 700 : 520,
-        Math.max(0, ...childDistances) * 1.8,
+      if (!node || !node.marker.visible) return;
+      node.marker.scale.set(
+        node.markerSize * 1.15,
+        node.markerSize * 1.15,
+        1,
       );
-      for (const child of knowledge.regions.filter(
-        (candidate) => candidate.parentId === selection.id,
-      )) {
-        const childNode = regionNodes.get(child.id);
-        if (childNode) childNode.label.userData.forceVisible = true;
-      }
-      for (const entity of knowledge.entities.filter(
-        (candidate) => candidate.anchorRegionId === selection.id,
-      )) {
-        const entityNode = entityNodes.get(entity.id);
-        if (entityNode) entityNode.label.userData.forceVisible = true;
-      }
-      selectionRing.position.copy(position);
+      node.marker.material.opacity = 0.95;
+      node.label.material.opacity = 1;
+      selectionRing.position.copy(node.position);
       selectionRing.scale.set(node.markerSize * 0.9, node.markerSize * 0.9, 1);
-    } else if (selection.kind === "relation") {
-      const node = relationObjects.get(selection.id);
-      if (!node) return;
-      node.line.material.opacity = 1;
-      node.cone.scale.setScalar(1.25);
-      node.label.userData.forceVisible = true;
-      position = node.midpoint;
-      distance = Math.max(360, node.from.distanceTo(node.to) * 1.35);
-      for (const endpointId of [node.data.from, node.data.to]) {
-        const endpointNode = entityNodes.get(endpointId);
-        if (endpointNode) endpointNode.label.userData.forceVisible = true;
-      }
-      selectionRing.position.copy(position);
+    } else if (selection.kind === "relation" || selection.kind === "summary") {
+      const visual =
+        relationVisuals.get(
+          selection.kind === "summary"
+            ? selection.edge.id
+            : `relation:${selection.id}`,
+        ) ?? null;
+      if (!visual) return;
+      visual.line.material.opacity = 1;
+      visual.cone.scale.setScalar(1.25);
+      visual.label.material.opacity = 1;
+      selectionRing.position.copy(visual.midpoint);
       selectionRing.scale.set(28, 28, 1);
     }
 
     selectionRing.visible = true;
-    onSelect(selection);
-    if (focus && position) {
-      focusOn(position, distance);
-    }
   }
 
   function focusOn(target, distance, duration = 520) {
@@ -649,16 +865,13 @@ export function createUniverse({
     if (direction.lengthSq() < 0.001) {
       direction.set(0.42, 0.32, 1).normalize();
     }
-    const destination = target
-      .clone()
-      .add(direction.multiplyScalar(distance));
     cameraAnimation = {
       start: performance.now(),
       duration,
       fromTarget: controls.target.clone(),
       toTarget: target.clone(),
       fromCamera: camera.position.clone(),
-      toCamera: destination,
+      toCamera: target.clone().add(direction.multiplyScalar(distance)),
     };
   }
 
@@ -673,74 +886,182 @@ export function createUniverse({
     };
   }
 
-  function updateCameraAnimation(now) {
-    if (!cameraAnimation) return;
-    const progress = Math.min(
-      1,
-      (now - cameraAnimation.start) / cameraAnimation.duration,
+  function focusOnEntity(id) {
+    const node = entityNodes.get(id);
+    if (!node) return;
+    const neighborDistances = currentState.edges
+      .flatMap((edge) => {
+        if (edge.kind !== "relation") return [];
+        if (edge.from.kind !== "entity" || edge.to.kind !== "entity") return [];
+        if (edge.from.id === id) {
+          return [
+            nodePosition(edge.to)?.distanceTo(node.position) ?? 0,
+          ];
+        }
+        if (edge.to.id === id) {
+          return [
+            nodePosition(edge.from)?.distanceTo(node.position) ?? 0,
+          ];
+        }
+        return [];
+      })
+      .filter((value) => value > 0);
+    const distance = Math.max(
+      320,
+      Math.max(0, ...neighborDistances) * 1.3,
     );
-    const eased = progress * progress * (3 - 2 * progress);
-    controls.target.lerpVectors(
-      cameraAnimation.fromTarget,
-      cameraAnimation.toTarget,
-      eased,
+    focusOn(node.position, distance);
+  }
+
+  function focusOnRegion(id) {
+    const node = regionNodes.get(id);
+    if (!node) return;
+    const childPositions = [];
+    for (const child of aggregation.childrenByRegion.get(id) ?? []) {
+      const childNode = regionNodes.get(child.id);
+      if (childNode?.marker.visible) childPositions.push(childNode.position);
+    }
+    for (const entity of aggregation.entitiesByRegion.get(id) ?? []) {
+      const entityNode = entityNodes.get(entity.id);
+      if (entityNode?.mesh.visible) childPositions.push(entityNode.position);
+    }
+    const maxDistance = Math.max(
+      0,
+      ...childPositions.map((position) => position.distanceTo(node.position)),
     );
-    camera.position.lerpVectors(
-      cameraAnimation.fromCamera,
-      cameraAnimation.toCamera,
-      eased,
+    const distance = Math.max(
+      node.depth === 0 ? 700 : 520,
+      maxDistance * 1.8,
     );
-    if (progress >= 1) {
-      cameraAnimation = null;
+    focusOn(node.position, distance);
+  }
+
+  function focusOnEdge(visual) {
+    const distance = Math.max(
+      360,
+      visual.fromPosition.distanceTo(visual.toPosition) * 1.35,
+    );
+    focusOn(visual.midpoint, distance);
+  }
+
+  function select(next, { animateCamera = true } = {}) {
+    selection = next;
+    resetSelectionVisuals();
+
+    if (!selection) {
+      updateLabels();
+      onSelect(null);
+      updateScaleLabel();
+      return;
+    }
+
+    applySelectionVisuals();
+    updateLabels();
+    onSelect(selection);
+    updateScaleLabel();
+
+    if (!animateCamera) return;
+    if (selection.kind === "entity") {
+      focusOnEntity(selection.id);
+    } else if (selection.kind === "region") {
+      focusOnRegion(selection.id);
+    } else if (selection.kind === "relation" || selection.kind === "summary") {
+      const visual =
+        relationVisuals.get(
+          selection.kind === "summary"
+            ? selection.edge.id
+            : `relation:${selection.id}`,
+        ) ?? null;
+      if (visual) focusOnEdge(visual);
     }
   }
 
-  function updateLabels() {
-    const distance = camera.position.distanceTo(controls.target);
-    const ratio = distance / fitDistance;
-    for (const entry of labelEntries) {
-      const { sprite, level } = entry;
-      const force = sprite.userData.forceVisible === true;
-      const visible = selected
-        ? force ||
-          (level === 1 && ratio >= 0.5 && ratio < 0.9) ||
-          (level === 3 && ratio < 0.38)
-        : force ||
-          (level === 0 && ratio >= 0.85) ||
-          (level === 1 && ratio >= 0.5 && ratio < 0.9) ||
-          (level === 2 && ratio < 0.5) ||
-          (level === 3 && ratio < 0.38);
-      sprite.visible = visible;
-      if (visible) {
-        const labelDistance = camera.position.distanceTo(sprite.position);
-        const factor = Math.min(
-          1.5,
-          Math.max(0.05, labelDistance / fitDistance),
-        );
-        const baseScale = sprite.userData.baseScale;
-        if (baseScale) {
-          sprite.scale.set(
-            baseScale.x * factor,
-            baseScale.y * factor,
-            1,
-          );
-        }
+  function focusRegion(id, { animateCamera = true } = {}) {
+    const nextFocus = id && regionById.has(id) ? id : null;
+    focusRegionId = nextFocus;
+    selection = null;
+    applyFocusState();
+
+    if (!focusRegionId) {
+      onSelect(null);
+      if (animateCamera) resetView();
+      updateScaleLabel();
+      return;
+    }
+
+    select(
+      { kind: "region", id: focusRegionId },
+      { animateCamera },
+    );
+  }
+
+  function focusUp() {
+    if (!focusRegionId) return;
+    const parentId = regionById.get(focusRegionId)?.parentId ?? null;
+    focusRegion(parentId);
+  }
+
+  function resetUniverse() {
+    focusRegionId = null;
+    selection = null;
+    applyFocusState();
+    onSelect(null);
+    resetView();
+    updateScaleLabel();
+  }
+
+  function updatePointer(event) {
+    const rect = renderer.domElement.getBoundingClientRect();
+    pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+    pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+  }
+
+  function pick(event) {
+    updatePointer(event);
+    raycaster.setFromCamera(pointer, camera);
+
+    const entityTargets = [...entityNodes.values()]
+      .filter((node) => node.mesh.visible)
+      .map((node) => node.mesh);
+    const entityHits = raycaster.intersectObjects(entityTargets, false);
+    if (entityHits.length > 0) {
+      return { kind: "entity", id: entityHits[0].object.userData.id };
+    }
+
+    const regionTargets = [...regionNodes.values()]
+      .filter((node) => node.marker.visible)
+      .map((node) => node.hitTarget);
+    const regionHits = raycaster.intersectObjects(regionTargets, false);
+    if (regionHits.length > 0) {
+      return { kind: "region", id: regionHits[0].object.userData.id };
+    }
+
+    const relationHits = raycaster.intersectObjects(
+      pickableRelationLines.filter((line) => line.visible),
+      false,
+    );
+    if (relationHits.length > 0) {
+      const visual = relationVisuals.get(
+        relationHits[0].object.userData.edgeId,
+      );
+      if (visual) {
+        return {
+          kind: visual.edge.kind,
+          id:
+            visual.edge.kind === "relation"
+              ? visual.edge.relations[0].id
+              : null,
+          edge: visual.edge,
+        };
       }
     }
 
-    const scale = selected
-      ? selected.kind === "region"
-        ? "区域"
-        : "实体"
-      : ratio >= 0.85
-        ? "宇宙"
-        : ratio >= 0.5
-          ? "区域"
-          : "实体";
-    if (scale !== lastScale) {
-      lastScale = scale;
-      onScaleChange(scale);
-    }
+    return null;
+  }
+
+  function setCursor(event) {
+    const hit = pick(event);
+    renderer.domElement.style.cursor = hit ? "pointer" : "grab";
   }
 
   controls.addEventListener("start", () => {
@@ -768,10 +1089,16 @@ export function createUniverse({
     if (moved > 5 || event.button !== 0) return;
 
     const hit = pick(event);
-    if (hit) {
-      select({ kind: hit.kind, id: hit.id });
-    } else {
+    if (!hit) {
       select(null);
+      return;
+    }
+    if (hit.kind === "region") {
+      focusRegion(hit.id);
+    } else if (hit.kind === "summary") {
+      select({ kind: "summary", edge: hit.edge });
+    } else {
+      select({ kind: hit.kind, id: hit.id });
     }
   });
 
@@ -790,6 +1117,19 @@ export function createUniverse({
   });
   resizeObserver.observe(container);
 
+  function selectionSummary() {
+    if (!selection) return null;
+    if (selection.kind === "summary") {
+      return {
+        kind: "summary",
+        edgeId: selection.edge.id,
+        predicate: selection.edge.predicate,
+        relationIds: selection.edge.relations.map((relation) => relation.id),
+      };
+    }
+    return { kind: selection.kind, id: selection.id ?? null };
+  }
+
   const debug = {
     counts: {
       regions: knowledge.regions.length,
@@ -798,42 +1138,106 @@ export function createUniverse({
       cards: knowledge.cards?.length ?? 0,
     },
     getState() {
-      const visibleLabels = labelEntries.filter(
-        (entry) => entry.sprite.visible,
-      ).length;
+      const visibleLabels = [
+        ...regionLabelEntries,
+        ...entityLabelEntries,
+        ...[...relationVisuals.values()].map((visual) => ({
+          sprite: visual.label,
+        })),
+      ].filter((entry) => entry.sprite.visible).length;
       return {
         counts: debug.counts,
-        selected,
+        focusRegionId,
+        focusRegionName: focusRegionId
+          ? regionById.get(focusRegionId)?.name
+          : null,
+        breadcrumb: currentState.breadcrumb,
+        visibleRegions: currentState.visibleRegions.map((region) => ({
+          id: region.id,
+          name: region.name,
+        })),
+        visibleEntities: currentState.visibleEntities.map((entity) => ({
+          id: entity.id,
+          name: entity.name,
+        })),
+        edges: currentState.edges.map((edge) => ({
+          id: edge.id,
+          kind: edge.kind,
+          predicate: edge.predicate,
+          from: edge.from,
+          to: edge.to,
+          relationIds: edge.relations.map((relation) => relation.id),
+        })),
+        selection: selectionSummary(),
         scale: lastScale,
         cameraDistance: Number(
           camera.position.distanceTo(controls.target).toFixed(1),
         ),
         fitDistance: Number(fitDistance.toFixed(1)),
         ratio: Number(
-          (camera.position.distanceTo(controls.target) / fitDistance).toFixed(3),
+          (camera.position.distanceTo(controls.target) / fitDistance).toFixed(
+            3,
+          ),
         ),
-        totalLabels: labelEntries.length,
+        totalLabels:
+          regionLabelEntries.length +
+          entityLabelEntries.length +
+          relationVisuals.size,
         visibleLabels,
-        relationCount: relationObjects.size,
+        relationVisualCount: relationVisuals.size,
       };
     },
-    selectEntity(id) {
-      select({ kind: "entity", id });
+    focusRegion(id) {
+      focusRegion(id);
     },
-    selectRegion(id) {
-      select({ kind: "region", id });
-    },
-    selectRelation(id) {
-      select({ kind: "relation", id });
-    },
+    focusUp,
+    resetUniverse,
+    resetView,
     clearSelection() {
       select(null);
+    },
+    selectEntity(id) {
+      const entity = entityById.get(id);
+      if (!entity) return;
+      if (!currentState.visibleEntityIds.has(id)) {
+        focusRegion(entity.anchorRegionId, { animateCamera: false });
+      }
+      if (currentState.visibleEntityIds.has(id)) {
+        select({ kind: "entity", id });
+      }
+    },
+    selectRelation(id) {
+      const relation = aggregation.relationById.get(id);
+      if (!relation) return;
+      if (!currentState.visibleEntityIds.has(relation.from)) {
+        const fromEntity = entityById.get(relation.from);
+        if (fromEntity) {
+          focusRegion(fromEntity.anchorRegionId, { animateCamera: false });
+        }
+      }
+      let edge = currentState.edges.find((candidate) =>
+        candidate.relations.some((candidateRelation) => candidateRelation.id === id),
+      );
+      if (!edge) {
+        edge = currentState.edges.find(
+          (candidate) => candidate.kind === "summary",
+        );
+      }
+      if (!edge) return;
+      if (edge.kind === "summary") {
+        select({ kind: "summary", edge });
+      } else {
+        select({ kind: "relation", id: edge.relations[0].id });
+      }
     },
     project(id) {
       const position =
         entityNodes.get(id)?.position ??
         regionNodes.get(id)?.position ??
-        relationObjects.get(id)?.midpoint;
+        relationVisuals.get(`relation:${id}`)?.midpoint ??
+        [...relationVisuals.values()].find((visual) =>
+          visual.edge.relations.some((relation) => relation.id === id),
+        )?.midpoint;
       if (!position) return null;
       const projected = position.clone().project(camera);
       const rect = renderer.domElement.getBoundingClientRect();
@@ -854,11 +1258,29 @@ export function createUniverse({
       updateLabels();
       renderer.render(scene, camera);
     },
-    resetView,
   };
 
+  applyFocusState();
+
   renderer.setAnimationLoop((now) => {
-    updateCameraAnimation(now);
+    if (cameraAnimation) {
+      const progress = Math.min(
+        1,
+        (now - cameraAnimation.start) / cameraAnimation.duration,
+      );
+      const eased = progress * progress * (3 - 2 * progress);
+      controls.target.lerpVectors(
+        cameraAnimation.fromTarget,
+        cameraAnimation.toTarget,
+        eased,
+      );
+      camera.position.lerpVectors(
+        cameraAnimation.fromCamera,
+        cameraAnimation.toCamera,
+        eased,
+      );
+      if (progress >= 1) cameraAnimation = null;
+    }
     controls.update();
     updateLabels();
     renderer.render(scene, camera);

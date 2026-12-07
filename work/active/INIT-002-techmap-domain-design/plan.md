@@ -8,7 +8,7 @@
 | 有效实施依据 | [原型实现任务单](prototype-01-brief.md)、[产品定位](../../../docs/product/positioning.md)、[组织规则](../../../docs/domain/organization-system.md)、[观察规则](../../../docs/domain/observation-system.md)、[验证计划](../../../docs/discovery/validation-plan.md) |
 | 结构化契约 | 原型级 `prototypes/universe-01/data/knowledge.json`、`layout.json`；不进入正式产品契约 |
 | Code Baseline | 分支 `feature/INIT-002-universe-prototype-01`，基线 `develop` `ef45121` |
-| Plan Version / Status | v0.1 / Paused after T3 demo（T1–T3 DONE，T4–T6 BLOCKED） |
+| Plan Version / Status | v0.1 / Paused after T3.1 aggregation demo（T1–T3.1 DONE，T4–T6 BLOCKED） |
 | Owner / Last Updated | 用户 / Agent，2026-12-07 |
 | Task Contracts | 任务内联在本计划，不拆 `tasks/` 文件 |
 
@@ -38,7 +38,7 @@
 
 - 本地静态知识样本：区域、实体、关系、搜索卡片、审核状态。
 - 稳定 3D 布局与临时观察状态分离。
-- 轻量 3D 概览：尺度变化、点选、聚焦、关系连线、筛选、显隐、跨域跳转与返回。
+- 轻量 3D 概览：层级聚合、尺度变化、点选、聚焦、关系连线、筛选、显隐、跨域跳转与返回。
 - 候选预览与已审核测试入口的可见边界。
 - 三条路径的实际浏览器走查与证据记录。
 
@@ -85,6 +85,7 @@
 | DEC-003 | 渲染采用 Three.js 0.187.0 本地内置 + 固定 `layout.json`；不使用 3d-force-graph 的力导向布局 | 用户 2026-12-07 选择 Three.js；large-graph 为视觉参考；力导向重排与稳定布局冲突 | T3–T6 | 已确认 |
 | DEC-004 | 任务内联在 `plan.md`，不拆 Task 文件 | 任务规模小，避免重复台账 | 全部 | Agent 决定 |
 | DEC-005 | `knowledge.json`、`layout.json` 与内存 View State 分离 | 观察规则；任务单要求 | T1–T4 | 已确认 |
+| DEC-006 | 聚合契约：实体按默认锚点折叠；宇宙层只显示顶层区域；进入区域只显示直接子区域/直接实体；跨层关系汇总到最近可见聚类并保留谓词/条数；区域包含只是导航 | 用户 2026-12-07 指出缺少层级聚合；观察规则要求语义缩放展开/折叠 | T3.1、T4–T6 | 已确认（原型级） |
 
 ### 2.3 集成与交付
 
@@ -104,6 +105,7 @@
 | T1 | 建分支、计划、目录骨架、数据结构 | `plan.md`、`prototypes/universe-01/` | 无 | DONE | B01 | 否 | inline |
 | T2 | 候选样本、稳定布局、校验脚本、审核页 | `data/knowledge.json`、`data/layout.json`、`scripts/validate-data.mjs`、`review.html` | T1 | DONE | B01 | 否 | inline |
 | T3 | 3D 场景 demo：固定布局、相机、语义尺度、连线、拾取、详情 | `js/scene.js`、`js/main.js`、`index.html`、`vendor/three/` | T1、T2、DEC-003 | DONE（仅 demo） | B02 | 否 | inline |
+| T3.1 | 补层级聚合：宇宙→区域→实体、面包屑、跨层关系汇总 | `js/aggregation.js`、`js/scene.js`、`js/main.js`、`scripts/test-aggregation.mjs` | T3、DEC-006 | DONE（仅 demo） | B02 | 否 | inline |
 | T4 | 交互外壳：搜索、卡片、筛选、显隐、跳转/返回、模式切换 | `js/main.js`、`js/data.js` | T3、用户授权 | BLOCKED（T4 未授权） | B02 | 否 | inline |
 | T5 | 三条路径内容与验收：高亮、示意图、边界 | `data/knowledge.json`、`assets/vision-demo.svg` | T2、T4 | BLOCKED | B03 | 否 | inline |
 | T6 | 浏览器实际走查、README、证据、状态更新 | `README.md`、`evidence/prototype-01-walkthrough.md` | T3–T5 | BLOCKED | B03 | 否 | inline |
@@ -133,6 +135,7 @@ flowchart TD
 - T1（DONE）：计划、分支、目录与数据结构约定。
 - T2（DONE）：候选样本、布局、校验、审核页；校验与浏览器检查已记录。
 - T3（DONE，仅 demo）：Three.js 3D 场景、固定布局、语义尺度、点选与详情；已用 Headless Edge + CDP 走查。
+- T3.1（DONE，仅 demo）：层级聚合、面包屑、跨层关系汇总；聚合逻辑测试与浏览器走查通过。
 
 **当前阻塞任务与恢复条件**
 
@@ -166,7 +169,7 @@ flowchart TD
 | 层级 | 验证范围 | 验证方式 | 通过标准 |
 |---|---|---|---|
 | Batch B01 | 样本、布局、审核页 | 校验脚本 + 浏览器打开 `review.html` | 数据结构完整；候选/已审核计数正确；无悬空引用 |
-| Batch B02 | 场景内核 demo（T3） | Headless Edge + CDP 实际操作与截图 | 概览、缩放、语义尺度、点选实体/关系/区域、详情面板可用；T4 交互未验证 |
+| Batch B02 | 场景内核 + 聚合 demo（T3/T3.1） | 聚合逻辑测试 + Headless Edge + CDP 实际操作与截图 | 宇宙只显示顶层聚类；进入 AI 才出现 ML/NLP/CV 与 PyTorch；进入机器学习没有 Transformer；进入深度学习才出现 Transformer；跨层关系汇总可读；T4 交互未验证 |
 | Batch B03 | 三条路径 | 浏览器实际走查 + 截图 | 三条路径及边界状态全部按任务单验收 |
 
 ### 4.3 回归与 NFR
@@ -181,10 +184,11 @@ flowchart TD
 | ID | 类型 | 内容 | 影响 Task | 触发/阻塞条件 | 应对或关闭条件 | 状态 |
 |---|---|---|---|---|---|---|
 | R-001 | 风险 | AI 分区未审，候选样本可能被否 | T2、T5 | 用户审核意见 | 先候选预览；审核后调整；不写入 `docs/domain/` | 开放 |
-| R-002 | 风险 | 3D 标签遮挡、方向迷失 | T3、T6 | 浏览器走查 | 语义尺度与标签缩放已缓解；仍需 T4/T6 继续验证 | 部分缓解 |
+| R-002 | 风险 | 3D 标签遮挡、方向迷失 | T3.1、T6 | 浏览器走查 | 层级聚合、标签优先级、UI 遮挡避让已缓解；极端视角仍需 T4/T6 验证 | 部分缓解 |
 | R-003 | 风险 | BERT→Transformer 关系语义可能暴露五类关系不足（Q05） | T2、T5 | 用户审核 | 候选标注；记录为 Q05 证据；不用泛化谓词掩盖 | 开放 |
 | I-001 | 待决 | 渲染方案：Canvas 2D 透视投影 / Three.js / WebGL | T3 | 用户查看效果示例 | 用户选定 Three.js + 固定布局，见 DEC-003 | 已关闭 |
 | I-002 | 待决 | 已审核样本何时足够启动用户测试 | T5、T6 | 用户审核进度 | 至少覆盖三条路径后再安排用户测试 | 待确认 |
+| I-003 | 待决 | 聚合契约是否正式回流 `docs/domain/observation-system.md` / `organization-system.md` | T3.1、后续基线 | 用户确认 | 当前只落在工作项与原型；确认后写权威文档 | 待确认 |
 
 ---
 
@@ -197,6 +201,7 @@ flowchart TD
 | 2026-12-07 | 创建分支 `feature/INIT-002-universe-prototype-01`；完成 T1 计划与目录骨架 | 本文件、分支 |
 | 2026-12-07 | T2 产出候选样本、布局、校验脚本与审核页；校验 PASS，审核页在浏览器中加载 12 区域 / 8 实体 / 3 关系 / 1 卡片，控制台无消息 | `prototypes/universe-01/`、[T2 证据](evidence/prototype-01-t2-review.md) |
 | 2026-12-07 | T3 完成 Three.js 3D 场景 demo；固定布局、轨道相机、语义尺度、区域层级、关系箭头、点选与详情；Headless Edge + CDP 实际点击 BERT 成功，控制台无消息 | `prototypes/universe-01/`、[T3 证据](evidence/prototype-01-t3-scene.md) |
+| 2026-12-07 | T3.1 补层级聚合：宇宙 6 聚类 / 0 实体；进入 AI 才出现 ML/NLP/CV 与 PyTorch；进入机器学习没有 Transformer；进入深度学习才出现 Transformer；面包屑与跨层关系汇总可用；聚合测试 PASS、浏览器走查无控制台消息 | `js/aggregation.js`、`scripts/test-aggregation.mjs`、[T3.1 证据](evidence/prototype-01-t31-aggregation.md) |
 
 ### 6.2 发现与决策
 
@@ -205,6 +210,8 @@ flowchart TD
 | 2026-12-07 | 决策 | 先做 T1–T2 后暂停，等用户审核样本 | T3 暂不启动 | 已记录 |
 | 2026-12-07 | 决策 | 用户选择 Three.js + 固定布局；large-graph 为视觉参考，tree 为层级参考 | T3 | 更新 DEC-003，关闭 I-001 |
 | 2026-12-07 | 发现 | Qoder in-app 浏览器处于 hidden，截图/动画循环不可用 | T3 证据 | 改用 Headless Edge + CDP 实际走查；不把“加载成功”写成“已看到” |
+| 2026-12-07 | 校正 | T3 只做了标签显隐，没有层级聚合；用户指出机器学习等聚类未真正包含实体 | T3.1 | 新增 DEC-006；实现 `aggregation.js`、面包屑和跨层汇总；T4 仍未授权 |
+| 2026-12-07 | 发现 | 长期文档有“默认锚点/递归区域/语义缩放”原则，但未写成实体折叠与展开的可执行聚合契约 | I-003 | 先落在工作项与原型；是否回流 `docs/domain/` 待用户确认 |
 
 ### 6.3 变更级别
 
@@ -218,10 +225,10 @@ flowchart TD
 
 ### 7.1 评审结论
 
-- 评审方式：用户确认 T1–T2，随后确认 Three.js + 固定布局并授权 T3 demo。
-- 结论：T1–T3 DONE；T4–T6 未授权，暂停等待样本审核与 T4 交互外壳授权。
+- 评审方式：用户确认 T1–T2，随后确认 Three.js + 固定布局并授权 T3、T3.1 demo。
+- 结论：T1–T3.1 DONE；T4–T6 未授权，暂停等待样本审核与 T4 交互外壳授权。
 - 评审人 / 日期：用户，2026-12-07。
-- 保留事项：样本审核（DEC-002）、T4 授权。
+- 保留事项：样本审核（DEC-002）、T4 授权、聚合契约回流（I-003）。
 
 ### 7.2 执行入口
 
@@ -233,4 +240,4 @@ flowchart TD
 - 工作项状态：`index.md`
 - 原型目录：`prototypes/universe-01/`
 
-**下一阶段：** 用户审核 T2 样本，并决定是否授权 T4 搜索/卡片/筛选/跨域返回；T3 3D demo 作为当前可视化基线。
+**下一阶段：** 用户审核 T2 样本，并决定是否授权 T4 搜索/卡片/筛选/跨域返回；T3.1 聚合 demo 作为当前可视化基线。

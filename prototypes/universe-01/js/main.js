@@ -1,13 +1,17 @@
+import { buildAggregationIndex } from "./aggregation.js";
 import { buildIndex, loadKnowledge } from "./data.js";
 import { createUniverse } from "./scene.js";
 
 const container = document.querySelector("#scene-container");
 const inspector = document.querySelector("#inspector");
+const breadcrumb = document.querySelector("#breadcrumb");
 const loading = document.querySelector("#loading");
 const errorBox = document.querySelector("#error");
 const scaleLabel = document.querySelector("#scale-label");
 const countsLabel = document.querySelector("#counts-label");
 const resetButton = document.querySelector("#reset-view");
+
+let universeRef = null;
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -51,7 +55,37 @@ function detailHeader(parent, title, typeLabel, status) {
   parent.append(header);
 }
 
-function renderOverview({ index, knowledge }) {
+function nodeName(context, id) {
+  return context.index.get(id)?.name ?? id;
+}
+
+function renderBreadcrumb(crumbs) {
+  breadcrumb.replaceChildren();
+  crumbs.forEach((crumb, index) => {
+    if (index > 0) breadcrumb.append(el("span", "crumb-sep", "/"));
+    if (index === crumbs.length - 1) {
+      breadcrumb.append(el("span", "crumb-current", crumb.name));
+      return;
+    }
+    const button = el("button", "crumb-button", crumb.name);
+    button.type = "button";
+    button.addEventListener("click", () => {
+      if (!universeRef) return;
+      if (crumb.id === null) {
+        universeRef.debug.resetUniverse();
+      } else {
+        universeRef.debug.focusRegion(crumb.id);
+      }
+    });
+    breadcrumb.append(button);
+  });
+}
+
+function updateCounts(state) {
+  countsLabel.textContent = `可见 ${state.visibleRegions.length} 区域 · ${state.visibleEntities.length} 实体 · ${state.edges.length} 关系`;
+}
+
+function renderOverview({ knowledge, index, aggregation }) {
   inspector.dataset.selectedKind = "overview";
   inspector.dataset.selectedId = "";
   inspector.replaceChildren();
@@ -59,8 +93,8 @@ function renderOverview({ index, knowledge }) {
   const header = el("div", "inspector-header");
   const titleBox = el("div");
   titleBox.append(
-    el("p", "eyebrow", "候选 3D 概览"),
-    el("h2", null, "点击节点或连线"),
+    el("p", "eyebrow", "宇宙层聚合"),
+    el("h2", null, "只显示顶层聚类"),
   );
   header.append(titleBox, badge("candidate"));
   inspector.append(header);
@@ -69,27 +103,26 @@ function renderOverview({ index, knowledge }) {
     el(
       "p",
       "muted",
-      "这是一个只读的候选样本 demo。左拖旋转、滚轮缩放、右拖平移；点击区域、实体或关系查看详情。",
+      "当前只显示 6 个顶层聚类，实体和子区域折叠在聚类内部。点击聚类进入其内部，面包屑返回上层。",
     ),
   );
 
   const summary = el("div", "mini-stats");
   summary.append(
-    el("span", null, `${knowledge.regions.length} 区域`),
-    el("span", null, `${knowledge.entities.length} 实体`),
-    el("span", null, `${knowledge.relations.length} 关系`),
+    el("span", null, `${aggregation.topLevelRegions.length} 顶层聚类`),
+    el("span", null, `${knowledge.relations.length} 关系待展开`),
     el("span", null, `${knowledge.cards.length} 卡片`),
   );
   inspector.append(summary);
 
   const legend = el("div", "detail-block");
-  legend.append(el("h3", null, "图例"));
+  legend.append(el("h3", null, "聚合规则"));
   const legendList = el("ul", "detail-list");
   const items = [
-    "虚线：区域层级（导航），不是分类或组成关系",
-    "球 / 八面体 / 方块 / 环：模型 / 架构 / 框架 / 语言",
-    "连线颜色：Association 青、Dependency 橙",
-    "RAG 只在搜索卡片中，不占永久空间位置",
+    "实体按默认锚点折叠进区域；进入区域后才显示直接子区域和直接实体",
+    "区域包含是导航投影，不是分类或组成关系",
+    "跨聚类连线是汇总关系，标签保留具体谓词和条数",
+    "虚线表示区域层级（导航）",
   ];
   for (const item of items) legendList.append(el("li", null, item));
   legend.append(legendList);
@@ -120,7 +153,7 @@ function renderEntity(entity, { index, knowledge }) {
   );
   if (relations.length > 0) {
     const block = el("div", "detail-block");
-    block.append(el("h3", null, "直接关系"));
+    block.append(el("h3", null, "直接关系（不因当前聚类折叠而消失）"));
     for (const relation of relations) {
       const outgoing = relation.from === entity.id;
       const otherId = outgoing ? relation.to : relation.from;
@@ -146,15 +179,15 @@ function renderEntity(entity, { index, knowledge }) {
   }
 
   const back = el("p", "muted small");
-  back.textContent = "点击空白处返回概览；搜索、卡片与筛选在 T4。";
+  back.textContent = "点击空白处取消选中；面包屑返回上层。";
   inspector.append(back);
 }
 
-function renderRegion(region, { index, knowledge }) {
+function renderRegion(region, { index, knowledge, aggregation }) {
   inspector.dataset.selectedKind = "region";
   inspector.dataset.selectedId = region.id;
   inspector.replaceChildren();
-  detailHeader(inspector, region.name, "区域", region.reviewStatus);
+  detailHeader(inspector, region.name, "区域聚合", region.reviewStatus);
 
   keyValue(inspector, "核心问题", region.coreQuestion);
   keyValue(
@@ -170,27 +203,29 @@ function renderRegion(region, { index, knowledge }) {
     keyValue(inspector, "审核备注", region.reviewNote);
   }
 
-  const children = knowledge.regions.filter(
-    (candidate) => candidate.parentId === region.id,
-  );
-  listBlock(
-    inspector,
-    "子区域",
-    children.map((child) => `${child.name}：${child.coreQuestion}`),
-  );
+  const children = aggregation.childrenByRegion.get(region.id) ?? [];
+  const entities = aggregation.entitiesByRegion.get(region.id) ?? [];
+  keyValue(inspector, "直接子区域", `${children.length} 个`);
+  keyValue(inspector, "直接实体", `${entities.length} 个`);
+  keyValue(inspector, "后代总数", `${aggregation.descendantCount(region.id)} 个`);
 
-  const entities = knowledge.entities.filter(
-    (entity) => entity.anchorRegionId === region.id,
+  listBlock(
+    inspector,
+    "当前层展开的子区域",
+    children.map(
+      (child) =>
+        `${child.name} · ${aggregation.directChildCount(child.id)} 个直接内容`,
+    ),
   );
   listBlock(
     inspector,
-    "直接实体",
+    "当前层展开的实体",
     entities.map((entity) => `${entity.name}（${entity.nature}）`),
   );
 
   const note = el("p", "muted small");
   note.textContent =
-    "区域包含只是导航投影；不要从空间包含推断分类或组成关系。";
+    "低尺度下实体折叠进区域；进入区域后才显示直接子区域和直接实体。区域包含不等于分类。";
   inspector.append(note);
 }
 
@@ -226,9 +261,66 @@ function renderRelation(relation, { index }) {
   inspector.append(note);
 }
 
+function renderSummary(edge, context) {
+  const statuses = edge.relations.map((relation) => relation.reviewStatus);
+  const status = statuses.every((value) => value === "approved")
+    ? "approved"
+    : "candidate";
+  inspector.dataset.selectedKind = "summary";
+  inspector.dataset.selectedId = edge.id;
+  inspector.replaceChildren();
+  detailHeader(inspector, edge.predicate, "聚类间关系汇总", status);
+
+  const fromLabel = nodeName(context, edge.from.id);
+  const toLabel = nodeName(context, edge.to.id);
+  keyValue(inspector, "汇总方向", `${fromLabel} → ${toLabel}`);
+  keyValue(
+    inspector,
+    "端点类型",
+    `${edge.from.kind === "entity" ? "实体" : "聚类"} → ${
+      edge.to.kind === "entity" ? "实体" : "聚类"
+    }`,
+  );
+  keyValue(inspector, "底层关系", `${edge.relations.length} 条`);
+  keyValue(inspector, "关系家族", edge.family);
+
+  const block = el("div", "detail-block");
+  block.append(el("h3", null, "底层具体关系"));
+  for (const relation of edge.relations) {
+    const item = el("div", "relation-item");
+    item.append(
+      el(
+        "p",
+        "relation-direction",
+        `${nodeName(context, relation.from)} → ${nodeName(
+          context,
+          relation.to,
+        )} · ${relation.predicate}`,
+      ),
+      el(
+        "p",
+        "relation-meta",
+        `${relation.family} · ${relation.necessity} · ${relation.scope}`,
+      ),
+      el("p", "relation-explanation", relation.explanation),
+    );
+    block.append(item);
+  }
+  inspector.append(block);
+
+  const note = el("p", "muted small");
+  note.textContent =
+    "这是当前聚合层的汇总线；进入相关聚类后可看到具体实体。汇总不表示整个区域之间存在依赖。";
+  inspector.append(note);
+}
+
 function renderSelection(selection, context) {
   if (!selection) {
     renderOverview(context);
+    return;
+  }
+  if (selection.kind === "summary") {
+    renderSummary(selection.edge, context);
     return;
   }
   const item = context.index.get(selection.id);
@@ -263,7 +355,13 @@ function showError(error) {
 
 loadKnowledge()
   .then(({ knowledge, layout }) => {
-    const context = { knowledge, layout, index: buildIndex(knowledge) };
+    const context = {
+      knowledge,
+      layout,
+      index: buildIndex(knowledge),
+      aggregation: buildAggregationIndex(knowledge),
+    };
+
     const universe = createUniverse({
       container,
       knowledge,
@@ -272,17 +370,23 @@ loadKnowledge()
       onScaleChange: (scale) => {
         scaleLabel.textContent = `尺度：${scale}`;
       },
+      onFocusChange: (crumbs) => {
+        renderBreadcrumb(crumbs);
+        if (universeRef) updateCounts(universeRef.debug.getState());
+      },
     });
 
+    universeRef = universe;
     window.__universeDemo = universe.debug;
     window.__universeData = { knowledge, layout };
 
-    countsLabel.textContent = `${knowledge.regions.length} 区域 · ${knowledge.entities.length} 实体 · ${knowledge.relations.length} 关系`;
     loading.hidden = true;
+    renderBreadcrumb(universe.debug.getState().breadcrumb);
+    updateCounts(universe.debug.getState());
     renderOverview(context);
 
     resetButton.addEventListener("click", () => {
-      universe.debug.resetView();
+      universe.debug.resetUniverse();
       renderOverview(context);
     });
   })
