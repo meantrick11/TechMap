@@ -8,14 +8,14 @@
 
 | 目录 | 维护什么 | 入口与创建时机 |
 |---|---|---|
-| `product/` | 产品愿景、定位、价值、目标用户、范围、原则，以及已确认的能力地图、功能架构和信息架构 | 首个已确认产品基线出现时按主题创建，如 `vision.md`、`positioning.md`、`capabilities.md`；在本行登记入口。当前：[vision.md](product/vision.md)（核心定位共识；3D 为 MVP 形态，收益待验证）、[positioning.md](product/positioning.md)（定位/用户/原则/范围，2026-12-01 已确认）、[capabilities.md](product/capabilities.md)（能力地图/模块，基线） |
-| `domain/` | 统一语言、领域概念/对象、关系语义、业务规则/不变量、生命周期/事件、子域与限界上下文 | 首个已确认领域基线出现时创建，如 `ubiquitous-language.md`、`domain-model.md`、`boundaries.md`；在本行登记入口。当前：[universe-model.md](domain/universe-model.md)、[entity-system.md](domain/entity-system.md)、[organization-system.md](domain/organization-system.md)、[observation-system.md](domain/observation-system.md)（概念基线，共识/暂定混合，非正式领域模型） |
+| `product/` | 产品愿景、定位、价值、目标用户、范围、原则，以及已确认的能力地图、功能架构和信息架构 | 首个已确认产品基线出现时按主题创建，如 `vision.md`、`positioning.md`、`capabilities.md`；在本行登记入口。当前：[vision.md](product/vision.md)（核心定位共识；3D 为 MVP 形态；视觉本体 D019，收益待验证）、[positioning.md](product/positioning.md)（定位/用户/原则/范围，2026-12-01 已确认）、[capabilities.md](product/capabilities.md)（能力地图/模块，基线） |
+| `domain/` | 统一语言、领域概念/对象、关系语义、业务规则/不变量、生命周期/事件、子域与限界上下文 | 首个已确认领域基线出现时创建，如 `ubiquitous-language.md`、`domain-model.md`、`boundaries.md`；在本行登记入口。当前：[universe-model.md](domain/universe-model.md)、[entity-system.md](domain/entity-system.md)、[organization-system.md](domain/organization-system.md)、[observation-system.md](domain/observation-system.md)（概念基线，含递归聚合/聚合体实体化初版，D016/D019；非正式领域模型） |
 | `architecture/` | 系统上下文、边界、结构、关键机制、质量属性约束、部署运行方式和关键架构视图 | 首个已确认架构基线出现时创建，如 `overview.md`、`system-context.md`、`deployment.md`；在本行登记入口 |
 | `modules/` | 已确认的模块职责、接口约定、依赖规则和复用边界 | 首个已确认模块约定出现时创建，可按模块分文件或使用 `module-map.md`；在本行登记入口 |
 | `standards/` | 项目适用的工程、测试、构建、安全、依赖、配置、Git、发布等长期标准 | 已有[规范索引](standards/README.md)；项目专属标准确认后新增文件并在索引登记，通用基线不重复复制 |
 | `design/` | 交互与体验设计的长期约定：设计原则、交互模式、视觉/可用性基线 | 首个经确认、跨工作项复用的设计约定出现时创建，如 `design-principles.md`、`interaction-patterns.md`；在本行登记入口 |
 | `discovery/` | 跨工作项长期未决问题和需要持续跟踪的验证计划 | 首个跨工作项问题出现时创建 `open-questions.md`；首个跨工作项验证计划出现时创建 `validation-plan.md`；文件缺失表示没有已登记项。当前：[open-questions.md](discovery/open-questions.md)（Q01–Q10，待决）、[validation-plan.md](discovery/validation-plan.md)（V01–V07，未执行） |
-| `decisions/` | 重要决定、替代方案、依据和状态演变 | 已建立[决策索引](decisions/decision-log.md)（ADR-001：采用模板基线；ADR-002：归并旧版设计基线；D001–D012：初始设计决定）；新决策写入该索引，需要完整理由时按需创建 `ADR-<id>-<slug>.md` 并由索引链接 |
+| `decisions/` | 重要决定、替代方案、依据和状态演变 | 已建立[决策索引](decisions/decision-log.md)（ADR-001：采用模板基线；ADR-002：归并旧版设计基线；D001–D019：初始设计与 2026-12-07 递归聚合决定）；新决策写入该索引，需要完整理由时按需创建 `ADR-<id>-<slug>.md` 并由索引链接 |
 
 `product/`、`domain/`、`architecture/`、`modules/`、`design/` 的具体文件名由项目按知识边界决定；同一知识只在最小有效作用域维护一份。`discovery/` 与 `decisions/` 的固定文件名是跨 Workflow 的约定入口，缺失时按“尚未登记”处理，不创建空占位。
 

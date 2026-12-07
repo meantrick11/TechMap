@@ -26,6 +26,7 @@
 | D016 | 2026-12-07 | 接受 | 采用可递归、深度可变的区域聚合规则：区域按核心问题定义边界，同层使用同一划分维度；实体主位置按主要解决的问题确定，次要用途以关系表达；无可靠边界的内容保持候选 | 避免固定两层分类及杂货区域；这是可演化的初版约束，具体区域和判例仍待 AI 星系评审 | `docs/domain/organization-system.md`、`work/active/INIT-002-techmap-domain-design/` |
 | D017 | 2026-12-07 | 接受 | 只有独立、稳定、可递归拆分的问题域才能建立区域；具体技术、组合方案和应用场景默认作为实体、关系或上下文，跨域探索通过关系视图呈现 | 避免按热门名词建星系；RAG 不因组合多个领域而拥有独立星系，具体实体与关系仍须人工审核 | `docs/domain/organization-system.md`、`docs/domain/observation-system.md`、`work/active/INIT-002-techmap-domain-design/` |
 | D018 | 2026-12-07 | 接受 | 在领域设计评审中先做纯前端交互验证原型；首个产品版本 `v0.1.0` 在用户验证及首版范围确认后进入研发 | 静态样本可低成本修订，先观察用户能否定位、解释关系并返回，再决定产品架构与技术栈 | [产品定位](../product/positioning.md)、[验证计划](../discovery/validation-plan.md) |
+| D019 | 2026-12-07 | 接受 | 采用递归聚合与聚合体实体化：实体与聚合体是尺度相关的展示角色；聚合成员关系与语义关系分离；聚合体可匿名或实体化，收起时内部关系隐藏、对外关系投影并保留来源；星系边界为聚合效果，不是硬框 | 用户以太阳系/地球/月球类比校正：局部实体聚合为系统，拉远后系统成为实体点并参与更高层聚合；避免把 Universe 做成大分类节点+子节点 | [产品愿景](../product/vision.md)、[宇宙模型](../domain/universe-model.md)、[组织系统](../domain/organization-system.md)、[观察系统](../domain/observation-system.md)、`prototypes/universe-02/` |
 
 ## ADR-001：采用 AI-Native Project Template v0.2.0
 
