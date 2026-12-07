@@ -23,6 +23,7 @@
 | D013 | 2026-12-01 | 接受 | MVP = 3D 宇宙概览 + AI 细分领域；暂不做账户体系与细分功能需求 | 先验证"全局定位 + 关系理解"闭环，避免范围膨胀；替代方案：先做 2D/全领域/账户体系 | `docs/product/positioning.md`、`docs/product/capabilities.md`、`work/active/INIT-001-techmap-baseline-adoption/product-definition.md` |
 | D014 | 2026-12-01 | 接受 | 定位为"技术认知地图"，主要用户为技术入门者/转型者 | 与路线图、百科、图工具区分；用户确认其余建议 | `docs/product/vision.md`、`docs/product/positioning.md` |
 | D015 | 2026-12-06 | 接受 | 首版优先检验宇宙范围、主位置与关系规则；计算机领域保留宏观骨架，只深入 AI；节点和关系由用户审核后准入；具体教程与推荐资源后置 | 补充 D013 的首版侧重点；先形成可迁移的候选规则，AI 分区与五类关系充分性仍待评审 | `docs/product/positioning.md`、`docs/product/capabilities.md`、`work/active/INIT-002-techmap-domain-design/` |
+| D016 | 2026-12-07 | 接受 | 采用可递归、深度可变的区域聚合规则：区域按核心问题定义边界，同层使用同一划分维度；实体主位置按主要解决的问题确定，次要用途以关系表达；无可靠边界的内容保持候选 | 避免固定两层分类及杂货区域；这是可演化的初版约束，具体区域和判例仍待 AI 星系评审 | `docs/domain/organization-system.md`、`work/active/INIT-002-techmap-domain-design/` |
 
 ## ADR-001：采用 AI-Native Project Template v0.2.0
 
