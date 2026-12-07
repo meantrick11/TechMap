@@ -6,10 +6,10 @@
 | 当前阶段 | Domain Design（Draft / In Review） |
 | 有效依据 | Product Definition Baseline（`INIT-001/product-definition.md`，2026-12-01）+ `docs/domain/` 概念基线 + 用户授权（2026-12-01） |
 | 最后完成门禁 | Product Definition Baseline 已确认；Domain Design 门禁未满足 |
-| 产物 | `domain-design.md`（Draft/In Review） |
+| 产物 | `domain-design.md`（Draft/In Review）、[原型 01 实现任务单](prototype-01-brief.md) |
 | 阻塞/待确认 | 计算机领域宏观区域与 AI 星系划分（Q04）、区域/实体/分类/组成边界（Q03）、五类关系是否足够（Q05）、AI 沙盒判例待用户确认 |
-| 下一步 | 先评审宏观区域与 AI 子领域，再用代表性判例评审主位置和关系 → 建立 Domain Design Baseline → 回流 `docs/domain/` |
-| 授权状态 | Domain Design 已授权；Architecture、技术选型、工程初始化未授权 |
+| 下一步 | 评审首批内容，开发本地交互原型，以已审核样本观察用户独立操作；根据结果修订领域草稿并评审基线 |
+| 授权状态 | Domain Design 与本地验证原型在本轮范围内。正式产品架构、技术选型与工程初始化留待验证后决定 |
 
 ## 阶段判定
 

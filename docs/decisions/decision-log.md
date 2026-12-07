@@ -25,6 +25,7 @@
 | D015 | 2026-12-06 | 接受 | 首版优先检验宇宙范围、主位置与关系规则；计算机领域保留宏观骨架，只深入 AI；节点和关系由用户审核后准入；具体教程与推荐资源后置 | 补充 D013 的首版侧重点；先形成可迁移的候选规则，AI 分区与五类关系充分性仍待评审 | `docs/product/positioning.md`、`docs/product/capabilities.md`、`work/active/INIT-002-techmap-domain-design/` |
 | D016 | 2026-12-07 | 接受 | 采用可递归、深度可变的区域聚合规则：区域按核心问题定义边界，同层使用同一划分维度；实体主位置按主要解决的问题确定，次要用途以关系表达；无可靠边界的内容保持候选 | 避免固定两层分类及杂货区域；这是可演化的初版约束，具体区域和判例仍待 AI 星系评审 | `docs/domain/organization-system.md`、`work/active/INIT-002-techmap-domain-design/` |
 | D017 | 2026-12-07 | 接受 | 只有独立、稳定、可递归拆分的问题域才能建立区域；具体技术、组合方案和应用场景默认作为实体、关系或上下文，跨域探索通过关系视图呈现 | 避免按热门名词建星系；RAG 不因组合多个领域而拥有独立星系，具体实体与关系仍须人工审核 | `docs/domain/organization-system.md`、`docs/domain/observation-system.md`、`work/active/INIT-002-techmap-domain-design/` |
+| D018 | 2026-12-07 | 接受 | 在领域设计评审中先做纯前端交互验证原型；首个产品版本 `v0.1.0` 在用户验证及首版范围确认后进入研发 | 静态样本可低成本修订，先观察用户能否定位、解释关系并返回，再决定产品架构与技术栈 | [产品定位](../product/positioning.md)、[验证计划](../discovery/validation-plan.md) |
 
 ## ADR-001：采用 AI-Native Project Template v0.2.0
 
