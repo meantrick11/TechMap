@@ -2,6 +2,7 @@ import * as THREE from "three";
 import { OrbitControls } from "../vendor/three/OrbitControls.js";
 import {
   buildUniverseIndex,
+  depthForRatio,
   edgeLabel,
 } from "./universe.js";
 
@@ -496,6 +497,13 @@ export function createUniverse(container, index, callbacks = {}) {
       if (highlight?.contextIds?.has(visual.node.id) && !highlight?.entityIds?.has(visual.node.id)) {
         priority = 5;
       }
+      if (
+        state.mode === "overview" &&
+        state.focusId &&
+        visual.node.id === index.rootIdOf(state.focusId)
+      ) {
+        priority = 0;
+      }
       if (selected && label === selected) priority = 0;
       const distance = camera.position.distanceTo(label.position);
       const factor = Math.min(1.6, Math.max(0.14, distance / fitDistance));
@@ -692,7 +700,9 @@ export function createUniverse(container, index, callbacks = {}) {
 
     for (const visual of nodeVisuals.values()) {
       const visible = state.visibleNodeIds.has(visual.node.id);
-      const expanded = state.focusPath.has(visual.node.id);
+      const expanded =
+        state.focusPath.has(visual.node.id) &&
+        visual.depth < state.displayDepth;
       const collapsed = visual.isAgg && visible && !expanded;
       const inHighlight =
         !highlight ||
@@ -701,6 +711,7 @@ export function createUniverse(container, index, callbacks = {}) {
       const inFocusRoot = state.focusRoots.has(
         rootIdOf(visual.node.id),
       );
+      const isContext = state.contextIds?.has(visual.node.id) ?? false;
 
       if (visual.field) {
         visual.field.visible = visible && visual.isAgg;
@@ -733,7 +744,7 @@ export function createUniverse(container, index, callbacks = {}) {
           ),
         );
         const fieldScale = expanded
-          ? Math.max(160, directRadius * 2.6)
+          ? Math.max(160, directRadius * 2.2)
           : Math.max(140, Math.min(220, meta.radius * 0.55));
         visual.field.visible = visible;
         visual.ring.visible = visible;
@@ -789,9 +800,11 @@ export function createUniverse(container, index, callbacks = {}) {
               : 0.03
           : state.mode === "overview"
             ? 0.58
-            : inFocusRoot
-              ? 0.48
-              : 0.06;
+            : isContext
+              ? 0.22
+              : inFocusRoot
+                ? 0.48
+                : 0.06;
       }
 
       if (visual.hit) {
@@ -802,35 +815,42 @@ export function createUniverse(container, index, callbacks = {}) {
         visual.star.visible = visible && visual.node.kind === "entity";
         visual.star.material.opacity = highlight && !inHighlight
           ? 0.06
-          : inFocusRoot
-            ? 0.95
-            : 0.14;
+          : isContext
+            ? 0.5
+            : inFocusRoot
+              ? 0.95
+              : 0.14;
         const size = visual.isAgg ? 32 : 22;
         const selected = selection?.kind === "node" && selection.id === visual.node.id;
         const scale = selected ? 1.3 : highlight?.entityIds?.has(visual.node.id) ? 1.12 : 1;
         visual.star.scale.set(size * scale, size * scale, 1);
         if (visual.core) {
           visual.core.visible = visual.star.visible;
-          visual.core.material.opacity = highlight && !inHighlight ? 0.04 : 0.9;
+          visual.core.material.opacity =
+            highlight && !inHighlight ? 0.04 : isContext ? 0.45 : 0.9;
           visual.core.scale.set(4 * scale, 4 * scale, 1);
         }
       }
 
       visual.label.userData.baseVisible = visible;
-      visual.label.userData.basePriority = inFocusRoot
-        ? visual.isAgg
-          ? 2
-          : 3
-        : 5;
+      visual.label.userData.basePriority = isContext
+        ? 5
+        : inFocusRoot
+          ? visual.isAgg
+            ? 2
+            : 3
+          : 5;
       visual.label.material.opacity = highlight
         ? highlight.entityIds.has(visual.node.id)
           ? 1
           : highlight.contextIds?.has(visual.node.id)
             ? 0.45
             : 0.12
-        : inFocusRoot
-          ? 1
-          : 0.2;
+        : isContext
+          ? 0.55
+          : inFocusRoot
+            ? 1
+            : 0.2;
       visual.label.visible = visible;
     }
 
@@ -851,6 +871,7 @@ export function createUniverse(container, index, callbacks = {}) {
       label: DEPTH_LABELS[currentDepth],
       visibleNodes: state.visibleNodes.map((node) => node.id),
       visibleEntities: state.visibleEntities.map((node) => node.id),
+      contextIds: [...(state.contextIds ?? [])],
       edgeIds: state.edges.flatMap((edge) => edge.relations.map((relation) => relation.id)),
       cameraDistance: Number(
         camera.position.distanceTo(controls.target).toFixed(1),
@@ -872,10 +893,13 @@ export function createUniverse(container, index, callbacks = {}) {
     };
   }
 
-  function applyFocus(nextFocusId) {
-    focusId = nextFocusId;
-    activeLens = null;
-    applyState(index.getFocusState(focusId));
+  function syncViewDepth() {
+    if (activeLens || !focusId) return;
+    const ratio = camera.position.distanceTo(controls.target) / fitDistance;
+    const nextDepth = depthForRatio(ratio);
+    if (nextDepth === currentDepth) return;
+    applyState(index.getFocusState(focusId, nextDepth));
+    if (nextDepth === 0 && !cameraAnimation) resetView();
   }
 
   function applyLens(lens) {
@@ -1222,6 +1246,7 @@ export function createUniverse(container, index, callbacks = {}) {
       if (progress >= 1) cameraAnimation = null;
     }
     controls.update();
+    syncViewDepth();
     applySelectionRing();
     updateFlows(now);
     updateScales();

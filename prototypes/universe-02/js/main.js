@@ -240,9 +240,14 @@ function renderEdge({ edge }) {
   );
 }
 
+function setPanelVisible(visible) {
+  inspector.hidden = !visible;
+}
+
 function onSelect(selection) {
   if (!selection) {
     renderIntro();
+    setPanelVisible(true);
     return;
   }
   if (selection.kind === "node") {
@@ -252,6 +257,7 @@ function onSelect(selection) {
   } else if (selection.kind === "edge") {
     renderEdge(selection);
   }
+  setPanelVisible(true);
 }
 
 function choose(node) {
@@ -347,6 +353,7 @@ async function init() {
     onDepthChange: (depth, state, label) => {
       depthLabel.textContent = `尺度：${label}`;
       counts.textContent = `${state.visibleNodes.length} 节点 · ${state.visibleEntities.length} 实体 · ${state.edges.length} 聚合边`;
+      setPanelVisible(!(state.mode === "overview" && state.focusId));
     },
   });
 

@@ -5,7 +5,7 @@
 | 工作项 | INIT-003 Universe Concept MVP |
 | 有效依据 | D019、`docs/product/vision.md`、`docs/domain/organization-system.md`、`docs/domain/observation-system.md` |
 | Code Baseline | 分支 `feature/INIT-002-universe-prototype-01`，新目录 `prototypes/universe-02/` |
-| Plan Version / Status | v0.3 / AI problem-domain restructure + aggregate halos + 11-domain local focus walkthrough complete; awaiting visual/content review |
+| Plan Version / Status | v0.4 / branch-local visibility + zoom-driven depth + aggregate halos walkthrough complete; awaiting visual/content review |
 | Owner / Last Updated | 用户 / Agent，2026-12-07 |
 
 ## 1. 目标
@@ -39,12 +39,13 @@
 | T5 | 浏览器走查、截图、README 与证据 | DONE（工程走查） |
 | T6 | 11 大域 + AI provisional 树 + 局部聚焦 + 断续光流 | DONE（工程走查） |
 | T7 | AI 问题域 + 语言与生成重构；聚合光环与名称锚定；标签可读性 | DONE（工程走查） |
+| T8 | 分支局部窗口；相机缩放驱动可见深度；概览自动回中与检查器隐藏 | DONE（工程走查） |
 
 ## 4. 验证
 
 - 数据校验：树无环、聚合/实体规则、关系端点、透镜引用、布局完整。
-- 局部聚焦测试：概览只有 11 大域 / 0 实体；机器学习聚焦只出现 Neural Network；语言模型聚焦出现 BERT/GPT/LLM 而不出现 Transformer；Neural Network 聚焦出现 CNN/RNN/Transformer；BERT 聚焦保留 `BERT → Transformer` 关系但不含 Transformer 子节点；RAG 透镜可解析。
-- 浏览器走查：局部聚焦时其他大域变暗；聚合收起有核心/柔光/尘埃；关系线为断续光流、无箭头；RAG 不拥有永久星体。
+- 局部聚焦测试：概览只有 11 大域 / 0 实体；机器学习默认只显示机器学习子树，不显示 AI/同级兄弟；拉远一级重新出现 AI 并收起机器学习子节点；拉远到 0 回到概览；拉近一级出现 CNN/RNN/Transformer 等细节；BERT 聚焦保留暗色上下文 Transformer 与关系；RAG 透镜可解析。
+- 浏览器走查：局部聚焦时上层节点与光圈隐藏；拉远逐级显示上层、拉近逐级展开；边界缩放有核心/柔光/尘埃；关系线为断续光流、无箭头；RAG 不拥有永久星体。
 
 ## 5. 风险
 
@@ -54,8 +55,8 @@
 | 软边界/布局视觉不稳定 | 离线固定实体坐标；聚合质心派生；运行时只改可见性 |
 | 关系投影过度概括 | 每条投影线可追溯底层关系与条数；控制默认线密度 |
 | 视觉仍稀疏、标签偏小 | 已加入成员尘埃、聚合核心、柔光边界；v0.3 增加聚合光环并放大细节标签；下一轮按用户评审调整密度/取景 |
-| 深聚焦时父级光环叠加偏多 | 保留父级光环以表达嵌套尺度；若视觉过密，后续可按聚焦层级降低祖先光环透明度 |
-| 跨分支关系目标不可见（如 BERT 聚焦看不到 Transformer 节点） | 保留投影线 + 右侧关系面板说明来源；是否把直接关系邻居作为暗色上下文节点待评审 |
+| 概览标签避让与深缩放取景 | 概览时 AI 与网络域距离较近，标签避让会隐藏部分大域名；深度缩放时光环可能超出视口，后续再调布局和环顶标签位置 |
+| 跨分支关系在局部窗口丢失 | 叶子实体聚焦时保留同大域直接关系目标作为暗色上下文星体；跨大域关系仍只在关系面板说明，是否保留全部上下文待评审 |
 | 光流在静态截图中不够明显 | 光流是动画；已提高脉冲尺寸/亮度，仍需在浏览器中观察并调整速度 |
 | 11 大域与 AI 内部树仍是候选 | 全部标 candidate/provisional；不写入正式知识基线 |
 | 把工程走查当成用户验证 | 证据明确区分；真实用户测试尚未执行 |

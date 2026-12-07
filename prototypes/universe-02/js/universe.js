@@ -172,40 +172,68 @@ export function buildUniverseIndex(knowledge, layout) {
     return path;
   }
 
-  function getFocusState(focusId) {
-    const validFocus =
-      focusId && nodeById.has(focusId) ? focusId : null;
-    const visibleIds = new Set(indexTopLevelIds());
-    let focusPath = new Set();
-    if (validFocus) {
+  function getFocusState(focusId, requestedDepth = null) {
+    const validFocus = focusId && nodeById.has(focusId) ? focusId : null;
+    const focusDepth = validFocus ? depthOf(validFocus) : 0;
+    const defaultDepth = validFocus ? Math.min(4, focusDepth + 1) : 0;
+    const viewDepth = validFocus
+      ? Math.max(0, Math.min(4, requestedDepth ?? defaultDepth))
+      : 0;
+    const visibleIds = new Set();
+    const contextIds = new Set();
+    const focusPath = validFocus ? focusPathFor(validFocus) : new Set();
+    const focusRoots =
+      validFocus && viewDepth > 0
+        ? new Set([rootIdOf(validFocus)])
+        : new Set(indexTopLevelIds());
+
+    if (!validFocus || viewDepth === 0) {
+      for (const id of indexTopLevelIds()) visibleIds.add(id);
+    } else {
       const focus = nodeById.get(validFocus);
-      focusPath = focusPathFor(validFocus);
-      for (const id of focusPath) visibleIds.add(id);
-      for (const child of childrenByNode.get(validFocus) ?? []) {
-        visibleIds.add(child.id);
+      let root;
+      if (viewDepth <= focusDepth) {
+        root = focus;
+        while (root?.parentId && depthOf(root.id) > viewDepth - 1) {
+          root = nodeById.get(root.parentId);
+        }
+      } else {
+        root = isAggregate(validFocus)
+          ? focus
+          : nodeById.get(focus.parentId) ?? focus;
       }
-      if (focus.parentId) {
-        for (const sibling of childrenByNode.get(focus.parentId) ?? []) {
-          visibleIds.add(sibling.id);
+      visibleIds.add(root.id);
+      for (const id of descendantIds(root.id)) {
+        if (depthOf(id) <= viewDepth) visibleIds.add(id);
+      }
+
+      const focusVisible = visibleIds.has(validFocus);
+      if (focusVisible && focus.kind === "entity" && !isAggregate(validFocus)) {
+        const focusRoot = rootIdOf(validFocus);
+        for (const relation of relationsFor(validFocus)) {
+          const otherId = relation.from === validFocus ? relation.to : relation.from;
+          const other = nodeById.get(otherId);
+          if (!other || other.kind !== "entity" || visibleIds.has(otherId)) continue;
+          if (rootIdOf(otherId) !== focusRoot) continue;
+          contextIds.add(otherId);
+          visibleIds.add(otherId);
         }
       }
     }
+
     const visibleNodes = nodes.filter((node) => visibleIds.has(node.id));
     const visibleEntities = visibleNodes.filter(
       (node) => node.kind === "entity",
     );
     const edges = buildEdges(visibleIds);
-    const focusDepth = validFocus ? depthOf(validFocus) : 0;
-    const focusRoots = validFocus
-      ? new Set([rootIdOf(validFocus)])
-      : new Set(indexTopLevelIds());
     return {
-      mode: validFocus ? "focus" : "overview",
+      mode: validFocus && viewDepth > 0 ? "focus" : "overview",
       focusId: validFocus,
       focusPath,
       focusRoots,
       focusDepth,
-      displayDepth: validFocus ? Math.min(4, focusDepth + 1) : 0,
+      displayDepth: viewDepth,
+      contextIds,
       visibleNodes,
       visibleEntities,
       visibleNodeIds: visibleIds,
