@@ -70,6 +70,22 @@ function makeFieldTexture() {
   return texture;
 }
 
+function makeRingTexture() {
+  const size = 256;
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  ctx.strokeStyle = "rgba(255,255,255,0.9)";
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.arc(size / 2, size / 2, size / 2 - 8, 0, Math.PI * 2);
+  ctx.stroke();
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+}
+
 function roundRect(ctx, x, y, width, height, radius) {
   const r = Math.min(radius, width / 2, height / 2);
   ctx.beginPath();
@@ -168,6 +184,7 @@ export function createUniverse(container, index, callbacks = {}) {
   const glowTexture = makeGlowTexture();
   const fieldTexture = makeFieldTexture();
   const dotTexture = circleTexture();
+  const ringTexture = makeRingTexture();
   const universe = new THREE.Group();
   scene.add(universe);
 
@@ -216,6 +233,7 @@ export function createUniverse(container, index, callbacks = {}) {
     const depth = index.depthOf(node.id);
     const meta = index.aggregateMeta.get(node.id);
     let field = null;
+    let ring = null;
     let fieldCore = null;
     let star = null;
     let hit = null;
@@ -237,6 +255,19 @@ export function createUniverse(container, index, callbacks = {}) {
       field.scale.set(size, size, 1);
       field.userData = { kind: "node", id: node.id };
       universe.add(field);
+
+      ring = new THREE.Sprite(
+        new THREE.SpriteMaterial({
+          map: ringTexture,
+          color,
+          transparent: true,
+          opacity: 0.28,
+          depthWrite: false,
+        }),
+      );
+      ring.position.copy(field.position);
+      ring.scale.set(size, size, 1);
+      universe.add(ring);
 
       if (node.kind === "aggregate") {
         fieldCore = new THREE.Sprite(
@@ -328,8 +359,8 @@ export function createUniverse(container, index, callbacks = {}) {
       worldHeight = depth === 0 ? 36 : depth === 1 ? 30 : 26;
     } else {
       labelPosition = new THREE.Vector3(position.x, position.y + 22, position.z);
-      fontSize = depth <= 2 ? 22 : 18;
-      worldHeight = depth <= 2 ? 20 : 16;
+      fontSize = depth <= 2 ? 22 : 20;
+      worldHeight = depth <= 2 ? 22 : 26;
     }
     const label = makeLabel(node.name, {
       fontSize,
@@ -347,12 +378,14 @@ export function createUniverse(container, index, callbacks = {}) {
       isAgg,
       depth,
       field,
+      ring,
       fieldCore,
       star,
       hit,
       dust,
-      core: star?.userData.core ?? null,
+      center: isAgg ? meta.center : null,
       label,
+      core: star?.userData.core ?? null,
     });
   }
 
@@ -361,21 +394,6 @@ export function createUniverse(container, index, callbacks = {}) {
   let relationVisuals = new Map();
   let pickableRelations = [];
 
-  const ringTexture = (() => {
-    const size = 128;
-    const canvas = document.createElement("canvas");
-    canvas.width = size;
-    canvas.height = size;
-    const ctx = canvas.getContext("2d");
-    ctx.strokeStyle = "rgba(255,255,255,0.95)";
-    ctx.lineWidth = 5;
-    ctx.beginPath();
-    ctx.arc(size / 2, size / 2, size / 2 - 8, 0, Math.PI * 2);
-    ctx.stroke();
-    const texture = new THREE.CanvasTexture(canvas);
-    texture.colorSpace = THREE.SRGBColorSpace;
-    return texture;
-  })();
   const selectionRing = new THREE.Sprite(
     new THREE.SpriteMaterial({
       map: ringTexture,
@@ -480,7 +498,7 @@ export function createUniverse(container, index, callbacks = {}) {
       }
       if (selected && label === selected) priority = 0;
       const distance = camera.position.distanceTo(label.position);
-      const factor = Math.min(1.6, Math.max(0.06, distance / fitDistance));
+      const factor = Math.min(1.6, Math.max(0.14, distance / fitDistance));
       const base = label.userData.baseScale;
       label.scale.set(base.x * factor, base.y * factor, 1);
       entries.push({ sprite: label, priority, base });
@@ -697,6 +715,45 @@ export function createUniverse(container, index, callbacks = {}) {
                 ? 0.34
                 : 0.24;
         }
+      }
+
+      if (visual.isAgg && visual.ring) {
+        const meta = index.aggregateMeta.get(visual.node.id);
+        const childPositions = (index.childrenByNode.get(visual.node.id) ?? [])
+          .map((child) => index.positionOf(child.id))
+          .filter(Boolean);
+        const directRadius = Math.max(
+          0,
+          ...childPositions.map((point) =>
+            Math.hypot(
+              point.x - meta.center.x,
+              point.y - meta.center.y,
+              point.z - meta.center.z,
+            ),
+          ),
+        );
+        const fieldScale = expanded
+          ? Math.max(160, directRadius * 2.6)
+          : Math.max(140, Math.min(220, meta.radius * 0.55));
+        visual.field.visible = visible;
+        visual.ring.visible = visible;
+        visual.field.scale.set(fieldScale, fieldScale, 1);
+        visual.ring.scale.set(fieldScale, fieldScale, 1);
+        visual.ring.material.opacity = highlight
+          ? inHighlight
+            ? 0.4
+            : 0.02
+          : !inFocusRoot
+            ? 0.04
+            : expanded
+              ? 0.34
+              : 0.5;
+        const center = visual.center;
+        visual.label.position.set(
+          center.x,
+          center.y + fieldScale / 2 + 14,
+          center.z,
+        );
       }
 
       if (visual.fieldCore) {

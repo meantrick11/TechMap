@@ -245,6 +245,62 @@
       "rationale": "AI 内部候选问题域之一；计算机视觉作为其聚合视图。"
     },
     {
+      "id": "language-generation",
+      "name": "语言与生成",
+      "kind": "aggregate",
+      "parentId": "ai",
+      "short": "理解与生成语言/内容",
+      "coreQuestion": "如何理解和生成语言与内容？",
+      "boundary": {
+        "include": ["语言模型、生成模型与相关表示"],
+        "exclude": ["机器感知、知识推理、AI 工程工具"]
+      },
+      "reviewStatus": "candidate",
+      "rationale": "AI 内部 provisional 问题域；承接语言模型与生成模型，避免把 LLM 直接挂在机器学习下。"
+    },
+    {
+      "id": "language-models",
+      "name": "语言模型",
+      "kind": "aggregate",
+      "parentId": "language-generation",
+      "short": "语言的表示、理解与生成",
+      "coreQuestion": "如何学习语言的表示、理解与生成？",
+      "boundary": {
+        "include": ["BERT、GPT、LLM 等语言模型"],
+        "exclude": ["视觉模型、检索产品、工程框架"]
+      },
+      "reviewStatus": "candidate",
+      "rationale": "语言模型作为 provisional 聚合视图；模型与 Transformer 架构通过关系连接，不把架构当父节点。"
+    },
+    {
+      "id": "generative-models",
+      "name": "生成模型",
+      "kind": "aggregate",
+      "parentId": "language-generation",
+      "short": "生成文本、图像等内容",
+      "coreQuestion": "如何生成文本、图像等内容？",
+      "boundary": {
+        "include": ["扩散模型等生成模型"],
+        "exclude": ["检索、训练框架、具体应用产品"]
+      },
+      "reviewStatus": "candidate",
+      "rationale": "生成建模仍 provisional；先作为语言与生成下的聚合视图。"
+    },
+    {
+      "id": "representation-learning",
+      "name": "表示学习",
+      "kind": "aggregate",
+      "parentId": "machine-learning",
+      "short": "把对象映射为可计算表示",
+      "coreQuestion": "如何把对象映射为可计算表示？",
+      "boundary": {
+        "include": ["Embedding 等表示方法"],
+        "exclude": ["具体模型族、应用产品"]
+      },
+      "reviewStatus": "candidate",
+      "rationale": "机器学习的 provisional 子问题域；Embedding 不再直接挂在机器学习下。"
+    },
+    {
       "id": "training-adaptation",
       "name": "训练与适配",
       "kind": "aggregate",
@@ -300,13 +356,13 @@
       "id": "transformer",
       "name": "Transformer",
       "kind": "entity",
-      "isAggregate": true,
+      "isAggregate": false,
       "parentId": "neural-network",
       "aliases": ["Transformer 架构"],
       "nature": "神经网络架构",
       "definition": "基于自注意力机制的序列建模架构，包含编码器与解码器等结构。",
       "reviewStatus": "candidate",
-      "rationale": "架构实体，同时是采用该架构的模型聚合体。"
+      "rationale": "架构实体；不再作为 BERT/GPT 的聚合父节点，模型通过“采用”关系连接到它。"
     },
     {
       "id": "computer-vision",
@@ -625,31 +681,31 @@
       "name": "BERT",
       "kind": "entity",
       "isAggregate": false,
-      "parentId": "transformer",
+      "parentId": "language-models",
       "aliases": ["Bidirectional Encoder Representations from Transformers"],
       "nature": "预训练语言模型",
       "definition": "基于 Transformer 编码器的预训练语言模型。",
       "reviewStatus": "candidate",
-      "rationale": "模型星体；聚合在 Transformer 下。"
+      "rationale": "模型星体；归属语言模型聚合，采用 Transformer 编码器结构（关系，不是父子）。"
     },
     {
       "id": "gpt",
       "name": "GPT",
       "kind": "entity",
       "isAggregate": false,
-      "parentId": "transformer",
+      "parentId": "language-models",
       "aliases": ["Generative Pre-trained Transformer"],
       "nature": "语言模型系列",
       "definition": "基于 Transformer 解码器结构的生成式预训练语言模型系列。",
       "reviewStatus": "candidate",
-      "rationale": "模型系列星体；聚合在 Transformer 下。"
+      "rationale": "模型系列星体；归属语言模型聚合，采用 Transformer 解码器结构（关系，不是父子）。"
     },
     {
       "id": "llm",
       "name": "LLM",
       "kind": "entity",
       "isAggregate": false,
-      "parentId": "machine-learning",
+      "parentId": "language-models",
       "aliases": ["大语言模型"],
       "nature": "语言模型类别",
       "definition": "参数规模较大、以理解和生成自然语言为主要能力的语言模型类别。",
@@ -661,7 +717,7 @@
       "name": "Embedding",
       "kind": "entity",
       "isAggregate": false,
-      "parentId": "machine-learning",
+      "parentId": "representation-learning",
       "aliases": ["向量表示"],
       "nature": "表示方法/概念",
       "definition": "把对象映射为稠密向量的表示方法。",
@@ -673,7 +729,7 @@
       "name": "Diffusion Model",
       "kind": "entity",
       "isAggregate": false,
-      "parentId": "machine-learning",
+      "parentId": "generative-models",
       "aliases": ["扩散模型"],
       "nature": "生成模型",
       "definition": "通过逐步去噪过程生成数据的生成模型族。",
