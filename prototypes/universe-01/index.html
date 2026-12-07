@@ -3,25 +3,70 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Universe 原型 01</title>
-    <link rel="stylesheet" href="./styles.css" />
+    <title>TechMap Universe · 原型 01 · T3 候选 3D 概览</title>
+    <link rel="stylesheet" href="./demo.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./vendor/three/three.module.js"
+        }
+      }
+    </script>
   </head>
   <body>
-    <main class="landing">
-      <p class="eyebrow">INIT-002 · Universe 交互验证原型 01</p>
-      <h1>当前处于 T2 样本审核阶段</h1>
-      <p>
-        场景与交互尚未实现（T3–T6）。请先打开审核页检查区域、实体、关系与搜索卡片；
-        样本获批前，面向目标用户的入口保持为空。
+    <div id="scene-container" aria-label="3D 知识宇宙候选概览"></div>
+
+    <header class="demo-header">
+      <div class="header-top">
+        <div>
+          <p class="eyebrow">TechMap Universe · 原型 01 · T3</p>
+          <h1>候选 3D 概览</h1>
+        </div>
+        <span class="badge badge-candidate">候选预览</span>
+      </div>
+      <p class="lede">
+        全部对象为 <code>candidate</code>；这是场景骨架 demo，不是产品版本。
+        搜索、卡片、筛选、跨域返回在 T4，尚未实现。
       </p>
-      <p>
-        <a class="button" href="./review.html">打开候选样本审核页</a>
+      <div class="hint-row">
+        <span id="scale-label">尺度：宇宙</span>
+        <span id="counts-label">12 区域 · 8 实体 · 3 关系</span>
+        <a href="./review.html">样本审核</a>
+      </div>
+    </header>
+
+    <aside id="inspector" class="inspector" aria-live="polite">
+      <p class="muted">正在准备场景……</p>
+    </aside>
+
+    <div id="legend" class="legend">
+      <p class="legend-title">图例</p>
+      <div class="legend-row">
+        <span class="swatch" style="--swatch: #6c8cff"></span>
+        <span>AI 区域 / 实体</span>
+        <span class="swatch" style="--swatch: #4cc9f0"></span>
+        <span>数据 / Association</span>
+      </div>
+      <div class="legend-row">
+        <span class="swatch" style="--swatch: #f4a261"></span>
+        <span>编程 / Dependency</span>
+        <span class="swatch dashed"></span>
+        <span>区域层级（导航）</span>
+      </div>
+      <p class="legend-note">
+        球=模型/概念 · 八面体=架构 · 方块=框架 · 环=语言
       </p>
-      <p>
-        运行方式：在仓库根目录执行
-        <code>python -m http.server 5173 --bind 127.0.0.1 --directory prototypes/universe-01</code>，
-        然后访问 <code>http://127.0.0.1:5173/review.html</code>。
-      </p>
-    </main>
+    </div>
+
+    <div id="loading" class="loading">
+      <p>加载 Three.js 场景……</p>
+    </div>
+
+    <div id="error" class="error" hidden></div>
+
+    <button id="reset-view" class="reset-button" type="button">重置视角</button>
+
+    <noscript>本 demo 需要启用 JavaScript 与 WebGL。</noscript>
+    <script type="module" src="./js/main.js"></script>
   </body>
 </html>

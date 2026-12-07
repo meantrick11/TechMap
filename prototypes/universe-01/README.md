@@ -1,7 +1,7 @@
 # Universe 交互验证原型 01
 
-> INIT-002 的纯前端实验原型，不是产品实现。当前处于 **T2 候选样本审核**：场景与交互（T3–T6）尚未实现。
-> 本目录内容不写入 `docs/domain/`，不构成正式知识基线。
+> INIT-002 的纯前端实验原型，不是产品实现。当前完成 **T3 3D 场景 demo**：固定布局、轨道相机、语义尺度、点选与详情面板。
+> T4–T6（搜索、RAG 卡片、筛选、跨域返回、三条路径走查）尚未实现。本目录不写入 `docs/domain/`。
 
 ## 运行
 
@@ -13,22 +13,31 @@ python -m http.server 5173 --bind 127.0.0.1 --directory prototypes/universe-01
 
 打开：
 
-- 审核页：`http://127.0.0.1:5173/review.html`
-- 原型入口：`http://127.0.0.1:5173/`（当前只显示 T2 状态）
+- 3D demo：`http://127.0.0.1:5173/`
+- 样本审核：`http://127.0.0.1:5173/review.html`
 
-无构建步骤、无第三方依赖，只绑定回环地址。
+无构建步骤；只绑定回环地址。Three.js 已本地内置，不使用 CDN。
 
-## 当前可验收内容
+## 当前可用
 
-T2 只交付：
+- 暗色 3D 空间与轨道相机：左拖旋转、滚轮缩放、右拖平移。
+- 区域层级虚线（导航关系，不是分类/组成关系）。
+- 实体形状区分：球=模型/概念、八面体=架构、方块=框架、环=语言。
+- 关系连线、箭头和谓词标签；颜色区分 Association / Dependency。
+- 语义尺度：宇宙（顶层区域）→ 区域（子区域）→ 实体（实体/关系）。
+- 点击区域、实体或连线，聚焦并显示只读详情；`重置视角` 返回总览。
+- 全部对象标为 `candidate`；已审核模式尚未接入。
 
-- `data/knowledge.json`：区域、实体、关系、搜索卡片的候选样本与审核状态。
-- `data/layout.json`：手工固定的 3D 坐标；运行时不做力导向重排。
-- `scripts/validate-data.mjs`：结构、引用、审核边界与三条路径覆盖校验。
-- `review.html`：从同一份 `knowledge.json` 渲染审核清单。
-- `index.html`：T2 阶段的简短入口说明。
+## 依赖
 
-T3–T6 才包含 3D 场景、搜索、卡片、关系筛选、跨域跳转与三条路径走查。
+Three.js `0.187.0`，MIT，本地内置：
+
+- `vendor/three/three.module.js`
+- `vendor/three/three.core.js`
+- `vendor/three/OrbitControls.js`
+- `vendor/three/LICENSE`
+
+版本、tarball SHA-256、文件大小和校验值见 [`vendor/three/VERSION.md`](vendor/three/VERSION.md)。
 
 ## 数据与审核
 
@@ -52,8 +61,6 @@ T3–T6 才包含 3D 场景、搜索、卡片、关系筛选、跨域跳转与�
 
 ## 校验
 
-在仓库根目录执行：
-
 ```bash
 node prototypes/universe-01/scripts/validate-data.mjs
 ```
@@ -64,15 +71,19 @@ node prototypes/universe-01/scripts/validate-data.mjs
 
 ```text
 universe-01/
-├─ index.html
-├─ review.html
-├─ styles.css
+├─ index.html           # T3 3D demo
+├─ review.html          # T2 候选样本审核
+├─ demo.css             # 3D demo 样式
+├─ styles.css           # 审核页样式
 ├─ js/
-│  ├─ data.js          # 加载、索引、候选/已审核过滤
-│  └─ review.js        # T2 审核页渲染
+│  ├─ data.js           # 加载、索引、候选/已审核过滤
+│  ├─ review.js         # T2 审核页
+│  ├─ scene.js          # Three.js 场景、相机、标签、拾取
+│  └─ main.js           # 数据加载、详情面板、尺度状态
 ├─ data/
-│  ├─ knowledge.json   # 候选样本唯一内容源
-│  └─ layout.json      # 稳定 3D 坐标
+│  ├─ knowledge.json    # 候选样本唯一内容源
+│  └─ layout.json       # 稳定 3D 坐标
+├─ vendor/three/        # 本地内置 Three.js 0.187.0
 ├─ scripts/
 │  └─ validate-data.mjs
 └─ README.md
@@ -80,7 +91,9 @@ universe-01/
 
 ## 已知限制
 
-- T3–T6 未实现：没有 3D 场景、搜索入口、卡片面板、关系筛选或三条路径走查。
+- T4–T6 未实现：没有搜索、RAG 卡片、关系家族筛选、显隐连线、跨域跳转/返回栈。
 - 样本全部为候选，尚无“已审核”数据；已审核模式为空是预期状态。
-- 布局坐标是手工占位，T3 实现后如需调整必须显式修改 `layout.json`，不能在筛选时重排。
-- 3D 渲染方案尚未确定；T1–T2 不依赖该选型。
+- 布局坐标是手工固定值；如需调整必须显式修改 `layout.json`，不能在筛选时重排。
+- 样本只有 20 个节点，画面较稀疏；AI 簇在部分视角可能仍有标签重叠。
+- 区域聚焦可能靠近其他节点，导致个别节点视觉偏大；已做距离与标签缩放缓解，未做碰撞规避。
+- 功能走查通过不等于用户认知验证；真实用户测试尚未执行。
