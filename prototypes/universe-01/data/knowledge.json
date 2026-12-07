@@ -1,0 +1,333 @@
+{
+  "schemaVersion": "0.1.0",
+  "meta": {
+    "title": "Universe 原型 01 候选知识样本",
+    "stage": "candidate-review",
+    "note": "所有对象均为候选，未经用户审核不得视为已审核知识；本轮不写入 docs/domain/。"
+  },
+  "regions": [
+    {
+      "id": "region-ai",
+      "name": "人工智能",
+      "coreQuestion": "如何让机器表现出学习、感知、语言理解与生成等智能能力？",
+      "boundary": {
+        "include": ["机器学习、计算机视觉、自然语言处理等能力问题"],
+        "exclude": ["具体应用产品、部署运维、纯工程工具清单"]
+      },
+      "dimension": "智能能力类型",
+      "parentId": null,
+      "reviewStatus": "candidate",
+      "rationale": "作为 AI 子区域的父区域；本轮只深入与三条路径相关的子区域。"
+    },
+    {
+      "id": "region-machine-learning",
+      "name": "机器学习",
+      "coreQuestion": "如何让系统从数据中学习规律并做出预测？",
+      "boundary": {
+        "include": ["监督、无监督、强化学习等学习问题"],
+        "exclude": ["具体模型实现、工程框架、应用产品"]
+      },
+      "dimension": "学习问题类型",
+      "parentId": "region-ai",
+      "reviewStatus": "candidate",
+      "rationale": "深度学习的上位问题域；本轮只展开深度学习分支。"
+    },
+    {
+      "id": "region-deep-learning",
+      "name": "深度学习",
+      "coreQuestion": "如何用多层神经网络学习复杂表示？",
+      "boundary": {
+        "include": ["神经网络架构、训练机制、表示学习"],
+        "exclude": ["具体框架产品、应用场景、部署"]
+      },
+      "dimension": "表示学习问题类型",
+      "parentId": "region-machine-learning",
+      "reviewStatus": "candidate",
+      "rationale": "Transformer 的主位置；作为机器学习中更具体的表示学习问题域。"
+    },
+    {
+      "id": "region-nlp",
+      "name": "自然语言处理",
+      "coreQuestion": "如何让机器理解和生成自然语言？",
+      "boundary": {
+        "include": ["语言理解、语言生成、预训练语言模型"],
+        "exclude": ["语音信号处理、通用文本编辑工具"]
+      },
+      "dimension": "语言任务类型",
+      "parentId": "region-ai",
+      "reviewStatus": "candidate",
+      "rationale": "BERT 与大语言模型的主位置。"
+    },
+    {
+      "id": "region-cv",
+      "name": "计算机视觉",
+      "coreQuestion": "如何从图像和视频中获取并理解信息？",
+      "boundary": {
+        "include": ["检测、分割、识别等视觉任务"],
+        "exclude": ["图像采集硬件、通用图像编辑"]
+      },
+      "dimension": "视觉任务类型",
+      "parentId": "region-ai",
+      "reviewStatus": "candidate",
+      "rationale": "目标检测与图像分割的上位问题域。"
+    },
+    {
+      "id": "region-object-detection",
+      "name": "目标检测",
+      "coreQuestion": "如何在图像中定位并识别目标？",
+      "boundary": {
+        "include": ["目标定位、分类、检测模型"],
+        "exclude": ["像素级分割、图像生成"]
+      },
+      "dimension": "检测任务类型",
+      "parentId": "region-cv",
+      "reviewStatus": "candidate",
+      "rationale": "YOLO 的主位置；独立、稳定的视觉问题域。"
+    },
+    {
+      "id": "region-image-segmentation",
+      "name": "图像分割",
+      "coreQuestion": "如何把图像划分为有意义的区域或像素集合？",
+      "boundary": {
+        "include": ["语义、实例、全景分割与提示分割"],
+        "exclude": ["目标检测框、图像分类"]
+      },
+      "dimension": "分割任务类型",
+      "parentId": "region-cv",
+      "reviewStatus": "candidate",
+      "rationale": "SAM 的主位置；独立、稳定的视觉问题域。"
+    },
+    {
+      "id": "region-data",
+      "name": "数据技术",
+      "coreQuestion": "如何存储、检索和处理数据？",
+      "boundary": {
+        "include": ["数据库、信息检索、数据处理"],
+        "exclude": ["AI 模型训练、应用业务逻辑"]
+      },
+      "dimension": "数据问题类型",
+      "parentId": null,
+      "reviewStatus": "candidate",
+      "rationale": "信息检索的主位置；本轮只放检索入口，不展开数据库产品。"
+    },
+    {
+      "id": "region-programming",
+      "name": "编程语言",
+      "coreQuestion": "如何用语言表达计算过程与程序结构？",
+      "boundary": {
+        "include": ["编程语言、运行时、编程范式"],
+        "exclude": ["具体应用框架、模型算法"]
+      },
+      "dimension": "语言问题类型",
+      "parentId": null,
+      "reviewStatus": "candidate",
+      "rationale": "Python 的主位置；本轮只作跨域入口。"
+    },
+    {
+      "id": "region-systems",
+      "name": "计算机基础",
+      "coreQuestion": "计算系统如何组织和运行？",
+      "boundary": {
+        "include": ["操作系统、计算机组成、底层机制"],
+        "exclude": ["上层应用框架、业务系统"]
+      },
+      "dimension": "系统层次",
+      "parentId": null,
+      "reviewStatus": "candidate",
+      "rationale": "宏观定位点；本轮不展开。"
+    },
+    {
+      "id": "region-software-engineering",
+      "name": "软件工程",
+      "coreQuestion": "如何组织、验证和演化软件系统？",
+      "boundary": {
+        "include": ["需求、设计、测试、版本与协作"],
+        "exclude": ["具体编程语言语法、AI 模型"]
+      },
+      "dimension": "软件生命周期问题",
+      "parentId": null,
+      "reviewStatus": "candidate",
+      "rationale": "宏观定位点；本轮不展开。"
+    },
+    {
+      "id": "region-infrastructure",
+      "name": "基础设施",
+      "coreQuestion": "如何部署、运行和运维计算系统？",
+      "boundary": {
+        "include": ["服务器、网络、容器、部署与运维"],
+        "exclude": ["应用业务逻辑、模型算法"]
+      },
+      "dimension": "运行环境问题",
+      "parentId": null,
+      "reviewStatus": "candidate",
+      "rationale": "宏观定位点；本轮不展开。"
+    }
+  ],
+  "entities": [
+    {
+      "id": "entity-transformer",
+      "name": "Transformer",
+      "aliases": ["Transformer 架构"],
+      "nature": "神经网络架构",
+      "definition": "一种基于自注意力机制的序列建模架构，包含编码器与解码器等结构。",
+      "anchorRegionId": "region-deep-learning",
+      "anchorBasis": "主要解决用多层神经网络学习序列表示的问题；它是架构，不是具体模型。",
+      "reviewStatus": "candidate",
+      "rationale": "用于区分架构身份，并支撑 BERT 的架构关系。"
+    },
+    {
+      "id": "entity-bert",
+      "name": "BERT",
+      "aliases": ["Bidirectional Encoder Representations from Transformers"],
+      "nature": "预训练语言模型",
+      "definition": "基于 Transformer 编码器的预训练语言模型，主要用于自然语言理解任务。",
+      "anchorRegionId": "region-nlp",
+      "anchorBasis": "主要解决自然语言理解问题；模型身份不同于 Transformer 架构。",
+      "reviewStatus": "candidate",
+      "rationale": "三条路径中用于区分模型、架构与框架。"
+    },
+    {
+      "id": "entity-llm",
+      "name": "大语言模型（LLM）",
+      "aliases": ["LLM", "大语言模型"],
+      "nature": "语言模型",
+      "definition": "参数规模较大、以理解和生成自然语言为主要能力的语言模型。",
+      "anchorRegionId": "region-nlp",
+      "anchorBasis": "主要解决自然语言理解与生成问题。",
+      "reviewStatus": "candidate",
+      "rationale": "作为 RAG 卡片中的生成入口；具体模型不在本轮展开。"
+    },
+    {
+      "id": "entity-pytorch",
+      "name": "PyTorch",
+      "aliases": [],
+      "nature": "深度学习框架",
+      "definition": "用于构建和训练神经网络模型的软件框架。",
+      "anchorRegionId": "region-ai",
+      "anchorBasis": "主要解决 AI 模型的构建与训练工程问题；它是框架，不是模型或架构。",
+      "reviewStatus": "candidate",
+      "rationale": "用于区分框架身份；同时作为外部工程入口。",
+      "reviewNote": "候选：作为 AI 区域的直接实体，待评审是否应另设 AI 工程问题域。"
+    },
+    {
+      "id": "entity-python",
+      "name": "Python",
+      "aliases": [],
+      "nature": "编程语言",
+      "definition": "一种通用、解释型的编程语言。",
+      "anchorRegionId": "region-programming",
+      "anchorBasis": "主要解决用代码表达计算与程序结构的问题。",
+      "reviewStatus": "candidate",
+      "rationale": "作为 PyTorch 运行依赖的跨域端点；本轮不展开 Python 知识。"
+    },
+    {
+      "id": "entity-information-retrieval",
+      "name": "信息检索",
+      "aliases": ["IR", "information retrieval"],
+      "nature": "领域/方法",
+      "definition": "从大规模信息集合中找出与查询相关的内容。",
+      "anchorRegionId": "region-data",
+      "anchorBasis": "主要解决数据检索问题。",
+      "reviewStatus": "candidate",
+      "rationale": "作为 RAG 卡片中的检索入口；向量检索是一种可选实现，本轮不单独建实体。"
+    },
+    {
+      "id": "entity-yolo",
+      "name": "YOLO",
+      "aliases": ["You Only Look Once"],
+      "nature": "目标检测模型系列",
+      "definition": "以单阶段检测为特点的目标检测模型系列，输出目标类别与边界框。",
+      "anchorRegionId": "region-object-detection",
+      "anchorBasis": "主要解决图像中目标的定位与识别问题。",
+      "reviewStatus": "candidate",
+      "rationale": "用于路径 3 的检测主线。"
+    },
+    {
+      "id": "entity-sam",
+      "name": "SAM（Segment Anything Model）",
+      "aliases": ["Segment Anything Model", "SAM"],
+      "nature": "图像分割模型",
+      "definition": "可根据提示生成图像分割掩码的图像分割模型。",
+      "anchorRegionId": "region-image-segmentation",
+      "anchorBasis": "主要解决图像区域/像素级分割问题。",
+      "reviewStatus": "candidate",
+      "rationale": "用于路径 3 的分割对照。"
+    }
+  ],
+  "relations": [
+    {
+      "id": "relation-bert-uses-transformer",
+      "family": "Association",
+      "predicate": "采用编码器结构",
+      "from": "entity-bert",
+      "to": "entity-transformer",
+      "direction": "BERT → Transformer",
+      "scope": "BERT 模型架构；Transformer 编码器部分",
+      "necessity": "典型",
+      "explanation": "BERT 的模型架构采用 Transformer 编码器结构；这不是运行依赖，也不表示 BERT 包含 Transformer 实现。",
+      "reviewStatus": "candidate",
+      "reviewNote": "候选：Association 是否足以表达架构采用，待 Q05 评审。"
+    },
+    {
+      "id": "relation-pytorch-implements-bert",
+      "family": "Association",
+      "predicate": "可用于实现",
+      "from": "entity-pytorch",
+      "to": "entity-bert",
+      "direction": "PyTorch → BERT",
+      "scope": "作为实现 BERT 的框架之一；非必需",
+      "necessity": "可选",
+      "explanation": "PyTorch 可用于构建和训练 BERT；也可以使用其他框架，因此不是 BERT 的必需依赖。",
+      "reviewStatus": "candidate",
+      "reviewNote": "候选：必须保留“可选实现框架”的范围，不能显示成模型的必需依赖。"
+    },
+    {
+      "id": "relation-pytorch-depends-python",
+      "family": "Dependency",
+      "predicate": "运行依赖",
+      "from": "entity-pytorch",
+      "to": "entity-python",
+      "direction": "PyTorch → Python",
+      "scope": "常规 Python 包安装与运行环境",
+      "necessity": "必需",
+      "explanation": "PyTorch 的常规使用依赖 Python 运行时；这不是学习前置关系。",
+      "reviewStatus": "candidate",
+      "reviewNote": "候选：依赖范围限定为常规 Python 运行环境。"
+    }
+  ],
+  "cards": [
+    {
+      "id": "card-rag",
+      "title": "RAG（检索增强生成）",
+      "searchTerms": ["RAG", "检索增强生成", "retrieval augmented generation", "文档问答"],
+      "scenario": "文档问答：用户提问后，系统先从文档中检索相关段落，再把段落作为上下文交给生成模型组织回答。",
+      "steps": [
+        {
+          "title": "检索",
+          "body": "从文档集合中找出与问题相关的段落。"
+        },
+        {
+          "title": "增强",
+          "body": "把检索到的段落作为上下文，与问题一起交给生成模型。"
+        },
+        {
+          "title": "生成",
+          "body": "生成模型参考这些段落组织回答；向量检索只是可选实现之一。"
+        }
+      ],
+      "entries": [
+        {
+          "targetId": "entity-information-retrieval",
+          "label": "信息检索"
+        },
+        {
+          "targetId": "entity-llm",
+          "label": "生成模型（大语言模型）"
+        }
+      ],
+      "notes": "RAG 在本轮只作为搜索解释卡片，不建立独立区域或实体。具体向量数据库产品未进入样本；若后续展示，必须注明仅在向量检索型 RAG 下可选。",
+      "reviewStatus": "candidate",
+      "reviewNote": "候选：卡片只引用已有对象；地图上不因卡片共同出现而画关系线。"
+    }
+  ]
+}

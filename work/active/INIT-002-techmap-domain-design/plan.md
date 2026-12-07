@@ -8,7 +8,7 @@
 | 有效实施依据 | [原型实现任务单](prototype-01-brief.md)、[产品定位](../../../docs/product/positioning.md)、[组织规则](../../../docs/domain/organization-system.md)、[观察规则](../../../docs/domain/observation-system.md)、[验证计划](../../../docs/discovery/validation-plan.md) |
 | 结构化契约 | 原型级 `prototypes/universe-01/data/knowledge.json`、`layout.json`；不进入正式产品契约 |
 | Code Baseline | 分支 `feature/INIT-002-universe-prototype-01`，基线 `develop` `ef45121` |
-| Plan Version / Status | v0.1 / In Progress（T1–T2 执行中，T3–T6 未开始） |
+| Plan Version / Status | v0.1 / Paused after T2（T1–T2 DONE，T3–T6 BLOCKED） |
 | Owner / Last Updated | 用户 / Agent，2026-12-07 |
 | Task Contracts | 任务内联在本计划，不拆 `tasks/` 文件 |
 
@@ -102,7 +102,7 @@
 | Task ID | 目标 | 实施落点 | 依赖 | 就绪判断 | 批次 | 并行 | Task Contract |
 |---|---|---|---|---|---|---|---|
 | T1 | 建分支、计划、目录骨架、数据结构 | `plan.md`、`prototypes/universe-01/` | 无 | DONE | B01 | 否 | inline |
-| T2 | 候选样本、稳定布局、校验脚本、审核页 | `data/knowledge.json`、`data/layout.json`、`scripts/validate-data.mjs`、`review.html` | T1 | IN PROGRESS | B01 | 否 | inline |
+| T2 | 候选样本、稳定布局、校验脚本、审核页 | `data/knowledge.json`、`data/layout.json`、`scripts/validate-data.mjs`、`review.html` | T1 | DONE | B01 | 否 | inline |
 | T3 | 场景内核：3D 投影、相机、聚合、连线、拾取 | `js/scene.js`、`index.html` | T1、T2、渲染选型 | BLOCKED（渲染选型待定） | B02 | 否 | inline |
 | T4 | 交互外壳：搜索、卡片、筛选、显隐、跳转/返回、模式切换 | `js/main.js`、`js/data.js` | T3 | BLOCKED | B02 | 否 | inline |
 | T5 | 三条路径内容与验收：高亮、示意图、边界 | `data/knowledge.json`、`assets/vision-demo.svg` | T2、T4 | BLOCKED | B03 | 否 | inline |
@@ -131,11 +131,11 @@ flowchart TD
 **首批就绪任务**
 
 - T1（DONE）：计划、分支、目录与数据结构约定。
-- T2（IN PROGRESS）：候选样本、布局、校验、审核页。
+- T2（DONE）：候选样本、布局、校验、审核页；校验与浏览器检查已记录。
 
 **当前阻塞任务与恢复条件**
 
-- T3–T6：等待 T2 样本审核完成，并确认渲染方案；T2 候选预览不受阻塞。
+- T3–T6：等待用户审核 T2 样本并确认渲染方案；样本获批前不进入 T3。
 
 **共享基础或契约（须先确定）**
 
@@ -194,6 +194,7 @@ flowchart TD
 | 日期 | 进展 | 证据/链接 |
 |---|---|---|
 | 2026-12-07 | 创建分支 `feature/INIT-002-universe-prototype-01`；完成 T1 计划与目录骨架 | 本文件、分支 |
+| 2026-12-07 | T2 产出候选样本、布局、校验脚本与审核页；校验 PASS，审核页在浏览器中加载 12 区域 / 8 实体 / 3 关系 / 1 卡片，控制台无消息 | `prototypes/universe-01/`、[T2 证据](evidence/prototype-01-t2-review.md) |
 
 ### 6.2 发现与决策
 
@@ -215,7 +216,7 @@ flowchart TD
 ### 7.1 评审结论
 
 - 评审方式：用户确认执行范围（T1–T2），渲染选型待定。
-- 结论：T1–T2 Approved for execution；T3–T6 未授权。
+- 结论：T1–T2 DONE，暂停等待样本审核；T3–T6 未授权。
 - 评审人 / 日期：用户，2026-12-07。
 - 保留事项：渲染方案（I-001）、样本审核（DEC-002）。
 

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Universe 原型 01</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="landing">
+      <p class="eyebrow">INIT-002 · Universe 交互验证原型 01</p>
+      <h1>当前处于 T2 样本审核阶段</h1>
+      <p>
+        场景与交互尚未实现（T3–T6）。请先打开审核页检查区域、实体、关系与搜索卡片；
+        样本获批前，面向目标用户的入口保持为空。
+      </p>
+      <p>
+        <a class="button" href="./review.html">打开候选样本审核页</a>
+      </p>
+      <p>
+        运行方式：在仓库根目录执行
+        <code>python -m http.server 5173 --bind 127.0.0.1 --directory prototypes/universe-01</code>，
+        然后访问 <code>http://127.0.0.1:5173/review.html</code>。
+      </p>
+    </main>
+  </body>
+</html>

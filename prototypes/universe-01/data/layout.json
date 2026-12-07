@@ -1,0 +1,26 @@
+{
+  "layoutVersion": "0.1.0",
+  "note": "手工固定的原型布局；不做运行时力导向重排。筛选、卡片和跳转不得改变这些坐标。",
+  "positions": {
+    "region-ai": { "x": -180, "y": 20, "z": -80 },
+    "region-machine-learning": { "x": -220, "y": 80, "z": -140 },
+    "region-deep-learning": { "x": -280, "y": 120, "z": -90 },
+    "region-nlp": { "x": -100, "y": 40, "z": -60 },
+    "region-cv": { "x": -160, "y": -60, "z": -220 },
+    "region-object-detection": { "x": -100, "y": -100, "z": -280 },
+    "region-image-segmentation": { "x": -230, "y": -100, "z": -260 },
+    "region-data": { "x": 260, "y": 40, "z": -120 },
+    "region-programming": { "x": 320, "y": -40, "z": 160 },
+    "region-systems": { "x": -320, "y": 100, "z": 220 },
+    "region-software-engineering": { "x": 0, "y": 140, "z": 320 },
+    "region-infrastructure": { "x": 0, "y": -120, "z": -360 },
+    "entity-transformer": { "x": -300, "y": 150, "z": -40 },
+    "entity-bert": { "x": -80, "y": 60, "z": -20 },
+    "entity-llm": { "x": -130, "y": 10, "z": -60 },
+    "entity-pytorch": { "x": -200, "y": -10, "z": -120 },
+    "entity-python": { "x": 340, "y": -60, "z": 190 },
+    "entity-information-retrieval": { "x": 280, "y": 60, "z": -80 },
+    "entity-yolo": { "x": -80, "y": -130, "z": -320 },
+    "entity-sam": { "x": -250, "y": -130, "z": -290 }
+  }
+}
