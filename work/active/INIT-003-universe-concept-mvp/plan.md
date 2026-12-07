@@ -5,12 +5,12 @@
 | 工作项 | INIT-003 Universe Concept MVP |
 | 有效依据 | D019、`docs/product/vision.md`、`docs/domain/organization-system.md`、`docs/domain/observation-system.md` |
 | Code Baseline | 分支 `feature/INIT-002-universe-prototype-01`，新目录 `prototypes/universe-02/` |
-| Plan Version / Status | v0.1 / Engineering walkthrough complete; awaiting visual/content review |
+| Plan Version / Status | v0.2 / 11-domain local focus + flow walkthrough complete; awaiting visual/content review |
 | Owner / Last Updated | 用户 / Agent，2026-12-07 |
 
 ## 1. 目标
 
-用 26 个实体 + 4 个透镜验证：实体能否自然聚成星系、星系收起能否成为实体点、关系能否按尺度隐藏/投影/点亮。
+用 56 个实体 + 5 个透镜验证：实体能否自然聚成星系、星系收起能否成为实体点、关系能否按局部聚焦隐藏/投影/点亮。
 
 ## 2. 范围
 
@@ -38,12 +38,13 @@
 | T3 | 聚合 LOD、关系投影、透镜高亮逻辑与测试 | DONE |
 | T4 | Three.js 实体优先场景与 UI | DONE |
 | T5 | 浏览器走查、截图、README 与证据 | DONE（工程走查） |
+| T6 | 11 大域 + AI provisional 树 + 局部聚焦 + 断续光流 | DONE（工程走查） |
 
 ## 4. 验证
 
 - 数据校验：树无环、聚合/实体规则、关系端点、透镜引用、布局完整。
-- LOD 测试：depth 0 只有顶层星系；depth 3 无 BERT/GPT；depth 4 才出现；投影线保留来源；无自环。
-- 浏览器走查：远景只出现聚合星系；缩放出现实体；点击/搜索点亮关系；RAG 不拥有永久星体。
+- 局部聚焦测试：概览只有 11 大域 / 0 实体；机器学习聚焦不出现 Transformer；Neural Network 聚焦不出现 BERT/GPT；Transformer 聚焦才出现；RAG 透镜可解析。
+- 浏览器走查：局部聚焦时其他大域变暗；聚合收起有核心/柔光/尘埃；关系线为断续光流、无箭头；RAG 不拥有永久星体。
 
 ## 5. 风险
 
@@ -52,5 +53,7 @@
 | 实体/聚合边界争议 | 保持 candidate；记录依据；不自动批准 |
 | 软边界/布局视觉不稳定 | 离线固定实体坐标；聚合质心派生；运行时只改可见性 |
 | 关系投影过度概括 | 每条投影线可追溯底层关系与条数；控制默认线密度 |
-| 视觉仍稀疏、标签偏小 | 已加入成员尘埃和柔光边界；下一轮按用户评审调整密度/标签/取景 |
+| 视觉仍稀疏、标签偏小 | 已加入成员尘埃、聚合核心和柔光边界；下一轮按用户评审调整密度/标签/取景 |
+| 光流在静态截图中不够明显 | 光流是动画；已提高脉冲尺寸/亮度，仍需在浏览器中观察并调整速度 |
+| 11 大域与 AI 内部树仍是候选 | 全部标 candidate/provisional；不写入正式知识基线 |
 | 把工程走查当成用户验证 | 证据明确区分；真实用户测试尚未执行 |

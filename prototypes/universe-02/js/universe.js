@@ -120,6 +120,162 @@ export function buildUniverseIndex(knowledge, layout) {
     return current?.id ?? null;
   }
 
+  function representativeForSet(nodeId, visibleIds) {
+    let current = nodeById.get(nodeId);
+    while (current) {
+      if (visibleIds.has(current.id)) return current.id;
+      current = current.parentId ? nodeById.get(current.parentId) : null;
+    }
+    return null;
+  }
+
+  function buildEdges(visibleIds) {
+    const groups = new Map();
+    for (const relation of relations) {
+      if (relation.reviewStatus === "rejected") continue;
+      const fromRep = representativeForSet(relation.from, visibleIds);
+      const toRep = representativeForSet(relation.to, visibleIds);
+      if (!fromRep || !toRep || fromRep === toRep) continue;
+      const projected =
+        fromRep !== relation.from || toRep !== relation.to;
+      const key = [fromRep, toRep, relation.family].join("|");
+      if (!groups.has(key)) {
+        groups.set(key, {
+          id: `edge:${key}`,
+          from: fromRep,
+          to: toRep,
+          family: relation.family,
+          projected: false,
+          relations: [],
+        });
+      }
+      const group = groups.get(key);
+      group.relations.push(relation);
+      group.projected = group.projected || projected;
+    }
+    return [...groups.values()];
+  }
+
+  function rootIdOf(nodeId) {
+    let current = nodeById.get(nodeId);
+    while (current?.parentId) current = nodeById.get(current.parentId);
+    return current?.id ?? null;
+  }
+
+  function focusPathFor(nodeId) {
+    const path = new Set();
+    let current = nodeById.get(nodeId);
+    while (current) {
+      path.add(current.id);
+      current = current.parentId ? nodeById.get(current.parentId) : null;
+    }
+    return path;
+  }
+
+  function getFocusState(focusId) {
+    const validFocus =
+      focusId && nodeById.has(focusId) ? focusId : null;
+    const visibleIds = new Set(indexTopLevelIds());
+    let focusPath = new Set();
+    if (validFocus) {
+      const focus = nodeById.get(validFocus);
+      focusPath = focusPathFor(validFocus);
+      for (const id of focusPath) visibleIds.add(id);
+      for (const child of childrenByNode.get(validFocus) ?? []) {
+        visibleIds.add(child.id);
+      }
+      if (focus.parentId) {
+        for (const sibling of childrenByNode.get(focus.parentId) ?? []) {
+          visibleIds.add(sibling.id);
+        }
+      }
+    }
+    const visibleNodes = nodes.filter((node) => visibleIds.has(node.id));
+    const visibleEntities = visibleNodes.filter(
+      (node) => node.kind === "entity",
+    );
+    const edges = buildEdges(visibleIds);
+    const focusDepth = validFocus ? depthOf(validFocus) : 0;
+    const focusRoots = validFocus
+      ? new Set([rootIdOf(validFocus)])
+      : new Set(indexTopLevelIds());
+    return {
+      mode: validFocus ? "focus" : "overview",
+      focusId: validFocus,
+      focusPath,
+      focusRoots,
+      focusDepth,
+      displayDepth: validFocus ? Math.min(4, focusDepth + 1) : 0,
+      visibleNodes,
+      visibleEntities,
+      visibleNodeIds: visibleIds,
+      visibleEntityIds: new Set(visibleEntities.map((node) => node.id)),
+      edges,
+    };
+  }
+
+  function getLensView(lens) {
+    const visibleIds = new Set(indexTopLevelIds());
+    const focusPath = new Set();
+    const entityIds = (lens.entityIds ?? []).filter(
+      (id) => nodeById.get(id)?.kind === "entity",
+    );
+    for (const entityId of entityIds) {
+      const path = focusPathFor(entityId);
+      for (const id of path) {
+        visibleIds.add(id);
+        focusPath.add(id);
+      }
+    }
+    const visibleNodes = nodes.filter((node) => visibleIds.has(node.id));
+    const visibleEntities = visibleNodes.filter(
+      (node) => node.kind === "entity",
+    );
+    const allowed = new Set(lens.relationIds ?? []);
+    const groups = new Map();
+    for (const relation of relations) {
+      if (!allowed.has(relation.id)) continue;
+      const fromRep = representativeForSet(relation.from, visibleIds);
+      const toRep = representativeForSet(relation.to, visibleIds);
+      if (!fromRep || !toRep || fromRep === toRep) continue;
+      const projected =
+        fromRep !== relation.from || toRep !== relation.to;
+      const key = [fromRep, toRep, relation.family].join("|");
+      if (!groups.has(key)) {
+        groups.set(key, {
+          id: `edge:${key}`,
+          from: fromRep,
+          to: toRep,
+          family: relation.family,
+          projected: false,
+          relations: [],
+        });
+      }
+      const group = groups.get(key);
+      group.relations.push(relation);
+      group.projected = group.projected || projected;
+    }
+    const focusRoots = new Set(entityIds.map(rootIdOf));
+    return {
+      mode: "lens",
+      lensId: lens.id,
+      focusId: null,
+      focusPath,
+      focusRoots,
+      focusDepth: 4,
+      displayDepth: 4,
+      visibleNodes,
+      visibleEntities,
+      visibleNodeIds: visibleIds,
+      visibleEntityIds: new Set(visibleEntities.map((node) => node.id)),
+      edges: [...groups.values()],
+    };
+  }
+
+  function indexTopLevelIds() {
+    return nodes.filter((node) => !node.parentId).map((node) => node.id);
+  }
+
   function getScaleState(visibleDepth) {
     const visibleNodes = nodes.filter((node) => depthOf(node.id) <= visibleDepth);
     const visibleNodeIds = new Set(visibleNodes.map((node) => node.id));
@@ -217,7 +373,10 @@ export function buildUniverseIndex(knowledge, layout) {
     positionOf,
     aggregateMeta,
     getScaleState,
+    getFocusState,
+    getLensView,
     getLensState,
+    rootIdOf,
     relationsFor,
     breadcrumbFor,
     representativeId,

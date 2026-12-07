@@ -5,7 +5,6 @@ import { fileURLToPath } from "node:url";
 
 import {
   buildUniverseIndex,
-  depthForRatio,
   edgeLabel,
 } from "../js/universe.js";
 
@@ -16,139 +15,132 @@ const layout = JSON.parse(readFileSync(join(root, "data", "layout.json"), "utf8"
 const index = buildUniverseIndex(knowledge, layout);
 
 const ids = (items) => items.map((item) => item.id).sort();
-const state = (depth) => index.getScaleState(depth);
+const focus = (id) => index.getFocusState(id);
 
-const universe = state(0);
-assert.deepEqual(ids(universe.visibleNodes), [
-  "ai",
-  "ai-engineering",
+const topDomains = [
+  "theory-domain",
+  "hardware-domain",
+  "programming-domain",
+  "os-domain",
+  "network-domain",
   "data-retrieval",
-].sort());
-assert.equal(universe.visibleEntities.length, 0);
-assert.equal(universe.edges.length, 3);
-assert.ok(universe.edges.every((edge) => edge.projected));
-assert.ok(
-  universe.edges.some(
-    (edge) =>
-      edge.from === "ai" &&
-      edge.to === "data-retrieval" &&
-      edge.relations.length === 1,
-  ),
-);
-assert.ok(
-  universe.edges.some(
-    (edge) =>
-      edge.from === "data-retrieval" &&
-      edge.to === "ai" &&
-      edge.relations.length === 1,
-  ),
-);
-assert.ok(
-  universe.edges.some(
-    (edge) =>
-      [edge.from, edge.to].sort().join("|") ===
-        ["ai", "ai-engineering"].sort().join("|") &&
-      edge.relations.length === 4,
-  ),
-);
+  "software-domain",
+  "ai",
+  "hci-domain",
+  "graphics-domain",
+  "security-domain",
+].sort();
 
-const level1 = state(1);
-assert.deepEqual(ids(level1.visibleEntities), [
-  "computer-vision",
-  "hugging-face",
-  "information-retrieval",
-  "pytorch",
-  "tensorflow",
-].sort());
-assert.ok(level1.visibleNodes.some((node) => node.id === "machine-learning"));
-assert.equal(level1.edges.length, 5);
-assert.ok(
-  !level1.edges.some((edge) =>
-    [edge.from, edge.to].some((id) =>
-      ["cnn", "rnn", "transformer", "bert", "gpt", "yolo", "sam"].includes(id),
-    ),
-  ),
-);
+const overview = focus(null);
+assert.equal(overview.mode, "overview");
+assert.deepEqual(ids(overview.visibleNodes), topDomains);
+assert.equal(overview.visibleEntities.length, 0);
+assert.equal(overview.edges.length, 8);
+assert.equal(overview.displayDepth, 0);
+assert.ok(overview.edges.every((edge) => edge.projected));
 
-const level2 = state(2);
-assert.ok(
-  !ids(level2.visibleEntities).some((id) =>
-    [
-      "cnn",
-      "rnn",
-      "transformer",
-      "bert",
-      "gpt",
-      "yolo",
-      "sam",
-      "fine-tuning",
-      "lora",
-      "rlhf",
-    ].includes(id),
-  ),
-);
-assert.ok(ids(level2.visibleEntities).includes("neural-network"));
-assert.ok(ids(level2.visibleEntities).includes("vector-search"));
-assert.ok(ids(level2.visibleEntities).includes("object-detection"));
-assert.ok(
-  !level2.edges.some((edge) =>
-    [edge.from, edge.to].some((id) =>
-      ["cnn", "rnn", "transformer", "bert", "gpt", "yolo", "sam"].includes(id),
-    ),
-  ),
-);
-
-const level3 = state(3);
-for (const expected of ["cnn", "rnn", "transformer", "yolo", "sam", "fine-tuning", "lora", "rlhf"]) {
-  assert.ok(ids(level3.visibleEntities).includes(expected), `depth3 应包含 ${expected}`);
+const ai = focus("ai");
+assert.equal(ai.mode, "focus");
+assert.equal(ai.displayDepth, 1);
+assert.deepEqual(ai.focusRoots, new Set(["ai"]));
+for (const expected of [
+  "machine-learning",
+  "knowledge-reasoning",
+  "search-constraint",
+  "planning-decision",
+  "machine-perception",
+]) {
+  assert.ok(ids(ai.visibleNodes).includes(expected), `AI 聚焦应包含 ${expected}`);
 }
-assert.ok(!ids(level3.visibleEntities).includes("bert"));
-assert.ok(!ids(level3.visibleEntities).includes("gpt"));
-assert.ok(
-  !level3.edges.some((edge) =>
-    [edge.from, edge.to].some((id) => ["bert", "gpt"].includes(id)),
-  ),
-);
-assert.ok(
-  level3.edges.some(
-    (edge) =>
-      [edge.from, edge.to].sort().join("|") ===
-        ["llm", "transformer"].sort().join("|") &&
-      edge.projected,
-  ),
-);
+assert.equal(ai.visibleEntities.length, 0);
+assert.equal(ai.edges.length, 9);
 
-const level4 = state(4);
-assert.equal(level4.visibleEntities.length, 26);
-assert.equal(level4.visibleNodes.length, 31);
-assert.equal(level4.edges.length, knowledge.relations.length);
-assert.ok(level4.edges.every((edge) => !edge.projected));
+const ml = focus("machine-learning");
+assert.equal(ml.displayDepth, 2);
+assert.deepEqual(
+  ids(ml.visibleEntities),
+  ["neural-network", "llm", "embedding", "diffusion-model"].sort(),
+);
+assert.ok(!ids(ml.visibleEntities).includes("transformer"));
+assert.ok(!ids(ml.visibleEntities).includes("bert"));
+assert.equal(ml.edges.length, 11);
 
-for (const level of [universe, level1, level2, level3, level4]) {
+const nn = focus("neural-network");
+assert.equal(nn.displayDepth, 3);
+assert.deepEqual(
+  ids(nn.visibleEntities),
+  [
+    "neural-network",
+    "transformer",
+    "cnn",
+    "rnn",
+    "llm",
+    "embedding",
+    "diffusion-model",
+  ].sort(),
+);
+assert.ok(!ids(nn.visibleEntities).includes("bert"));
+assert.ok(!ids(nn.visibleEntities).includes("gpt"));
+assert.equal(nn.edges.length, 14);
+
+const transformer = focus("transformer");
+assert.equal(transformer.displayDepth, 4);
+assert.deepEqual(
+  ids(transformer.visibleEntities),
+  ["neural-network", "transformer", "cnn", "rnn", "bert", "gpt"].sort(),
+);
+assert.equal(transformer.edges.length, 16);
+
+const bert = focus("bert");
+assert.equal(bert.displayDepth, 4);
+assert.deepEqual(
+  ids(bert.visibleEntities),
+  ["neural-network", "transformer", "bert", "gpt"].sort(),
+);
+assert.equal(bert.edges.length, 14);
+
+const yolo = focus("yolo");
+assert.equal(yolo.displayDepth, 4);
+assert.deepEqual(
+  ids(yolo.visibleEntities),
+  ["computer-vision", "object-detection", "yolo"].sort(),
+);
+assert.ok(!ids(yolo.visibleEntities).includes("sam"));
+assert.equal(yolo.edges.length, 9);
+
+const ir = focus("information-retrieval");
+assert.equal(ir.displayDepth, 2);
+assert.equal(ir.visibleEntities.length, 8);
+assert.equal(ir.edges.length, 14);
+
+for (const level of [overview, ai, ml, nn, transformer, bert, yolo, ir]) {
   for (const edge of level.edges) {
     assert.notEqual(edge.from, edge.to);
     assert.ok(edge.relations.length >= 1);
+    assert.ok(level.visibleNodeIds.has(edge.from), `edge from 不可见：${edge.from}`);
+    assert.ok(level.visibleNodeIds.has(edge.to), `edge to 不可见：${edge.to}`);
   }
 }
 
 const ragLens = index.lensById.get("lens-rag");
+const ragView = index.getLensView(ragLens);
+assert.equal(ragView.mode, "lens");
+assert.equal(ragView.displayDepth, 4);
+assert.deepEqual(ragView.focusRoots, new Set(["ai", "data-retrieval"]));
+assert.equal(ragView.edges.length, 5);
 const rag = index.getLensState(ragLens);
 assert.equal(rag.requiredDepth, 4);
-assert.ok(rag.entityIds.includes("embedding"));
-assert.ok(rag.entityIds.includes("vector-search"));
-assert.ok(rag.entityIds.includes("reranking"));
-assert.ok(rag.entityIds.includes("qdrant"));
-assert.ok(rag.entityIds.includes("llm"));
-assert.ok(rag.entityIds.includes("gpt"));
+assert.deepEqual(rag.entityIds.sort(), [
+  "embedding",
+  "vector-search",
+  "reranking",
+  "qdrant",
+  "llm",
+  "gpt",
+].sort());
 assert.equal(rag.relationIds.length, 5);
 assert.equal(index.nodeById.has("lens-rag"), false);
 assert.equal([...index.nodeById.values()].some((node) => /^rag$/i.test(node.name)), false);
-
-assert.equal(depthForRatio(1), 0);
-assert.equal(depthForRatio(0.8), 1);
-assert.equal(depthForRatio(0.55), 2);
-assert.equal(depthForRatio(0.4), 3);
-assert.equal(depthForRatio(0.2), 4);
 
 assert.equal(
   edgeLabel({
@@ -167,23 +159,22 @@ assert.equal(
 
 assert.deepEqual(
   index.breadcrumbFor("bert").map((crumb) => crumb.name),
-  ["宇宙", "AI", "机器学习", "Neural Network", "Transformer", "BERT"],
+  ["宇宙", "人工智能", "机器学习", "Neural Network", "Transformer", "BERT"],
 );
 assert.ok(index.relationsFor("bert").some((relation) => relation.id === "rel-bert-transformer"));
 assert.ok(index.relationsFor("bert").some((relation) => relation.id === "rel-pytorch-bert"));
 assert.equal(index.isAggregate("transformer"), true);
 assert.equal(index.isAggregate("bert"), false);
+assert.equal(index.rootIdOf("bert"), "ai");
 assert.ok(index.aggregateMeta.get("ai").radius > 0);
-assert.ok(Number.isFinite(index.positionOf("ai").x));
-assert.ok(Number.isFinite(index.positionOf("machine-learning").z));
 
-console.log("Universe-02 聚合/投影测试");
+console.log("Universe-02 v0.2 局部聚焦/投影测试");
 console.log(JSON.stringify({
-  depth0: { nodes: universe.visibleNodes.length, entities: universe.visibleEntities.length, edges: universe.edges.length },
-  depth1: { nodes: level1.visibleNodes.length, entities: level1.visibleEntities.length, edges: level1.edges.length },
-  depth2: { nodes: level2.visibleNodes.length, entities: level2.visibleEntities.length, edges: level2.edges.length },
-  depth3: { nodes: level3.visibleNodes.length, entities: level3.visibleEntities.length, edges: level3.edges.length },
-  depth4: { nodes: level4.visibleNodes.length, entities: level4.visibleEntities.length, edges: level4.edges.length },
-  ragLens: rag,
+  overview: { nodes: overview.visibleNodes.length, entities: overview.visibleEntities.length, edges: overview.edges.length },
+  ai: { nodes: ai.visibleNodes.length, entities: ai.visibleEntities.length, edges: ai.edges.length },
+  ml: { entities: ids(ml.visibleEntities), edges: ml.edges.length },
+  nn: { entities: ids(nn.visibleEntities), edges: nn.edges.length },
+  transformer: { entities: ids(transformer.visibleEntities), edges: transformer.edges.length },
+  rag: { nodes: ragView.visibleNodes.length, edges: ragView.edges.length },
 }, null, 2));
 console.log("\n结果：PASS");

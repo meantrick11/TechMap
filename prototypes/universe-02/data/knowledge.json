@@ -1,24 +1,178 @@
 {
-  "schemaVersion": "0.1.0",
+  "schemaVersion": "0.2.0",
   "meta": {
-    "title": "Universe Concept MVP 候选样本",
-    "scope": "AI + 数据检索 + AI 工程",
-    "note": "全部对象为 candidate；聚合体可匿名或实体化。未获用户审核前不构成正式知识基线。"
+    "title": "Universe Concept MVP 候选样本 v0.2",
+    "scope": "完整计算机上层 11 大域 + AI 候选聚合 + 数据/检索 + AI 工程",
+    "note": "全部对象为 candidate；AI 内部区域为 provisional；聚合/分类/关系均待用户审核。"
   },
   "nodes": [
     {
-      "id": "ai",
-      "name": "AI",
+      "id": "theory-domain",
+      "name": "计算理论与算法",
       "kind": "aggregate",
       "parentId": null,
-      "short": "学习、感知与语言",
-      "coreQuestion": "如何让机器表现出学习、感知与语言等智能能力？",
+      "short": "计算问题与求解",
+      "coreQuestion": "计算问题的可计算性、复杂度与求解方法如何组织？",
       "boundary": {
-        "include": ["机器学习、计算机视觉与相关模型/方法"],
-        "exclude": ["具体产品应用、部署运维、工程框架清单"]
+        "include": ["算法、复杂度、数学与统计基础"],
+        "exclude": ["具体硬件、应用系统、工程框架"]
       },
       "reviewStatus": "candidate",
-      "rationale": "本轮顶层聚合之一；只承载 AI 相邻领域，不覆盖整个计算机领域。"
+      "rationale": "11 个顶层大域之一；外围只薄覆盖代表实体。"
+    },
+    {
+      "id": "hardware-domain",
+      "name": "硬件与体系结构",
+      "kind": "aggregate",
+      "parentId": null,
+      "short": "物理计算与结构",
+      "coreQuestion": "计算如何由物理器件与体系结构实现？",
+      "boundary": {
+        "include": ["处理器、存储层次、体系结构"],
+        "exclude": ["操作系统、应用软件、算法理论"]
+      },
+      "reviewStatus": "candidate",
+      "rationale": "11 个顶层大域之一；本轮只放 CPU/GPU 作为锚点。"
+    },
+    {
+      "id": "programming-domain",
+      "name": "程序语言与程序执行",
+      "kind": "aggregate",
+      "parentId": null,
+      "short": "语言、编译与执行",
+      "coreQuestion": "如何用语言表达程序并执行？",
+      "boundary": {
+        "include": ["编程语言、编译器、运行时与执行模型"],
+        "exclude": ["应用框架、AI 模型、操作系统实现"]
+      },
+      "reviewStatus": "candidate",
+      "rationale": "11 个顶层大域之一；本轮只放 Python/C++/Compiler。"
+    },
+    {
+      "id": "os-domain",
+      "name": "操作系统与计算平台",
+      "kind": "aggregate",
+      "parentId": null,
+      "short": "资源管理与平台",
+      "coreQuestion": "如何管理硬件资源并提供计算平台？",
+      "boundary": {
+        "include": ["操作系统、进程/线程、内存与文件系统"],
+        "exclude": ["分布式系统协议、应用业务逻辑"]
+      },
+      "reviewStatus": "candidate",
+      "rationale": "11 个顶层大域之一；本轮只放 Linux/Process。"
+    },
+    {
+      "id": "network-domain",
+      "name": "网络与分布式计算",
+      "kind": "aggregate",
+      "parentId": null,
+      "short": "互联、协议与协同",
+      "coreQuestion": "系统如何互联并协同工作？",
+      "boundary": {
+        "include": ["网络协议、分布式算法、系统协同"],
+        "exclude": ["单机操作系统、应用界面"]
+      },
+      "reviewStatus": "candidate",
+      "rationale": "11 个顶层大域之一；本轮只放 TCP/IP、HTTP、Consensus。"
+    },
+    {
+      "id": "data-retrieval",
+      "name": "数据管理与检索",
+      "kind": "aggregate",
+      "parentId": null,
+      "short": "存储、查询与检索",
+      "coreQuestion": "如何存储、查询和检索数据？",
+      "boundary": {
+        "include": ["数据库、查询语言、信息检索与向量检索"],
+        "exclude": ["AI 模型训练、应用业务逻辑"]
+      },
+      "reviewStatus": "candidate",
+      "rationale": "11 个顶层大域之一；与 AI/Embedding 通过关系相连。"
+    },
+    {
+      "id": "software-domain",
+      "name": "软件工程与应用构建",
+      "kind": "aggregate",
+      "parentId": null,
+      "short": "构建、验证与演化",
+      "coreQuestion": "如何组织、验证和演化软件系统？",
+      "boundary": {
+        "include": ["版本控制、测试、工程工具与 AI 工程"],
+        "exclude": ["算法理论、硬件实现、具体应用产品"]
+      },
+      "reviewStatus": "candidate",
+      "rationale": "11 个顶层大域之一；AI 工程作为其子聚合。"
+    },
+    {
+      "id": "ai",
+      "name": "人工智能",
+      "kind": "aggregate",
+      "parentId": null,
+      "short": "学习、推理、感知与生成",
+      "coreQuestion": "如何让机器表现出学习、推理、感知与生成等智能能力？",
+      "boundary": {
+        "include": ["机器学习、知识表示与推理、搜索与规划、机器感知"],
+        "exclude": ["AI 工程工具、应用产品、部署运维"]
+      },
+      "reviewStatus": "candidate",
+      "rationale": "11 个顶层大域之一；内部候选树仍为 provisional。"
+    },
+    {
+      "id": "hci-domain",
+      "name": "人机交互",
+      "kind": "aggregate",
+      "parentId": null,
+      "short": "人与系统的交互",
+      "coreQuestion": "人如何与计算系统交互？",
+      "boundary": {
+        "include": ["交互设计、可用性、可访问性"],
+        "exclude": ["图形渲染实现、应用业务逻辑"]
+      },
+      "reviewStatus": "candidate",
+      "rationale": "11 个顶层大域之一；本轮只放 HCI/Accessibility。"
+    },
+    {
+      "id": "graphics-domain",
+      "name": "图形与可视化",
+      "kind": "aggregate",
+      "parentId": null,
+      "short": "生成、渲染与表达",
+      "coreQuestion": "如何生成、渲染和表达视觉内容？",
+      "boundary": {
+        "include": ["计算机图形学、渲染、可视化"],
+        "exclude": ["视觉模型训练、图像采集硬件"]
+      },
+      "reviewStatus": "candidate",
+      "rationale": "11 个顶层大域之一；本轮只放 Computer Graphics/Rendering。"
+    },
+    {
+      "id": "security-domain",
+      "name": "安全与隐私",
+      "kind": "aggregate",
+      "parentId": null,
+      "short": "保护系统与数据",
+      "coreQuestion": "如何保护系统、数据和交互？",
+      "boundary": {
+        "include": ["密码学、认证、隐私与安全机制"],
+        "exclude": ["网络协议实现、应用业务逻辑"]
+      },
+      "reviewStatus": "candidate",
+      "rationale": "11 个顶层大域之一；本轮只放 Cryptography/Authentication。"
+    },
+    {
+      "id": "math-foundations",
+      "name": "数学与统计",
+      "kind": "aggregate",
+      "parentId": "theory-domain",
+      "short": "外围数学锚点",
+      "coreQuestion": "哪些数学与统计基础支撑计算与智能？",
+      "boundary": {
+        "include": ["线性代数、概率统计等必要基础"],
+        "exclude": ["完整数学宇宙、纯数学分支展开"]
+      },
+      "reviewStatus": "candidate",
+      "rationale": "不单独立顶层大域，只作为外围锚点接入。"
     },
     {
       "id": "machine-learning",
@@ -29,10 +183,66 @@
       "coreQuestion": "如何从数据中学习规律并构建可用模型？",
       "boundary": {
         "include": ["神经网络架构、训练与适配、模型与表示"],
-        "exclude": ["具体应用产品、部署运维、纯工程工具"]
+        "exclude": ["具体应用产品、部署运维、工程工具"]
       },
       "reviewStatus": "candidate",
-      "rationale": "AI 下的核心问题域聚合；不是单一大节点，由实体自然聚成。"
+      "rationale": "AI 内部候选问题域之一；暂定聚合。"
+    },
+    {
+      "id": "knowledge-reasoning",
+      "name": "知识表示与推理",
+      "kind": "aggregate",
+      "parentId": "ai",
+      "short": "知识、逻辑与推理",
+      "coreQuestion": "如何表示知识并进行推理？",
+      "boundary": {
+        "include": ["知识图谱、本体、逻辑与推理"],
+        "exclude": ["纯统计学习、具体应用产品"]
+      },
+      "reviewStatus": "candidate",
+      "rationale": "AI 内部候选问题域之一；暂定聚合。"
+    },
+    {
+      "id": "search-constraint",
+      "name": "搜索与约束求解",
+      "kind": "aggregate",
+      "parentId": "ai",
+      "short": "搜索解空间与约束",
+      "coreQuestion": "如何搜索解空间并满足约束？",
+      "boundary": {
+        "include": ["启发式搜索、约束满足、组合优化"],
+        "exclude": ["纯统计学习、具体应用产品"]
+      },
+      "reviewStatus": "candidate",
+      "rationale": "AI 内部候选问题域之一；暂定聚合。"
+    },
+    {
+      "id": "planning-decision",
+      "name": "规划与决策",
+      "kind": "aggregate",
+      "parentId": "ai",
+      "short": "不确定环境下的行动",
+      "coreQuestion": "如何在不确定环境中规划与决策？",
+      "boundary": {
+        "include": ["马尔可夫决策、部分可观测决策、规划"],
+        "exclude": ["纯感知任务、具体应用产品"]
+      },
+      "reviewStatus": "candidate",
+      "rationale": "AI 内部候选问题域之一；暂定聚合。"
+    },
+    {
+      "id": "machine-perception",
+      "name": "机器感知",
+      "kind": "aggregate",
+      "parentId": "ai",
+      "short": "从感官数据获取信息",
+      "coreQuestion": "如何从图像、声音等感官数据中获取信息？",
+      "boundary": {
+        "include": ["计算机视觉、语音等感知问题"],
+        "exclude": ["语言生成、知识推理、具体应用产品"]
+      },
+      "reviewStatus": "candidate",
+      "rationale": "AI 内部候选问题域之一；计算机视觉作为其聚合视图。"
     },
     {
       "id": "training-adaptation",
@@ -46,35 +256,33 @@
         "exclude": ["模型架构本身、推理服务、数据采集"]
       },
       "reviewStatus": "candidate",
-      "rationale": "机器学习的子问题域；由方法实体聚合。"
-    },
-    {
-      "id": "data-retrieval",
-      "name": "数据与信息检索",
-      "kind": "aggregate",
-      "parentId": null,
-      "short": "存储、检索与找到信息",
-      "coreQuestion": "如何存储、检索和提供相关信息？",
-      "boundary": {
-        "include": ["信息检索、向量检索、重排与检索产品"],
-        "exclude": ["AI 模型训练、应用业务逻辑、数据库全家桶"]
-      },
-      "reviewStatus": "candidate",
-      "rationale": "与 AI 相邻的检索域；只保留与 RAG/Embedding 路径相关的对象。"
+      "rationale": "机器学习的子问题域；暂定聚合。"
     },
     {
       "id": "ai-engineering",
       "name": "AI 工程",
       "kind": "aggregate",
-      "parentId": null,
+      "parentId": "software-domain",
       "short": "构建与运行 AI 模型",
       "coreQuestion": "如何构建、训练和运行 AI 模型？",
       "boundary": {
-        "include": ["模型训练/实现框架与预训练模型工具链"],
+        "include": ["训练/实现框架与预训练模型工具链"],
         "exclude": ["具体模型算法、应用产品、运维平台全家桶"]
       },
       "reviewStatus": "candidate",
-      "rationale": "工程框架的聚合域；PyTorch 靠近机器学习，但不等同于模型。"
+      "rationale": "软件工程下的子聚合；框架靠近 AI，但不是模型。"
+    },
+    {
+      "id": "information-retrieval",
+      "name": "Information Retrieval",
+      "kind": "entity",
+      "isAggregate": true,
+      "parentId": "data-retrieval",
+      "aliases": ["信息检索", "IR"],
+      "nature": "问题域/方法",
+      "definition": "从大规模信息集合中找出与查询相关内容的问题域。",
+      "reviewStatus": "candidate",
+      "rationale": "数据大域下的检索问题域；同时是检索产品星群的聚合体。"
     },
     {
       "id": "neural-network",
@@ -86,8 +294,7 @@
       "nature": "神经网络架构族",
       "definition": "由多层可学习单元组成的模型架构族，包含多种网络结构。",
       "reviewStatus": "candidate",
-      "rationale": "既是实体概念，也是架构星群的聚合体；展开后出现 CNN/RNN/Transformer。",
-      "reviewNote": "实体身份与聚合标签同时存在，待判例确认是否应只保留其中一种职责。"
+      "rationale": "实体概念与架构星群聚合体；展开出现 CNN/RNN/Transformer。"
     },
     {
       "id": "transformer",
@@ -99,141 +306,19 @@
       "nature": "神经网络架构",
       "definition": "基于自注意力机制的序列建模架构，包含编码器与解码器等结构。",
       "reviewStatus": "candidate",
-      "rationale": "架构实体，同时是采用该架构的模型聚合体；展开后出现 BERT/GPT。",
-      "reviewNote": "BERT/GPT 的聚合依据是“采用 Transformer”，但聚合成员关系不等于分类。"
-    },
-    {
-      "id": "cnn",
-      "name": "CNN",
-      "kind": "entity",
-      "isAggregate": false,
-      "parentId": "neural-network",
-      "aliases": ["卷积神经网络", "Convolutional Neural Network"],
-      "nature": "神经网络架构",
-      "definition": "使用卷积操作提取局部空间特征的神经网络架构。",
-      "reviewStatus": "candidate",
-      "rationale": "神经网络架构星体；通过分类关系归入 Neural Network。"
-    },
-    {
-      "id": "rnn",
-      "name": "RNN",
-      "kind": "entity",
-      "isAggregate": false,
-      "parentId": "neural-network",
-      "aliases": ["循环神经网络", "Recurrent Neural Network"],
-      "nature": "神经网络架构",
-      "definition": "按序列顺序处理输入、保留隐状态的神经网络架构。",
-      "reviewStatus": "candidate",
-      "rationale": "神经网络架构星体；通过分类关系归入 Neural Network。"
-    },
-    {
-      "id": "bert",
-      "name": "BERT",
-      "kind": "entity",
-      "isAggregate": false,
-      "parentId": "transformer",
-      "aliases": ["Bidirectional Encoder Representations from Transformers"],
-      "nature": "预训练语言模型",
-      "definition": "基于 Transformer 编码器的预训练语言模型，主要用于语言理解任务。",
-      "reviewStatus": "candidate",
-      "rationale": "模型星体；聚合在 Transformer 架构星群中，语义上采用其编码器结构。"
-    },
-    {
-      "id": "gpt",
-      "name": "GPT",
-      "kind": "entity",
-      "isAggregate": false,
-      "parentId": "transformer",
-      "aliases": ["Generative Pre-trained Transformer"],
-      "nature": "语言模型系列",
-      "definition": "基于 Transformer 解码器结构的生成式预训练语言模型系列。",
-      "reviewStatus": "candidate",
-      "rationale": "模型系列星体；聚合在 Transformer 架构星群中。"
-    },
-    {
-      "id": "llm",
-      "name": "LLM",
-      "kind": "entity",
-      "isAggregate": false,
-      "parentId": "machine-learning",
-      "aliases": ["大语言模型", "Large Language Model"],
-      "nature": "语言模型类别",
-      "definition": "参数规模较大、以理解和生成自然语言为主要能力的语言模型类别。",
-      "reviewStatus": "candidate",
-      "rationale": "模型类别实体；与 GPT/BERT 的粒度关系仍待审核。",
-      "reviewNote": "LLM 作为类别是否需要独立实体、GPT 家族范围，仍待细化。"
-    },
-    {
-      "id": "embedding",
-      "name": "Embedding",
-      "kind": "entity",
-      "isAggregate": false,
-      "parentId": "machine-learning",
-      "aliases": ["向量表示", "Embeddings"],
-      "nature": "表示方法/概念",
-      "definition": "把对象映射为稠密向量的表示方法，可用于相似度计算与检索。",
-      "reviewStatus": "candidate",
-      "rationale": "跨域桥接实体：属于表示方法，同时被 Vector Search 使用。"
-    },
-    {
-      "id": "diffusion-model",
-      "name": "Diffusion Model",
-      "kind": "entity",
-      "isAggregate": false,
-      "parentId": "machine-learning",
-      "aliases": ["扩散模型"],
-      "nature": "生成模型",
-      "definition": "通过逐步去噪过程生成数据的生成模型族。",
-      "reviewStatus": "candidate",
-      "rationale": "生成模型星体；通过视觉/多模态透镜参与关系视图。"
-    },
-    {
-      "id": "fine-tuning",
-      "name": "Fine-tuning",
-      "kind": "entity",
-      "isAggregate": false,
-      "parentId": "training-adaptation",
-      "aliases": ["微调", "Fine-tuning"],
-      "nature": "模型适配方法",
-      "definition": "在预训练模型基础上继续训练以适配具体任务的方法。",
-      "reviewStatus": "candidate",
-      "rationale": "训练与适配星体。"
-    },
-    {
-      "id": "lora",
-      "name": "LoRA",
-      "kind": "entity",
-      "isAggregate": false,
-      "parentId": "training-adaptation",
-      "aliases": ["Low-Rank Adaptation"],
-      "nature": "参数高效微调方法",
-      "definition": "通过低秩适配器进行参数高效微调的方法。",
-      "reviewStatus": "candidate",
-      "rationale": "训练与适配星体；与 Fine-tuning 存在分类候选关系。"
-    },
-    {
-      "id": "rlhf",
-      "name": "RLHF",
-      "kind": "entity",
-      "isAggregate": false,
-      "parentId": "training-adaptation",
-      "aliases": ["基于人类反馈的强化学习"],
-      "nature": "模型对齐方法",
-      "definition": "利用人类偏好反馈训练奖励模型并优化语言模型的方法。",
-      "reviewStatus": "candidate",
-      "rationale": "训练与适配星体。"
+      "rationale": "架构实体，同时是采用该架构的模型聚合体。"
     },
     {
       "id": "computer-vision",
       "name": "计算机视觉",
       "kind": "entity",
       "isAggregate": true,
-      "parentId": "ai",
+      "parentId": "machine-perception",
       "aliases": ["Computer Vision", "CV"],
-      "nature": "问题域/技术领域",
+      "nature": "问题域/聚合视图",
       "definition": "从图像和视频中获取、处理和理解信息的问题域。",
       "reviewStatus": "candidate",
-      "rationale": "视觉领域实体，同时是目标检测/分割星群的聚合体。"
+      "rationale": "机器感知下的聚合视图；暂不作为永久 AI 大域。"
     },
     {
       "id": "object-detection",
@@ -245,20 +330,7 @@
       "nature": "视觉任务/问题域",
       "definition": "在图像中定位并识别目标的任务与问题域。",
       "reviewStatus": "candidate",
-      "rationale": "视觉任务实体，同时是 YOLO 等模型星群的聚合体。",
-      "reviewNote": "单一成员聚合的视觉表现需确认是否保留独立实体身份。"
-    },
-    {
-      "id": "yolo",
-      "name": "YOLO",
-      "kind": "entity",
-      "isAggregate": false,
-      "parentId": "object-detection",
-      "aliases": ["You Only Look Once"],
-      "nature": "目标检测模型系列",
-      "definition": "以单阶段检测为特点的目标检测模型系列，输出类别与边界框。",
-      "reviewStatus": "candidate",
-      "rationale": "目标检测模型星体；用于解决 Object Detection 问题。"
+      "rationale": "视觉任务实体，同时是 YOLO 等模型星群的聚合体。"
     },
     {
       "id": "image-segmentation",
@@ -273,89 +345,220 @@
       "rationale": "视觉任务实体，同时是 SAM 等模型星群的聚合体。"
     },
     {
-      "id": "sam",
-      "name": "SAM",
+      "id": "algorithms",
+      "name": "Algorithms",
       "kind": "entity",
       "isAggregate": false,
-      "parentId": "image-segmentation",
-      "aliases": ["Segment Anything Model"],
-      "nature": "图像分割模型",
-      "definition": "可根据提示生成图像分割掩码的图像分割模型。",
+      "parentId": "theory-domain",
+      "aliases": ["算法"],
+      "nature": "方法/理论",
+      "definition": "求解计算问题的明确步骤与策略。",
       "reviewStatus": "candidate",
-      "rationale": "图像分割模型星体；用于解决 Segmentation 问题。"
+      "rationale": "计算理论大域的代表实体。"
     },
     {
-      "id": "information-retrieval",
-      "name": "Information Retrieval",
-      "kind": "entity",
-      "isAggregate": true,
-      "parentId": "data-retrieval",
-      "aliases": ["信息检索", "IR"],
-      "nature": "问题域/方法",
-      "definition": "从大规模信息集合中找出与查询相关内容的问题域。",
-      "reviewStatus": "candidate",
-      "rationale": "检索域实体，同时是向量检索/重排/产品星群的聚合体。",
-      "reviewNote": "是否保留独立实体身份与区域职责，待检索域判例评审。"
-    },
-    {
-      "id": "vector-search",
-      "name": "Vector Search",
+      "id": "complexity",
+      "name": "Complexity",
       "kind": "entity",
       "isAggregate": false,
-      "parentId": "information-retrieval",
-      "aliases": ["向量检索", "相似性检索"],
-      "nature": "检索方法",
-      "definition": "基于向量相似度从集合中找出相关对象的方法。",
+      "parentId": "theory-domain",
+      "aliases": ["计算复杂度"],
+      "nature": "理论",
+      "definition": "刻画计算问题所需时间、空间等资源增长的理論。",
       "reviewStatus": "candidate",
-      "rationale": "信息检索星体；使用 Embedding 作为输入。"
+      "rationale": "计算理论大域的代表实体。"
     },
     {
-      "id": "reranking",
-      "name": "Reranking",
+      "id": "linear-algebra",
+      "name": "Linear Algebra",
       "kind": "entity",
       "isAggregate": false,
-      "parentId": "information-retrieval",
-      "aliases": ["重排"],
-      "nature": "检索方法",
-      "definition": "对初步检索结果重新排序以提升相关性的方法。",
+      "parentId": "math-foundations",
+      "aliases": ["线性代数"],
+      "nature": "数学基础",
+      "definition": "研究向量、矩阵、线性变换及其性质的数学分支。",
       "reviewStatus": "candidate",
-      "rationale": "信息检索星体；位于检索与生成之间。"
+      "rationale": "外围数学锚点；通过 Foundation 关系连到神经网络。"
     },
     {
-      "id": "elasticsearch",
-      "name": "Elasticsearch",
+      "id": "probability",
+      "name": "Probability & Statistics",
       "kind": "entity",
       "isAggregate": false,
-      "parentId": "information-retrieval",
-      "aliases": ["ES"],
-      "nature": "检索产品/系统",
-      "definition": "支持全文与结构化检索的搜索与数据分析系统。",
+      "parentId": "math-foundations",
+      "aliases": ["概率统计"],
+      "nature": "数学基础",
+      "definition": "研究随机现象、不确定性与数据推断的数学分支。",
       "reviewStatus": "candidate",
-      "rationale": "信息检索产品星体；具体实现之一，不是检索的必需条件。"
+      "rationale": "外围数学锚点；通过 Foundation 关系连到神经网络。"
     },
     {
-      "id": "vector-database",
-      "name": "Vector Database",
+      "id": "cpu",
+      "name": "CPU",
       "kind": "entity",
       "isAggregate": false,
-      "parentId": "information-retrieval",
-      "aliases": ["向量数据库"],
-      "nature": "数据系统类别",
-      "definition": "以向量索引和相似性查询为核心能力的数据系统类别。",
+      "parentId": "hardware-domain",
+      "aliases": ["中央处理器"],
+      "nature": "硬件",
+      "definition": "执行通用指令流的中央处理器。",
       "reviewStatus": "candidate",
-      "rationale": "信息检索星体；Qdrant 等产品属于该类别。"
+      "rationale": "硬件大域锚点。"
     },
     {
-      "id": "qdrant",
-      "name": "Qdrant",
+      "id": "gpu",
+      "name": "GPU",
       "kind": "entity",
       "isAggregate": false,
-      "parentId": "information-retrieval",
+      "parentId": "hardware-domain",
+      "aliases": ["图形处理器"],
+      "nature": "硬件",
+      "definition": "面向大规模并行计算的图形处理器。",
+      "reviewStatus": "candidate",
+      "rationale": "硬件大域锚点；通过关系连到模型训练/推理。"
+    },
+    {
+      "id": "python",
+      "name": "Python",
+      "kind": "entity",
+      "isAggregate": false,
+      "parentId": "programming-domain",
       "aliases": [],
-      "nature": "向量数据库产品",
-      "definition": "支持向量相似性检索与过滤的开源向量数据库。",
+      "nature": "编程语言",
+      "definition": "一种通用、解释型编程语言。",
       "reviewStatus": "candidate",
-      "rationale": "信息检索产品星体；具体实现之一，不自动与 RAG 建立通用关系。"
+      "rationale": "程序语言大域锚点；与 PyTorch 通过关系相连。"
+    },
+    {
+      "id": "cpp",
+      "name": "C++",
+      "kind": "entity",
+      "isAggregate": false,
+      "parentId": "programming-domain",
+      "aliases": ["Cpp"],
+      "nature": "编程语言",
+      "definition": "支持多范式、强调性能与资源控制的编程语言。",
+      "reviewStatus": "candidate",
+      "rationale": "程序语言大域锚点。"
+    },
+    {
+      "id": "compiler",
+      "name": "Compiler",
+      "kind": "entity",
+      "isAggregate": false,
+      "parentId": "programming-domain",
+      "aliases": ["编译器"],
+      "nature": "系统软件/工具",
+      "definition": "把源程序转换为目标程序或执行形式的系统软件。",
+      "reviewStatus": "candidate",
+      "rationale": "程序执行相关锚点。"
+    },
+    {
+      "id": "linux",
+      "name": "Linux",
+      "kind": "entity",
+      "isAggregate": false,
+      "parentId": "os-domain",
+      "aliases": ["Linux 内核"],
+      "nature": "操作系统",
+      "definition": "开源操作系统内核及其生态。",
+      "reviewStatus": "candidate",
+      "rationale": "操作系统大域锚点。"
+    },
+    {
+      "id": "process",
+      "name": "Process",
+      "kind": "entity",
+      "isAggregate": false,
+      "parentId": "os-domain",
+      "aliases": ["进程"],
+      "nature": "操作系统概念",
+      "definition": "操作系统中的执行实例与资源分配单位。",
+      "reviewStatus": "candidate",
+      "rationale": "操作系统核心概念锚点。"
+    },
+    {
+      "id": "tcpip",
+      "name": "TCP/IP",
+      "kind": "entity",
+      "isAggregate": false,
+      "parentId": "network-domain",
+      "aliases": ["TCP/IP 协议族"],
+      "nature": "网络协议族",
+      "definition": "互联网使用的核心传输与网络协议族。",
+      "reviewStatus": "candidate",
+      "rationale": "网络大域锚点。"
+    },
+    {
+      "id": "http",
+      "name": "HTTP",
+      "kind": "entity",
+      "isAggregate": false,
+      "parentId": "network-domain",
+      "aliases": ["HTTPS"],
+      "nature": "应用层协议",
+      "definition": "用于传输超文本与 Web 资源的应用层协议。",
+      "reviewStatus": "candidate",
+      "rationale": "网络大域锚点；通过关系连到 TCP/IP 和安全。"
+    },
+    {
+      "id": "consensus",
+      "name": "Consensus",
+      "kind": "entity",
+      "isAggregate": false,
+      "parentId": "network-domain",
+      "aliases": ["分布式共识"],
+      "nature": "分布式算法",
+      "definition": "分布式系统中使多个节点对状态达成一致的算法类别。",
+      "reviewStatus": "candidate",
+      "rationale": "分布式计算锚点。"
+    },
+    {
+      "id": "sql",
+      "name": "SQL",
+      "kind": "entity",
+      "isAggregate": false,
+      "parentId": "data-retrieval",
+      "aliases": ["结构化查询语言"],
+      "nature": "查询语言",
+      "definition": "用于定义、查询和操作关系数据的语言。",
+      "reviewStatus": "candidate",
+      "rationale": "数据大域锚点；与 PostgreSQL 相连。"
+    },
+    {
+      "id": "postgresql",
+      "name": "PostgreSQL",
+      "kind": "entity",
+      "isAggregate": false,
+      "parentId": "data-retrieval",
+      "aliases": ["Postgres"],
+      "nature": "关系数据库",
+      "definition": "开源关系数据库系统。",
+      "reviewStatus": "candidate",
+      "rationale": "数据大域锚点；实现 SQL。"
+    },
+    {
+      "id": "git",
+      "name": "Git",
+      "kind": "entity",
+      "isAggregate": false,
+      "parentId": "software-domain",
+      "aliases": [],
+      "nature": "版本控制工具",
+      "definition": "分布式版本控制与协作工具。",
+      "reviewStatus": "candidate",
+      "rationale": "软件工程大域锚点。"
+    },
+    {
+      "id": "testing",
+      "name": "Automated Testing",
+      "kind": "entity",
+      "isAggregate": false,
+      "parentId": "software-domain",
+      "aliases": ["自动化测试"],
+      "nature": "工程实践",
+      "definition": "用自动化手段验证软件行为的实践与工具。",
+      "reviewStatus": "candidate",
+      "rationale": "软件工程大域锚点。"
     },
     {
       "id": "pytorch",
@@ -367,7 +570,7 @@
       "nature": "深度学习框架",
       "definition": "用于构建和训练神经网络模型的深度学习框架。",
       "reviewStatus": "candidate",
-      "rationale": "AI 工程星体；靠近机器学习，但不是某种模型。"
+      "rationale": "AI 工程星体；靠近 AI，但不是模型。"
     },
     {
       "id": "tensorflow",
@@ -391,7 +594,355 @@
       "nature": "模型/工具链生态",
       "definition": "提供预训练模型、模型库与训练/推理工具的开源生态。",
       "reviewStatus": "candidate",
-      "rationale": "AI 工程星体；通过关系连接到 Transformer 模型星群。"
+      "rationale": "AI 工程星体；通过关系连到 Transformer。"
+    },
+    {
+      "id": "cnn",
+      "name": "CNN",
+      "kind": "entity",
+      "isAggregate": false,
+      "parentId": "neural-network",
+      "aliases": ["卷积神经网络"],
+      "nature": "神经网络架构",
+      "definition": "使用卷积操作提取局部空间特征的神经网络架构。",
+      "reviewStatus": "candidate",
+      "rationale": "神经网络架构星体。"
+    },
+    {
+      "id": "rnn",
+      "name": "RNN",
+      "kind": "entity",
+      "isAggregate": false,
+      "parentId": "neural-network",
+      "aliases": ["循环神经网络"],
+      "nature": "神经网络架构",
+      "definition": "按序列顺序处理输入、保留隐状态的神经网络架构。",
+      "reviewStatus": "candidate",
+      "rationale": "神经网络架构星体。"
+    },
+    {
+      "id": "bert",
+      "name": "BERT",
+      "kind": "entity",
+      "isAggregate": false,
+      "parentId": "transformer",
+      "aliases": ["Bidirectional Encoder Representations from Transformers"],
+      "nature": "预训练语言模型",
+      "definition": "基于 Transformer 编码器的预训练语言模型。",
+      "reviewStatus": "candidate",
+      "rationale": "模型星体；聚合在 Transformer 下。"
+    },
+    {
+      "id": "gpt",
+      "name": "GPT",
+      "kind": "entity",
+      "isAggregate": false,
+      "parentId": "transformer",
+      "aliases": ["Generative Pre-trained Transformer"],
+      "nature": "语言模型系列",
+      "definition": "基于 Transformer 解码器结构的生成式预训练语言模型系列。",
+      "reviewStatus": "candidate",
+      "rationale": "模型系列星体；聚合在 Transformer 下。"
+    },
+    {
+      "id": "llm",
+      "name": "LLM",
+      "kind": "entity",
+      "isAggregate": false,
+      "parentId": "machine-learning",
+      "aliases": ["大语言模型"],
+      "nature": "语言模型类别",
+      "definition": "参数规模较大、以理解和生成自然语言为主要能力的语言模型类别。",
+      "reviewStatus": "candidate",
+      "rationale": "模型类别实体；粒度仍待审核。"
+    },
+    {
+      "id": "embedding",
+      "name": "Embedding",
+      "kind": "entity",
+      "isAggregate": false,
+      "parentId": "machine-learning",
+      "aliases": ["向量表示"],
+      "nature": "表示方法/概念",
+      "definition": "把对象映射为稠密向量的表示方法。",
+      "reviewStatus": "candidate",
+      "rationale": "跨域桥接实体；被 Vector Search 使用。"
+    },
+    {
+      "id": "diffusion-model",
+      "name": "Diffusion Model",
+      "kind": "entity",
+      "isAggregate": false,
+      "parentId": "machine-learning",
+      "aliases": ["扩散模型"],
+      "nature": "生成模型",
+      "definition": "通过逐步去噪过程生成数据的生成模型族。",
+      "reviewStatus": "candidate",
+      "rationale": "生成模型星体；通过 Generative AI 透镜参与关系视图。"
+    },
+    {
+      "id": "fine-tuning",
+      "name": "Fine-tuning",
+      "kind": "entity",
+      "isAggregate": false,
+      "parentId": "training-adaptation",
+      "aliases": ["微调"],
+      "nature": "模型适配方法",
+      "definition": "在预训练模型基础上继续训练以适配具体任务的方法。",
+      "reviewStatus": "candidate",
+      "rationale": "训练与适配星体。"
+    },
+    {
+      "id": "lora",
+      "name": "LoRA",
+      "kind": "entity",
+      "isAggregate": false,
+      "parentId": "training-adaptation",
+      "aliases": ["Low-Rank Adaptation"],
+      "nature": "参数高效微调方法",
+      "definition": "通过低秩适配器进行参数高效微调的方法。",
+      "reviewStatus": "candidate",
+      "rationale": "训练与适配星体。"
+    },
+    {
+      "id": "rlhf",
+      "name": "RLHF",
+      "kind": "entity",
+      "isAggregate": false,
+      "parentId": "training-adaptation",
+      "aliases": ["基于人类反馈的强化学习"],
+      "nature": "模型对齐方法",
+      "definition": "利用人类偏好反馈训练奖励模型并优化语言模型的方法。",
+      "reviewStatus": "candidate",
+      "rationale": "训练与适配星体。"
+    },
+    {
+      "id": "knowledge-graph",
+      "name": "Knowledge Graph",
+      "kind": "entity",
+      "isAggregate": false,
+      "parentId": "knowledge-reasoning",
+      "aliases": ["知识图谱"],
+      "nature": "知识表示",
+      "definition": "用实体与关系组织知识的图结构表示。",
+      "reviewStatus": "candidate",
+      "rationale": "知识表示与推理候选实体。"
+    },
+    {
+      "id": "ontology",
+      "name": "Ontology",
+      "kind": "entity",
+      "isAggregate": false,
+      "parentId": "knowledge-reasoning",
+      "aliases": ["本体"],
+      "nature": "知识表示",
+      "definition": "对领域概念、属性和关系进行形式化建模的规范。",
+      "reviewStatus": "candidate",
+      "rationale": "知识表示与推理候选实体。"
+    },
+    {
+      "id": "astar",
+      "name": "A*",
+      "kind": "entity",
+      "isAggregate": false,
+      "parentId": "search-constraint",
+      "aliases": ["A star"],
+      "nature": "启发式搜索算法",
+      "definition": "结合路径代价与启发式估计的最短路径搜索算法。",
+      "reviewStatus": "candidate",
+      "rationale": "搜索与约束求解候选实体。"
+    },
+    {
+      "id": "csp",
+      "name": "CSP",
+      "kind": "entity",
+      "isAggregate": false,
+      "parentId": "search-constraint",
+      "aliases": ["约束满足问题"],
+      "nature": "约束求解",
+      "definition": "在变量与约束条件下寻找可行解的问题与求解范式。",
+      "reviewStatus": "candidate",
+      "rationale": "搜索与约束求解候选实体。"
+    },
+    {
+      "id": "mdp",
+      "name": "MDP",
+      "kind": "entity",
+      "isAggregate": false,
+      "parentId": "planning-decision",
+      "aliases": ["马尔可夫决策过程"],
+      "nature": "决策模型",
+      "definition": "在状态、动作、转移与奖励下建模序贯决策的框架。",
+      "reviewStatus": "candidate",
+      "rationale": "规划与决策候选实体。"
+    },
+    {
+      "id": "pomdp",
+      "name": "POMDP",
+      "kind": "entity",
+      "isAggregate": false,
+      "parentId": "planning-decision",
+      "aliases": ["部分可观测马尔可夫决策过程"],
+      "nature": "决策模型",
+      "definition": "状态部分可观测条件下的序贯决策框架。",
+      "reviewStatus": "candidate",
+      "rationale": "规划与决策候选实体。"
+    },
+    {
+      "id": "yolo",
+      "name": "YOLO",
+      "kind": "entity",
+      "isAggregate": false,
+      "parentId": "object-detection",
+      "aliases": ["You Only Look Once"],
+      "nature": "目标检测模型系列",
+      "definition": "以单阶段检测为特点的目标检测模型系列。",
+      "reviewStatus": "candidate",
+      "rationale": "目标检测模型星体。"
+    },
+    {
+      "id": "sam",
+      "name": "SAM",
+      "kind": "entity",
+      "isAggregate": false,
+      "parentId": "image-segmentation",
+      "aliases": ["Segment Anything Model"],
+      "nature": "图像分割模型",
+      "definition": "可根据提示生成图像分割掩码的图像分割模型。",
+      "reviewStatus": "candidate",
+      "rationale": "图像分割模型星体。"
+    },
+    {
+      "id": "vector-search",
+      "name": "Vector Search",
+      "kind": "entity",
+      "isAggregate": false,
+      "parentId": "information-retrieval",
+      "aliases": ["向量检索"],
+      "nature": "检索方法",
+      "definition": "基于向量相似度从集合中找出相关对象的方法。",
+      "reviewStatus": "candidate",
+      "rationale": "信息检索星体；使用 Embedding 作为输入。"
+    },
+    {
+      "id": "reranking",
+      "name": "Reranking",
+      "kind": "entity",
+      "isAggregate": false,
+      "parentId": "information-retrieval",
+      "aliases": ["重排"],
+      "nature": "检索方法",
+      "definition": "对初步检索结果重新排序以提升相关性的方法。",
+      "reviewStatus": "candidate",
+      "rationale": "信息检索星体。"
+    },
+    {
+      "id": "elasticsearch",
+      "name": "Elasticsearch",
+      "kind": "entity",
+      "isAggregate": false,
+      "parentId": "information-retrieval",
+      "aliases": ["ES"],
+      "nature": "检索产品/系统",
+      "definition": "支持全文与结构化检索的搜索与数据分析系统。",
+      "reviewStatus": "candidate",
+      "rationale": "信息检索产品星体；非必需实现。"
+    },
+    {
+      "id": "vector-database",
+      "name": "Vector Database",
+      "kind": "entity",
+      "isAggregate": false,
+      "parentId": "information-retrieval",
+      "aliases": ["向量数据库"],
+      "nature": "数据系统类别",
+      "definition": "以向量索引和相似性查询为核心能力的数据系统类别。",
+      "reviewStatus": "candidate",
+      "rationale": "信息检索星体；Qdrant 属于该类别。"
+    },
+    {
+      "id": "qdrant",
+      "name": "Qdrant",
+      "kind": "entity",
+      "isAggregate": false,
+      "parentId": "information-retrieval",
+      "aliases": [],
+      "nature": "向量数据库产品",
+      "definition": "支持向量相似性检索与过滤的开源向量数据库。",
+      "reviewStatus": "candidate",
+      "rationale": "信息检索产品星体；具体实现之一。"
+    },
+    {
+      "id": "hci",
+      "name": "Human-Computer Interaction",
+      "kind": "entity",
+      "isAggregate": false,
+      "parentId": "hci-domain",
+      "aliases": ["HCI", "人机交互"],
+      "nature": "领域/问题域",
+      "definition": "研究人与计算系统之间交互方式与体验的领域。",
+      "reviewStatus": "candidate",
+      "rationale": "人机交互大域锚点。"
+    },
+    {
+      "id": "accessibility",
+      "name": "Accessibility",
+      "kind": "entity",
+      "isAggregate": false,
+      "parentId": "hci-domain",
+      "aliases": ["可访问性"],
+      "nature": "设计/工程实践",
+      "definition": "让不同能力用户都能使用产品或系统的设计与工程实践。",
+      "reviewStatus": "candidate",
+      "rationale": "人机交互大域锚点。"
+    },
+    {
+      "id": "computer-graphics",
+      "name": "Computer Graphics",
+      "kind": "entity",
+      "isAggregate": false,
+      "parentId": "graphics-domain",
+      "aliases": ["计算机图形学"],
+      "nature": "领域/问题域",
+      "definition": "研究用计算方法生成、表示和处理视觉内容的领域。",
+      "reviewStatus": "candidate",
+      "rationale": "图形与可视化大域锚点。"
+    },
+    {
+      "id": "rendering",
+      "name": "Rendering",
+      "kind": "entity",
+      "isAggregate": false,
+      "parentId": "graphics-domain",
+      "aliases": ["渲染"],
+      "nature": "图形方法",
+      "definition": "把场景描述转换为图像的过程与方法。",
+      "reviewStatus": "candidate",
+      "rationale": "图形与可视化大域锚点。"
+    },
+    {
+      "id": "cryptography",
+      "name": "Cryptography",
+      "kind": "entity",
+      "isAggregate": false,
+      "parentId": "security-domain",
+      "aliases": ["密码学"],
+      "nature": "安全方法/理论",
+      "definition": "用数学方法保护信息机密性、完整性与认证性的理论与方法。",
+      "reviewStatus": "candidate",
+      "rationale": "安全与隐私大域锚点。"
+    },
+    {
+      "id": "authentication",
+      "name": "Authentication",
+      "kind": "entity",
+      "isAggregate": false,
+      "parentId": "security-domain",
+      "aliases": ["认证"],
+      "nature": "安全机制",
+      "definition": "验证主体身份的安全机制。",
+      "reviewStatus": "candidate",
+      "rationale": "安全与隐私大域锚点。"
     }
   ],
   "relations": [
@@ -428,7 +979,7 @@
       "direction": "Transformer → Neural Network",
       "scope": "神经网络架构",
       "necessity": "典型",
-      "explanation": "Transformer 是一种神经网络架构；同时它是采用该架构的模型的聚合体。",
+      "explanation": "Transformer 是一种神经网络架构，同时也是采用该架构的模型聚合体。",
       "reviewStatus": "candidate"
     },
     {
@@ -440,7 +991,7 @@
       "direction": "GPT → LLM",
       "scope": "GPT 属于大语言模型类别",
       "necessity": "典型",
-      "explanation": "GPT 系列属于大语言模型类别；LLM 的独立粒度仍待审核。",
+      "explanation": "GPT 系列属于大语言模型类别。",
       "reviewStatus": "candidate"
     },
     {
@@ -464,7 +1015,7 @@
       "direction": "LoRA → Fine-tuning",
       "scope": "LoRA 是一种参数高效微调方法",
       "necessity": "典型",
-      "explanation": "LoRA 属于微调方法；其具体分类边界仍待审核。",
+      "explanation": "LoRA 属于微调方法。",
       "reviewStatus": "candidate"
     },
     {
@@ -476,7 +1027,7 @@
       "direction": "BERT → Transformer",
       "scope": "BERT 模型架构；Transformer 编码器部分",
       "necessity": "典型",
-      "explanation": "BERT 的模型架构采用 Transformer 编码器结构；这不是运行依赖。",
+      "explanation": "BERT 的模型架构采用 Transformer 编码器结构。",
       "reviewStatus": "candidate"
     },
     {
@@ -488,7 +1039,7 @@
       "direction": "GPT → Transformer",
       "scope": "GPT 模型架构；Transformer 解码器部分",
       "necessity": "典型",
-      "explanation": "GPT 系列采用 Transformer 解码器结构；这不是运行依赖。",
+      "explanation": "GPT 系列采用 Transformer 解码器结构。",
       "reviewStatus": "candidate"
     },
     {
@@ -500,7 +1051,7 @@
       "direction": "PyTorch → Transformer",
       "scope": "作为实现/训练 Transformer 模型的框架之一；非必需",
       "necessity": "可选",
-      "explanation": "PyTorch 可用于实现和训练 Transformer 模型；不是模型的必需依赖。",
+      "explanation": "PyTorch 可用于实现和训练 Transformer 模型。",
       "reviewStatus": "candidate"
     },
     {
@@ -512,7 +1063,7 @@
       "direction": "TensorFlow → Transformer",
       "scope": "作为实现/训练 Transformer 模型的框架之一；非必需",
       "necessity": "可选",
-      "explanation": "TensorFlow 可用于实现和训练 Transformer 模型；不是模型的必需依赖。",
+      "explanation": "TensorFlow 可用于实现和训练 Transformer 模型。",
       "reviewStatus": "candidate"
     },
     {
@@ -524,7 +1075,7 @@
       "direction": "Hugging Face Transformers → Transformer",
       "scope": "Hugging Face 生态中的模型与工具链",
       "necessity": "可选",
-      "explanation": "Hugging Face Transformers 提供预训练模型与工具链，不构成模型的必需依赖。",
+      "explanation": "Hugging Face Transformers 提供预训练模型与工具链。",
       "reviewStatus": "candidate"
     },
     {
@@ -536,7 +1087,7 @@
       "direction": "PyTorch → BERT",
       "scope": "作为实现 BERT 的框架之一；非必需",
       "necessity": "可选",
-      "explanation": "PyTorch 可用于实现 BERT；也可以使用其他框架。",
+      "explanation": "PyTorch 可用于实现 BERT。",
       "reviewStatus": "candidate"
     },
     {
@@ -620,7 +1171,7 @@
       "direction": "Qdrant → Vector Search",
       "scope": "作为向量检索的一种实现；非必需",
       "necessity": "可选",
-      "explanation": "Qdrant 可用于实现向量检索；不是所有 RAG 或检索方案的必需条件。",
+      "explanation": "Qdrant 可用于实现向量检索；不是所有检索方案的必需条件。",
       "reviewStatus": "candidate"
     },
     {
@@ -644,7 +1195,7 @@
       "direction": "Elasticsearch → Information Retrieval",
       "scope": "作为检索的一种实现；非必需",
       "necessity": "可选",
-      "explanation": "Elasticsearch 可提供全文或混合检索能力；不是信息检索的唯一实现。",
+      "explanation": "Elasticsearch 可提供全文或混合检索能力。",
       "reviewStatus": "candidate"
     },
     {
@@ -656,7 +1207,7 @@
       "direction": "YOLO → Object Detection",
       "scope": "目标检测任务",
       "necessity": "典型",
-      "explanation": "YOLO 用于解决目标检测问题；不是目标检测问题的唯一方法。",
+      "explanation": "YOLO 用于解决目标检测问题。",
       "reviewStatus": "candidate"
     },
     {
@@ -668,7 +1219,151 @@
       "direction": "SAM → Segmentation",
       "scope": "图像分割任务",
       "necessity": "典型",
-      "explanation": "SAM 用于解决图像分割问题；不是图像分割的唯一方法。",
+      "explanation": "SAM 用于解决图像分割问题。",
+      "reviewStatus": "candidate"
+    },
+    {
+      "id": "rel-linear-algebra-nn",
+      "family": "Foundation",
+      "predicate": "有助理解",
+      "from": "linear-algebra",
+      "to": "neural-network",
+      "direction": "Linear Algebra → Neural Network",
+      "scope": "神经网络与表示学习的数学基础",
+      "necessity": "典型",
+      "explanation": "线性代数有助于理解神经网络中的向量、矩阵与变换。",
+      "reviewStatus": "candidate"
+    },
+    {
+      "id": "rel-probability-nn",
+      "family": "Foundation",
+      "predicate": "有助理解",
+      "from": "probability",
+      "to": "neural-network",
+      "direction": "Probability & Statistics → Neural Network",
+      "scope": "机器学习中的不确定性与统计基础",
+      "necessity": "典型",
+      "explanation": "概率统计有助于理解机器学习中的不确定性与泛化。",
+      "reviewStatus": "candidate"
+    },
+    {
+      "id": "rel-gpu-transformer",
+      "family": "Association",
+      "predicate": "加速训练/推理",
+      "from": "gpu",
+      "to": "transformer",
+      "direction": "GPU → Transformer",
+      "scope": "大规模并行训练与推理",
+      "necessity": "可选",
+      "explanation": "GPU 可加速 Transformer 等模型的训练和推理。",
+      "reviewStatus": "candidate"
+    },
+    {
+      "id": "rel-python-pytorch",
+      "family": "Association",
+      "predicate": "主要接口/运行环境",
+      "from": "python",
+      "to": "pytorch",
+      "direction": "Python → PyTorch",
+      "scope": "PyTorch 的常规 Python 使用方式",
+      "necessity": "典型",
+      "explanation": "Python 是 PyTorch 的主要接口与运行环境。",
+      "reviewStatus": "candidate"
+    },
+    {
+      "id": "rel-sql-postgresql",
+      "family": "Association",
+      "predicate": "查询语言",
+      "from": "sql",
+      "to": "postgresql",
+      "direction": "SQL → PostgreSQL",
+      "scope": "PostgreSQL 支持 SQL",
+      "necessity": "典型",
+      "explanation": "SQL 是 PostgreSQL 使用的主要查询语言。",
+      "reviewStatus": "candidate"
+    },
+    {
+      "id": "rel-http-tcpip",
+      "family": "Association",
+      "predicate": "承载于",
+      "from": "http",
+      "to": "tcpip",
+      "direction": "HTTP → TCP/IP",
+      "scope": "HTTP 通常运行在 TCP/IP 之上",
+      "necessity": "典型",
+      "explanation": "HTTP 通常承载于 TCP/IP 协议栈之上。",
+      "reviewStatus": "candidate"
+    },
+    {
+      "id": "rel-linux-tcpip",
+      "family": "Association",
+      "predicate": "提供协议栈",
+      "from": "linux",
+      "to": "tcpip",
+      "direction": "Linux → TCP/IP",
+      "scope": "Linux 网络协议栈实现",
+      "necessity": "典型",
+      "explanation": "Linux 提供 TCP/IP 协议栈实现。",
+      "reviewStatus": "candidate"
+    },
+    {
+      "id": "rel-cryptography-http",
+      "family": "Association",
+      "predicate": "保护传输",
+      "from": "cryptography",
+      "to": "http",
+      "direction": "Cryptography → HTTP",
+      "scope": "HTTPS 等安全传输场景",
+      "necessity": "可选",
+      "explanation": "密码学用于保护 HTTP 传输的机密性与完整性。",
+      "reviewStatus": "candidate"
+    },
+    {
+      "id": "rel-authentication-cryptography",
+      "family": "Association",
+      "predicate": "使用",
+      "from": "authentication",
+      "to": "cryptography",
+      "direction": "Authentication → Cryptography",
+      "scope": "身份认证机制",
+      "necessity": "典型",
+      "explanation": "认证机制通常使用密码学原语。",
+      "reviewStatus": "candidate"
+    },
+    {
+      "id": "rel-rendering-graphics",
+      "family": "Association",
+      "predicate": "实现",
+      "from": "rendering",
+      "to": "computer-graphics",
+      "direction": "Rendering → Computer Graphics",
+      "scope": "计算机图形学的核心过程",
+      "necessity": "典型",
+      "explanation": "渲染是计算机图形学中把场景转换为图像的核心过程。",
+      "reviewStatus": "candidate"
+    },
+    {
+      "id": "rel-accessibility-hci",
+      "family": "Association",
+      "predicate": "属于/改善",
+      "from": "accessibility",
+      "to": "hci",
+      "direction": "Accessibility → HCI",
+      "scope": "人机交互中的可访问性设计与实践",
+      "necessity": "典型",
+      "explanation": "可访问性属于人机交互的重要设计与实践方向。",
+      "reviewStatus": "candidate"
+    },
+    {
+      "id": "rel-knowledge-graph-llm",
+      "family": "Association",
+      "predicate": "提供结构化知识",
+      "from": "knowledge-graph",
+      "to": "llm",
+      "direction": "Knowledge Graph → LLM",
+      "scope": "需要结构化知识增强的场景",
+      "necessity": "可选",
+      "explanation": "知识图谱可为语言模型提供结构化知识。",
       "reviewStatus": "candidate"
     }
   ],
@@ -685,13 +1380,7 @@
         { "title": "生成", "body": "把排序后的材料作为上下文交给 LLM/GPT 生成回答。" }
       ],
       "entityIds": ["embedding", "vector-search", "reranking", "qdrant", "llm", "gpt"],
-      "relationIds": [
-        "rel-embedding-vector-search",
-        "rel-vector-search-reranking",
-        "rel-reranking-llm",
-        "rel-qdrant-vector-search",
-        "rel-gpt-llm"
-      ],
+      "relationIds": ["rel-embedding-vector-search", "rel-vector-search-reranking", "rel-reranking-llm", "rel-qdrant-vector-search", "rel-gpt-llm"],
       "notes": "RAG 是关系透镜，不是永久星体或星系；它点亮既有实体与关系。",
       "reviewStatus": "candidate"
     },
@@ -706,12 +1395,7 @@
         { "title": "感知环境", "body": "在需要时接入计算机视觉等感知能力。" }
       ],
       "entityIds": ["llm", "gpt", "embedding", "vector-search", "reranking", "computer-vision"],
-      "relationIds": [
-        "rel-embedding-vector-search",
-        "rel-vector-search-reranking",
-        "rel-reranking-llm",
-        "rel-gpt-llm"
-      ],
+      "relationIds": ["rel-embedding-vector-search", "rel-vector-search-reranking", "rel-reranking-llm", "rel-gpt-llm"],
       "notes": "Agent 暂不拥有永久实体或星系；它是跨域关系透镜。",
       "reviewStatus": "candidate"
     },
@@ -726,7 +1410,7 @@
         { "title": "生成", "body": "Diffusion Model 等生成模型可参与视觉内容生成。" }
       ],
       "entityIds": ["computer-vision", "object-detection", "image-segmentation", "diffusion-model", "gpt", "llm"],
-      "relationIds": ["rel-yolo-object-detection", "rel-sam-segmentation", "rel-gpt-llm"],
+      "relationIds": ["rel-yolo-object-detection", "rel-sam-segmentation", "rel-gpt-transformer"],
       "notes": "Multimodal 是透镜；它不自动获得永久星体身份。",
       "reviewStatus": "candidate"
     },
@@ -741,13 +1425,23 @@
         { "title": "检索", "body": "Reranking 等检索方法可服务于语言任务。" }
       ],
       "entityIds": ["bert", "gpt", "llm", "embedding", "reranking"],
-      "relationIds": [
-        "rel-bert-transformer",
-        "rel-gpt-transformer",
-        "rel-gpt-llm",
-        "rel-reranking-llm"
-      ],
+      "relationIds": ["rel-bert-transformer", "rel-gpt-transformer", "rel-gpt-llm", "rel-reranking-llm"],
       "notes": "NLP 暂不拥有永久区域或实体；它是跨域关系透镜。",
+      "reviewStatus": "candidate"
+    },
+    {
+      "id": "lens-generative-ai",
+      "title": "Generative AI",
+      "searchTerms": ["Generative AI", "生成式 AI", "生成建模"],
+      "scenario": "生成建模暂不独立成区域；先用关系透镜点亮扩散模型、语言模型与表示。",
+      "steps": [
+        { "title": "表示", "body": "Embedding 提供输入表示。" },
+        { "title": "语言生成", "body": "GPT/LLM 基于 Transformer 生成语言。" },
+        { "title": "视觉生成", "body": "Diffusion Model 通过去噪过程生成图像等内容。" }
+      ],
+      "entityIds": ["diffusion-model", "gpt", "llm", "embedding"],
+      "relationIds": ["rel-gpt-transformer", "rel-gpt-llm", "rel-bert-transformer"],
+      "notes": "内容生成/生成建模是否独立成区域仍待评审；本轮只做透镜。",
       "reviewStatus": "candidate"
     }
   ]

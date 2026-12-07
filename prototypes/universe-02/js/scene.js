@@ -2,7 +2,6 @@ import * as THREE from "three";
 import { OrbitControls } from "../vendor/three/OrbitControls.js";
 import {
   buildUniverseIndex,
-  depthForRatio,
   edgeLabel,
 } from "./universe.js";
 
@@ -18,7 +17,7 @@ const FAMILY_COLORS = {
   Foundation: 0xb5179e,
   Dependency: 0xf4a261,
 };
-const DEPTH_LABELS = ["宇宙", "领域", "子领域", "技术", "细节"];
+const DEPTH_LABELS = ["宇宙", "大域", "领域", "技术", "细节"];
 const DEPTH_DISTANCE = [1, 0.78, 0.58, 0.4, 0.28];
 
 function makeGlowTexture() {
@@ -217,6 +216,7 @@ export function createUniverse(container, index, callbacks = {}) {
     const depth = index.depthOf(node.id);
     const meta = index.aggregateMeta.get(node.id);
     let field = null;
+    let fieldCore = null;
     let star = null;
     let hit = null;
     let dust = null;
@@ -237,6 +237,25 @@ export function createUniverse(container, index, callbacks = {}) {
       field.scale.set(size, size, 1);
       field.userData = { kind: "node", id: node.id };
       universe.add(field);
+
+      if (node.kind === "aggregate") {
+        fieldCore = new THREE.Sprite(
+          new THREE.SpriteMaterial({
+            map: glowTexture,
+            color,
+            transparent: true,
+            opacity: 0.85,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending,
+          }),
+        );
+        fieldCore.position.copy(
+          new THREE.Vector3(meta.center.x, meta.center.y, meta.center.z),
+        );
+        const coreSize = Math.min(100, Math.max(30, meta.radius * 0.28));
+        fieldCore.scale.set(coreSize, coreSize, 1);
+        universe.add(fieldCore);
+      }
     }
 
     if (node.kind === "aggregate") {
@@ -305,8 +324,8 @@ export function createUniverse(container, index, callbacks = {}) {
     if (isAgg) {
       const offset = Math.min(meta.radius * 0.35, 150) + 24;
       labelPosition = new THREE.Vector3(meta.center.x, meta.center.y + offset, meta.center.z);
-      fontSize = depth === 0 ? 38 : depth === 1 ? 30 : 26;
-      worldHeight = depth === 0 ? 40 : depth === 1 ? 32 : 27;
+      fontSize = depth === 0 ? 34 : depth === 1 ? 28 : 24;
+      worldHeight = depth === 0 ? 36 : depth === 1 ? 30 : 26;
     } else {
       labelPosition = new THREE.Vector3(position.x, position.y + 22, position.z);
       fontSize = depth <= 2 ? 22 : 18;
@@ -328,6 +347,7 @@ export function createUniverse(container, index, callbacks = {}) {
       isAgg,
       depth,
       field,
+      fieldCore,
       star,
       hit,
       dust,
@@ -391,8 +411,9 @@ export function createUniverse(container, index, callbacks = {}) {
   let pointerDown = null;
   let cameraAnimation = null;
   let currentDepth = 0;
-  let depthFloor = 0;
-  let state = index.getScaleState(0);
+  let focusId = null;
+  let activeLens = null;
+  let state = index.getFocusState(null);
   let selection = null;
   let highlight = null;
   let showAllRelations = false;
@@ -424,10 +445,6 @@ export function createUniverse(container, index, callbacks = {}) {
       for (const ancestor of ancestorSet(id)) context.add(ancestor);
     }
     return context;
-  }
-
-  function visibleNodeFor(id) {
-    return index.representativeId(id, currentDepth);
   }
 
   function applyHighlight() {
@@ -518,17 +535,24 @@ export function createUniverse(container, index, callbacks = {}) {
 
   function clearRelationVisuals() {
     for (const visual of relationVisuals.values()) {
-      relationGroup.remove(visual.line, visual.cone, visual.label);
+      relationGroup.remove(visual.line, visual.label, ...visual.pulses.map((pulse) => pulse.sprite));
       visual.line.geometry.dispose();
       visual.line.material.dispose();
-      visual.cone.geometry.dispose();
-      visual.cone.material.dispose();
       visual.label.material.map?.dispose();
       visual.label.material.dispose();
+      for (const pulse of visual.pulses) pulse.sprite.material.dispose();
     }
     relationVisuals = new Map();
     pickableRelations = [];
   }
+
+  const FLOW_SPEED = {
+    Classification: 0.055,
+    Association: 0.09,
+    Foundation: 0.045,
+    Dependency: 0.14,
+    Composition: 0.07,
+  };
 
   function rebuildRelations() {
     clearRelationVisuals();
@@ -542,7 +566,8 @@ export function createUniverse(container, index, callbacks = {}) {
       const highlighted =
         highlight &&
         edge.relations.some((relation) => highlight.relationIds.has(relation.id));
-      if (!showAllRelations && !highlighted) continue;
+      const ambient = !highlighted && (state.mode !== "overview" || showAllRelations);
+      if (!highlighted && !ambient) continue;
 
       const from = index.positionOf(edge.from);
       const to = index.positionOf(edge.to);
@@ -550,11 +575,19 @@ export function createUniverse(container, index, callbacks = {}) {
       const fromVector = new THREE.Vector3(from.x, from.y, from.z);
       const toVector = new THREE.Vector3(to.x, to.y, to.z);
       const color = FAMILY_COLORS[edge.family] ?? 0x9fb3d9;
+      const edgeInFocus =
+        state.focusRoots.has(rootIdOf(edge.from)) ||
+        state.focusRoots.has(rootIdOf(edge.to));
+      const ambientLineOpacity = edgeInFocus
+        ? currentDepth <= 2
+          ? 0.1
+          : 0.13
+        : 0.02;
       const material = edge.projected
         ? new THREE.LineDashedMaterial({
             color,
             transparent: true,
-            opacity: highlighted ? 0.85 : 0.14,
+            opacity: highlighted ? 0.35 : ambientLineOpacity,
             dashSize: 6,
             gapSize: 5,
             depthWrite: false,
@@ -562,7 +595,7 @@ export function createUniverse(container, index, callbacks = {}) {
         : new THREE.LineBasicMaterial({
             color,
             transparent: true,
-            opacity: highlighted ? 0.9 : 0.18,
+            opacity: highlighted ? 0.4 : ambientLineOpacity,
             depthWrite: false,
           });
       const geometry = new THREE.BufferGeometry().setFromPoints([fromVector, toVector]);
@@ -573,59 +606,83 @@ export function createUniverse(container, index, callbacks = {}) {
       pickableRelations.push(line);
 
       const midpoint = fromVector.clone().lerp(toVector, 0.55);
-      const direction = toVector.clone().sub(fromVector);
-      const length = direction.length();
-      const cone = new THREE.Mesh(
-        new THREE.ConeGeometry(3, 9, 10),
-        new THREE.MeshBasicMaterial({
-          color,
-          transparent: true,
-          opacity: highlighted ? 0.8 : 0.12,
-        }),
-      );
-      cone.position.copy(toVector).sub(direction.clone().normalize().multiplyScalar(5));
-      cone.quaternion.setFromUnitVectors(
-        new THREE.Vector3(0, 1, 0),
-        direction.clone().normalize(),
-      );
-      relationGroup.add(cone);
+      const pulses = [];
+      for (let index = 0; index < 2; index += 1) {
+        const pulse = new THREE.Sprite(
+          new THREE.SpriteMaterial({
+            map: glowTexture,
+            color,
+            transparent: true,
+            opacity: 0,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending,
+          }),
+        );
+        const size = highlighted ? 10 : 6;
+        pulse.scale.set(size, size, 1);
+        relationGroup.add(pulse);
+        pulses.push({ sprite: pulse, offset: index / 2 });
+      }
 
       const label = makeLabel(edgeLabel(edge), {
         fontSize: 17,
         worldHeight: 14,
-        color: highlighted ? "#e8f2ff" : "#a9b9d8",
+        color: "#e8f2ff",
       });
       label.position.copy(midpoint).add(new THREE.Vector3(0, 12, 0));
-      label.userData.baseVisible = true;
+      label.userData.baseVisible = Boolean(highlighted);
       label.userData.basePriority = 4;
       relationGroup.add(label);
 
       relationVisuals.set(edge.id, {
         edge,
         line,
-        cone,
         label,
+        pulses,
         midpoint,
         from: fromVector,
         to: toVector,
+        highlighted: Boolean(highlighted),
+        inFocus: edgeInFocus,
+        speed: FLOW_SPEED[edge.family] ?? 0.08,
       });
     }
     updateScales();
   }
 
-  function applyDepth(nextDepth, { notify = true } = {}) {
-    currentDepth = Math.min(4, Math.max(0, nextDepth));
-    state = index.getScaleState(currentDepth);
+  function updateFlows(now) {
+    const time = now / 1000;
+    for (const visual of relationVisuals.values()) {
+      const baseOpacity = visual.highlighted
+        ? 1
+        : visual.inFocus
+          ? 0.58
+          : 0.12;
+      for (const pulse of visual.pulses) {
+        const progress = (time * visual.speed + pulse.offset) % 1;
+        pulse.sprite.position.lerpVectors(visual.from, visual.to, progress);
+        const fade = 0.25 + 0.75 * Math.sin(Math.PI * progress);
+        pulse.sprite.material.opacity = baseOpacity * fade;
+      }
+    }
+  }
+
+  function applyState(nextState, { notify = true } = {}) {
+    state = nextState;
+    currentDepth = state.displayDepth;
     applyHighlight();
 
     for (const visual of nodeVisuals.values()) {
       const visible = state.visibleNodeIds.has(visual.node.id);
-      const collapsed = visual.isAgg && visual.depth === currentDepth;
-      const expanded = visual.isAgg && visual.depth < currentDepth;
+      const expanded = state.focusPath.has(visual.node.id);
+      const collapsed = visual.isAgg && visible && !expanded;
       const inHighlight =
         !highlight ||
         highlight.entityIds.has(visual.node.id) ||
         highlight.contextIds?.has(visual.node.id);
+      const inFocusRoot = state.focusRoots.has(
+        rootIdOf(visual.node.id),
+      );
 
       if (visual.field) {
         visual.field.visible = visible && visual.isAgg;
@@ -634,17 +691,38 @@ export function createUniverse(container, index, callbacks = {}) {
             ? inHighlight
               ? 0.22
               : 0.01
-            : collapsed
-              ? 0.3
+            : !inFocusRoot
+              ? 0.025
+              : collapsed
+                ? 0.34
+                : 0.24;
+        }
+      }
+
+      if (visual.fieldCore) {
+        const coreVisible =
+          visible && (collapsed || state.focusPath.has(visual.node.id));
+        visual.fieldCore.visible = coreVisible;
+        if (coreVisible) {
+          const meta = index.aggregateMeta.get(visual.node.id);
+          const coreSize = expanded
+            ? Math.min(70, Math.max(24, meta.radius * 0.18))
+            : Math.min(100, Math.max(30, meta.radius * 0.28));
+          visual.fieldCore.scale.set(coreSize, coreSize, 1);
+          visual.fieldCore.material.opacity =
+            highlight && !inHighlight
+              ? 0.05
               : expanded
-                ? 0.14
-                : 0.34;
+                ? 0.32
+                : inFocusRoot
+                  ? 0.9
+                  : 0.12;
         }
       }
 
       if (visual.dust) {
         visual.dust.visible = true;
-        const dustSize = currentDepth === 0 ? 11 : currentDepth <= 2 ? 9 : 6;
+        const dustSize = state.mode === "overview" ? 11 : 8;
         visual.dust.scale.set(dustSize, dustSize, 1);
         visual.dust.material.opacity = highlight
           ? highlight.entityIds.has(visual.node.id)
@@ -652,11 +730,11 @@ export function createUniverse(container, index, callbacks = {}) {
             : highlight.contextIds?.has(visual.node.id)
               ? 0.18
               : 0.03
-          : currentDepth === 0
-            ? 0.52
-            : currentDepth <= 2
-              ? 0.36
-              : 0.16;
+          : state.mode === "overview"
+            ? 0.58
+            : inFocusRoot
+              ? 0.48
+              : 0.06;
       }
 
       if (visual.hit) {
@@ -665,7 +743,11 @@ export function createUniverse(container, index, callbacks = {}) {
 
       if (visual.star) {
         visual.star.visible = visible && visual.node.kind === "entity";
-        visual.star.material.opacity = highlight && !inHighlight ? 0.06 : 0.95;
+        visual.star.material.opacity = highlight && !inHighlight
+          ? 0.06
+          : inFocusRoot
+            ? 0.95
+            : 0.14;
         const size = visual.isAgg ? 32 : 22;
         const selected = selection?.kind === "node" && selection.id === visual.node.id;
         const scale = selected ? 1.3 : highlight?.entityIds?.has(visual.node.id) ? 1.12 : 1;
@@ -678,14 +760,20 @@ export function createUniverse(container, index, callbacks = {}) {
       }
 
       visual.label.userData.baseVisible = visible;
-      visual.label.userData.basePriority = visual.isAgg ? 2 : 3;
+      visual.label.userData.basePriority = inFocusRoot
+        ? visual.isAgg
+          ? 2
+          : 3
+        : 5;
       visual.label.material.opacity = highlight
         ? highlight.entityIds.has(visual.node.id)
           ? 1
           : highlight.contextIds?.has(visual.node.id)
             ? 0.45
             : 0.12
-        : 1;
+        : inFocusRoot
+          ? 1
+          : 0.2;
       visual.label.visible = visible;
     }
 
@@ -695,8 +783,13 @@ export function createUniverse(container, index, callbacks = {}) {
     if (selectionRing.visible) {
       applySelectionRing();
     }
-    if (notify) onDepthChange(currentDepth, state, DEPTH_LABELS[currentDepth]);
+    if (notify) {
+      onDepthChange(currentDepth, state, DEPTH_LABELS[currentDepth]);
+    }
     window.__universeState = {
+      mode: state.mode,
+      focusId: state.focusId,
+      lensId: state.lensId ?? null,
       depth: currentDepth,
       label: DEPTH_LABELS[currentDepth],
       visibleNodes: state.visibleNodes.map((node) => node.id),
@@ -711,7 +804,6 @@ export function createUniverse(container, index, callbacks = {}) {
           camera.position.distanceTo(controls.target) / fitDistance
         ).toFixed(3),
       ),
-      depthFloor,
       selection: selection
         ? selection.kind === "edge"
           ? { kind: "edge", id: selection.id, relationIds: relationVisuals.get(selection.id)?.edge.relations.map((relation) => relation.id) }
@@ -723,18 +815,24 @@ export function createUniverse(container, index, callbacks = {}) {
     };
   }
 
-  function selectNode(id, { expand = false, focus = true } = {}) {
+  function applyFocus(nextFocusId) {
+    focusId = nextFocusId;
+    activeLens = null;
+    applyState(index.getFocusState(focusId));
+  }
+
+  function applyLens(lens) {
+    activeLens = lens;
+    focusId = null;
+    applyState(index.getLensView(lens));
+  }
+
+  function selectNode(id, { focus = true } = {}) {
     const node = index.nodeById.get(id);
     if (!node) return;
-    const nodeDepth = index.depthOf(id);
-    if (expand && index.isAggregate(id)) {
-      depthFloor = Math.max(depthFloor, Math.min(4, nodeDepth + 1));
-      applyDepth(Math.max(currentDepth, depthFloor));
-    }
-    if (nodeDepth > depthFloor) {
-      depthFloor = nodeDepth;
-      applyDepth(Math.max(currentDepth, depthFloor));
-    }
+    focusId = id;
+    activeLens = null;
+    const nextState = index.getFocusState(id);
     const relationIds = new Set(index.relationsFor(id).map((relation) => relation.id));
     const entityIds = new Set([id]);
     for (const relation of index.relationsFor(id)) {
@@ -743,16 +841,17 @@ export function createUniverse(container, index, callbacks = {}) {
     }
     highlight = { entityIds, relationIds, contextIds: highlightContext(entityIds) };
     selection = { kind: "node", id };
-    applyDepth(Math.max(currentDepth, depthFloor), { notify: true });
-    if (focus) focusNode(id);
+    applyState(nextState);
+    if (focus) focusNode(id, nextState.displayDepth);
     onSelect({ kind: "node", id, node });
   }
 
   function selectAggregate(id, { focus = true } = {}) {
     const node = index.nodeById.get(id);
     if (!node) return;
-    const nodeDepth = index.depthOf(id);
-    depthFloor = Math.max(depthFloor, Math.min(4, nodeDepth + 1));
+    focusId = id;
+    activeLens = null;
+    const nextState = index.getFocusState(id);
     if (node.kind === "entity") {
       const relationIds = new Set(
         index.relationsFor(id).map((relation) => relation.id),
@@ -773,24 +872,25 @@ export function createUniverse(container, index, callbacks = {}) {
       highlight = null;
     }
     selection = { kind: "node", id };
-    applyDepth(Math.max(currentDepth, depthFloor), { notify: true });
-    if (focus) focusNode(id, Math.min(4, nodeDepth + 1));
+    applyState(nextState);
+    if (focus) focusNode(id, nextState.displayDepth);
     onSelect({ kind: "node", id, node });
   }
 
   function selectLens(id, { focus = true } = {}) {
     const lens = index.lensById.get(id);
     if (!lens) return;
+    activeLens = lens;
+    focusId = null;
     const lensState = index.getLensState(lens);
-    depthFloor = Math.max(depthFloor, lensState.requiredDepth);
-    applyDepth(Math.max(currentDepth, depthFloor));
+    const nextState = index.getLensView(lens);
     highlight = {
       entityIds: new Set(lensState.entityIds),
       relationIds: new Set(lensState.relationIds),
       contextIds: highlightContext(lensState.entityIds),
     };
     selection = { kind: "lens", id };
-    applyDepth(Math.max(currentDepth, depthFloor), { notify: true });
+    applyState(nextState);
     if (focus) focusLens(lensState.entityIds, lensState.requiredDepth);
     onSelect({ kind: "lens", id, lens });
   }
@@ -804,7 +904,7 @@ export function createUniverse(container, index, callbacks = {}) {
       contextIds: highlightContext([visual.edge.from, visual.edge.to]),
     };
     selection = { kind: "edge", id };
-    applyDepth(currentDepth, { notify: true });
+    applyState(state);
     if (focus) focusOn(visual.midpoint, Math.max(280, visual.from.distanceTo(visual.to) * 1.1));
     onSelect({ kind: "edge", id, edge: visual.edge });
   }
@@ -813,7 +913,7 @@ export function createUniverse(container, index, callbacks = {}) {
     selection = null;
     highlight = null;
     selectionRing.visible = false;
-    applyDepth(currentDepth, { notify: true });
+    applyState(state);
     onSelect(null);
   }
 
@@ -829,9 +929,10 @@ export function createUniverse(container, index, callbacks = {}) {
       focusOn(target, distance);
     } else {
       const point = index.positionOf(id);
+      const depth = desiredDepth ?? nodeDepth;
       focusOn(
         new THREE.Vector3(point.x, point.y, point.z),
-        Math.max(280, fitDistance * DEPTH_DISTANCE[nodeDepth]),
+        Math.max(280, fitDistance * DEPTH_DISTANCE[depth]),
       );
     }
   }
@@ -899,6 +1000,10 @@ export function createUniverse(container, index, callbacks = {}) {
     if (selection.kind === "node") {
       const visual = nodeVisuals.get(selection.id);
       if (!visual) return;
+      if (visual.isAgg) {
+        selectionRing.visible = false;
+        return;
+      }
       const point = index.positionOf(selection.id);
       const position = visual.isAgg
         ? new THREE.Vector3(
@@ -925,17 +1030,6 @@ export function createUniverse(container, index, callbacks = {}) {
   function applyHighlightOpacity() {
     // selection ring is updated separately; this hook keeps the visual path explicit.
     applySelectionRing();
-  }
-
-  function updateDepthFromCamera() {
-    const distanceValue = camera.position.distanceTo(controls.target);
-    if (!Number.isFinite(distanceValue) || !Number.isFinite(fitDistance)) return;
-    const ratio = distanceValue / fitDistance;
-    const auto = depthForRatio(ratio);
-    const next = Math.max(auto, depthFloor);
-    if (next !== currentDepth) {
-      applyDepth(next);
-    }
   }
 
   function pick(event) {
@@ -973,11 +1067,6 @@ export function createUniverse(container, index, callbacks = {}) {
   controls.addEventListener("start", () => {
     cameraAnimation = null;
   });
-  controls.addEventListener("change", updateDepthFromCamera);
-
-  renderer.domElement.addEventListener("wheel", () => {
-    depthFloor = 0;
-  }, { passive: true });
 
   renderer.domElement.addEventListener("pointerdown", (event) => {
     pointerDown = { x: event.clientX, y: event.clientY };
@@ -1002,10 +1091,7 @@ export function createUniverse(container, index, callbacks = {}) {
       selectEdge(hit.id);
       return;
     }
-    if (
-      index.isAggregate(hit.id) &&
-      index.depthOf(hit.id) === currentDepth
-    ) {
+    if (index.isAggregate(hit.id)) {
       selectAggregate(hit.id);
     } else {
       selectNode(hit.id);
@@ -1037,9 +1123,11 @@ export function createUniverse(container, index, callbacks = {}) {
   function reset() {
     selection = null;
     highlight = null;
-    depthFloor = 0;
+    focusId = null;
+    activeLens = null;
     selectionRing.visible = false;
-    applyDepth(0);
+    state = index.getFocusState(null);
+    applyState(state);
     resetView();
     onSelect(null);
   }
@@ -1048,9 +1136,14 @@ export function createUniverse(container, index, callbacks = {}) {
       clearSelection();
       return;
     }
-    if (currentDepth > 0) {
-      depthFloor = Math.max(0, currentDepth - 1);
-      applyDepth(depthFloor);
+    if (activeLens) {
+      reset();
+      return;
+    }
+    if (focusId) {
+      const parentId = index.nodeById.get(focusId)?.parentId ?? null;
+      if (parentId) selectAggregate(parentId);
+      else reset();
       return;
     }
     reset();
@@ -1059,10 +1152,9 @@ export function createUniverse(container, index, callbacks = {}) {
     const offset = camera.position.clone().sub(controls.target).multiplyScalar(factor);
     camera.position.copy(controls.target).add(offset);
     controls.update();
-    updateDepthFromCamera();
   }
 
-  applyDepth(0);
+  applyState(index.getFocusState(null));
 
   renderer.setAnimationLoop((now) => {
     if (cameraAnimation) {
@@ -1074,6 +1166,7 @@ export function createUniverse(container, index, callbacks = {}) {
     }
     controls.update();
     applySelectionRing();
+    updateFlows(now);
     updateScales();
     renderer.render(scene, camera);
   });
