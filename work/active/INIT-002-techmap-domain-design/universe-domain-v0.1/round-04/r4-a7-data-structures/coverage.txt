@@ -1,0 +1,19 @@
+抽象数据类型|adt priority-queue dictionary-adt|ods doublepq|按位置、出入顺序、优先级、键与成员资格分辨契约。列表不保证底层连续。集合与多重集合并列。|双端极值、可合并性留在优先队列卡片。按接口比较有序映射与多重映射，暂不各建一星。并查集按分区维护定位。
+数组与序列|sequence-storage sequence-trees|ods2 text piece finger seq|分块数组保留下标寻址。Rope 管字符串连接，Piece Tree 管缓冲区片段，Finger Tree 和 RRB 支持不同的序列拼接。|Finger Tree 与按邻近键查找的 Finger Search Tree 需消歧。XOR、展开链表和自组织列表待比较，暂不按方向、容量、维度做笛卡尔积。
+树与有序搜索|tree-search multiway-search-tree augmented-bst|ods mit bst wavl be|树形、搜索约束、平衡与增广逐层区分。Treap 按键导航，堆序用于控制形状。跳表依靠有层次的有序链接。|B 树兼家族代表。B-link 的并发语义、AA 与权重平衡、Fractal Tree 产品名和缓冲树谱系待核。
+堆与优先级|implicit-heaps meldable-heaps priority-queue|pair two hollow qu radix|数组寻址和合并代价是两条比较路径。最小最大堆交替维护两种堆序，有别于简单翻转比较器。|日历队列按时间桶服务事件队列，基数堆有单调键约束。二者不塞进可合并堆。区间堆、Deap、Brodal 与秩配对堆留待比较。
+散列结构|hash-table dynamic-hashing hamt|hash mit swiss chmp|布谷鸟散列限制每个键的候选位置，Swiss Table 以控制字节筛选，HAMT 用哈希片段导航。CHAMP 优化紧凑布局。|线性散列的分桶扩张区别于线性探测。Robin Hood、Hopscotch 的搬移策略、FKS 及最小完美散列的静态键集条件待复核。
+文本与文档索引|text-index SU046 positional-index|mit pat art sa fm ac sam|前缀导航、文本后缀排序和预存匹配状态分开。压缩后缀树保留树导航，压缩后缀数组保留序号访问，FM 侧重反向匹配。|倒排及位置倒排沿用检索身份。FM 与 CSA 实现可重叠。DAWG 需确认语言定义，双数组 Trie、回文树、签名文件未定。
+区间与序列统计|segment-tree fenwick-tree interval-search-tree range-tree order-statistic-tree wavelet-family|st seg bst wave|给出下标求摘要、给出区间找交叠、给出几何盒找点和按排名找键各有不同对象。线段树仅取序列语境。|持久化线段树支持多根的版本比较，保留。延迟、按需建点留卡片。中心区间树、Fischer-Heun、优先搜索树仍需分辨。
+整数搜索|integer-index bit-vector|char mit|固定字长让前缀散列、递归值域和机器字并行成为独立设计。X-fast 维护前缀层，Y-fast 索引代表键。|位图沿用位数组。直接寻址、Atomic Heap 与指数搜索树的机器模型和独立价值待审。
+空间与几何|space-partition bvh range-tree dcel|space geometric grid spatial geod bk|按空间分割、对象包围、正交查询和邻接拓扑比较。DCEL 存半边与关联面，不能当搜索树。|球树与 R 树仅按包围剪枝同观。度量索引 VP、BK、Cover 和 M-tree 尚需局部建族。网格、动态凸包及点定位未成体系。
+向量与近邻|ir-vector flat ivf SU050 lsh product-quantization faiss kd-tree ball-tree|faiss sklearn|Flat 存向量并穷举，IVF 分桶，HNSW 用分层邻接，PQ 编码子向量。索引、量化、搜索参数和库分开。|沿用检索分支。KD 和球树默认在几何。精确与近似依查询设置判断。NSG、Vamana、随机投影树、多探针及组合索引尚未逐项核验。
+图与动态连通性|graph dsu dynamic-forest adjacency-list SU029 SU030|ods dsu tgraph mit|图模型、存边、维护分区和维护动态森林分开。只增加连接用并查集，需切断树边可比较 LCT 和 ETT。|有向、加权和无环可组合。邻接与边表是图卡片内容。Top Tree、动态可达、压缩 Web 图与一般动态图替代边结构未完成。遍历不纳入。
+矩阵、张量与稀疏布局|matrix tensor graph|sparse ell tens|COO 列坐标和值，CSR 按行指针找列和值，CSC 反向按列，BSR 以块为单位。DOK、LIL 适合逐步装配，DIA 利用对角线。|CSR 亦可存图。优先候选为稀疏存储格式族，需在数值计算与数据结构间定址。张量坐标、压缩纤维和块稀疏另审，ELL、HYB、SELL 不自动拆星。
+过滤与流式摘要|summaries membership-filters distinct-sketches quantile-sketches|redis cm sketch minhash kll|分别回答可能存在、出现次数、不同项数、集合相似度和分位点。Count-Min 的非负增量条件不能套用到任意流。|确定性摘要不沿用概率保证。GK、Misra-Gries、Space-Saving、集合差异恢复与静态过滤器是明显缺口。
+空间效率|compact-structures wavelet-family fm-index compressed-suffix-tree|mit succ sdsl ef oroar|隐式结构从位置恢复链接，紧凑强调少占空间，简洁对照信息下界与低阶冗余，压缩可利用输入分布。几种性质能重叠。|保留秩选、RRR、单调序列、Roaring 与简洁树。LOUDS 与括号编码先入卡。游程位图、DFUDS、K² 树和简洁图待核。
+版本与时间|persistent-segment-tree rrb-tree dsu|mit seg seq|部分持久化读旧写新，完全持久化可从旧版分叉，可融合持久化允许多版合成。追溯结构允许改动历史操作序列。|路径复制、胖节点和共享是机制。回滚不必保留全部版本。仅当版本操作形成可独立辨认的索引时再拆分，暂不复制持久化栈、队列与并查集。
+外存与内存层次|b-tree be-tree cache-oblivious-btree dynamic-hashing data-management|mit be tim lsm|分别观察块传输、缓存参数与写入批处理。Bε 树沿搜索路径缓冲消息，LSM 以多个有序组件及归并摊薄写入。|LSM-tree 优先作为存储索引候选，与具体数据库引擎分开。缓存感知依赖参数，缓存无关不预设块大小。COLA、PMA、外存队列缺少对照。
+并发|stack queue deque ring-buffer|concurrent treiber chase ring|Treiber、Michael–Scott 与 Chase–Lev 分别给出栈、队列和工作窃取的具体并发设计。SPSC、MPMC 描述参与者约束。|锁、无锁、无等待、无阻碍的进展保证需按实现核验。Hazard Pointer、Epoch、RCU 先按回收或同步机制处理。并发跳表、Ctrie 待审。
+分布式与可合并结构|hash-table theta-sketch|crdt dht sketch|副本收敛与摘要合并目标不同。G-Counter 逐副本计数取最大合并，PN 分开增减，OR-Set 按观察到的添加标识删除。Chord 处理分布式键定位。|保留 CRDT 作为复制数据类型候选，寄存器冲突与序列顺序另审。DHT 不下挂本地散列表。协议、可合并摘要和分布式索引各自定界。
+认证与验证|trie tree hash-table|merkle auth cry authdict|Merkle 树以根摘要核验包含证明，Merkle Patricia Trie 结合键路径和哈希承诺，Merkle DAG 允许共享子对象。认证字典是查询与证明契约。|候选归属为认证结构或密码学。哈希链与累加器需核对证明接口。稀疏 Merkle、MMR、Verkle 和认证跳表暂不扩树。

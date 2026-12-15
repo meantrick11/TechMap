@@ -1,0 +1,16 @@
+{
+  "a8-hash": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/5e4c05ec33ad4e733c1e6a247f21d1de_MIT6_046JS15_lec08.pdf#page=5",
+  "a8-graph": "https://opendatastructures.org/ods-cpp/12_1_Representing_Graph_Mat.html",
+  "a8-dynamic": "https://ocw.mit.edu/courses/6-851-advanced-data-structures-spring-2012/f3ecf5c244fadc71424d81de8a8364f0_MIT6_851S12_Lec20.pdf#page=2",
+  "a8-space": "https://scikit-learn.org/stable/modules/neighbors",
+  "a8-succ": "https://people.csail.mit.edu/mip/papers/ranklb/talk.pdf#page=4",
+  "a8-heap": "https://opendatastructures.org/versions/edition-0.1/ods-cpp-grayscale.pdf#page=186",
+  "a8-bvh": "https://www.pbr-book.org/4ed/Primitives_and_Intersection_Acceleration/Bounding_Volume_Hierarchies",
+  "a8-btree": "https://www.usenix.org/publications/login/oct15/bender",
+  "a8-sparse": "https://docs.scipy.org/doc/scipy/reference/sparse.html",
+  "a8-obb": "https://techreports.cs.unc.edu/papers/96-013.pdf#page=2",
+  "a8-edges": "https://www.boost.org/doc/libs/develop/libs/graph/doc/html/graph/about/graph_theory_review.html",
+  "a8-probing": "https://opendatastructures.org/versions/edition-0.1e/ods-cpp.pdf#page=113",
+  "a8-metric": "https://www.cs.umd.edu/users/hjs/pubs/hjaltasontods03.pdf#page=25",
+  "a8-meth": "https://theory.stanford.edu/~matias/papers/fks.pdf#page=1"
+}

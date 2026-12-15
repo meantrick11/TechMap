@@ -1,0 +1,4947 @@
+{
+  "sha256": "efeef4cb4671fb4d563d45ca63057c83f703c847f409670abec48e3fb67d1918",
+  "frames": {
+    "@": {
+      "reviewed": true,
+      "zones": [
+        {
+          "title": "结构基础",
+          "why": "数据结构保持自己的入口，可在检索索引、存储引擎等多处被引用。",
+          "key": "W"
+        },
+        {
+          "title": "架构构型",
+          "why": "神经架构具有独立的构型问题，靠近检索侧便于比较神经检索。",
+          "key": "NE"
+        },
+        {
+          "title": "数据与查找",
+          "why": "二者都组织可查数据，分别关注持续管理与匹配排序。仅借用宏观试摆的邻近判断。",
+          "key": "SE"
+        }
+      ],
+      "points": {
+        "data-structures": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.94,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        "nn": {
+          "zone": 1,
+          "slot": 0,
+          "xyz": [
+            2.65,
+            -1.45,
+            0
+          ],
+          "reason": null
+        },
+        "data-management": {
+          "zone": 2,
+          "slot": 0,
+          "xyz": [
+            1.99,
+            1.45,
+            0
+          ],
+          "reason": null
+        },
+        "ir": {
+          "zone": 2,
+          "slot": 1,
+          "xyz": [
+            3.31,
+            1.45,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "data-structures": {
+      "reviewed": true,
+      "zones": [
+        {
+          "title": "操作契约",
+          "why": "先辨认可执行的操作，具体存储可以变化。",
+          "key": "NW"
+        },
+        {
+          "title": "顺序与链接",
+          "why": "下标、链接、跳跃链接与缓冲区都能从序列访问切入。",
+          "key": "N"
+        },
+        {
+          "title": "组织与访问",
+          "why": "树与堆可对照层次约束，图与并查集可对照连通性表示。",
+          "key": "SW"
+        },
+        {
+          "title": "定位与区间",
+          "why": "散列定位、前缀累积与区间预处理均以额外组织换取查询便利，操作不同。",
+          "key": "S"
+        },
+        {
+          "title": "紧凑表示",
+          "why": "压缩位图、压缩索引与单调序列编码关注表示开销。",
+          "key": "NE"
+        },
+        {
+          "title": "有限空间估计",
+          "why": "近似判定与摘要估计允许误差，区别于无损压缩。",
+          "key": "SE"
+        }
+      ],
+      "points": {
+        "adt": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.65,
+            -1.45,
+            0
+          ],
+          "reason": null
+        },
+        "array": {
+          "zone": 1,
+          "slot": 0,
+          "xyz": [
+            -0.68,
+            -2.312,
+            0
+          ],
+          "reason": null
+        },
+        "linked-list": {
+          "zone": 1,
+          "slot": 1,
+          "xyz": [
+            0.68,
+            -2.312,
+            0
+          ],
+          "reason": null
+        },
+        "buffer-structures": {
+          "zone": 1,
+          "slot": 2,
+          "xyz": [
+            -0.68,
+            -1.328,
+            0
+          ],
+          "reason": null
+        },
+        "skip-list": {
+          "zone": 1,
+          "slot": 3,
+          "xyz": [
+            0.68,
+            -1.328,
+            0
+          ],
+          "reason": null
+        },
+        "tree": {
+          "zone": 2,
+          "slot": 0,
+          "xyz": [
+            -3.31,
+            0.958,
+            0
+          ],
+          "reason": null
+        },
+        "heap-family": {
+          "zone": 2,
+          "slot": 1,
+          "xyz": [
+            -1.99,
+            0.958,
+            0
+          ],
+          "reason": null
+        },
+        "graph": {
+          "zone": 2,
+          "slot": 2,
+          "xyz": [
+            -3.31,
+            1.942,
+            0
+          ],
+          "reason": null
+        },
+        "dsu": {
+          "zone": 2,
+          "slot": 3,
+          "xyz": [
+            -1.99,
+            1.942,
+            0
+          ],
+          "reason": null
+        },
+        "hash-table": {
+          "zone": 3,
+          "slot": 0,
+          "xyz": [
+            0,
+            1.287,
+            0
+          ],
+          "reason": null
+        },
+        "fenwick-tree": {
+          "zone": 3,
+          "slot": 1,
+          "xyz": [
+            -0.68,
+            2.271,
+            0
+          ],
+          "reason": null
+        },
+        "sparse-table": {
+          "zone": 3,
+          "slot": 2,
+          "xyz": [
+            0.68,
+            2.271,
+            0
+          ],
+          "reason": null
+        },
+        "compressed-bitmap": {
+          "zone": 4,
+          "slot": 0,
+          "xyz": [
+            2.65,
+            -1.983,
+            0
+          ],
+          "reason": null
+        },
+        "fm-index": {
+          "zone": 4,
+          "slot": 1,
+          "xyz": [
+            1.99,
+            -0.999,
+            0
+          ],
+          "reason": null
+        },
+        "elias-fano": {
+          "zone": 4,
+          "slot": 2,
+          "xyz": [
+            3.31,
+            -0.999,
+            0
+          ],
+          "reason": null
+        },
+        "membership-filters": {
+          "zone": 5,
+          "slot": 0,
+          "xyz": [
+            1.99,
+            1.45,
+            0
+          ],
+          "reason": null
+        },
+        "summaries": {
+          "zone": 5,
+          "slot": 1,
+          "xyz": [
+            3.31,
+            1.45,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "adt": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "仅继承共同归属。更细邻近与方向待审。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "list-adt": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            -0.974,
+            0
+          ],
+          "reason": null
+        },
+        "stack": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            0,
+            -0.974,
+            0
+          ],
+          "reason": null
+        },
+        "queue-family": {
+          "zone": 0,
+          "slot": 2,
+          "xyz": [
+            2.1,
+            -0.974,
+            0
+          ],
+          "reason": null
+        },
+        "set-family": {
+          "zone": 0,
+          "slot": 3,
+          "xyz": [
+            -1.365,
+            0.974,
+            0
+          ],
+          "reason": null
+        },
+        "dictionary-adt": {
+          "zone": 0,
+          "slot": 4,
+          "xyz": [
+            1.365,
+            0.974,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "queue-family": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "仅继承共同归属。更细邻近与方向待审。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "queue": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            0,
+            -1.092,
+            0
+          ],
+          "reason": null
+        },
+        "deque": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            -2.1,
+            0.924,
+            0
+          ],
+          "reason": null
+        },
+        "priority-queue": {
+          "zone": 0,
+          "slot": 2,
+          "xyz": [
+            2.1,
+            0.924,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "set-family": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "仅继承共同归属。更细邻近与方向待审。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "set-adt": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            0,
+            -1.092,
+            0
+          ],
+          "reason": null
+        },
+        "multiset": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            -2.1,
+            0.924,
+            0
+          ],
+          "reason": null
+        },
+        "disjoint-set-adt": {
+          "zone": 0,
+          "slot": 2,
+          "xyz": [
+            2.1,
+            0.924,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "set-adt": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "仅继承共同归属。更细邻近与方向待审。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "ordered-set": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            0,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "dictionary-adt": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "仅继承共同归属。更细邻近与方向待审。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "ordered-map": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        "multimap": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            2.1,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "array": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "仅继承共同归属。更细邻近与方向待审。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "dynamic-array": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            -0.974,
+            0
+          ],
+          "reason": null
+        },
+        "segmented-array": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            0,
+            -0.974,
+            0
+          ],
+          "reason": null
+        },
+        "bit-vector": {
+          "zone": 0,
+          "slot": 2,
+          "xyz": [
+            2.1,
+            -0.974,
+            0
+          ],
+          "reason": null
+        },
+        "prefix-sums": {
+          "zone": 0,
+          "slot": 3,
+          "xyz": [
+            -1.365,
+            0.974,
+            0
+          ],
+          "reason": null
+        },
+        "suffix-array": {
+          "zone": 0,
+          "slot": 4,
+          "xyz": [
+            1.365,
+            0.974,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "segmented-array": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "仅继承共同归属。更细邻近与方向待审。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "rootish-array": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            0,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "bit-vector": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "仅继承共同归属。更细邻近与方向待审。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "rank-select-vector": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            0,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "rank-select-vector": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "仅继承共同归属。更细邻近与方向待审。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "rrr-vector": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            0,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "suffix-array": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "仅继承共同归属。更细邻近与方向待审。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "compressed-suffix-array": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            0,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "linked-list": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "仅继承共同归属。更细邻近与方向待审。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "singly-linked-list": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            -1.008,
+            0
+          ],
+          "reason": null
+        },
+        "doubly-linked-list": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            2.1,
+            -1.008,
+            0
+          ],
+          "reason": null
+        },
+        "circular-list": {
+          "zone": 0,
+          "slot": 2,
+          "xyz": [
+            -2.1,
+            1.008,
+            0
+          ],
+          "reason": null
+        },
+        "unrolled-linked-list": {
+          "zone": 0,
+          "slot": 3,
+          "xyz": [
+            2.1,
+            1.008,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "buffer-structures": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "仅继承共同归属。更细邻近与方向待审。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "ring-buffer": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        "gap-buffer": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            2.1,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "skip-list": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "分层链接是共同结构，按键排序只限定有序集合方案。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "indexed-skip-list": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            0,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "tree": {
+      "reviewed": true,
+      "zones": [
+        {
+          "title": "键查找",
+          "why": "比较分支方式与键空间分解。二叉树也可用于非搜索场合。",
+          "key": "NW"
+        },
+        {
+          "title": "空间检索",
+          "why": "空间分割、包围体和距离界都可缩小几何查询范围。",
+          "key": "NE"
+        },
+        {
+          "title": "序列与动态维护",
+          "why": "区间聚合、序列编辑、动态森林各自维护变化的结构。",
+          "key": "SW"
+        },
+        {
+          "title": "编码与校验",
+          "why": "比较序列编码、拓扑压缩和摘要校验，Merkle 树的目标是验证。",
+          "key": "SE"
+        }
+      ],
+      "points": {
+        "binary-tree": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -3.31,
+            -1.926,
+            0
+          ],
+          "reason": null
+        },
+        "multiway-search-tree": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            -2.65,
+            -1.926,
+            0
+          ],
+          "reason": null
+        },
+        "trie": {
+          "zone": 0,
+          "slot": 2,
+          "xyz": [
+            -1.99,
+            -1.926,
+            0
+          ],
+          "reason": null
+        },
+        "veb-tree": {
+          "zone": 0,
+          "slot": 3,
+          "xyz": [
+            -3.079,
+            -0.974,
+            0
+          ],
+          "reason": null
+        },
+        "fusion-tree": {
+          "zone": 0,
+          "slot": 4,
+          "xyz": [
+            -2.221,
+            -0.974,
+            0
+          ],
+          "reason": null
+        },
+        "space-partition": {
+          "zone": 1,
+          "slot": 0,
+          "xyz": [
+            1.99,
+            -1.926,
+            0
+          ],
+          "reason": null
+        },
+        "r-tree": {
+          "zone": 1,
+          "slot": 1,
+          "xyz": [
+            2.65,
+            -1.926,
+            0
+          ],
+          "reason": null
+        },
+        "bvh": {
+          "zone": 1,
+          "slot": 2,
+          "xyz": [
+            3.31,
+            -1.926,
+            0
+          ],
+          "reason": null
+        },
+        "ball-tree": {
+          "zone": 1,
+          "slot": 3,
+          "xyz": [
+            2.221,
+            -0.974,
+            0
+          ],
+          "reason": null
+        },
+        "range-tree": {
+          "zone": 1,
+          "slot": 4,
+          "xyz": [
+            3.079,
+            -0.974,
+            0
+          ],
+          "reason": null
+        },
+        "segment-tree": {
+          "zone": 2,
+          "slot": 0,
+          "xyz": [
+            -2.65,
+            0.917,
+            0
+          ],
+          "reason": null
+        },
+        "sequence-trees": {
+          "zone": 2,
+          "slot": 1,
+          "xyz": [
+            -3.31,
+            1.901,
+            0
+          ],
+          "reason": null
+        },
+        "dynamic-forest": {
+          "zone": 2,
+          "slot": 2,
+          "xyz": [
+            -1.99,
+            1.901,
+            0
+          ],
+          "reason": null
+        },
+        "wavelet-family": {
+          "zone": 3,
+          "slot": 0,
+          "xyz": [
+            2.65,
+            0.917,
+            0
+          ],
+          "reason": null
+        },
+        "succinct-tree": {
+          "zone": 3,
+          "slot": 1,
+          "xyz": [
+            1.99,
+            1.901,
+            0
+          ],
+          "reason": null
+        },
+        "merkle-tree": {
+          "zone": 3,
+          "slot": 2,
+          "xyz": [
+            3.31,
+            1.901,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "binary-tree": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "仅继承共同归属。更细邻近与方向待审。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "binary-search-tree": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        "threaded-binary-tree": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            2.1,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "binary-search-tree": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "仅继承共同归属。更细邻近与方向待审。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "balanced-bst": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            -1.008,
+            0
+          ],
+          "reason": null
+        },
+        "splay-tree": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            2.1,
+            -1.008,
+            0
+          ],
+          "reason": null
+        },
+        "treap": {
+          "zone": 0,
+          "slot": 2,
+          "xyz": [
+            -2.1,
+            1.008,
+            0
+          ],
+          "reason": null
+        },
+        "augmented-bst": {
+          "zone": 0,
+          "slot": 3,
+          "xyz": [
+            2.1,
+            1.008,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "balanced-bst": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "仅继承共同归属。更细邻近与方向待审。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "avl-tree": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            -1.008,
+            0
+          ],
+          "reason": null
+        },
+        "red-black-tree": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            2.1,
+            -1.008,
+            0
+          ],
+          "reason": null
+        },
+        "wavl-tree": {
+          "zone": 0,
+          "slot": 2,
+          "xyz": [
+            -2.1,
+            1.008,
+            0
+          ],
+          "reason": null
+        },
+        "scapegoat-tree": {
+          "zone": 0,
+          "slot": 3,
+          "xyz": [
+            2.1,
+            1.008,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "augmented-bst": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "仅继承共同归属。更细邻近与方向待审。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "order-statistic-tree": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        "interval-search-tree": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            2.1,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "multiway-search-tree": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "仅继承共同归属。更细邻近与方向待审。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "b-tree": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            0,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "b-tree": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "仅继承共同归属。更细邻近与方向待审。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "b-plus-tree": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.415,
+            -2.016,
+            0
+          ],
+          "reason": null
+        },
+        "b-star-tree": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            0,
+            -2.016,
+            0
+          ],
+          "reason": null
+        },
+        "two-three-tree": {
+          "zone": 0,
+          "slot": 2,
+          "xyz": [
+            2.415,
+            -2.016,
+            0
+          ],
+          "reason": null
+        },
+        "two-three-four-tree": {
+          "zone": 0,
+          "slot": 3,
+          "xyz": [
+            -2.415,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        "be-tree": {
+          "zone": 0,
+          "slot": 4,
+          "xyz": [
+            0,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        "cache-oblivious-btree": {
+          "zone": 0,
+          "slot": 5,
+          "xyz": [
+            2.415,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "trie": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "仅继承共同归属。更细邻近与方向待审。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "compact-trie": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            -0.974,
+            0
+          ],
+          "reason": null
+        },
+        "binary-trie": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            0,
+            -0.974,
+            0
+          ],
+          "reason": null
+        },
+        "y-fast-trie": {
+          "zone": 0,
+          "slot": 2,
+          "xyz": [
+            2.1,
+            -0.974,
+            0
+          ],
+          "reason": null
+        },
+        "ternary-search-trie": {
+          "zone": 0,
+          "slot": 3,
+          "xyz": [
+            -1.365,
+            0.974,
+            0
+          ],
+          "reason": null
+        },
+        "hamt": {
+          "zone": 0,
+          "slot": 4,
+          "xyz": [
+            1.365,
+            0.974,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "compact-trie": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "仅继承共同归属。更细邻近与方向待审。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "adaptive-radix-tree": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        "suffix-tree": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            2.1,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "suffix-tree": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "仅继承共同归属。更细邻近与方向待审。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "compressed-suffix-tree": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            0,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "binary-trie": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "仅继承共同归属。更细邻近与方向待审。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "x-fast-trie": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            0,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "space-partition": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "仅继承共同归属。更细邻近与方向待审。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "quadtree": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            -1.008,
+            0
+          ],
+          "reason": null
+        },
+        "octree": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            2.1,
+            -1.008,
+            0
+          ],
+          "reason": null
+        },
+        "kd-tree": {
+          "zone": 0,
+          "slot": 2,
+          "xyz": [
+            -2.1,
+            1.008,
+            0
+          ],
+          "reason": null
+        },
+        "bsp-tree": {
+          "zone": 0,
+          "slot": 3,
+          "xyz": [
+            2.1,
+            1.008,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "r-tree": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "仅继承共同归属。更细邻近与方向待审。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "r-plus-tree": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        "r-star-tree": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            2.1,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "bvh": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "仅继承共同归属。更细邻近与方向待审。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "aabb-tree": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            0,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "segment-tree": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "仅继承共同归属。更细邻近与方向待审。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "persistent-segment-tree": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        "merge-sort-tree": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            2.1,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "sequence-trees": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "仅继承共同归属。更细邻近与方向待审。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "text-rope": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            -1.008,
+            0
+          ],
+          "reason": null
+        },
+        "piece-tree": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            2.1,
+            -1.008,
+            0
+          ],
+          "reason": null
+        },
+        "finger-tree": {
+          "zone": 0,
+          "slot": 2,
+          "xyz": [
+            -2.1,
+            1.008,
+            0
+          ],
+          "reason": null
+        },
+        "rrb-tree": {
+          "zone": 0,
+          "slot": 3,
+          "xyz": [
+            2.1,
+            1.008,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "dynamic-forest": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "仅继承共同归属。更细邻近与方向待审。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "link-cut-tree": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        "euler-tour-tree": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            2.1,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "wavelet-family": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "仅继承共同归属。更细邻近与方向待审。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "wavelet-tree": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        "wavelet-matrix": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            2.1,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "heap-family": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "仅继承共同归属。更细邻近与方向待审。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "d-ary-heap": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            -1.008,
+            0
+          ],
+          "reason": null
+        },
+        "meldable-heaps": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            2.1,
+            -1.008,
+            0
+          ],
+          "reason": null
+        },
+        "weak-heap": {
+          "zone": 0,
+          "slot": 2,
+          "xyz": [
+            -2.1,
+            1.008,
+            0
+          ],
+          "reason": null
+        },
+        "min-max-heap": {
+          "zone": 0,
+          "slot": 3,
+          "xyz": [
+            2.1,
+            1.008,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "d-ary-heap": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "仅继承共同归属。更细邻近与方向待审。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "binary-heap": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            0,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "meldable-heaps": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "仅继承共同归属。更细邻近与方向待审。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "binomial-heap": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.415,
+            -2.016,
+            0
+          ],
+          "reason": null
+        },
+        "fibonacci-heap": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            0,
+            -2.016,
+            0
+          ],
+          "reason": null
+        },
+        "leftist-heap": {
+          "zone": 0,
+          "slot": 2,
+          "xyz": [
+            2.415,
+            -2.016,
+            0
+          ],
+          "reason": null
+        },
+        "skew-heap": {
+          "zone": 0,
+          "slot": 3,
+          "xyz": [
+            -2.415,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        "pairing-heap": {
+          "zone": 0,
+          "slot": 4,
+          "xyz": [
+            0,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        "randomized-meldable-heap": {
+          "zone": 0,
+          "slot": 5,
+          "xyz": [
+            2.415,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        "hollow-heap": {
+          "zone": 0,
+          "slot": 6,
+          "xyz": [
+            -2.415,
+            2.016,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "graph": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "仅继承共同归属。更细邻近与方向待审。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "directed-graph": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            -1.008,
+            0
+          ],
+          "reason": null
+        },
+        "undirected-graph": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            2.1,
+            -1.008,
+            0
+          ],
+          "reason": null
+        },
+        "bipartite-graph": {
+          "zone": 0,
+          "slot": 2,
+          "xyz": [
+            -2.1,
+            1.008,
+            0
+          ],
+          "reason": null
+        },
+        "multigraph": {
+          "zone": 0,
+          "slot": 3,
+          "xyz": [
+            2.1,
+            1.008,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "directed-graph": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "仅继承共同归属。更细邻近与方向待审。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "dag": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            0,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "hash-table": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "仅继承共同归属。更细邻近与方向待审。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "cuckoo-hashing": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            0,
+            -1.092,
+            0
+          ],
+          "reason": null
+        },
+        "swiss-table": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            -2.1,
+            0.924,
+            0
+          ],
+          "reason": null
+        },
+        "dynamic-hashing": {
+          "zone": 0,
+          "slot": 2,
+          "xyz": [
+            2.1,
+            0.924,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "dynamic-hashing": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "仅继承共同归属。更细邻近与方向待审。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "extendible-hashing": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        "linear-hashing": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            2.1,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "compressed-bitmap": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "仅继承共同归属。更细邻近与方向待审。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "roaring-bitmap": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            0,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "membership-filters": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "仅继承共同归属。更细邻近与方向待审。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "bloom-filter": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        "cuckoo-filter": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            2.1,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "summaries": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "仅继承共同归属。更细邻近与方向待审。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "frequency-sketches": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            -1.008,
+            0
+          ],
+          "reason": null
+        },
+        "distinct-sketches": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            2.1,
+            -1.008,
+            0
+          ],
+          "reason": null
+        },
+        "quantile-sketches": {
+          "zone": 0,
+          "slot": 2,
+          "xyz": [
+            -2.1,
+            1.008,
+            0
+          ],
+          "reason": null
+        },
+        "minhash": {
+          "zone": 0,
+          "slot": 3,
+          "xyz": [
+            2.1,
+            1.008,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "frequency-sketches": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "仅继承共同归属。更细邻近与方向待审。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "count-min-sketch": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            0,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "distinct-sketches": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "仅继承共同归属。更细邻近与方向待审。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "hyperloglog": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        "theta-sketch": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            2.1,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "quantile-sketches": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "仅继承共同归属。更细邻近与方向待审。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "kll-sketch": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        "t-digest": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            2.1,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "nn": {
+      "reviewed": true,
+      "zones": [
+        {
+          "title": "特征变换",
+          "why": "全连接混合、局部卷积和径向基响应提供不同特征变换。",
+          "key": "NW"
+        },
+        {
+          "title": "上下文交互",
+          "why": "注意力可跨位置聚合，图网络沿邻域传播。可组合，不能据此推导谱系。",
+          "key": "NE"
+        },
+        {
+          "title": "状态演化",
+          "why": "递归状态、状态空间、连续动力学与脉冲事件提供不同演化视角。",
+          "key": "SE"
+        },
+        {
+          "title": "记忆与能量",
+          "why": "联想记忆和随机能量模型可比较状态稳定与采样。",
+          "key": "SW"
+        }
+      ],
+      "points": {
+        "SU015": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.65,
+            -1.983,
+            0
+          ],
+          "reason": null
+        },
+        "SU016": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            -3.31,
+            -0.999,
+            0
+          ],
+          "reason": null
+        },
+        "rbf-network": {
+          "zone": 0,
+          "slot": 2,
+          "xyz": [
+            -1.99,
+            -0.999,
+            0
+          ],
+          "reason": null
+        },
+        "transformer-family": {
+          "zone": 1,
+          "slot": 0,
+          "xyz": [
+            1.99,
+            -1.45,
+            0
+          ],
+          "reason": null
+        },
+        "gnn": {
+          "zone": 1,
+          "slot": 1,
+          "xyz": [
+            3.31,
+            -1.45,
+            0
+          ],
+          "reason": null
+        },
+        "SU017": {
+          "zone": 2,
+          "slot": 0,
+          "xyz": [
+            1.99,
+            0.958,
+            0
+          ],
+          "reason": null
+        },
+        "neural-ssm": {
+          "zone": 2,
+          "slot": 1,
+          "xyz": [
+            3.31,
+            0.958,
+            0
+          ],
+          "reason": null
+        },
+        "neural-ode": {
+          "zone": 2,
+          "slot": 2,
+          "xyz": [
+            1.99,
+            1.942,
+            0
+          ],
+          "reason": null
+        },
+        "spiking-nets": {
+          "zone": 2,
+          "slot": 3,
+          "xyz": [
+            3.31,
+            1.942,
+            0
+          ],
+          "reason": null
+        },
+        "hopfield-family": {
+          "zone": 3,
+          "slot": 0,
+          "xyz": [
+            -3.31,
+            1.45,
+            0
+          ],
+          "reason": null
+        },
+        "boltzmann-machine": {
+          "zone": 3,
+          "slot": 1,
+          "xyz": [
+            -1.99,
+            1.45,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "SU015": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "辨认全连接基型，CNN 也可前馈计算，不能由此归入 MLP。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "mlp-mixer": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        "gmlp": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            2.1,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "SU016": {
+      "reviewed": true,
+      "zones": [
+        {
+          "title": "卷积堆叠",
+          "why": "比较卷积主干的深度、分支与轻量化。",
+          "key": "W"
+        },
+        {
+          "title": "跨层传递",
+          "why": "残差相加、密集拼接与编码解码跳接提供不同跨层通路。",
+          "key": "E"
+        },
+        {
+          "title": "时间卷积",
+          "why": "TCN 从时间维组织感受野，仍属于卷积架构。",
+          "key": "S"
+        }
+      ],
+      "points": {
+        "alexnet": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -3.6,
+            -0.492,
+            0
+          ],
+          "reason": null
+        },
+        "vgg": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            -2.28,
+            -0.492,
+            0
+          ],
+          "reason": null
+        },
+        "inception-family": {
+          "zone": 0,
+          "slot": 2,
+          "xyz": [
+            -3.6,
+            0.492,
+            0
+          ],
+          "reason": null
+        },
+        "mobilenet-family": {
+          "zone": 0,
+          "slot": 3,
+          "xyz": [
+            -2.28,
+            0.492,
+            0
+          ],
+          "reason": null
+        },
+        "resnet": {
+          "zone": 1,
+          "slot": 0,
+          "xyz": [
+            2.94,
+            -0.533,
+            0
+          ],
+          "reason": null
+        },
+        "densenet": {
+          "zone": 1,
+          "slot": 1,
+          "xyz": [
+            2.28,
+            0.451,
+            0
+          ],
+          "reason": null
+        },
+        "unet": {
+          "zone": 1,
+          "slot": 2,
+          "xyz": [
+            3.6,
+            0.451,
+            0
+          ],
+          "reason": null
+        },
+        "tcn-bai": {
+          "zone": 2,
+          "slot": 0,
+          "xyz": [
+            0,
+            1.82,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "inception-family": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "复原模块谱系，普通残差捷径不构成 Inception。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "googlenet": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            0,
+            -1.092,
+            0
+          ],
+          "reason": null
+        },
+        "inception-v3": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            -2.1,
+            0.924,
+            0
+          ],
+          "reason": null
+        },
+        "inception-resnet": {
+          "zone": 0,
+          "slot": 2,
+          "xyz": [
+            2.1,
+            0.924,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "mobilenet-family": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "认定明确的轻量卷积谱系，排除仅部署于移动端的模型。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "mobilenet-v1": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            0,
+            -1.092,
+            0
+          ],
+          "reason": null
+        },
+        "mobilenet-v2": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            -2.1,
+            0.924,
+            0
+          ],
+          "reason": null
+        },
+        "mobilenet-v3": {
+          "zone": 0,
+          "slot": 2,
+          "xyz": [
+            2.1,
+            0.924,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "resnet": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "定位视觉残差骨干，普通残差连接不等同于整个家族。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "resnext": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            0,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "transformer-family": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "保留共同块结构，排除仅使用注意力的 GAT。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "encoder-decoder-transformer": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            0,
+            -1.092,
+            0
+          ],
+          "reason": null
+        },
+        "encoder-transformer": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            -2.1,
+            0.924,
+            0
+          ],
+          "reason": null
+        },
+        "decoder-transformer": {
+          "zone": 0,
+          "slot": 2,
+          "xyz": [
+            2.1,
+            0.924,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "encoder-decoder-transformer": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "提取可复用构型，排除也有编码与解码角色的循环网络。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "SU019": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        "longformer-encoder-decoder": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            2.1,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "encoder-transformer": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "保留跨模态编码骨架，排除任意名为编码器的组件。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "vit": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            0,
+            -1.092,
+            0
+          ],
+          "reason": null
+        },
+        "swin": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            -2.1,
+            0.924,
+            0
+          ],
+          "reason": null
+        },
+        "longformer-encoder": {
+          "zone": 0,
+          "slot": 2,
+          "xyz": [
+            2.1,
+            0.924,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "decoder-transformer": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "区分单栈与双栈生成，排除仅因执行自回归的 RNN。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "transformer-xl": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        "sparse-transformer": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            2.1,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "gnn": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "区分图上的学习规则与图容器，排除图遍历。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "gcn": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.415,
+            -2.016,
+            0
+          ],
+          "reason": null
+        },
+        "gat": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            0,
+            -2.016,
+            0
+          ],
+          "reason": null
+        },
+        "graphsage": {
+          "zone": 0,
+          "slot": 2,
+          "xyz": [
+            2.415,
+            -2.016,
+            0
+          ],
+          "reason": null
+        },
+        "gin": {
+          "zone": 0,
+          "slot": 3,
+          "xyz": [
+            -2.415,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        "ggnn": {
+          "zone": 0,
+          "slot": 4,
+          "xyz": [
+            0,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        "stgcn-yu": {
+          "zone": 0,
+          "slot": 5,
+          "xyz": [
+            2.415,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "SU017": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "比较显式循环状态，排除仅因输入有顺序的 TCN。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "SU018": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            -1.008,
+            0
+          ],
+          "reason": null
+        },
+        "gru": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            2.1,
+            -1.008,
+            0
+          ],
+          "reason": null
+        },
+        "bidirectional-rnn": {
+          "zone": 0,
+          "slot": 2,
+          "xyz": [
+            -2.1,
+            1.008,
+            0
+          ],
+          "reason": null
+        },
+        "neural-reservoir": {
+          "zone": 0,
+          "slot": 3,
+          "xyz": [
+            2.1,
+            1.008,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "SU018": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "比较双状态与 GRU，不能将整套网络等同于一个单元。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "convlstm": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        "tree-lstm": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            2.1,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "neural-reservoir": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "区分动态状态生成与读出训练，普通冻结的前馈网络缺少循环动力学。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "echo-state": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        "liquid-state": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            2.1,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "neural-ssm": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "比较动力学参数化，排除一般控制系统模型及泛称有状态的网络。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "s4": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        "mamba-family": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            2.1,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "s4": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "比较结构化核与输入选择性，固定卷积核不等同于普通 CNN 设计。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "s4d": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            0,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "mamba-family": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "保留选择性骨干与 S4 固定动力学的差异，不收所有带门控的网络。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "mamba": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        "mamba-2": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            2.1,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "spiking-nets": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "辨认时间动力学，二值量化网络不自动拥有发放过程。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "sew-resnet": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        "spikformer": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            2.1,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "hopfield-family": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "保留能量驱动的记忆谱系，排除一般近邻查找和任意注意力层。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "hopfield-classic": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        "hopfield-modern": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            2.1,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "boltzmann-machine": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "与稳定记忆检索区分，排除任意使用能量函数的系统。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "rbm": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        "dbm": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            2.1,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "data-management": {
+      "reviewed": true,
+      "zones": [
+        {
+          "title": "定义与访问",
+          "why": "建模描述可表示的数据，语言表达查询，系统负责受控存取，引擎落实记录组织。此处按数据库环境理解，建模的适用范围更广。",
+          "key": "W"
+        },
+        {
+          "title": "移动与计算",
+          "why": "集成解决来源接入及变化传递，分布式处理关注跨节点执行。二者在数据流上相遇。",
+          "key": "N"
+        },
+        {
+          "title": "共享分析",
+          "why": "分析架构描述数据如何汇集与消费。开放表描述跨文件的表状态，列式文件描述文件内编码。两者均可跨架构使用。",
+          "key": "E"
+        },
+        {
+          "title": "发现与可信",
+          "why": "目录让人找到并理解资产，验证工具检查数据是否符合期望。它们服务多处，无单一被支撑对象。",
+          "key": "S"
+        }
+      ],
+      "points": {
+        "data-modeling": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -3.6,
+            -0.492,
+            0
+          ],
+          "reason": null
+        },
+        "db-languages": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            -2.28,
+            -0.492,
+            0
+          ],
+          "reason": null
+        },
+        "dbms": {
+          "zone": 0,
+          "slot": 2,
+          "xyz": [
+            -3.6,
+            0.492,
+            0
+          ],
+          "reason": null
+        },
+        "storage-engines": {
+          "zone": 0,
+          "slot": 3,
+          "xyz": [
+            -2.28,
+            0.492,
+            -0.94
+          ],
+          "reason": "相对数据库系统，承担记录读写。"
+        },
+        "data-integration": {
+          "zone": 1,
+          "slot": 0,
+          "xyz": [
+            -0.68,
+            -1.82,
+            0
+          ],
+          "reason": null
+        },
+        "distributed-processing": {
+          "zone": 1,
+          "slot": 1,
+          "xyz": [
+            0.68,
+            -1.82,
+            0
+          ],
+          "reason": null
+        },
+        "analytics-architecture": {
+          "zone": 2,
+          "slot": 0,
+          "xyz": [
+            2.94,
+            -0.533,
+            0
+          ],
+          "reason": null
+        },
+        "open-table-formats": {
+          "zone": 2,
+          "slot": 1,
+          "xyz": [
+            2.28,
+            0.451,
+            -0.94
+          ],
+          "reason": "相对分析架构，管理跨文件的表状态。"
+        },
+        "columnar-formats": {
+          "zone": 2,
+          "slot": 2,
+          "xyz": [
+            3.6,
+            0.451,
+            -0.94
+          ],
+          "reason": "相对分析架构，提供文件内的物理表示。"
+        },
+        "data-catalog": {
+          "zone": 3,
+          "slot": 0,
+          "xyz": [
+            -0.68,
+            1.82,
+            0
+          ],
+          "reason": null
+        },
+        "data-validation": {
+          "zone": 3,
+          "slot": 1,
+          "xyz": [
+            0.68,
+            1.82,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "data-modeling": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "保留概念、逻辑和维度建模的不同抽象。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "er-model": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            -0.974,
+            0
+          ],
+          "reason": null
+        },
+        "relational-model": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            0,
+            -0.974,
+            0
+          ],
+          "reason": null
+        },
+        "document-model": {
+          "zone": 0,
+          "slot": 2,
+          "xyz": [
+            2.1,
+            -0.974,
+            0
+          ],
+          "reason": null
+        },
+        "property-graph-model": {
+          "zone": 0,
+          "slot": 3,
+          "xyz": [
+            -1.365,
+            0.974,
+            0
+          ],
+          "reason": null
+        },
+        "dimensional-modeling": {
+          "zone": 0,
+          "slot": 4,
+          "xyz": [
+            1.365,
+            0.974,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "relational-model": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "三者围绕同一形式对象，代数保证运算的表达能力，依赖为规范化提供依据。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "relational-algebra": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            0,
+            -1.092,
+            0
+          ],
+          "reason": null
+        },
+        "functional-dependency": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            -2.1,
+            0.924,
+            0
+          ],
+          "reason": null
+        },
+        "schema-normalization": {
+          "zone": 0,
+          "slot": 2,
+          "xyz": [
+            2.1,
+            0.924,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "db-languages": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "比较表运算、属性图路径、RDF 图模式。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "sql": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            0,
+            -1.092,
+            0
+          ],
+          "reason": null
+        },
+        "cypher": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            -2.1,
+            0.924,
+            0
+          ],
+          "reason": null
+        },
+        "sparql": {
+          "zone": 0,
+          "slot": 2,
+          "xyz": [
+            2.1,
+            0.924,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "dbms": {
+      "reviewed": true,
+      "zones": [
+        {
+          "title": "记录组织",
+          "why": "比较关系、文档、键值和宽列各自暴露的记录边界。产品可跨模型。",
+          "key": "W"
+        },
+        {
+          "title": "专门访问",
+          "why": "沿边遍历、相似性查找、时间窗口各有专门访问需求。图也是数据模型，两侧并不互斥。",
+          "key": "E"
+        }
+      ],
+      "points": {
+        "relational-databases": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -3.6,
+            -0.492,
+            0
+          ],
+          "reason": null
+        },
+        "document-db": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            -2.28,
+            -0.492,
+            0
+          ],
+          "reason": null
+        },
+        "kv-db": {
+          "zone": 0,
+          "slot": 2,
+          "xyz": [
+            -3.6,
+            0.492,
+            0
+          ],
+          "reason": null
+        },
+        "wide-column-db": {
+          "zone": 0,
+          "slot": 3,
+          "xyz": [
+            -2.28,
+            0.492,
+            0
+          ],
+          "reason": null
+        },
+        "graph-db": {
+          "zone": 1,
+          "slot": 0,
+          "xyz": [
+            2.94,
+            -0.533,
+            0
+          ],
+          "reason": null
+        },
+        "vector-databases": {
+          "zone": 1,
+          "slot": 1,
+          "xyz": [
+            2.28,
+            0.451,
+            0
+          ],
+          "reason": null
+        },
+        "timeseries-db": {
+          "zone": 1,
+          "slot": 2,
+          "xyz": [
+            3.6,
+            0.451,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "relational-databases": {
+      "reviewed": true,
+      "zones": [
+        {
+          "title": "服务端",
+          "why": "从独立服务访问关系数据，Spanner 另有分布式事务语境。",
+          "key": "W"
+        },
+        {
+          "title": "进程内",
+          "why": "SQLite 与 DuckDB 都可以嵌入应用，分别便于比较记录更新和分析查询。",
+          "key": "E"
+        }
+      ],
+      "points": {
+        "postgresql": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.94,
+            -0.533,
+            0
+          ],
+          "reason": null
+        },
+        "mysql": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            -3.6,
+            0.451,
+            0
+          ],
+          "reason": null
+        },
+        "spanner": {
+          "zone": 0,
+          "slot": 2,
+          "xyz": [
+            -2.28,
+            0.451,
+            0
+          ],
+          "reason": null
+        },
+        "sqlite": {
+          "zone": 1,
+          "slot": 0,
+          "xyz": [
+            2.28,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        "duckdb": {
+          "zone": 1,
+          "slot": 1,
+          "xyz": [
+            3.6,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "document-db": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "两者都有字段查询，比较文档集合与可直接按键访问的 JSON 文档。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "mongodb": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        "couchbase": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            2.1,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "kv-db": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "Redis 提供类型操作，DynamoDB 强调分区键和托管访问。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "redis": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        "dynamodb": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            2.1,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "wide-column-db": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "按行键范围与按分区组织进行比较。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "bigtable": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        "cassandra": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            2.1,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "graph-db": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "比较以属性图为核心的系统与兼容 RDF 和属性图的托管系统。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "neo4j": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        "neptune": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            2.1,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "vector-databases": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "比较点与载荷、集合与向量字段。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "qdrant": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        "milvus": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            2.1,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "timeseries-db": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "比较以时间点记录测量和以指定时间戳组织表的两种系统。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "influxdb": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        "questdb": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            2.1,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "storage-engines": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "比较面向关系事务、文档存储及嵌入式键值访问的引擎。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "innodb": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            0,
+            -1.092,
+            0
+          ],
+          "reason": null
+        },
+        "wiredtiger": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            -2.1,
+            0.924,
+            0
+          ],
+          "reason": null
+        },
+        "rocksdb": {
+          "zone": 0,
+          "slot": 2,
+          "xyz": [
+            2.1,
+            0.924,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "data-integration": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "比较连接器同步、数据流路由、托管集成和增量捕获。Debezium 与 Flink CDC 可直接对照。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "airbyte": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            -0.974,
+            0
+          ],
+          "reason": null
+        },
+        "nifi": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            0,
+            -0.974,
+            0
+          ],
+          "reason": null
+        },
+        "glue": {
+          "zone": 0,
+          "slot": 2,
+          "xyz": [
+            2.1,
+            -0.974,
+            0
+          ],
+          "reason": null
+        },
+        "debezium": {
+          "zone": 0,
+          "slot": 3,
+          "xyz": [
+            -1.365,
+            0.974,
+            0
+          ],
+          "reason": null
+        },
+        "flink-cdc": {
+          "zone": 0,
+          "slot": 4,
+          "xyz": [
+            1.365,
+            0.974,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "distributed-processing": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "统一批流引擎、状态流引擎、分布式 SQL 与嵌入式流处理库提供不同的执行契约。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "spark": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            -1.008,
+            0
+          ],
+          "reason": null
+        },
+        "flink": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            2.1,
+            -1.008,
+            0
+          ],
+          "reason": null
+        },
+        "trino": {
+          "zone": 0,
+          "slot": 2,
+          "xyz": [
+            -2.1,
+            1.008,
+            0
+          ],
+          "reason": null
+        },
+        "kafka-streams": {
+          "zone": 0,
+          "slot": 3,
+          "xyz": [
+            2.1,
+            1.008,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "analytics-architecture": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "仓库、湖、湖仓能围绕持久管理和共享表语义比较。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "data-warehouse": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            0,
+            -1.092,
+            0
+          ],
+          "reason": null
+        },
+        "data-lake": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            -2.1,
+            0.924,
+            0
+          ],
+          "reason": null
+        },
+        "lakehouse": {
+          "zone": 0,
+          "slot": 2,
+          "xyz": [
+            2.1,
+            0.924,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "data-warehouse": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "分别考察计算存储分离与并行分析。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "bigquery": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        "redshift": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            2.1,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "open-table-formats": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "比较清单快照、日志动作、时间线与文件组。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "iceberg": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            0,
+            -1.092,
+            0
+          ],
+          "reason": null
+        },
+        "delta-protocol": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            -2.1,
+            0.924,
+            0
+          ],
+          "reason": null
+        },
+        "hudi-table": {
+          "zone": 0,
+          "slot": 2,
+          "xyz": [
+            2.1,
+            0.924,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "columnar-formats": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "比较行组和列块与条带和流的组织。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "parquet": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        "orc": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            2.1,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "data-catalog": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "比较面向发现协作的目录平台与引擎可访问的技术目录。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "datahub": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            0,
+            -1.092,
+            0
+          ],
+          "reason": null
+        },
+        "openmetadata": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            -2.1,
+            0.924,
+            0
+          ],
+          "reason": null
+        },
+        "glue-catalog": {
+          "zone": 0,
+          "slot": 2,
+          "xyz": [
+            2.1,
+            0.924,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "data-validation": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "对照预期集合、分布式约束计算与声明式检查。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "gx-core": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            0,
+            -1.092,
+            0
+          ],
+          "reason": null
+        },
+        "deequ": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            -2.1,
+            0.924,
+            0
+          ],
+          "reason": null
+        },
+        "soda-core": {
+          "zone": 0,
+          "slot": 2,
+          "xyz": [
+            2.1,
+            0.924,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "ir": {
+      "reviewed": true,
+      "zones": [
+        {
+          "title": "查询与匹配",
+          "why": "查询表达、文本表示、逻辑匹配和打分共享检索条件如何对应文档的问题。",
+          "key": "W"
+        },
+        {
+          "title": "候选访问",
+          "why": "索引组织与求值策略共同影响访问开销，近邻检索也可使用不同索引。",
+          "key": "N"
+        },
+        {
+          "title": "学习与排序",
+          "why": "神经表示、重排和学习排序均可改进候选比较，融合还能组合非学习结果。",
+          "key": "E"
+        },
+        {
+          "title": "评测",
+          "why": "比较结果质量，跨越多种模型。",
+          "key": "SW"
+        },
+        {
+          "title": "网页环境",
+          "why": "网页链接带来特殊证据，场景不等于一种模型。",
+          "key": "SE"
+        }
+      ],
+      "points": {
+        "query-processing": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -3.6,
+            -0.852,
+            0
+          ],
+          "reason": null
+        },
+        "ir-representation": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            -2.28,
+            -0.852,
+            0
+          ],
+          "reason": null
+        },
+        "boolean-retrieval": {
+          "zone": 0,
+          "slot": 2,
+          "xyz": [
+            -3.6,
+            0.132,
+            0
+          ],
+          "reason": null
+        },
+        "ir-score": {
+          "zone": 0,
+          "slot": 3,
+          "xyz": [
+            -2.28,
+            0.132,
+            0
+          ],
+          "reason": null
+        },
+        "ir-index": {
+          "zone": 1,
+          "slot": 0,
+          "xyz": [
+            0,
+            -2.353,
+            0
+          ],
+          "reason": null
+        },
+        "query-evaluation": {
+          "zone": 1,
+          "slot": 1,
+          "xyz": [
+            -0.68,
+            -1.369,
+            0
+          ],
+          "reason": null
+        },
+        "ir-vector": {
+          "zone": 1,
+          "slot": 2,
+          "xyz": [
+            0.68,
+            -1.369,
+            0
+          ],
+          "reason": null
+        },
+        "neural-ir": {
+          "zone": 2,
+          "slot": 0,
+          "xyz": [
+            2.28,
+            -0.852,
+            0
+          ],
+          "reason": null
+        },
+        "reranking": {
+          "zone": 2,
+          "slot": 1,
+          "xyz": [
+            3.6,
+            -0.852,
+            0
+          ],
+          "reason": null
+        },
+        "learning-to-rank": {
+          "zone": 2,
+          "slot": 2,
+          "xyz": [
+            2.28,
+            0.132,
+            0
+          ],
+          "reason": null
+        },
+        "rank-fusion": {
+          "zone": 2,
+          "slot": 3,
+          "xyz": [
+            3.6,
+            0.132,
+            0
+          ],
+          "reason": null
+        },
+        "ir-evaluation": {
+          "zone": 3,
+          "slot": 0,
+          "xyz": [
+            -2.65,
+            1.81,
+            0
+          ],
+          "reason": null
+        },
+        "web-retrieval": {
+          "zone": 4,
+          "slot": 0,
+          "xyz": [
+            2.65,
+            1.81,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "query-processing": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "对照改变表达的依据，排除执行时跳过文档。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "query-correction": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            0,
+            -1.092,
+            0
+          ],
+          "reason": null
+        },
+        "query-expansion": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            -2.1,
+            0.924,
+            0
+          ],
+          "reason": null
+        },
+        "relevance-feedback": {
+          "zone": 0,
+          "slot": 2,
+          "xyz": [
+            2.1,
+            0.924,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "relevance-feedback": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "保留判断信号的来源和使用方式，排除纯词典扩展。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "rocchio": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        "pseudo-feedback": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            2.1,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "ir-representation": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "区分表达和评分，未承接整个表示学习领域。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "bag-of-words": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        "SU047": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            2.1,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "ir-score": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "保留几何、相关证据和生成解释，排除评价整张榜单的指标。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "vector-space-model": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            0,
+            -1.092,
+            0
+          ],
+          "reason": null
+        },
+        "probabilistic-relevance": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            -2.1,
+            0.924,
+            0
+          ],
+          "reason": null
+        },
+        "query-likelihood": {
+          "zone": 0,
+          "slot": 2,
+          "xyz": [
+            2.1,
+            0.924,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "probabilistic-relevance": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "能比较证据假设，查询似然建模的事件不同。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "binary-independence": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        "SU048": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            2.1,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "SU048": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "保留整族及其典型公式，不为每种参数组合造身份。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "bm25f": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            0,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "ir-index": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "结构、构造和编码各有独立设计，排除对结果重评分。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "SU046": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            0,
+            -1.092,
+            0
+          ],
+          "reason": null
+        },
+        "index-construction": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            -2.1,
+            0.924,
+            0
+          ],
+          "reason": null
+        },
+        "index-compression": {
+          "zone": 0,
+          "slot": 2,
+          "xyz": [
+            2.1,
+            0.924,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "SU046": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "按词项反查是定义特征，向量 IVF 的分区键不同。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "positional-index": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            0,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "index-construction": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "比较中间表示及资源约束，不吸收通用外部排序。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "bsbi": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        "spimi": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            2.1,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "query-evaluation": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "执行策略可以换，评分定义保持不变；排除查询改写。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "postings-intersection": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        "wand": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            2.1,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "wand": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "阈值随候选变化，区别于无条件截短倒排表。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "block-max-wand": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            0,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "ir-vector": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "精确和近似共用问题定义，不要求语义编码；跨算法体系暂放。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "flat": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            -1.008,
+            0
+          ],
+          "reason": null
+        },
+        "ivf": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            2.1,
+            -1.008,
+            0
+          ],
+          "reason": null
+        },
+        "lsh": {
+          "zone": 0,
+          "slot": 2,
+          "xyz": [
+            -2.1,
+            1.008,
+            0
+          ],
+          "reason": null
+        },
+        "SU050": {
+          "zone": 0,
+          "slot": 3,
+          "xyz": [
+            2.1,
+            1.008,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "neural-ir": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "保留学习到的匹配机制，排除仅在界面使用神经网络的系统。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "dense-retrieval": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            0,
+            -1.092,
+            0
+          ],
+          "reason": null
+        },
+        "learned-sparse": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            -2.1,
+            0.924,
+            0
+          ],
+          "reason": null
+        },
+        "late-interaction": {
+          "zone": 0,
+          "slot": 2,
+          "xyz": [
+            2.1,
+            0.924,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "dense-retrieval": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "比较整体表示和训练策略，不绑定 HNSW。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "dpr": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        "ance": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            2.1,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "learned-sparse": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "倒排是执行条件之一，不能解释权重的来源。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "splade": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        "deepimpact": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            2.1,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "late-interaction": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "看交互时机与粒度，不按是否使用 BERT 分组。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "colbert": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        "colbert-v2": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            2.1,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "reranking": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "初始候选是定义条件，排除任意从零生成排名的任务。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "bert-reranker": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        "mono-t5": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            2.1,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "learning-to-rank": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "排除手写固定打分公式，跨机器学习的默认入口待审。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "ranknet": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        "lambdarank": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            2.1,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "lambdarank": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "指标敏感的梯度构造可脱离某个具体学习器。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "lambdamart": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            0,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "rank-fusion": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "以多路结果为前提，区别于单路重排。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "rrf": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        "convex-fusion": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            2.1,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "ir-evaluation": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "区分证据怎样收集和怎样计分，排除用于检索的匹配分。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "trec-pooling": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            -0.974,
+            0
+          ],
+          "reason": null
+        },
+        "precision-recall": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            0,
+            -0.974,
+            0
+          ],
+          "reason": null
+        },
+        "mean-average-precision": {
+          "zone": 0,
+          "slot": 2,
+          "xyz": [
+            2.1,
+            -0.974,
+            0
+          ],
+          "reason": null
+        },
+        "mrr": {
+          "zone": 0,
+          "slot": 3,
+          "xyz": [
+            -1.365,
+            0.974,
+            0
+          ],
+          "reason": null
+        },
+        "ndcg": {
+          "zone": 0,
+          "slot": 4,
+          "xyz": [
+            1.365,
+            0.974,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "web-retrieval": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "网页集合的获取和链接证据共同构成独立问题。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "link-analysis": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            0,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    },
+    "link-analysis": {
+      "reviewed": false,
+      "zones": [
+        {
+          "title": "同一整体",
+          "why": "去层会混淆页面内容匹配与链接证据，排除普通图存储。",
+          "key": "C"
+        }
+      ],
+      "points": {
+        "pagerank": {
+          "zone": 0,
+          "slot": 0,
+          "xyz": [
+            -2.1,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        "hits-web": {
+          "zone": 0,
+          "slot": 1,
+          "xyz": [
+            2.1,
+            0,
+            0
+          ],
+          "reason": null
+        }
+      }
+    }
+  },
+  "growth": {
+    "id": "weaviate",
+    "label": "Weaviate",
+    "name": "Weaviate",
+    "aliases": [],
+    "kind": "向量数据库 · 试放",
+    "summary": "以集合组织对象、属性及向量，支持向量相似性查询。",
+    "card": "可以保存外部生成的向量。这里比较持久化对象和检索接口，不展开向量化模型或索引算法。",
+    "members": [],
+    "topics": [],
+    "sourceIds": [
+      "WEAVIATE"
+    ],
+    "path": [
+      "data-management",
+      "dbms",
+      "vector-databases",
+      "weaviate"
+    ]
+  },
+  "addition": {
+    "zone": 0,
+    "slot": 2,
+    "xyz": [
+      0,
+      1.68,
+      0
+    ],
+    "reason": null
+  }
+}

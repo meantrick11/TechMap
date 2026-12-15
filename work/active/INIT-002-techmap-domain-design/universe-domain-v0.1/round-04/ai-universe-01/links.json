@@ -1,0 +1,12 @@
+[
+ ["SU019","residual","子层使用残差连接","原始 Transformer 在各子层周围设置残差连接。借用这一机制不意味着它属于卷积网络。","Composition","https://arxiv.org/pdf/1706.03762#page=3"],
+ ["resnext","resnet","扩展残差块","ResNeXt 聚合多个相同拓扑的变换，考察分支数量。","Association","https://arxiv.org/abs/1611.05431"],
+ ["inception-resnet","residual","引入残差捷径","多分支变换投影到合适的通道数后与捷径相加。","Composition","https://arxiv.org/abs/1602.07261"],
+ ["vit","SU019","沿用编码器设计","ViT 将图像块投影成序列，使用原始架构的编码器设计，不要求解码器。","Association","https://arxiv.org/abs/2010.11929"],
+ ["SU019","SU021","用自注意力汇集上下文","原始架构的编码器使用自注意力，解码器使用带掩码的自注意力。","Composition","https://arxiv.org/pdf/1706.03762#page=5"],
+ ["SU020","inner-product","按内积计算匹配分数","缩放前的查询和键逐对做内积。","Foundation","https://arxiv.org/pdf/1706.03762#page=4"],
+ ["qdrant","SU050","支持 HNSW 向量索引","这里只说明该数据库可用的索引，不推断所有库都用它，也不属于 2020 年 RAG 论文的配置。","Association","https://qdrant.tech/documentation/concepts/indexing/"],
+ ["SU064","SU048","有些实现可用词法检索","BM25 是可选的词法召回方式，区别于 Lewis 等人论文的 DPR 式稠密检索器。","Association","https://arxiv.org/abs/2312.10997"],
+ ["densenet","resnet","跨层组合方式不同","在块内，DenseNet 拼接来自多层的特征，典型残差块把变换输出与捷径相加。","Association","https://arxiv.org/abs/1608.06993"],
+ ["SU054","SU019","支撑原型的信息交互","编码器内部、解码器内部与编码解码之间使用注意力，三者输入来源不同。","Foundation","https://arxiv.org/pdf/1706.03762#page=5"]
+]

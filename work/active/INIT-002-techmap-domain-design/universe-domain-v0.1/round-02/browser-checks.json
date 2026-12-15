@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-11",
+  "checks": [
+    {
+      "name": "原始架构与家族均可搜索",
+      "passed": true
+    },
+    {
+      "name": "空间已加载真实181单元",
+      "passed": true
+    },
+    {
+      "name": "滚轮改变空间尺度",
+      "passed": true
+    },
+    {
+      "name": "塌缩显示17入口及2未定单元",
+      "passed": true
+    },
+    {
+      "name": "旧ID定位规范近邻聚合",
+      "passed": true
+    },
+    {
+      "name": "近邻聚合递归展开",
+      "passed": true
+    },
+    {
+      "name": "收拢恢复整体且保持身份",
+      "passed": true
+    },
+    {
+      "name": "BERT定位及采用架构变体",
+      "passed": true
+    },
+    {
+      "name": "共同类别形成独立观察视图",
+      "passed": true
+    },
+    {
+      "name": "画布点选命中所呈现星点",
+      "passed": true
+    },
+    {
+      "name": "跨星系观察不创建永久RAG节点",
+      "passed": true
+    },
+    {
+      "name": "关系筛选保留事实追溯",
+      "passed": true
+    }
+  ]
+}

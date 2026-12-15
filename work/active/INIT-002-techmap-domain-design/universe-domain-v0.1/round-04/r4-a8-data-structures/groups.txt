@@ -1,0 +1,46 @@
+data-structures adt sequence-storage tree heap-family hash-structures text-index integer-index range-structures geometry-index graph dynamic-connectivity sparse-storage summaries
+adt list-adt stack queue deque priority-queue set-adt multiset ordered-set dictionary-adt
+sequence-storage array linked-list ring-buffer gap-buffer sequence-trees elias-fano
+array dynamic-array bit-vector rootish-array
+linked-list singly-linked-list doubly-linked-list circular-list skip-list
+sequence-trees text-rope piece-tree finger-tree rrb-tree
+tree binary-tree multiway-search-tree succinct-tree
+binary-tree binary-search-tree threaded-binary-tree
+binary-search-tree balanced-bst splay-tree treap augmented-bst
+balanced-bst avl-tree red-black-tree scapegoat-tree wavl-tree
+augmented-bst order-statistic-tree interval-search-tree
+multiway-search-tree b-tree cache-oblivious-btree
+b-tree two-three-tree two-three-four-tree b-plus-tree b-star-tree be-tree
+heap-family implicit-heaps meldable-heaps
+implicit-heaps binary-heap d-ary-heap weak-heap min-max-heap
+meldable-heaps binomial-heap fibonacci-heap leftist-heap skew-heap pairing-heap randomized-meldable-heap hollow-heap
+hash-structures hash-table hamt perfect-hashing
+hash-table chaining open-addressing dynamic-hashing
+dynamic-hashing extendible-hashing linear-hashing
+text-index trie suffix-index string-automata
+trie compact-trie adaptive-radix-tree ternary-search-trie
+suffix-index suffix-tree suffix-array fm-index
+string-automata ac-automaton suffix-automaton
+range-structures static-range fenwick-tree segment-tree wavelet-family
+static-range prefix-sums sparse-table
+segment-tree persistent-segment-tree merge-sort-tree
+wavelet-family wavelet-tree wavelet-matrix
+integer-index binary-trie veb-tree fusion-tree
+binary-trie x-fast-trie y-fast-trie
+geometry-index space-partition bvh r-tree metric-index range-tree dcel
+space-partition quadtree octree kd-tree bsp-tree
+bvh aabb-tree obb-tree
+r-tree r-plus-tree r-star-tree
+dynamic-forest link-cut-tree euler-tour-tree
+summaries membership-filters count-min-sketch distinct-sketches minhash quantile-sketches
+membership-filters bloom-filter cuckoo-filter
+distinct-sketches hyperloglog theta-sketch
+quantile-sketches kll-sketch t-digest
+bit-vector rank-select-vector rrr-vector roaring-bitmap
+open-addressing cuckoo-hashing swiss-table
+suffix-tree compressed-suffix-tree
+suffix-array compressed-suffix-array
+metric-index ball-tree vp-tree
+graph edge-list adjacency-list adjacency-matrix
+dynamic-connectivity dsu dynamic-forest
+sparse-storage coo-matrix csr-matrix csc-matrix bsr-matrix

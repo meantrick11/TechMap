@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TechMap · 多尺度认知空间</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#08101c;color:#e6edf7;font:14px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;--line:#243448;--mint:#77ecce}
+header,nav,footer,.row,.modes{display:flex;align-items:center;gap:9px}
+header,nav,footer{padding:0 24px;border-bottom:1px solid var(--line)}
+header{height:70px;background:#0d1726}strong{font-size:21px;letter-spacing:-.6px}small,.sub,footer{color:#94a9bf;font-size:12px}
+.logo{width:29px;height:29px;margin-right:4px}header small{border-left:1px solid #34475b;padding-left:14px;margin-left:7px}
+button,input{font:inherit;color:inherit;background:#111e2f;border:1px solid #2a3c51;border-radius:8px;padding:7px 12px}
+button{cursor:pointer}button:hover,button:focus-visible{background:#21374b;border-color:#78bdc4}button:disabled{opacity:.4;cursor:default}
+.modes{padding:4px;background:#070e19;border-radius:10px;gap:1px;margin:auto}.modes button,nav button{border:0;background:transparent;color:#adc0d5}
+.modes button:hover,nav button:hover{color:white}.modes button.active,.primary{background:var(--mint);color:#082129;font-weight:600}
+.search{position:relative}input{width:248px}#results{position:absolute;top:43px;right:0;width:min(405px,90vw);max-height:54vh;overflow:auto;z-index:5;background:#121f31;box-shadow:0 12px 42px #0009;border-radius:10px}
+#results button{width:100%;text-align:left;border-radius:0}nav{height:53px;overflow:auto;white-space:nowrap}nav button{padding:5px 7px}#trail button:last-child{color:var(--mint)}
+main{display:grid;grid-template-columns:1fr 332px;height:calc(100dvh - 123px);min-height:570px}
+section{position:relative;min-width:0;background:radial-gradient(ellipse at 50% 44%,#122439,transparent 71%)}
+aside{background:#0d1726;border-left:1px solid var(--line);overflow:auto;padding:23px}
+h1,h2,h3,p{margin:0 0 12px}h1{font-size:23px}h2{font-size:21px;line-height:1.4;margin-top:7px}h3{font-size:14px}p,details{color:#b9c9db;line-height:1.8;font-size:13px}
+hr{border:none;border-top:1px solid var(--line);margin:20px 0}a,summary,.eyebrow{color:var(--mint)}summary{cursor:pointer}.eyebrow{font-size:11px;letter-spacing:2px}
+.tools{display:flex;align-items:flex-start;justify-content:space-between;padding:19px 24px 0;position:absolute;width:100%;z-index:1;pointer-events:none}.tools button{pointer-events:auto}.tools button[aria-pressed=true]{border-color:#38837d;color:var(--mint)}
+#view{position:absolute;inset:64px 0 50px;overflow:hidden;touch-action:none;cursor:grab}#view:active{cursor:grabbing}svg{display:block}#map{width:100%;height:100%}
+.node{cursor:pointer;outline:none}.node:focus-visible circle{stroke:white;stroke-width:2px}text{user-select:none;pointer-events:none}
+footer{position:absolute;bottom:0;height:50px;width:100%;border-top:1px solid var(--line);border-bottom:0;gap:15px}
+#legend{position:absolute;bottom:57px;left:20px;display:flex;gap:12px;flex-wrap:wrap;font-size:12px;pointer-events:none}
+#readout{margin-left:auto;font:12px monospace}.item{display:flex;width:100%;align-items:center;text-align:left;padding:7px 9px;margin:5px 0;font-size:13px;gap:9px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%}.item small{margin-left:auto}
+#panel .row button{flex:1}.callout{padding:13px;background:#142537;border-radius:10px;margin-top:16px}.callout p:last-child{margin-bottom:0}
+@media(max-width:1000px){header small{display:none}main{grid-template-columns:1fr 285px}input{width:180px}}
+@media(max-width:800px){header{flex-wrap:wrap;height:auto;padding:10px 12px}.modes{order:3;width:100%}.modes button{flex:1;padding:6px 2px}.search{margin-left:auto}main{display:block;height:auto}section{height:72vh;min-height:540px}nav,footer{padding:0 10px}.tools{padding:10px;flex-wrap:wrap}.tools button{padding:5px 7px}h1{font-size:17px}aside{border-top:1px solid var(--line)}#legend{gap:6px}#readout{display:none}#view{top:84px}footer{font-size:11px;gap:6px}}
+#compare{display:flex;border:1px solid #34475b;border-radius:9px;padding:2px}#compare button[aria-pressed=true]{color:#091722;background:#77ecce}
+#question{color:#a2bcd0;font-size:13px}h1{margin-bottom:1px}aside{scrollbar-color:#34475b #0d1726}#view{top:79px}
+@media(max-width:800px){#view{top:112px}.tools{gap:6px}#compare{position:sticky;left:0;background:#08101c;z-index:2}}
+</style>
+<header><svg class="logo" viewBox="0 0 32 32" fill="none" stroke="#77ecce" stroke-width="1.7"><path d="M16 2 30 10 16 18 2 10Z M2 16 16 24 30 16 M2 22 16 30 30 22"/></svg><strong>TechMap</strong><small>多尺度试验　02</small>
+<div class="modes"><button>原始平铺</button><button>二维</button><button>2.5D</button><button>自由三维</button></div>
+<div class="search"><input type="search" id="query" placeholder="搜索实体或内部知识　/" aria-label="搜索"><div id="results"></div></div></header>
+<nav><div id="compare"><button id="original">原空间</button><button id="candidate">局部候选</button></div><button id="back">← 上层</button><span id="trail"></span></nav>
+<main><section><div class="tools"><div><h1 id="title"></h1><div id="question"></div></div><div class="row"><button id="help">背景说明</button><button id="reset">复位</button><button id="minus">−</button><button id="plus">＋</button></div></div>
+<div id="view"><svg id="map" xmlns="http://www.w3.org/2000/svg"></svg></div><div id="legend"></div>
+<footer><span id="hint"></span><span id="readout"></span></footer></section>
+<aside><div id="panel"></div><hr><a href="../spatial-01/space.html">第一轮原件 ↗</a><hr><a href="../technology-focus-c/space.html">历史样本与平铺原件 ↗</a></aside></main>
+<script>const DATA=/*DATA*/;
+/*APP*/</script></html>

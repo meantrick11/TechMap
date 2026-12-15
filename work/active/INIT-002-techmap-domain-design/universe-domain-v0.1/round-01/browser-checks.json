@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-11",
+  "checks": [
+    {
+      "name": "140单元与7入口",
+      "passed": true
+    },
+    {
+      "name": "BERT定义来源及架构关系可审",
+      "passed": true
+    },
+    {
+      "name": "未定归属聚合仍可展开内部",
+      "passed": true
+    },
+    {
+      "name": "24聚合均可展开",
+      "passed": true
+    },
+    {
+      "name": "塌缩保持当前身份",
+      "passed": true
+    },
+    {
+      "name": "框架可审核自动微分关系",
+      "passed": true
+    },
+    {
+      "name": "搜索及基础结构联系可查",
+      "passed": true
+    },
+    {
+      "name": "覆盖基础延期元数据呈现",
+      "passed": true
+    }
+  ]
+}

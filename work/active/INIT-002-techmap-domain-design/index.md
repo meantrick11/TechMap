@@ -1,27 +1,32 @@
-# INIT-002 TechMap 领域设计（AI 细分领域 + 宇宙概览）
+# INIT-002 TechMap技术宇宙领域设计
 
 | 项目 | 内容 |
 |---|---|
 | Scenario | `project-bootstrap` |
-| 当前阶段 | Domain Design（Draft / In Review）；Prototype 01 T3.1 聚合 demo 完成，等待样本审核与 T4 授权 |
-| 有效依据 | Product Definition Baseline（`INIT-001/product-definition.md`，2026-12-01）+ `docs/domain/` 概念基线 + 用户授权（2026-12-01、2026-12-07 T1–T3.1） |
-| 最后完成门禁 | T2 数据校验 PASS；T3 3D demo 走查通过；T3.1 聚合逻辑测试 PASS，Headless Edge + CDP 实际下钻验证“宇宙 6 聚类 / 0 实体、进入机器学习无 Transformer、进入深度学习才出现 Transformer”，控制台无消息 |
-| 产物 | `domain-design.md`（Draft/In Review）、[原型 01 实现任务单](prototype-01-brief.md)、[实施计划](plan.md)、`prototypes/universe-01/`（3D 聚合 demo + 审核页 + `vendor/three/`）、[T2 证据](evidence/prototype-01-t2-review.md)、[T3 证据](evidence/prototype-01-t3-scene.md)、[T3.1 证据](evidence/prototype-01-t31-aggregation.md) |
-| 阻塞/待确认 | 候选样本逐项审核（DEC-002）、T4 交互外壳授权、聚合契约是否回流 `docs/domain/`（I-003）、计算机领域宏观区域与 AI 星系划分（Q04）、区域/实体/分类/组成边界（Q03）、五类关系是否足够（Q05） |
-| 下一步 | 等待用户审核 T2 候选样本并决定是否授权 T4 搜索/卡片/筛选/跨域返回；确认是否将聚合契约回流领域文档；T4–T6 未授权前不继续 |
-| 授权状态 | T1–T3.1 已授权并完成；T4–T6、正式产品架构、技术选型与工程初始化未授权；不推送、不合并 |
+| 当前阶段 | 暂停 · Domain Design 待审，通用 Demo 收尾 |
+| 有效依据 | [D039、D040](../../../docs/decisions/decision-log.md) · [建设边界](../../../docs/domain/construction-strategy.md#第一版建设边界) |
+| 前期反馈 | 04 连续空间交互获认可。07 Spring 按职责分布获正向反馈，到 pip 的路径暂时合理。未外推为全域知识或认知验收 |
+| 历史 A8 待审材料 | [审核记录](universe-domain-v0.1/round-04/r4-a8-data-structures/README.md)、[树与迁移](universe-domain-v0.1/round-04/r4-a8-data-structures/review.md)、[空间](universe-domain-v0.1/round-04/r4-a8-data-structures/space.html) |
+| 待确认 | 位集合与压缩、堆的交叉维度、稀疏格式及单子项展开 |
+| 当前体验 | [Universe 12](universe-domain-v0.1/round-04/computing-universe-12/index.html) · [快照与归档](../../archive/INIT-002-universe-12/README.md) |
+| 下一步 | 等待恢复授权，见[候选计划](../../backlog.md) |
+| 授权状态 | 仅暂冻空间与交互参照。未通过全域验收，未启动专项、架构或业务实现。 |
 
 ## 阶段判定
 
 | 层 | 状态 | 依据 |
 |---|---|---|
 | Product Definition | 基线已确认（2026-12-01），首版侧重点已补充（2026-12-06） | `INIT-001/product-definition.md`；D015 确认先检验范围、聚合和关系规则 |
-| Domain Design | 草稿完成（In Review） | `domain-design.md`：统一语言、概念模型、关系语义、规则、生命周期、AI 沙盒 |
-| Prototype 01 | T3.1 聚合 demo 完成；T4–T6 未开始 | `plan.md`、`prototypes/universe-01/`（3D 聚合 demo + 审核页）、[T2 证据](evidence/prototype-01-t2-review.md)、[T3 证据](evidence/prototype-01-t3-scene.md)、[T3.1 证据](evidence/prototype-01-t31-aggregation.md) |
+| Domain Design | 局部建设策略已采用，模型仍 In Review | D021；试验建设不等于正式领域基线完成 |
+| Prototype 01 | 交互版已实现，等待体验评审 | [交互证据](evidence/prototype-01-interaction.md)，不等于真实用户验证通过 |
 | Architecture | 未开始 | 未选技术栈 |
 | 工程初始化 | 未开始 | 无业务代码 |
 
 ## 记录
+
+- 2026-12-13：D035 确认第一版取舍。对照 [03](universe-domain-v0.1/round-04/ai-universe-03/README.md) 与 [04](universe-domain-v0.1/round-04/ai-universe-04/README.md)，保留原型、知识审核与认知验证的状态差异。
+
+- 2026-12-13：D034 收敛连续三维交互与聚合消隐参考。[AI Universe 03](universe-domain-v0.1/round-04/ai-universe-03/README.md)及[体验建设指南](../../../docs/design/universe-experience-guide.md)可用于复验。具体知识准入、关系表达和大域边界另审。
 
 - 2026-12-01：建立工作项；完成轻量 Domain Design 草稿，聚焦 AI 细分领域与 3D 承载所需的实体/区域/关系边界；提交用户评审。
 - 2026-12-06：用户确认首版以计算机领域宏观骨架为外围，只深入 AI 星系；先检验区域划分、实体主位置和关系语义。候选节点及关系由 Agent 推荐、用户审核后准入。具体 AI 分区与五类关系是否足够尚未确认，现有 AI 沙盒判例仍属草稿。
@@ -30,3 +35,48 @@
 - 2026-12-07：用户授权先做原型 T1–T2 后暂停。分支 `feature/INIT-002-universe-prototype-01`；完成 `plan.md`、12 区域 / 8 实体 / 3 关系 / 1 卡片的候选样本、稳定布局、校验脚本与审核页。`validate-data.mjs` PASS；审核页浏览器加载 24 个候选对象、0 个已审核对象，控制台无消息。[证据](evidence/prototype-01-t2-review.md)
 - 2026-12-07：用户选择 Three.js + 固定布局，授权 T3 demo。本地内置 Three.js `0.187.0`（MIT），完成 3D 场景、轨道相机、语义尺度、区域层级、关系箭头、点选聚焦与详情面板；Headless Edge + CDP 实际点击 BERT 成功，控制台无消息。T4–T6 仍未授权。[证据](evidence/prototype-01-t3-scene.md)
 - 2026-12-07：用户指出 T3 只有标签显隐、没有层级聚合。补 T3.1：宇宙只显示 6 个顶层聚类、0 实体；进入 AI 才出现 ML/NLP/CV 与 PyTorch；进入机器学习只有深度学习聚类、无 Transformer；进入深度学习才出现 Transformer；NLP 展开后才有 BERT/LLM；跨聚类关系汇总并保留谓词/条数。聚合测试 PASS，浏览器走查无控制台消息。[证据](evidence/prototype-01-t31-aggregation.md)
+- 2026-12-07：用户授权直接修改 Qoder 对应实现；沿用 feature/INIT-002-universe-prototype-01。完成宏观入口、逐层展开、搜索解释卡片、具体关系与汇总明细、筛选显隐、相机历史返回和视觉示意。样本保持候选；已审核入口为空。[证据](evidence/prototype-01-interaction.md)
+- 2026-12-07：用户明确采用基础单元优先的方法，先做约 50-80 个候选的 A/B/C 初筛，再依据真实关系检验局部聚合，不预设 AI 一级星系。已同步产品与领域规则并登记 D020；候选与聚合仍须用户最终审核。
+- 2026-12-08：完成第一轮 72 项候选初筛（A 53 / B 10 / C 9），覆盖用户列出的 20 个优先示例；记录定义、主要问题、独立价值、歧义、关系范围、聚合风险与来源。提出 7 项局部聚合/协作视图建议，未推出完整 AI 树。编号、字段、关系/来源引用及文档链接检查通过；尚无用户准入审核或认知验证。[候选审核稿](ai-seed-units-review.md)
+- 2026-12-10：按 D021 实际建立五个局部星系与隔离审核页；上级未定和多重归属不阻塞建设。结构数据、关系、冲突及验证记录见[局部试验](local-galaxies-01/README.md)。
+- 2026-12-10：按 D022 统一项目认知，修正 AI 范围限定、固定层级、唯一锚点前置及旧关系约束；领域稿与长期文档对齐，原型和结构数据未改变。[核对记录](evidence/cognition-alignment-2026-12-10.md)
+- 2026-12-11：按D023完成 Universe Domain v0.1 第一轮首批结构化建库，继承89项、新增51项，保留9项延期候选、10项冲突、5组基础支撑及17方向覆盖缺口；成果等待内容审核。[本轮成果](universe-domain-v0.1/round-01/README.md)
+- 2026-12-11：第二轮完成181活跃身份（另有1个旧ID转向）、58可展开整体、17默认入口（含6基础入口）及138语义关系；归属调整、冲突、覆盖和第三轮输入已记录。真实数据空间原型与共同类别/RAG观察待用户审核。[成果](universe-domain-v0.1/round-02/README.md)
+
+- 2026-12-11：D025确认Round02形态方向阶段通过并完善五模型、Observation Model v0.1；Round03首批建设211单元/237关系，逐条审核原138条，建设RAG具体案例。交审入口见[Round03](universe-domain-v0.1/round-03/README.md)。
+
+- 2026-12-11：完成六层认知及五模型的46项主要认知映射；拆分聚合/空间与观察/体验职责，保留历史决策和领域快照；归整提案D026待用户审核。[盘点记录](evidence/cognition-consolidation-2026-12-11.md)
+
+- 2026-12-11：D027认可Round03方向并确认递归语义缩放；在独立observation-01验证整体/内部替换、混合尺度及关系同步投影，保留历史快照，交审待反馈。
+
+- 2026-12-11：D028更新空间关系表达、原生/派生/投影及不均衡成熟度认知；Round04分A/B/C/D。本次完成A阶段334单元/94可展开/269关系，交审；B/C输入及10个Concept Demo数据场景已记录，未执行其验收。
+
+- 2026-12-11：D029补充宏观框架，独立R4-A2保留334身份与269关系，增加13个高尺度候选及25项空间归属调整，比较三种空间方案；成果提交用户审核，不冻结候选分类。
+
+- 2026-12-11：按Consolidation工作流同步现行认知（D030），保留有效准入、递归聚合、关系证据、混合尺度及人工审核要求；修正默认3D排他约束、整体必须消隐、仅从局部验证宏观等表述。历史决定、试验快照及待审状态保留。
+
+- 2026-12-12：D031 落档，A3 首批生成独立导航提案，沿用历史身份与事实。
+
+- 2026-12-12：A3 全量五步复核与独立空间页生成，保留 A2 和首批历史，进入用户审核。
+
+- 2026-12-12：R4-A4 从 A3 中筛选 97 个单元验证无连线空间，未替换全量快照。
+
+- 2026-12-12：A5 数据结构分支复用 8 个身份并补齐树等中间层，样本规则待审。
+
+- 2026-12-12：D032 统一知识体系建设规范，A8 应用到数据结构，待用户审核。
+- 2026-12-12：A7 扩建数据结构局部，19 个研究方向中的跨域归属另列待审。
+- 2026-12-12：A6 重审 54 项，收敛为 39 个数据结构单元，卡片可搜索。
+
+## D030 认知同步核对（历史）
+
+权威规则已回流[认知总览](../../../docs/cognition-overview.md)所指各责任文档；本节仅记录范围与核对证据，不建立另一套规则。数据规模及A2交审状态未因文档同步改变，本工作项继续In Review。
+
+| 核对项 | 范围与处理 |
+|---|---|
+| 已确认与候选 | 克制准入、自然聚合、空间认知、真实关系及有界观察方向确认；具体域数/归属、二维/2.5维/三维、中心/替换、投影算法与阈值仍为候选 |
+| 保留内容 | Seed初筛方法和A/B/C、稳定身份、非排他归属、来源/范围/人工审核、递归深度差异、整体端点保护及历史决策均保留 |
+| 具体领域待审 | 复用[A2已有M2/M3与准入审核](universe-domain-v0.1/round-04/r4-a2/README.md)：engineering的异质工具集合，以及rag-roles、rag-methods的永久聚合资格需继续审阅；RAG/Agent身份保留，不由本次文字更新准入或删除 |
+| 实施边界 | 仅修改docs及本工作项两份现行说明；不重写旧决策行，不改任何历史领域数据、审核页、原型或执行体系 |
+| 验证 | 13项核对通过；检查22份文档、297个本地引用；31条既有决策行原样保留，585个历史数据/审核页/原型/执行体系文件哈希不变；本次仅改15份权威文档与2份现行工作说明 |
+
+本次没有需要再次询问的方向冲突。形态约束按用户本次明确要求及D030修订；宏观13区及复杂概念的具体准入仍留原审核事项，不自动推进B阶段。

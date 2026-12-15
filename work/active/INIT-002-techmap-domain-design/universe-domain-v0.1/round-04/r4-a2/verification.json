@@ -1,0 +1,42 @@
+{
+  "checks": [
+    {
+      "check": "full_validation_and_historical_hashes",
+      "pass": true
+    },
+    {
+      "check": "missing_macro_mapping",
+      "pass": true
+    },
+    {
+      "check": "duplicate_identity",
+      "pass": true
+    },
+    {
+      "check": "changed_real_fact",
+      "pass": true
+    },
+    {
+      "check": "math_wrongly_nested_under_ai",
+      "pass": true
+    },
+    {
+      "check": "aggregation_cycle",
+      "pass": true
+    },
+    {
+      "check": "untraceable_relation_review",
+      "pass": true
+    },
+    {
+      "check": "fake_macro_layout_endpoint",
+      "pass": true
+    },
+    {
+      "check": "identity_scope_overwrite",
+      "pass": true
+    }
+  ],
+  "count": 9,
+  "status": "pass"
+}

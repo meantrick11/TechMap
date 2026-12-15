@@ -1,0 +1,9259 @@
+{
+  "sha256": "b27e48b08518321208bd34b2b8e81e60b0ea1421451de7a5bb820ee19bbf47b9",
+  "mapping": [
+    {
+      "id": "macro-math",
+      "A2": "数学与统计基础",
+      "A3": "数学与统计基础",
+      "members": [
+        "opt",
+        "pgm",
+        "linear-algebra",
+        "probability",
+        "calculus",
+        "numerical-computation",
+        "statistics"
+      ],
+      "wasReserved": false,
+      "ids": [
+        "macro-math"
+      ]
+    },
+    {
+      "id": "macro-algorithms",
+      "A2": "计算理论、算法与数据结构",
+      "A3": "计算理论、算法与数据结构",
+      "members": [
+        "search",
+        "SU033",
+        "data-structures",
+        "constraint-solving"
+      ],
+      "wasReserved": false,
+      "ids": [
+        "data-structures",
+        "computation-theory",
+        "algorithms"
+      ]
+    },
+    {
+      "id": "macro-hardware",
+      "A2": "硬件与计算机体系结构",
+      "A3": "硬件与计算机体系结构",
+      "members": [],
+      "wasReserved": true,
+      "ids": [
+        "macro-hardware"
+      ]
+    },
+    {
+      "id": "macro-programs",
+      "A2": "程序语言与程序执行",
+      "A3": "编程语言与语言实现",
+      "members": [],
+      "wasReserved": true,
+      "ids": [
+        "macro-programs"
+      ]
+    },
+    {
+      "id": "macro-os",
+      "A2": "操作系统与计算平台",
+      "A3": "操作系统",
+      "members": [],
+      "wasReserved": true,
+      "ids": [
+        "macro-os"
+      ]
+    },
+    {
+      "id": "macro-network",
+      "A2": "网络与通信",
+      "A3": "网络与通信",
+      "members": [],
+      "wasReserved": true,
+      "ids": [
+        "macro-network"
+      ]
+    },
+    {
+      "id": "macro-parallel",
+      "A2": "并行与分布式计算",
+      "A3": "并行与分布式计算",
+      "members": [],
+      "wasReserved": true,
+      "ids": [
+        "parallel-computing",
+        "distributed-computing"
+      ]
+    },
+    {
+      "id": "macro-data",
+      "A2": "数据管理与信息检索",
+      "A3": "数据管理与信息检索",
+      "members": [
+        "ir",
+        "data-management"
+      ],
+      "wasReserved": false,
+      "ids": [
+        "ir",
+        "data-management"
+      ]
+    },
+    {
+      "id": "macro-software",
+      "A2": "软件工程与应用构建",
+      "A3": "软件工程",
+      "members": [],
+      "wasReserved": true,
+      "ids": [
+        "macro-software"
+      ]
+    },
+    {
+      "id": "macro-ai",
+      "A2": "人工智能",
+      "A3": "人工智能",
+      "members": [
+        "ml",
+        "generation",
+        "decision-system",
+        "knowledge",
+        "SU064",
+        "SU066",
+        "speech-processing",
+        "computer-vision",
+        "SU065"
+      ],
+      "wasReserved": false,
+      "ids": [
+        "macro-ai"
+      ]
+    },
+    {
+      "id": "macro-graphics",
+      "A2": "图形学与可视化",
+      "A3": "图形学与可视化",
+      "members": [],
+      "wasReserved": true,
+      "ids": [
+        "computer-graphics",
+        "visualization"
+      ]
+    },
+    {
+      "id": "macro-hci",
+      "A2": "人机交互",
+      "A3": "人机交互",
+      "members": [],
+      "wasReserved": true,
+      "ids": [
+        "macro-hci"
+      ]
+    },
+    {
+      "id": "macro-security",
+      "A2": "安全与隐私",
+      "A3": "安全与隐私",
+      "members": [],
+      "wasReserved": true,
+      "ids": [
+        "computer-security",
+        "information-privacy"
+      ]
+    }
+  ],
+  "moves": [
+    {
+      "id": "search",
+      "from": [
+        "@",
+        "search"
+      ],
+      "to": [
+        "@",
+        "algorithms",
+        "search"
+      ]
+    },
+    {
+      "id": "search-uninformed",
+      "from": [
+        "@",
+        "search",
+        "search-uninformed"
+      ],
+      "to": [
+        "@",
+        "algorithms",
+        "search",
+        "search-uninformed"
+      ]
+    },
+    {
+      "id": "SU029",
+      "from": [
+        "@",
+        "search",
+        "search-uninformed",
+        "SU029"
+      ],
+      "to": [
+        "@",
+        "algorithms",
+        "search",
+        "search-uninformed",
+        "SU029"
+      ]
+    },
+    {
+      "id": "SU030",
+      "from": [
+        "@",
+        "search",
+        "search-uninformed",
+        "SU030"
+      ],
+      "to": [
+        "@",
+        "algorithms",
+        "search",
+        "search-uninformed",
+        "SU030"
+      ]
+    },
+    {
+      "id": "SU031",
+      "from": [
+        "@",
+        "search",
+        "search-uninformed",
+        "SU031"
+      ],
+      "to": [
+        "@",
+        "algorithms",
+        "search",
+        "search-uninformed",
+        "SU031"
+      ]
+    },
+    {
+      "id": "search-informed",
+      "from": [
+        "@",
+        "search",
+        "search-informed"
+      ],
+      "to": [
+        "@",
+        "algorithms",
+        "search",
+        "search-informed"
+      ]
+    },
+    {
+      "id": "SU032",
+      "from": [
+        "@",
+        "search",
+        "search-informed",
+        "SU032"
+      ],
+      "to": [
+        "@",
+        "algorithms",
+        "search",
+        "search-informed",
+        "SU032"
+      ]
+    },
+    {
+      "id": "greedy-search",
+      "from": [
+        "@",
+        "search",
+        "search-informed",
+        "greedy-search"
+      ],
+      "to": [
+        "@",
+        "algorithms",
+        "search",
+        "search-informed",
+        "greedy-search"
+      ]
+    },
+    {
+      "id": "SU034",
+      "from": [
+        "@",
+        "search",
+        "SU034"
+      ],
+      "to": [
+        "@",
+        "algorithms",
+        "search",
+        "SU034"
+      ]
+    },
+    {
+      "id": "constraint-solving",
+      "from": [
+        "@",
+        "search",
+        "constraint-solving"
+      ],
+      "to": [
+        "@",
+        "algorithms",
+        "search",
+        "constraint-solving"
+      ]
+    },
+    {
+      "id": "backtracking",
+      "from": [
+        "@",
+        "search",
+        "constraint-solving",
+        "backtracking"
+      ],
+      "to": [
+        "@",
+        "algorithms",
+        "search",
+        "constraint-solving",
+        "backtracking"
+      ]
+    },
+    {
+      "id": "arc-consistency",
+      "from": [
+        "@",
+        "search",
+        "constraint-solving",
+        "arc-consistency"
+      ],
+      "to": [
+        "@",
+        "algorithms",
+        "search",
+        "constraint-solving",
+        "arc-consistency"
+      ]
+    }
+  ],
+  "trace": [
+    {
+      "id": "ir",
+      "a2": true,
+      "a3": [
+        "macro-data",
+        "ir"
+      ],
+      "prev": [
+        "@",
+        "ir"
+      ],
+      "now": [
+        "@",
+        "ir"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "nn",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "opt",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "opt"
+      ],
+      "prev": [
+        "@",
+        "macro-math",
+        "opt"
+      ],
+      "now": [
+        "@",
+        "macro-math",
+        "opt"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "search",
+      "a2": true,
+      "a3": [
+        "macro-algorithms",
+        "search"
+      ],
+      "prev": [
+        "@",
+        "search"
+      ],
+      "now": [
+        "@",
+        "algorithms",
+        "search"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "pgm",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "pgm"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "ir-vector",
+      "a2": true,
+      "a3": [
+        "macro-data",
+        "ir",
+        "ir-index",
+        "ir-vector"
+      ],
+      "prev": [
+        "@",
+        "ir",
+        "ir-vector"
+      ],
+      "now": [
+        "@",
+        "ir",
+        "ir-vector"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "ir-term",
+      "a2": true,
+      "a3": [
+        "macro-data",
+        "ir",
+        "ir-index",
+        "ir-term"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "ir-representation",
+      "a2": true,
+      "a3": [
+        "macro-data",
+        "ir",
+        "ir-representation"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "ir-score",
+      "a2": true,
+      "a3": [
+        "macro-data",
+        "ir",
+        "ir-score"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "SU050",
+      "a2": true,
+      "a3": [
+        "macro-data",
+        "ir",
+        "ir-index",
+        "ir-vector",
+        "SU050"
+      ],
+      "prev": [
+        "@",
+        "ir",
+        "ir-vector",
+        "SU050"
+      ],
+      "now": [
+        "@",
+        "ir",
+        "ir-vector",
+        "SU050"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "flat",
+      "a2": true,
+      "a3": [
+        "macro-data",
+        "ir",
+        "ir-index",
+        "ir-vector",
+        "flat"
+      ],
+      "prev": [
+        "@",
+        "ir",
+        "ir-vector",
+        "flat"
+      ],
+      "now": [
+        "@",
+        "ir",
+        "ir-vector",
+        "flat"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "ivf",
+      "a2": true,
+      "a3": [
+        "macro-data",
+        "ir",
+        "ir-index",
+        "ir-vector",
+        "ivf"
+      ],
+      "prev": [
+        "@",
+        "ir",
+        "ir-vector",
+        "ivf"
+      ],
+      "now": [
+        "@",
+        "ir",
+        "ir-vector",
+        "ivf"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "lsh",
+      "a2": true,
+      "a3": [
+        "macro-data",
+        "ir",
+        "ir-index",
+        "ir-vector",
+        "lsh"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "SU046",
+      "a2": true,
+      "a3": [
+        "macro-data",
+        "ir",
+        "ir-index",
+        "ir-term",
+        "SU046"
+      ],
+      "prev": [
+        "@",
+        "ir",
+        "SU046"
+      ],
+      "now": [
+        "@",
+        "ir",
+        "SU046"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "positional-index",
+      "a2": true,
+      "a3": [
+        "macro-data",
+        "ir",
+        "ir-index",
+        "ir-term",
+        "SU046",
+        "positional-index"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "bag-of-words",
+      "a2": true,
+      "a3": [
+        "macro-data",
+        "ir",
+        "ir-representation",
+        "bag-of-words"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "SU047",
+      "a2": true,
+      "a3": [
+        "macro-data",
+        "ir",
+        "ir-representation",
+        "SU047"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "SU048",
+      "a2": true,
+      "a3": [
+        "macro-data",
+        "ir",
+        "ir-score",
+        "SU048"
+      ],
+      "prev": [
+        "@",
+        "ir",
+        "SU048"
+      ],
+      "now": [
+        "@",
+        "ir",
+        "SU048"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "query-likelihood",
+      "a2": true,
+      "a3": [
+        "macro-data",
+        "ir",
+        "ir-score",
+        "query-likelihood"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "SU015",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU015"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU015"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU015"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "SU016",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "SU017",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU017"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU017"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU017"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "SU019",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family",
+        "SU019"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family",
+        "encoder-decoder-transformer",
+        "SU019"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family",
+        "encoder-decoder-transformer",
+        "SU019"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "SU018",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU017",
+        "SU018"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU017",
+        "SU018"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU017",
+        "SU018"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "SU020",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU054",
+        "SU020"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU054",
+        "SU020"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU054",
+        "SU020"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "SU022",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU054",
+        "SU022"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU054",
+        "SU022"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU054",
+        "SU022"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "SU023",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU023"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU023"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU023"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "SU053",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "normalization",
+        "SU053"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "normalization",
+        "SU053"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "normalization",
+        "SU053"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "gru",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU017",
+        "gru"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU017",
+        "gru"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU017",
+        "gru"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "opt-first",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "opt",
+        "opt-first"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "opt-second",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "opt",
+        "opt-second"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "SU010",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "opt",
+        "opt-first",
+        "SU010"
+      ],
+      "prev": [
+        "@",
+        "macro-math",
+        "opt",
+        "SU010"
+      ],
+      "now": [
+        "@",
+        "macro-math",
+        "opt",
+        "SU010"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "SU011",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "opt",
+        "opt-first",
+        "SU011"
+      ],
+      "prev": [
+        "@",
+        "macro-math",
+        "opt",
+        "SU011"
+      ],
+      "now": [
+        "@",
+        "macro-math",
+        "opt",
+        "SU011"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "SU012",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "opt",
+        "opt-first",
+        "SU012"
+      ],
+      "prev": [
+        "@",
+        "macro-math",
+        "opt",
+        "SU012"
+      ],
+      "now": [
+        "@",
+        "macro-math",
+        "opt",
+        "SU012"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "newton",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "opt",
+        "opt-second",
+        "newton"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "search-uninformed",
+      "a2": true,
+      "a3": [
+        "macro-algorithms",
+        "search",
+        "search-uninformed"
+      ],
+      "prev": [
+        "@",
+        "search",
+        "search-uninformed"
+      ],
+      "now": [
+        "@",
+        "algorithms",
+        "search",
+        "search-uninformed"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "search-informed",
+      "a2": true,
+      "a3": [
+        "macro-algorithms",
+        "search",
+        "search-informed"
+      ],
+      "prev": [
+        "@",
+        "search",
+        "search-informed"
+      ],
+      "now": [
+        "@",
+        "algorithms",
+        "search",
+        "search-informed"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "SU029",
+      "a2": true,
+      "a3": [
+        "macro-algorithms",
+        "search",
+        "search-uninformed",
+        "SU029"
+      ],
+      "prev": [
+        "@",
+        "search",
+        "search-uninformed",
+        "SU029"
+      ],
+      "now": [
+        "@",
+        "algorithms",
+        "search",
+        "search-uninformed",
+        "SU029"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "SU030",
+      "a2": true,
+      "a3": [
+        "macro-algorithms",
+        "search",
+        "search-uninformed",
+        "SU030"
+      ],
+      "prev": [
+        "@",
+        "search",
+        "search-uninformed",
+        "SU030"
+      ],
+      "now": [
+        "@",
+        "algorithms",
+        "search",
+        "search-uninformed",
+        "SU030"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "SU031",
+      "a2": true,
+      "a3": [
+        "macro-algorithms",
+        "search",
+        "search-uninformed",
+        "SU031"
+      ],
+      "prev": [
+        "@",
+        "search",
+        "search-uninformed",
+        "SU031"
+      ],
+      "now": [
+        "@",
+        "algorithms",
+        "search",
+        "search-uninformed",
+        "SU031"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "SU032",
+      "a2": true,
+      "a3": [
+        "macro-algorithms",
+        "search",
+        "search-informed",
+        "SU032"
+      ],
+      "prev": [
+        "@",
+        "search",
+        "search-informed",
+        "SU032"
+      ],
+      "now": [
+        "@",
+        "algorithms",
+        "search",
+        "search-informed",
+        "SU032"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "greedy-search",
+      "a2": true,
+      "a3": [
+        "macro-algorithms",
+        "search",
+        "search-informed",
+        "greedy-search"
+      ],
+      "prev": [
+        "@",
+        "search",
+        "search-informed",
+        "greedy-search"
+      ],
+      "now": [
+        "@",
+        "algorithms",
+        "search",
+        "search-informed",
+        "greedy-search"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "SU034",
+      "a2": true,
+      "a3": [
+        "macro-algorithms",
+        "search",
+        "SU034"
+      ],
+      "prev": [
+        "@",
+        "search",
+        "SU034"
+      ],
+      "now": [
+        "@",
+        "algorithms",
+        "search",
+        "SU034"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "pgm-models",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "pgm",
+        "pgm-models"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "pgm-inference",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "pgm",
+        "pgm-inference"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "SU041",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "pgm",
+        "pgm-models",
+        "SU041"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "SU042",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "pgm",
+        "pgm-models",
+        "SU042"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "SU043",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "pgm",
+        "pgm-inference",
+        "SU043"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "mrf",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "pgm",
+        "pgm-models",
+        "mrf"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "factor-graph",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "pgm",
+        "pgm-models",
+        "factor-graph"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "SU049",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "linear-algebra",
+        "SU049"
+      ],
+      "prev": [
+        "@",
+        "macro-math",
+        "linear-algebra",
+        "SU049"
+      ],
+      "now": [
+        "@",
+        "macro-math",
+        "linear-algebra",
+        "SU049"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "SU013",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "numerical-computation",
+        "autodiff",
+        "reverse-ad",
+        "SU013"
+      ],
+      "prev": [
+        "@",
+        "macro-math",
+        "calculus",
+        "autodiff",
+        "SU013"
+      ],
+      "now": [
+        "@",
+        "macro-math",
+        "calculus",
+        "autodiff",
+        "SU013"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "SU001",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "SU001"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "SU001"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "SU001"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "SU002",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "SU002"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "SU002"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "SU002"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "SU003",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "SU003"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "SU003"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "SU003"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "SU004",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "SU004"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "SU004"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "SU004"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "SU005",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "cluster-methods",
+        "SU005"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "unsupervised",
+        "cluster-methods",
+        "SU005"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "unsupervised",
+        "cluster-methods",
+        "SU005"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "SU006",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "SU006"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "unsupervised",
+        "SU006"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "unsupervised",
+        "SU006"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "SU007",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "training-execution",
+        "model-training",
+        "objectives",
+        "SU007"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "objectives",
+        "SU007"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "objectives",
+        "SU007"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "SU008",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "training-execution",
+        "model-training",
+        "regularization",
+        "SU008"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "regularization",
+        "SU008"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "regularization",
+        "SU008"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "SU009",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "training-execution",
+        "model-training",
+        "objectives",
+        "SU009"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "objectives",
+        "SU009"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "objectives",
+        "SU009"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "SU014",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "numerical-computation",
+        "autodiff",
+        "SU014"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU014"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU014"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "SU021",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU054",
+        "SU021"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU054",
+        "SU021"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU054",
+        "SU021"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "SU024",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "SU066",
+        "tokenization",
+        "SU024"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "tokenization",
+        "SU024"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "tokenization",
+        "SU024"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "SU025",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "SU025"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "objectives",
+        "SU025"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "objectives",
+        "SU025"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "SU026",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "SU026"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "SU026"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "SU026"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "SU027",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "representation",
+        "SU027"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "representation",
+        "SU027"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "representation",
+        "SU027"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "SU028",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "representation",
+        "SU028"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "representation",
+        "SU028"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "representation",
+        "SU028"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "SU033",
+      "a2": true,
+      "a3": [
+        "macro-algorithms",
+        "SU033"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "SU035",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "decision-system",
+        "decision-models",
+        "SU035"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "decision-system",
+        "decision-models",
+        "SU035"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "decision-system",
+        "decision-models",
+        "SU035"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "SU036",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "decision-system",
+        "decision-models",
+        "SU036"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "decision-system",
+        "decision-models",
+        "SU036"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "decision-system",
+        "decision-models",
+        "SU036"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "SU037",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "decision-system",
+        "SU037"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "decision-system",
+        "SU037"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "decision-system",
+        "SU037"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "SU038",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "decision-system",
+        "SU038"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "decision-system",
+        "SU038"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "decision-system",
+        "SU038"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "SU039",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "rl",
+        "value-methods",
+        "SU039"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "rl",
+        "value-methods",
+        "SU039"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "rl",
+        "value-methods",
+        "SU039"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "SU040",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "probability",
+        "SU040"
+      ],
+      "prev": [
+        "@",
+        "macro-math",
+        "probability",
+        "SU040"
+      ],
+      "now": [
+        "@",
+        "macro-math",
+        "probability",
+        "SU040"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "SU044",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "knowledge",
+        "SU044"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "knowledge",
+        "SU044"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "knowledge",
+        "SU044"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "SU045",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "knowledge",
+        "SU045"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "knowledge",
+        "SU045"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "knowledge",
+        "SU045"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "SU051",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "computer-vision",
+        "SU051"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "computer-vision",
+        "vision",
+        "SU051"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "computer-vision",
+        "vision",
+        "SU051"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "SU052",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "computer-vision",
+        "SU052"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "computer-vision",
+        "vision",
+        "SU052"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "computer-vision",
+        "vision",
+        "SU052"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "SU054",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU054"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU054"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU054"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "SU055",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU055"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU055"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU055"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "SU056",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU056"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU056"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU056"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "SU057",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "representation",
+        "SU057"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "representation",
+        "SU057"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "representation",
+        "SU057"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "SU058",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "knowledge",
+        "SU058"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "knowledge",
+        "SU058"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "knowledge",
+        "SU058"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "SU060",
+      "a2": true,
+      "a3": [],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "SU061",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "training-execution",
+        "model-training",
+        "SU061"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "SU061"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "SU061"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "SU062",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "generation",
+        "SU062"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "generation",
+        "SU062"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "generation",
+        "SU062"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "SU063",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "rl",
+        "SU063"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "rl",
+        "SU063"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "rl",
+        "SU063"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "bert",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "bert"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "bert"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "bert"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "lora",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "training-execution",
+        "model-training",
+        "SU061",
+        "lora"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "SU061",
+        "lora"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "SU061",
+        "lora"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "resnet",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "resnet"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "resnet"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "resnet"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "residual",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "residual"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "residual"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "residual"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "vae",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "generation",
+        "vae"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "generation",
+        "vae"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "generation",
+        "vae"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "gan",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "generation",
+        "gan"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "generation",
+        "gan"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "generation",
+        "gan"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "ddpm",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "generation",
+        "SU062",
+        "ddpm"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "generation",
+        "SU062",
+        "ddpm"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "generation",
+        "SU062",
+        "ddpm"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "yolo-v1",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "computer-vision",
+        "SU051",
+        "yolo-v1"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "computer-vision",
+        "vision",
+        "SU051",
+        "yolo-v1"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "computer-vision",
+        "vision",
+        "SU051",
+        "yolo-v1"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "ppo",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "rl",
+        "policy-methods",
+        "ppo"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "rl",
+        "policy-methods",
+        "ppo"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "rl",
+        "policy-methods",
+        "ppo"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "dqn",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "rl",
+        "value-methods",
+        "dqn"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "rl",
+        "value-methods",
+        "dqn"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "rl",
+        "value-methods",
+        "dqn"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "random-forest",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "ensemble",
+        "random-forest"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "ensemble",
+        "random-forest"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "ensemble",
+        "random-forest"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "gradient-boosting",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "ensemble",
+        "gradient-boosting"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "ensemble",
+        "gradient-boosting"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "ensemble",
+        "gradient-boosting"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "bagging",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "ensemble",
+        "bagging"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "ensemble",
+        "bagging"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "ensemble",
+        "bagging"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "convolution",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "convolution"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "convolution"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "convolution"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "pooling",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "pooling"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "pooling"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "pooling"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "relu",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "activation",
+        "relu"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "activation",
+        "relu"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "activation",
+        "relu"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "softmax",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "activation",
+        "softmax"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "activation",
+        "softmax"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "activation",
+        "softmax"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "dropout",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "training-execution",
+        "model-training",
+        "regularization",
+        "dropout"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "regularization",
+        "dropout"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "regularization",
+        "dropout"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "early-stopping",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "training-execution",
+        "model-training",
+        "regularization",
+        "early-stopping"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "regularization",
+        "early-stopping"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "regularization",
+        "early-stopping"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "autodiff",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "numerical-computation",
+        "autodiff"
+      ],
+      "prev": [
+        "@",
+        "macro-math",
+        "calculus",
+        "autodiff"
+      ],
+      "now": [
+        "@",
+        "macro-math",
+        "calculus",
+        "autodiff"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "reverse-ad",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "numerical-computation",
+        "autodiff",
+        "reverse-ad"
+      ],
+      "prev": [
+        "@",
+        "macro-math",
+        "calculus",
+        "autodiff",
+        "reverse-ad"
+      ],
+      "now": [
+        "@",
+        "macro-math",
+        "calculus",
+        "autodiff",
+        "reverse-ad"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "pytorch",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "ml-frameworks",
+        "pytorch"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "tensorflow",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "ml-frameworks",
+        "tensorflow"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "jax",
+      "a2": true,
+      "a3": [],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "numpy",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "numerical-computation",
+        "numpy"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "hf-transformers",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "hf-transformers"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "onnx",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "onnx"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "linear-algebra",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "linear-algebra"
+      ],
+      "prev": [
+        "@",
+        "macro-math",
+        "linear-algebra"
+      ],
+      "now": [
+        "@",
+        "macro-math",
+        "linear-algebra"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "probability",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "probability"
+      ],
+      "prev": [
+        "@",
+        "macro-math",
+        "probability"
+      ],
+      "now": [
+        "@",
+        "macro-math",
+        "probability"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "calculus",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "calculus"
+      ],
+      "prev": [
+        "@",
+        "macro-math",
+        "calculus"
+      ],
+      "now": [
+        "@",
+        "macro-math",
+        "calculus"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "numerical-computation",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "numerical-computation"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "matrix-product",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "linear-algebra",
+        "matrix-product"
+      ],
+      "prev": [
+        "@",
+        "macro-math",
+        "linear-algebra",
+        "matrix-product"
+      ],
+      "now": [
+        "@",
+        "macro-math",
+        "linear-algebra",
+        "matrix-product"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "svd",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "linear-algebra",
+        "matrix-decompositions",
+        "svd"
+      ],
+      "prev": [
+        "@",
+        "macro-math",
+        "linear-algebra",
+        "svd"
+      ],
+      "now": [
+        "@",
+        "macro-math",
+        "linear-algebra",
+        "svd"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "norm",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "linear-algebra",
+        "norm"
+      ],
+      "prev": [
+        "@",
+        "macro-math",
+        "linear-algebra",
+        "norm"
+      ],
+      "now": [
+        "@",
+        "macro-math",
+        "linear-algebra",
+        "norm"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "gradient",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "calculus",
+        "gradient"
+      ],
+      "prev": [
+        "@",
+        "macro-math",
+        "calculus",
+        "gradient"
+      ],
+      "now": [
+        "@",
+        "macro-math",
+        "calculus",
+        "gradient"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "hessian",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "calculus",
+        "hessian"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "chain-rule",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "calculus",
+        "chain-rule"
+      ],
+      "prev": [
+        "@",
+        "macro-math",
+        "calculus",
+        "chain-rule"
+      ],
+      "now": [
+        "@",
+        "macro-math",
+        "calculus",
+        "chain-rule"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "random-variable",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "probability",
+        "random-variable"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "expectation",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "probability",
+        "expectation"
+      ],
+      "prev": [
+        "@",
+        "macro-math",
+        "probability",
+        "expectation"
+      ],
+      "now": [
+        "@",
+        "macro-math",
+        "probability",
+        "expectation"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "conditional-probability",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "probability",
+        "conditional-probability"
+      ],
+      "prev": [
+        "@",
+        "macro-math",
+        "probability",
+        "conditional-probability"
+      ],
+      "now": [
+        "@",
+        "macro-math",
+        "probability",
+        "conditional-probability"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "kl",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "probability",
+        "kl"
+      ],
+      "prev": [
+        "@",
+        "macro-math",
+        "probability",
+        "kl"
+      ],
+      "now": [
+        "@",
+        "macro-math",
+        "probability",
+        "kl"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "entropy",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "probability",
+        "entropy"
+      ],
+      "prev": [
+        "@",
+        "macro-math",
+        "probability",
+        "entropy"
+      ],
+      "now": [
+        "@",
+        "macro-math",
+        "probability",
+        "entropy"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "maximum-likelihood",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "statistics",
+        "maximum-likelihood"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "cross-validation",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "cross-validation"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "regularization",
+        "cross-validation"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "regularization",
+        "cross-validation"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "predictive-models",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "predictive-models"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "predictive-models"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "predictive-models"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "decision-models",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "decision-system",
+        "decision-models"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "decision-system",
+        "decision-models"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "decision-system",
+        "decision-models"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "stack",
+      "a2": true,
+      "a3": [
+        "macro-algorithms",
+        "data-structures",
+        "stack"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "queue",
+      "a2": true,
+      "a3": [
+        "macro-algorithms",
+        "data-structures",
+        "queue"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "priority-queue",
+      "a2": true,
+      "a3": [
+        "macro-algorithms",
+        "data-structures",
+        "priority-queue"
+      ],
+      "prev": [
+        "@",
+        "data-structures",
+        "priority-queue"
+      ],
+      "now": [
+        "@",
+        "data-structures",
+        "priority-queue"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "binary-heap",
+      "a2": true,
+      "a3": [
+        "macro-algorithms",
+        "data-structures",
+        "binary-heap"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "adjacency-list",
+      "a2": true,
+      "a3": [
+        "macro-algorithms",
+        "data-structures",
+        "adjacency-list"
+      ],
+      "prev": [
+        "@",
+        "data-structures",
+        "graph",
+        "adjacency-list"
+      ],
+      "now": [
+        "@",
+        "data-structures",
+        "graph",
+        "adjacency-list"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "transformer-family",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "encoder-transformer",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family",
+        "encoder-transformer"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family",
+        "encoder-transformer"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family",
+        "encoder-transformer"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "decoder-transformer",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family",
+        "decoder-transformer"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family",
+        "decoder-transformer"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family",
+        "decoder-transformer"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "gelu",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "activation",
+        "gelu"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "activation",
+        "gelu"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "activation",
+        "gelu"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "batch-norm",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "normalization",
+        "batch-norm"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "normalization",
+        "batch-norm"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "normalization",
+        "batch-norm"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "ar-generation",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "generation",
+        "ar-generation"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "generation",
+        "ar-generation"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "generation",
+        "ar-generation"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "latent-diffusion",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "generation",
+        "SU062",
+        "latent-diffusion"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "generation",
+        "SU062",
+        "latent-diffusion"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "generation",
+        "SU062",
+        "latent-diffusion"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "dpr",
+      "a2": true,
+      "a3": [
+        "macro-data",
+        "ir",
+        "dense-retrieval",
+        "dpr"
+      ],
+      "prev": [
+        "@",
+        "ir",
+        "dense-retrieval",
+        "dpr"
+      ],
+      "now": [
+        "@",
+        "ir",
+        "dense-retrieval",
+        "dpr"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "sbert",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "representation",
+        "sbert"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "representation",
+        "sbert"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "representation",
+        "sbert"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "bert-reranker",
+      "a2": true,
+      "a3": [
+        "macro-data",
+        "ir",
+        "reranking",
+        "bert-reranker"
+      ],
+      "prev": [
+        "@",
+        "ir",
+        "reranking",
+        "bert-reranker"
+      ],
+      "now": [
+        "@",
+        "ir",
+        "reranking",
+        "bert-reranker"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "precision-recall",
+      "a2": true,
+      "a3": [
+        "macro-data",
+        "ir",
+        "ir-evaluation",
+        "precision-recall"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "ndcg",
+      "a2": true,
+      "a3": [
+        "macro-data",
+        "ir",
+        "ir-evaluation",
+        "ndcg"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "policy-gradient",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "rl",
+        "policy-methods",
+        "policy-gradient"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "rl",
+        "policy-methods",
+        "policy-gradient"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "rl",
+        "policy-methods",
+        "policy-gradient"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "a3c",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "rl",
+        "policy-methods",
+        "actor-critic",
+        "a3c"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "rl",
+        "policy-methods",
+        "actor-critic",
+        "a3c"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "rl",
+        "policy-methods",
+        "actor-critic",
+        "a3c"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "actor-critic",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "rl",
+        "policy-methods",
+        "actor-critic"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "rl",
+        "policy-methods",
+        "actor-critic"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "rl",
+        "policy-methods",
+        "actor-critic"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "floating-point",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "numerical-computation",
+        "floating-point"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "ml",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "dl",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "dl"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "ensemble",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "ensemble"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "ensemble"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "ensemble"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "unsupervised",
+      "a2": true,
+      "a3": [],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "unsupervised"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "unsupervised"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "mechanisms",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "activation",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "activation"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "activation"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "activation"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "normalization",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "normalization"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "normalization"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "normalization"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "representation",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "representation"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "representation"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "representation"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "objectives",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "training-execution",
+        "model-training",
+        "objectives"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "objectives"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "objectives"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "regularization",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "training-execution",
+        "model-training",
+        "regularization"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "regularization"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "regularization"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "language-modeling",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "SU066",
+        "language-modeling"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-modeling"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-modeling"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "generation",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "generation"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "generation"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "generation"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "ir-index",
+      "a2": true,
+      "a3": [
+        "macro-data",
+        "ir",
+        "ir-index"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "dense-retrieval",
+      "a2": true,
+      "a3": [
+        "macro-data",
+        "ir",
+        "dense-retrieval"
+      ],
+      "prev": [
+        "@",
+        "ir",
+        "dense-retrieval"
+      ],
+      "now": [
+        "@",
+        "ir",
+        "dense-retrieval"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "reranking",
+      "a2": true,
+      "a3": [
+        "macro-data",
+        "ir",
+        "reranking"
+      ],
+      "prev": [
+        "@",
+        "ir",
+        "reranking"
+      ],
+      "now": [
+        "@",
+        "ir",
+        "reranking"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "ir-evaluation",
+      "a2": true,
+      "a3": [
+        "macro-data",
+        "ir",
+        "ir-evaluation"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "decision-system",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "decision-system"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "decision-system"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "decision-system"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "rl",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "rl"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "rl"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "rl"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "value-methods",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "rl",
+        "value-methods"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "rl",
+        "value-methods"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "rl",
+        "value-methods"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "policy-methods",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "rl",
+        "policy-methods"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "rl",
+        "policy-methods"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "rl",
+        "policy-methods"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "statistics",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "statistics"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "data-structures",
+      "a2": true,
+      "a3": [
+        "macro-algorithms",
+        "data-structures"
+      ],
+      "prev": [
+        "@",
+        "data-structures"
+      ],
+      "now": [
+        "@",
+        "data-structures"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "engineering",
+      "a2": true,
+      "a3": [],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "vision",
+      "a2": true,
+      "a3": [],
+      "prev": [
+        "@",
+        "macro-ai",
+        "computer-vision",
+        "vision"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "computer-vision",
+        "vision"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "knowledge",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "knowledge"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "knowledge"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "knowledge"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "bart",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "bart"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "bart"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "bart"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "rag-2020",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "SU064",
+        "rag-2020"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "SU064",
+        "rag-2020"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "SU064",
+        "rag-2020"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "retriever-role",
+      "a2": true,
+      "a3": [],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "generator-role",
+      "a2": true,
+      "a3": [],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "knowledge-source",
+      "a2": true,
+      "a3": [],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "context-assembly",
+      "a2": true,
+      "a3": [],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "document-chunking",
+      "a2": true,
+      "a3": [
+        "macro-data",
+        "ir",
+        "document-chunking"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "self-rag",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "SU064",
+        "self-rag"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "SU064",
+        "self-rag"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "SU064",
+        "self-rag"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "fid",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "SU064",
+        "fid"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "SU064",
+        "fid"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "SU064",
+        "fid"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "t5",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "t5"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "t5"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "t5"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "roberta",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "roberta"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "roberta"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "roberta"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "vit",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family",
+        "vit"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family",
+        "encoder-transformer",
+        "vit"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family",
+        "encoder-transformer",
+        "vit"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "gcn",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "gnn",
+        "gcn"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "gnn",
+        "gcn"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "gnn",
+        "gcn"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "gat",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "gnn",
+        "gat"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "gnn",
+        "gat"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "gnn",
+        "gat"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "ddim",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "generation",
+        "SU062",
+        "ddim"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "generation",
+        "SU062",
+        "ddim"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "generation",
+        "SU062",
+        "ddim"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "sam",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "computer-vision",
+        "sam"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "computer-vision",
+        "sam"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "computer-vision",
+        "sam"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "clip",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "representation",
+        "clip"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "representation",
+        "clip"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "representation",
+        "clip"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "dpo",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "training-execution",
+        "model-training",
+        "dpo"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "SU061",
+        "dpo"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "SU061",
+        "dpo"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "qlora",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "training-execution",
+        "model-training",
+        "SU061",
+        "lora",
+        "qlora"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "SU061",
+        "qlora"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "SU061",
+        "qlora"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "flash-attention",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU054",
+        "flash-attention"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU054",
+        "flash-attention"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU054",
+        "flash-attention"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "onnx-runtime",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "onnx-runtime"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "training-loop",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "training-execution",
+        "model-training",
+        "training-loop"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "inference-execution",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "training-execution",
+        "inference-execution"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "react",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "SU065",
+        "agent-control",
+        "react"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "SU065",
+        "llm-agent-methods",
+        "react"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "SU065",
+        "llm-agent-methods",
+        "react"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "low-rank-update",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "linear-algebra",
+        "low-rank-update"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "tensor",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "numerical-computation",
+        "tensor"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "SU064",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "SU064"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "SU064"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "SU064"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "rag-roles",
+      "a2": true,
+      "a3": [],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "rag-methods",
+      "a2": true,
+      "a3": [],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "gnn",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "gnn"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "gnn"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "gnn"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "training-execution",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "training-execution"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "cluster-methods",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "cluster-methods"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "unsupervised",
+        "cluster-methods"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "unsupervised",
+        "cluster-methods"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "density-estimation",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "density-estimation"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "density-estimation"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "density-estimation"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "naive-bayes",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "naive-bayes"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "naive-bayes"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "naive-bayes"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "gaussian-nb",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "naive-bayes",
+        "gaussian-nb"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "naive-bayes",
+        "gaussian-nb"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "naive-bayes",
+        "gaussian-nb"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "multinomial-nb",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "naive-bayes",
+        "multinomial-nb"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "naive-bayes",
+        "multinomial-nb"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "naive-bayes",
+        "multinomial-nb"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "gp-regression",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "gp-regression"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "gp-regression"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "gp-regression"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "gmm",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "density-estimation",
+        "gmm"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "density-estimation",
+        "gmm"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "density-estimation",
+        "gmm"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "em",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "statistics",
+        "em"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "dbscan",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "cluster-methods",
+        "dbscan"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "unsupervised",
+        "cluster-methods",
+        "dbscan"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "unsupervised",
+        "cluster-methods",
+        "dbscan"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "agglomerative",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "cluster-methods",
+        "agglomerative"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "unsupervised",
+        "cluster-methods",
+        "agglomerative"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "unsupervised",
+        "cluster-methods",
+        "agglomerative"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "spectral-clustering",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "cluster-methods",
+        "spectral-clustering"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "unsupervised",
+        "cluster-methods",
+        "spectral-clustering"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "unsupervised",
+        "cluster-methods",
+        "spectral-clustering"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "nmf",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "representation",
+        "nmf"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "representation",
+        "nmf"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "representation",
+        "nmf"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "alexnet",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "alexnet"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "alexnet"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "alexnet"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "vgg",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "vgg"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "vgg"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "vgg"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "googlenet",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "googlenet"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "inception-family",
+        "googlenet"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "inception-family",
+        "googlenet"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "densenet",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "densenet"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "densenet"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "densenet"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "mobilenet-v1",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "mobilenet-v1"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "mobilenet-family",
+        "mobilenet-v1"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "mobilenet-family",
+        "mobilenet-v1"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "unet",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "unet"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "unet"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "unet"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "mask-rcnn",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "computer-vision",
+        "instance-segmentation",
+        "mask-rcnn"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "computer-vision",
+        "vision",
+        "instance-segmentation",
+        "mask-rcnn"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "computer-vision",
+        "vision",
+        "instance-segmentation",
+        "mask-rcnn"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "bidirectional-rnn",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU017",
+        "bidirectional-rnn"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU017",
+        "bidirectional-rnn"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU017",
+        "bidirectional-rnn"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "seq2seq",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "SU066",
+        "seq2seq"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "representation",
+        "seq2seq"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "representation",
+        "seq2seq"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "rope",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU023",
+        "rope"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "rope"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "rope"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "rmsnorm",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "normalization",
+        "rmsnorm"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "normalization",
+        "rmsnorm"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "normalization",
+        "rmsnorm"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "cross-attention",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU054",
+        "cross-attention"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU054",
+        "cross-attention"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU054",
+        "cross-attention"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "causal-mask",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU054",
+        "causal-mask"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU054",
+        "causal-mask"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU054",
+        "causal-mask"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "positionwise-ffn",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "positionwise-ffn"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "positionwise-ffn"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "positionwise-ffn"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "contrastive-learning",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "representation",
+        "contrastive-learning"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "representation",
+        "contrastive-learning"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "representation",
+        "contrastive-learning"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "SU066",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "SU066"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "SU066"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "SU066"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "tokenization",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "SU066",
+        "tokenization"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "tokenization"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "tokenization"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "wordpiece",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "SU066",
+        "tokenization",
+        "wordpiece"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "tokenization",
+        "wordpiece"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "tokenization",
+        "wordpiece"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "sentencepiece",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "SU066",
+        "tokenization",
+        "sentencepiece"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "tokenization",
+        "sentencepiece"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "tokenization",
+        "sentencepiece"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "language-tasks",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "SU066",
+        "language-tasks"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-tasks"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-tasks"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "pos-tagging",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "SU066",
+        "language-tasks",
+        "pos-tagging"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-tasks",
+        "pos-tagging"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-tasks",
+        "pos-tagging"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "named-entity-recognition",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "SU066",
+        "language-tasks",
+        "named-entity-recognition"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-tasks",
+        "named-entity-recognition"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-tasks",
+        "named-entity-recognition"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "dependency-parsing",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "SU066",
+        "language-tasks",
+        "dependency-parsing"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-tasks",
+        "dependency-parsing"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-tasks",
+        "dependency-parsing"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "machine-translation",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "SU066",
+        "language-tasks",
+        "machine-translation"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-tasks",
+        "machine-translation"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-tasks",
+        "machine-translation"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "text-summarization",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "SU066",
+        "language-tasks",
+        "text-summarization"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-tasks",
+        "text-summarization"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-tasks",
+        "text-summarization"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "decoding-methods",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "decoding-methods"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "decoding-methods"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "decoding-methods"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "greedy-decoding",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "decoding-methods",
+        "greedy-decoding"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "decoding-methods",
+        "greedy-decoding"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "decoding-methods",
+        "greedy-decoding"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "beam-search",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "decoding-methods",
+        "beam-search"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "decoding-methods",
+        "beam-search"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "decoding-methods",
+        "beam-search"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "ngram-lm",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "ngram-lm"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "ngram-lm"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "ngram-lm"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "speech-processing",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "speech-processing"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "speech-processing"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "speech-processing"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "asr",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "speech-processing",
+        "asr"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "speech-processing",
+        "asr"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "speech-processing",
+        "asr"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "tts",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "speech-processing",
+        "tts"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "speech-processing",
+        "tts"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "speech-processing",
+        "tts"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "computer-vision",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "computer-vision"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "computer-vision"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "computer-vision"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "image-classification",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "computer-vision",
+        "image-classification"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "computer-vision",
+        "vision",
+        "image-classification"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "computer-vision",
+        "vision",
+        "image-classification"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "instance-segmentation",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "computer-vision",
+        "instance-segmentation"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "computer-vision",
+        "vision",
+        "instance-segmentation"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "computer-vision",
+        "vision",
+        "instance-segmentation"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "normalizing-flows",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "generation",
+        "normalizing-flows"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "generation",
+        "normalizing-flows"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "generation",
+        "normalizing-flows"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "real-nvp",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "generation",
+        "normalizing-flows",
+        "real-nvp"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "generation",
+        "normalizing-flows",
+        "real-nvp"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "generation",
+        "normalizing-flows",
+        "real-nvp"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "score-modeling",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "generation",
+        "score-modeling"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "generation",
+        "score-modeling"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "generation",
+        "score-modeling"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "score-sde",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "generation",
+        "score-modeling",
+        "score-sde"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "generation",
+        "score-modeling",
+        "score-sde"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "generation",
+        "score-modeling",
+        "score-sde"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "sarsa",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "rl",
+        "value-methods",
+        "sarsa"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "rl",
+        "value-methods",
+        "sarsa"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "rl",
+        "value-methods",
+        "sarsa"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "td-learning",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "rl",
+        "value-methods",
+        "td-learning"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "rl",
+        "value-methods",
+        "td-learning"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "rl",
+        "value-methods",
+        "td-learning"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "sac",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "rl",
+        "policy-methods",
+        "actor-critic",
+        "sac"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "rl",
+        "policy-methods",
+        "actor-critic",
+        "sac"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "rl",
+        "policy-methods",
+        "actor-critic",
+        "sac"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "td3",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "rl",
+        "policy-methods",
+        "actor-critic",
+        "td3"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "rl",
+        "policy-methods",
+        "actor-critic",
+        "td3"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "rl",
+        "policy-methods",
+        "actor-critic",
+        "td3"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "classical-planning",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "decision-system",
+        "classical-planning"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "decision-system",
+        "classical-planning"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "decision-system",
+        "classical-planning"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "strips-style",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "decision-system",
+        "classical-planning",
+        "strips-style"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "decision-system",
+        "classical-planning",
+        "strips-style"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "decision-system",
+        "classical-planning",
+        "strips-style"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "forward-planning",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "decision-system",
+        "classical-planning",
+        "forward-planning"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "decision-system",
+        "classical-planning",
+        "forward-planning"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "decision-system",
+        "classical-planning",
+        "forward-planning"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "regression-planning",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "decision-system",
+        "classical-planning",
+        "regression-planning"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "decision-system",
+        "classical-planning",
+        "regression-planning"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "decision-system",
+        "classical-planning",
+        "regression-planning"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "constraint-solving",
+      "a2": true,
+      "a3": [
+        "macro-algorithms",
+        "constraint-solving"
+      ],
+      "prev": [
+        "@",
+        "search",
+        "constraint-solving"
+      ],
+      "now": [
+        "@",
+        "algorithms",
+        "search",
+        "constraint-solving"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "backtracking",
+      "a2": true,
+      "a3": [
+        "macro-algorithms",
+        "constraint-solving",
+        "backtracking"
+      ],
+      "prev": [
+        "@",
+        "search",
+        "constraint-solving",
+        "backtracking"
+      ],
+      "now": [
+        "@",
+        "algorithms",
+        "search",
+        "constraint-solving",
+        "backtracking"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "arc-consistency",
+      "a2": true,
+      "a3": [
+        "macro-algorithms",
+        "constraint-solving",
+        "arc-consistency"
+      ],
+      "prev": [
+        "@",
+        "search",
+        "constraint-solving",
+        "arc-consistency"
+      ],
+      "now": [
+        "@",
+        "algorithms",
+        "search",
+        "constraint-solving",
+        "arc-consistency"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "semantic-web",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "knowledge",
+        "semantic-web"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "rdf",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "knowledge",
+        "semantic-web",
+        "rdf"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "owl2",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "knowledge",
+        "semantic-web",
+        "owl2"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "query-processing",
+      "a2": true,
+      "a3": [
+        "macro-data",
+        "ir",
+        "query-processing"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "query-expansion",
+      "a2": true,
+      "a3": [
+        "macro-data",
+        "ir",
+        "query-processing",
+        "query-expansion"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "relevance-feedback",
+      "a2": true,
+      "a3": [
+        "macro-data",
+        "ir",
+        "query-processing",
+        "relevance-feedback"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "rocchio",
+      "a2": true,
+      "a3": [
+        "macro-data",
+        "ir",
+        "query-processing",
+        "rocchio"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "learned-sparse",
+      "a2": true,
+      "a3": [
+        "macro-data",
+        "ir",
+        "learned-sparse"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "splade",
+      "a2": true,
+      "a3": [
+        "macro-data",
+        "ir",
+        "learned-sparse",
+        "splade"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "late-interaction",
+      "a2": true,
+      "a3": [
+        "macro-data",
+        "ir",
+        "late-interaction"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "colbert",
+      "a2": true,
+      "a3": [
+        "macro-data",
+        "ir",
+        "late-interaction",
+        "colbert"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "product-quantization",
+      "a2": true,
+      "a3": [
+        "macro-data",
+        "ir",
+        "ir-index",
+        "ir-vector",
+        "product-quantization"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "faiss",
+      "a2": true,
+      "a3": [
+        "macro-data",
+        "ir",
+        "ir-index",
+        "ir-vector",
+        "faiss"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "mean-average-precision",
+      "a2": true,
+      "a3": [
+        "macro-data",
+        "ir",
+        "ir-evaluation",
+        "mean-average-precision"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "mrr",
+      "a2": true,
+      "a3": [
+        "macro-data",
+        "ir",
+        "ir-evaluation",
+        "mrr"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "matrix-decompositions",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "linear-algebra",
+        "matrix-decompositions"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "eigendecomposition",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "linear-algebra",
+        "matrix-decompositions",
+        "eigendecomposition"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "vector",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "linear-algebra",
+        "vector"
+      ],
+      "prev": [
+        "@",
+        "macro-math",
+        "linear-algebra",
+        "vector"
+      ],
+      "now": [
+        "@",
+        "macro-math",
+        "linear-algebra",
+        "vector"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "matrix",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "linear-algebra",
+        "matrix"
+      ],
+      "prev": [
+        "@",
+        "macro-math",
+        "linear-algebra",
+        "matrix"
+      ],
+      "now": [
+        "@",
+        "macro-math",
+        "linear-algebra",
+        "matrix"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "inner-product",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "linear-algebra",
+        "inner-product"
+      ],
+      "prev": [
+        "@",
+        "macro-math",
+        "linear-algebra",
+        "inner-product"
+      ],
+      "now": [
+        "@",
+        "macro-math",
+        "linear-algebra",
+        "inner-product"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "matrix-rank",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "linear-algebra",
+        "matrix-rank"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "linear-system",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "linear-algebra",
+        "linear-system"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "prob-distributions",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "probability",
+        "prob-distributions"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "gaussian",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "probability",
+        "prob-distributions",
+        "gaussian"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "bernoulli",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "probability",
+        "prob-distributions",
+        "bernoulli"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "categorical",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "probability",
+        "prob-distributions",
+        "categorical"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "variance",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "probability",
+        "variance"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "covariance",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "probability",
+        "covariance"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "map-estimation",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "statistics",
+        "map-estimation"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "partial-derivative",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "calculus",
+        "partial-derivative"
+      ],
+      "prev": [
+        "@",
+        "macro-math",
+        "calculus",
+        "partial-derivative"
+      ],
+      "now": [
+        "@",
+        "macro-math",
+        "calculus",
+        "partial-derivative"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "jacobian",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "calculus",
+        "jacobian"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "forward-ad",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "numerical-computation",
+        "autodiff",
+        "forward-ad"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "conditioning",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "numerical-computation",
+        "conditioning"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "logsumexp",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "numerical-computation",
+        "logsumexp"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "overflow-underflow",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "numerical-computation",
+        "floating-point",
+        "overflow-underflow"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "momentum",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "opt",
+        "opt-first",
+        "momentum"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "adagrad",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "opt",
+        "opt-first",
+        "adagrad"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "rmsprop",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "opt",
+        "opt-first",
+        "rmsprop"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "quasi-newton",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "opt",
+        "quasi-newton"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "bfgs",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "opt",
+        "quasi-newton",
+        "bfgs"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "lbfgs",
+      "a2": true,
+      "a3": [
+        "macro-math",
+        "opt",
+        "quasi-newton",
+        "lbfgs"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "binary-search-tree",
+      "a2": true,
+      "a3": [
+        "macro-algorithms",
+        "data-structures",
+        "binary-search-tree"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "hash-table",
+      "a2": true,
+      "a3": [
+        "macro-algorithms",
+        "data-structures",
+        "hash-table"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "execution-optimizations",
+      "a2": true,
+      "a3": [],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "mixed-precision",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "training-execution",
+        "model-training",
+        "training-loop",
+        "mixed-precision"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "torch-compile",
+      "a2": true,
+      "a3": [],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "kv-cache",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "training-execution",
+        "inference-execution",
+        "kv-cache"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "distributed-training",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "training-execution",
+        "model-training",
+        "distributed-training"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "data-parallel",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "training-execution",
+        "model-training",
+        "distributed-training",
+        "data-parallel"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "pytorch-ddp",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "training-execution",
+        "model-training",
+        "distributed-training",
+        "data-parallel",
+        "pytorch-ddp"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "knowledge-distillation",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "training-execution",
+        "model-training",
+        "knowledge-distillation"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "regularization",
+        "knowledge-distillation"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "regularization",
+        "knowledge-distillation"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "SU065",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "SU065"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "SU065"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "SU065"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "agent-control",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "SU065",
+        "agent-control"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "SU065",
+        "agent-control"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "SU065",
+        "agent-control"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "reactive-agent",
+      "a2": true,
+      "a3": [
+        "macro-ai",
+        "SU065",
+        "agent-control",
+        "reactive-agent"
+      ],
+      "prev": [
+        "@",
+        "macro-ai",
+        "SU065",
+        "agent-control",
+        "reactive-agent"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "SU065",
+        "agent-control",
+        "reactive-agent"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "llm-agent-methods",
+      "a2": true,
+      "a3": [],
+      "prev": [
+        "@",
+        "macro-ai",
+        "SU065",
+        "llm-agent-methods"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "SU065",
+        "llm-agent-methods"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "tool-calling",
+      "a2": true,
+      "a3": [],
+      "prev": [
+        "@",
+        "macro-ai",
+        "SU065",
+        "llm-agent-methods",
+        "tool-calling"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "SU065",
+        "llm-agent-methods",
+        "tool-calling"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "data-management",
+      "a2": true,
+      "a3": [
+        "macro-data",
+        "data-management"
+      ],
+      "prev": [
+        "@",
+        "data-management"
+      ],
+      "now": [
+        "@",
+        "data-management"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "relational-databases",
+      "a2": true,
+      "a3": [
+        "macro-data",
+        "data-management",
+        "relational-databases"
+      ],
+      "prev": [
+        "@",
+        "data-management",
+        "dbms",
+        "relational-databases"
+      ],
+      "now": [
+        "@",
+        "data-management",
+        "dbms",
+        "relational-databases"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "postgresql",
+      "a2": true,
+      "a3": [
+        "macro-data",
+        "data-management",
+        "relational-databases",
+        "postgresql"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "vector-databases",
+      "a2": true,
+      "a3": [
+        "macro-data",
+        "data-management",
+        "vector-databases"
+      ],
+      "prev": [
+        "@",
+        "data-management",
+        "dbms",
+        "vector-databases"
+      ],
+      "now": [
+        "@",
+        "data-management",
+        "dbms",
+        "vector-databases"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "qdrant",
+      "a2": true,
+      "a3": [
+        "macro-data",
+        "data-management",
+        "vector-databases",
+        "qdrant"
+      ],
+      "prev": [
+        "@",
+        "data-management",
+        "dbms",
+        "vector-databases",
+        "qdrant"
+      ],
+      "now": [
+        "@",
+        "data-management",
+        "dbms",
+        "vector-databases",
+        "qdrant"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "macro-math",
+      "a2": true,
+      "a3": [
+        "macro-math"
+      ],
+      "prev": [
+        "@",
+        "macro-math"
+      ],
+      "now": [
+        "@",
+        "macro-math"
+      ],
+      "role": "历史入口见 mapping"
+    },
+    {
+      "id": "macro-algorithms",
+      "a2": true,
+      "a3": [
+        "macro-algorithms"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史入口见 mapping"
+    },
+    {
+      "id": "macro-hardware",
+      "a2": true,
+      "a3": [
+        "macro-hardware"
+      ],
+      "prev": null,
+      "now": [
+        "@",
+        "macro-hardware"
+      ],
+      "role": "历史入口见 mapping"
+    },
+    {
+      "id": "macro-programs",
+      "a2": true,
+      "a3": [
+        "macro-programs"
+      ],
+      "prev": null,
+      "now": [
+        "@",
+        "macro-programs"
+      ],
+      "role": "历史入口见 mapping"
+    },
+    {
+      "id": "macro-os",
+      "a2": true,
+      "a3": [
+        "macro-os"
+      ],
+      "prev": null,
+      "now": [
+        "@",
+        "macro-os"
+      ],
+      "role": "历史入口见 mapping"
+    },
+    {
+      "id": "macro-network",
+      "a2": true,
+      "a3": [
+        "macro-network"
+      ],
+      "prev": null,
+      "now": [
+        "@",
+        "macro-network"
+      ],
+      "role": "历史入口见 mapping"
+    },
+    {
+      "id": "macro-parallel",
+      "a2": true,
+      "a3": [
+        "macro-parallel"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史入口见 mapping"
+    },
+    {
+      "id": "macro-data",
+      "a2": true,
+      "a3": [
+        "macro-data"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史入口见 mapping"
+    },
+    {
+      "id": "macro-software",
+      "a2": true,
+      "a3": [
+        "macro-software"
+      ],
+      "prev": null,
+      "now": [
+        "@",
+        "macro-software"
+      ],
+      "role": "历史入口见 mapping"
+    },
+    {
+      "id": "macro-ai",
+      "a2": true,
+      "a3": [
+        "macro-ai"
+      ],
+      "prev": [
+        "@",
+        "macro-ai"
+      ],
+      "now": [
+        "@",
+        "macro-ai"
+      ],
+      "role": "历史入口见 mapping"
+    },
+    {
+      "id": "macro-graphics",
+      "a2": true,
+      "a3": [
+        "macro-graphics"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史入口见 mapping"
+    },
+    {
+      "id": "macro-hci",
+      "a2": true,
+      "a3": [
+        "macro-hci"
+      ],
+      "prev": null,
+      "now": [
+        "@",
+        "macro-hci"
+      ],
+      "role": "历史入口见 mapping"
+    },
+    {
+      "id": "macro-security",
+      "a2": true,
+      "a3": [
+        "macro-security"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史入口见 mapping"
+    },
+    {
+      "id": "ml-frameworks",
+      "a2": false,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "ml-frameworks"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "model-training",
+      "a2": false,
+      "a3": [
+        "macro-ai",
+        "ml",
+        "training-execution",
+        "model-training"
+      ],
+      "prev": null,
+      "now": null,
+      "role": "历史保留，未接入本切片"
+    },
+    {
+      "id": "@",
+      "a2": false,
+      "a3": null,
+      "prev": [
+        "@"
+      ],
+      "now": [
+        "@"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "mlp-mixer",
+      "a2": false,
+      "a3": null,
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU015",
+        "mlp-mixer"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU015",
+        "mlp-mixer"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "gmlp",
+      "a2": false,
+      "a3": null,
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU015",
+        "gmlp"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU015",
+        "gmlp"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "inception-family",
+      "a2": false,
+      "a3": null,
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "inception-family"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "inception-family"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "inception-v3",
+      "a2": false,
+      "a3": null,
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "inception-family",
+        "inception-v3"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "inception-family",
+        "inception-v3"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "inception-resnet",
+      "a2": false,
+      "a3": null,
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "inception-family",
+        "inception-resnet"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "inception-family",
+        "inception-resnet"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "resnext",
+      "a2": false,
+      "a3": null,
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "resnet",
+        "resnext"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "resnet",
+        "resnext"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "mobilenet-family",
+      "a2": false,
+      "a3": null,
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "mobilenet-family"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "mobilenet-family"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "mobilenet-v2",
+      "a2": false,
+      "a3": null,
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "mobilenet-family",
+        "mobilenet-v2"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "mobilenet-family",
+        "mobilenet-v2"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "mobilenet-v3",
+      "a2": false,
+      "a3": null,
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "mobilenet-family",
+        "mobilenet-v3"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "mobilenet-family",
+        "mobilenet-v3"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "tcn-bai",
+      "a2": false,
+      "a3": null,
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "tcn-bai"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "tcn-bai"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "convlstm",
+      "a2": false,
+      "a3": null,
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU017",
+        "SU018",
+        "convlstm"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU017",
+        "SU018",
+        "convlstm"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "tree-lstm",
+      "a2": false,
+      "a3": null,
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU017",
+        "SU018",
+        "tree-lstm"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU017",
+        "SU018",
+        "tree-lstm"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "neural-reservoir",
+      "a2": false,
+      "a3": null,
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU017",
+        "neural-reservoir"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU017",
+        "neural-reservoir"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "echo-state",
+      "a2": false,
+      "a3": null,
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU017",
+        "neural-reservoir",
+        "echo-state"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU017",
+        "neural-reservoir",
+        "echo-state"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "liquid-state",
+      "a2": false,
+      "a3": null,
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU017",
+        "neural-reservoir",
+        "liquid-state"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU017",
+        "neural-reservoir",
+        "liquid-state"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "encoder-decoder-transformer",
+      "a2": false,
+      "a3": null,
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family",
+        "encoder-decoder-transformer"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family",
+        "encoder-decoder-transformer"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "longformer-encoder-decoder",
+      "a2": false,
+      "a3": null,
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family",
+        "encoder-decoder-transformer",
+        "longformer-encoder-decoder"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family",
+        "encoder-decoder-transformer",
+        "longformer-encoder-decoder"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "swin",
+      "a2": false,
+      "a3": null,
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family",
+        "encoder-transformer",
+        "swin"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family",
+        "encoder-transformer",
+        "swin"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "longformer-encoder",
+      "a2": false,
+      "a3": null,
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family",
+        "encoder-transformer",
+        "longformer-encoder"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family",
+        "encoder-transformer",
+        "longformer-encoder"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "transformer-xl",
+      "a2": false,
+      "a3": null,
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family",
+        "decoder-transformer",
+        "transformer-xl"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family",
+        "decoder-transformer",
+        "transformer-xl"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "sparse-transformer",
+      "a2": false,
+      "a3": null,
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family",
+        "decoder-transformer",
+        "sparse-transformer"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family",
+        "decoder-transformer",
+        "sparse-transformer"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "graphsage",
+      "a2": false,
+      "a3": null,
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "gnn",
+        "graphsage"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "gnn",
+        "graphsage"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "gin",
+      "a2": false,
+      "a3": null,
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "gnn",
+        "gin"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "gnn",
+        "gin"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "ggnn",
+      "a2": false,
+      "a3": null,
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "gnn",
+        "ggnn"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "gnn",
+        "ggnn"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "stgcn-yu",
+      "a2": false,
+      "a3": null,
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "gnn",
+        "stgcn-yu"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "gnn",
+        "stgcn-yu"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "neural-ssm",
+      "a2": false,
+      "a3": null,
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "neural-ssm"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "neural-ssm"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "s4",
+      "a2": false,
+      "a3": null,
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "neural-ssm",
+        "s4"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "neural-ssm",
+        "s4"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "s4d",
+      "a2": false,
+      "a3": null,
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "neural-ssm",
+        "s4",
+        "s4d"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "neural-ssm",
+        "s4",
+        "s4d"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "mamba-family",
+      "a2": false,
+      "a3": null,
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "neural-ssm",
+        "mamba-family"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "neural-ssm",
+        "mamba-family"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "mamba",
+      "a2": false,
+      "a3": null,
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "neural-ssm",
+        "mamba-family",
+        "mamba"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "neural-ssm",
+        "mamba-family",
+        "mamba"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "mamba-2",
+      "a2": false,
+      "a3": null,
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "neural-ssm",
+        "mamba-family",
+        "mamba-2"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "neural-ssm",
+        "mamba-family",
+        "mamba-2"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "rbf-network",
+      "a2": false,
+      "a3": null,
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "rbf-network"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "rbf-network"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "hopfield-family",
+      "a2": false,
+      "a3": null,
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "hopfield-family"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "hopfield-family"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "hopfield-classic",
+      "a2": false,
+      "a3": null,
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "hopfield-family",
+        "hopfield-classic"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "hopfield-family",
+        "hopfield-classic"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "hopfield-modern",
+      "a2": false,
+      "a3": null,
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "hopfield-family",
+        "hopfield-modern"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "hopfield-family",
+        "hopfield-modern"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "boltzmann-machine",
+      "a2": false,
+      "a3": null,
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "boltzmann-machine"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "boltzmann-machine"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "rbm",
+      "a2": false,
+      "a3": null,
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "boltzmann-machine",
+        "rbm"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "boltzmann-machine",
+        "rbm"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "dbm",
+      "a2": false,
+      "a3": null,
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "boltzmann-machine",
+        "dbm"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "boltzmann-machine",
+        "dbm"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "spiking-nets",
+      "a2": false,
+      "a3": null,
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "spiking-nets"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "spiking-nets"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "sew-resnet",
+      "a2": false,
+      "a3": null,
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "spiking-nets",
+        "sew-resnet"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "spiking-nets",
+        "sew-resnet"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "spikformer",
+      "a2": false,
+      "a3": null,
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "spiking-nets",
+        "spikformer"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "spiking-nets",
+        "spikformer"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "neural-ode",
+      "a2": false,
+      "a3": null,
+      "prev": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "neural-ode"
+      ],
+      "now": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "neural-ode"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "dbms",
+      "a2": false,
+      "a3": null,
+      "prev": [
+        "@",
+        "data-management",
+        "dbms"
+      ],
+      "now": [
+        "@",
+        "data-management",
+        "dbms"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "milvus",
+      "a2": false,
+      "a3": null,
+      "prev": [
+        "@",
+        "data-management",
+        "dbms",
+        "vector-databases",
+        "milvus"
+      ],
+      "now": [
+        "@",
+        "data-management",
+        "dbms",
+        "vector-databases",
+        "milvus"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "graph",
+      "a2": false,
+      "a3": null,
+      "prev": [
+        "@",
+        "data-structures",
+        "graph"
+      ],
+      "now": [
+        "@",
+        "data-structures",
+        "graph"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "array",
+      "a2": false,
+      "a3": null,
+      "prev": [
+        "@",
+        "data-structures",
+        "array"
+      ],
+      "now": [
+        "@",
+        "data-structures",
+        "array"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "mysql",
+      "a2": false,
+      "a3": null,
+      "prev": [
+        "@",
+        "data-management",
+        "dbms",
+        "relational-databases",
+        "mysql"
+      ],
+      "now": [
+        "@",
+        "data-management",
+        "dbms",
+        "relational-databases",
+        "mysql"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "storage-engines",
+      "a2": false,
+      "a3": null,
+      "prev": [
+        "@",
+        "data-management",
+        "storage-engines"
+      ],
+      "now": [
+        "@",
+        "data-management",
+        "storage-engines"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "innodb",
+      "a2": false,
+      "a3": null,
+      "prev": [
+        "@",
+        "data-management",
+        "storage-engines",
+        "innodb"
+      ],
+      "now": [
+        "@",
+        "data-management",
+        "storage-engines",
+        "innodb"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "tree",
+      "a2": false,
+      "a3": null,
+      "prev": [
+        "@",
+        "data-structures",
+        "tree"
+      ],
+      "now": [
+        "@",
+        "data-structures",
+        "tree"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "multiway-search-tree",
+      "a2": false,
+      "a3": null,
+      "prev": [
+        "@",
+        "data-structures",
+        "tree",
+        "multiway-search-tree"
+      ],
+      "now": [
+        "@",
+        "data-structures",
+        "tree",
+        "multiway-search-tree"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "b-tree",
+      "a2": false,
+      "a3": null,
+      "prev": [
+        "@",
+        "data-structures",
+        "tree",
+        "multiway-search-tree",
+        "b-tree"
+      ],
+      "now": [
+        "@",
+        "data-structures",
+        "tree",
+        "multiway-search-tree",
+        "b-tree"
+      ],
+      "role": "继承 04 局部，非逐项通过"
+    },
+    {
+      "id": "ui-prototyping",
+      "a2": false,
+      "a3": null,
+      "prev": null,
+      "now": [
+        "@",
+        "macro-hci",
+        "ui-prototyping"
+      ],
+      "role": "本轮候选"
+    },
+    {
+      "id": "usability-testing",
+      "a2": false,
+      "a3": null,
+      "prev": null,
+      "now": [
+        "@",
+        "macro-hci",
+        "usability-testing"
+      ],
+      "role": "本轮候选"
+    },
+    {
+      "id": "computer-graphics",
+      "a2": false,
+      "a3": null,
+      "prev": null,
+      "now": [
+        "@",
+        "computer-graphics"
+      ],
+      "role": "本轮候选"
+    },
+    {
+      "id": "ray-tracing",
+      "a2": false,
+      "a3": null,
+      "prev": null,
+      "now": [
+        "@",
+        "computer-graphics",
+        "ray-tracing"
+      ],
+      "role": "本轮候选"
+    },
+    {
+      "id": "volume-rendering",
+      "a2": false,
+      "a3": null,
+      "prev": null,
+      "now": [
+        "@",
+        "computer-graphics",
+        "volume-rendering"
+      ],
+      "role": "本轮候选"
+    },
+    {
+      "id": "visualization",
+      "a2": false,
+      "a3": null,
+      "prev": null,
+      "now": [
+        "@",
+        "visualization"
+      ],
+      "role": "本轮候选"
+    },
+    {
+      "id": "scatter-plot",
+      "a2": false,
+      "a3": null,
+      "prev": null,
+      "now": [
+        "@",
+        "visualization",
+        "scatter-plot"
+      ],
+      "role": "本轮候选"
+    },
+    {
+      "id": "node-link",
+      "a2": false,
+      "a3": null,
+      "prev": null,
+      "now": [
+        "@",
+        "visualization",
+        "node-link"
+      ],
+      "role": "本轮候选"
+    },
+    {
+      "id": "requirements-engineering",
+      "a2": false,
+      "a3": null,
+      "prev": null,
+      "now": [
+        "@",
+        "macro-software",
+        "requirements-engineering"
+      ],
+      "role": "本轮候选"
+    },
+    {
+      "id": "software-testing",
+      "a2": false,
+      "a3": null,
+      "prev": null,
+      "now": [
+        "@",
+        "macro-software",
+        "software-testing"
+      ],
+      "role": "本轮候选"
+    },
+    {
+      "id": "type-system",
+      "a2": false,
+      "a3": null,
+      "prev": null,
+      "now": [
+        "@",
+        "macro-programs",
+        "type-system"
+      ],
+      "role": "本轮候选"
+    },
+    {
+      "id": "compiler",
+      "a2": false,
+      "a3": null,
+      "prev": null,
+      "now": [
+        "@",
+        "macro-programs",
+        "compiler"
+      ],
+      "role": "本轮候选"
+    },
+    {
+      "id": "computer-security",
+      "a2": false,
+      "a3": null,
+      "prev": null,
+      "now": [
+        "@",
+        "computer-security"
+      ],
+      "role": "本轮候选"
+    },
+    {
+      "id": "authentication",
+      "a2": false,
+      "a3": null,
+      "prev": null,
+      "now": [
+        "@",
+        "computer-security",
+        "authentication"
+      ],
+      "role": "本轮候选"
+    },
+    {
+      "id": "access-control",
+      "a2": false,
+      "a3": null,
+      "prev": null,
+      "now": [
+        "@",
+        "computer-security",
+        "access-control"
+      ],
+      "role": "本轮候选"
+    },
+    {
+      "id": "information-privacy",
+      "a2": false,
+      "a3": null,
+      "prev": null,
+      "now": [
+        "@",
+        "information-privacy"
+      ],
+      "role": "本轮候选"
+    },
+    {
+      "id": "data-minimization",
+      "a2": false,
+      "a3": null,
+      "prev": null,
+      "now": [
+        "@",
+        "information-privacy",
+        "data-minimization"
+      ],
+      "role": "本轮候选"
+    },
+    {
+      "id": "differential-privacy",
+      "a2": false,
+      "a3": null,
+      "prev": null,
+      "now": [
+        "@",
+        "information-privacy",
+        "differential-privacy"
+      ],
+      "role": "本轮候选"
+    },
+    {
+      "id": "cpu-scheduling",
+      "a2": false,
+      "a3": null,
+      "prev": null,
+      "now": [
+        "@",
+        "macro-os",
+        "cpu-scheduling"
+      ],
+      "role": "本轮候选"
+    },
+    {
+      "id": "virtual-memory",
+      "a2": false,
+      "a3": null,
+      "prev": null,
+      "now": [
+        "@",
+        "macro-os",
+        "virtual-memory"
+      ],
+      "role": "本轮候选"
+    },
+    {
+      "id": "file-system",
+      "a2": false,
+      "a3": null,
+      "prev": null,
+      "now": [
+        "@",
+        "macro-os",
+        "file-system"
+      ],
+      "role": "本轮候选"
+    },
+    {
+      "id": "parallel-computing",
+      "a2": false,
+      "a3": null,
+      "prev": null,
+      "now": [
+        "@",
+        "parallel-computing"
+      ],
+      "role": "本轮候选"
+    },
+    {
+      "id": "data-parallelism",
+      "a2": false,
+      "a3": null,
+      "prev": null,
+      "now": [
+        "@",
+        "parallel-computing",
+        "data-parallelism"
+      ],
+      "role": "本轮候选"
+    },
+    {
+      "id": "task-parallelism",
+      "a2": false,
+      "a3": null,
+      "prev": null,
+      "now": [
+        "@",
+        "parallel-computing",
+        "task-parallelism"
+      ],
+      "role": "本轮候选"
+    },
+    {
+      "id": "distributed-computing",
+      "a2": false,
+      "a3": null,
+      "prev": null,
+      "now": [
+        "@",
+        "distributed-computing"
+      ],
+      "role": "本轮候选"
+    },
+    {
+      "id": "rpc",
+      "a2": false,
+      "a3": null,
+      "prev": null,
+      "now": [
+        "@",
+        "distributed-computing",
+        "rpc"
+      ],
+      "role": "本轮候选"
+    },
+    {
+      "id": "raft-consensus",
+      "a2": false,
+      "a3": null,
+      "prev": null,
+      "now": [
+        "@",
+        "distributed-computing",
+        "raft-consensus"
+      ],
+      "role": "本轮候选"
+    },
+    {
+      "id": "ipv6",
+      "a2": false,
+      "a3": null,
+      "prev": null,
+      "now": [
+        "@",
+        "macro-network",
+        "ipv6"
+      ],
+      "role": "本轮候选"
+    },
+    {
+      "id": "tcp",
+      "a2": false,
+      "a3": null,
+      "prev": null,
+      "now": [
+        "@",
+        "macro-network",
+        "tcp"
+      ],
+      "role": "本轮候选"
+    },
+    {
+      "id": "instruction-set-architecture",
+      "a2": false,
+      "a3": null,
+      "prev": null,
+      "now": [
+        "@",
+        "macro-hardware",
+        "instruction-set-architecture"
+      ],
+      "role": "本轮候选"
+    },
+    {
+      "id": "cpu-pipeline",
+      "a2": false,
+      "a3": null,
+      "prev": null,
+      "now": [
+        "@",
+        "macro-hardware",
+        "cpu-pipeline"
+      ],
+      "role": "本轮候选"
+    },
+    {
+      "id": "cpu-cache",
+      "a2": false,
+      "a3": null,
+      "prev": null,
+      "now": [
+        "@",
+        "macro-hardware",
+        "cpu-cache"
+      ],
+      "role": "本轮候选"
+    },
+    {
+      "id": "computation-theory",
+      "a2": false,
+      "a3": null,
+      "prev": null,
+      "now": [
+        "@",
+        "computation-theory"
+      ],
+      "role": "本轮候选"
+    },
+    {
+      "id": "finite-automata",
+      "a2": false,
+      "a3": null,
+      "prev": null,
+      "now": [
+        "@",
+        "computation-theory",
+        "finite-automata"
+      ],
+      "role": "本轮候选"
+    },
+    {
+      "id": "turing-machine",
+      "a2": false,
+      "a3": null,
+      "prev": null,
+      "now": [
+        "@",
+        "computation-theory",
+        "turing-machine"
+      ],
+      "role": "本轮候选"
+    },
+    {
+      "id": "computational-complexity",
+      "a2": false,
+      "a3": null,
+      "prev": null,
+      "now": [
+        "@",
+        "computation-theory",
+        "computational-complexity"
+      ],
+      "role": "本轮候选"
+    },
+    {
+      "id": "algorithms",
+      "a2": false,
+      "a3": null,
+      "prev": null,
+      "now": [
+        "@",
+        "algorithms"
+      ],
+      "role": "本轮候选"
+    },
+    {
+      "id": "sorting-algorithms",
+      "a2": false,
+      "a3": null,
+      "prev": null,
+      "now": [
+        "@",
+        "algorithms",
+        "sorting-algorithms"
+      ],
+      "role": "本轮候选"
+    },
+    {
+      "id": "merge-sort",
+      "a2": false,
+      "a3": null,
+      "prev": null,
+      "now": [
+        "@",
+        "algorithms",
+        "sorting-algorithms",
+        "merge-sort"
+      ],
+      "role": "本轮候选"
+    },
+    {
+      "id": "counting-sort",
+      "a2": false,
+      "a3": null,
+      "prev": null,
+      "now": [
+        "@",
+        "algorithms",
+        "sorting-algorithms",
+        "counting-sort"
+      ],
+      "role": "本轮候选"
+    }
+  ]
+}

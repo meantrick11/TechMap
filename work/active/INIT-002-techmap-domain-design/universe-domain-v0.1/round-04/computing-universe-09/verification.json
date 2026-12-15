@@ -1,0 +1,22 @@
+{
+  "screens": [
+    "1440x900",
+    "390x844"
+  ],
+  "errors": [],
+  "checked": [
+    "10 labels and entrances",
+    "25 navigation buttons",
+    "data structure labels, panel, tree, up, ADT search and stack relations",
+    "OS and syscall relations",
+    "network",
+    "IR",
+    "TPU and xv6 search",
+    "review",
+    "compare",
+    "Spring",
+    "Python",
+    "camera",
+    "mobile"
+  ]
+}

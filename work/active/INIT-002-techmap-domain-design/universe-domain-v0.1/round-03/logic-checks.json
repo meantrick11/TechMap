@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-11",
+  "status": "passed",
+  "checks": [
+    {
+      "name": "空展开集只显示独立入口和未定单元",
+      "passed": true
+    },
+    {
+      "name": "全部展开显示真实叶子与有语义关系的整体锚点且无重复",
+      "passed": true
+    },
+    {
+      "name": "每个空间点都有真实身份且位置有限",
+      "passed": true
+    },
+    {
+      "name": "投影端点均可见且事实可完整追溯",
+      "passed": true
+    },
+    {
+      "name": "Vector Search原ID能转向且不重复星体",
+      "passed": true
+    },
+    {
+      "name": "原始Transformer和家族身份分开",
+      "passed": true
+    },
+    {
+      "name": "普通AE未被强归生成模型",
+      "passed": true
+    },
+    {
+      "name": "基础体系能独立展开",
+      "passed": true
+    },
+    {
+      "name": "RAG观察路径与语义事实分开",
+      "passed": true
+    }
+  ],
+  "statistics": {
+    "units": 211,
+    "nonExpandable": 148,
+    "expandable": 63,
+    "relations": 237,
+    "overviewProjections": 49,
+    "roots": 18,
+    "unplaced": [
+      "SU049",
+      "SU060"
+    ]
+  }
+}

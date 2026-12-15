@@ -1,0 +1,83 @@
+{
+"data-structures":["操作契约与实际组织有何不同？","离开契约组后，改看组织方式或查询代价，停止契约高度。",[
+ ["操作契约","先定义能做什么。抬离具体布局，进入后才比较栈、队列等契约。",[-3.55,0,1.15],"row","adt"],
+ ["组织元素","顺序与链接靠近，层次和连通另成邻域。堆与树共有层次直觉，不要求堆都用树实现。",[-0.95,0],"block3","array linked-list skip-list buffer-structures tree heap-family hash-table graph dsu"],
+ ["辅助查询","预处理换取区间查询便利。",[2.58,-1.85],"row","fenwick-tree sparse-table"],
+ ["紧凑编码","压缩表示仍可保留精确答案。",[2.58,0],"fan","compressed-bitmap fm-index elias-fano"],
+ ["允许误差","用有限空间换取近似回答。",[2.58,1.85],"row","membership-filters summaries"]
+]],
+"adt":["由位置、取出规则还是键决定操作？","整组都是契约。进入队列再比较取出约束。",[
+ ["顺序操作","列表按位置操作，栈和各类队列约束加入与取出。优先队列不必遵循到达顺序。",[-1.85,0],"fan","list-adt stack queue-family"],
+ ["成员与映射","辨别成员资格和按键取得关联值。",[2,0],"row","set-family dictionary-adt"]
+]],
+"array":["数组改变了存储布局，还是保存了计算结果？","共同的下标访问仍在。两组按主要用途区分。",[
+ ["承载方式","容量增长、分块及位打包分别改变元素的保存方式。",[-1.94,0],"fan","dynamic-array segmented-array bit-vector"],
+ ["预先组织的答案","保存前缀累积值或排序后的后缀起点。两者服务不同查询。",[2,0],"row","prefix-sums suffix-array"]
+]],
+"tree":["树形组织主要利用哪种划分或维护方式？","全部回到一张平面，局部比较结构家族。",[
+ ["分支与键","由二叉、多路及前缀分支过渡到整数键查找。二叉树不限于搜索。",[-2.15,-1.38],"block3","binary-tree multiway-search-tree trie veb-tree fusion-tree"],
+ ["位置与范围","比较几何划分、包围界与范围访问。",[2.15,-1.38],"block3","space-partition r-tree bvh ball-tree range-tree"],
+ ["可变结构","区间、序列及动态连通各有维护任务。",[-2.36,1.43],"fan","segment-tree sequence-trees dynamic-forest"],
+ ["序列与拓扑编码","小波树编码序列，简洁树关注拓扑开销。",[0.69,1.46],"row","wavelet-family succinct-tree"],
+ ["完整性验证","Merkle 树利用分层摘要核验内容，不能仅因使用摘要就并入压缩。",[3.34,1.42],"row","merkle-tree"]
+]],
+"b-tree":["同一家族改变了哪种结构约束？","只比较变体，不继承整棵树的应用划分。",[
+ ["组织与占用","叶层组织及节点利用方式。",[-2.42,-0.65],"column","b-plus-tree b-star-tree"],
+ ["分支限制","比较限定节点度数的小阶形式。",[0,0.75],"column","two-three-tree two-three-four-tree"],
+ ["外存代价","缓冲更新和缓存无关布局分别面对数据移动成本。",[2.42,-0.65],"column","be-tree cache-oblivious-btree"]
+]],
+"nn":["架构靠什么组织特征、上下文与状态？","架构内部重新选比较对象，不把数学基础建成这里的成员。",[
+ ["特征响应","从全连接、局部卷积及径向响应对照特征变换。",[-2.54,-0.62],"fan","SU015 SU016 rbf-network"],
+ ["交互范围","注意力和图邻域都可聚合上下文，二者可以组合。",[0,-1.74],"row","transformer-family gnn"],
+ ["状态演化","循环状态、状态空间、连续动力学和脉冲事件形成一组对比。",[2.54,0],"block2","SU017 neural-ssm neural-ode spiking-nets"],
+ ["联想与能量","从联想稳定和随机采样理解能量视角。",[-1.29,1.58],"row","hopfield-family boltzmann-machine"]
+]],
+"SU016":["卷积架构如何搭建主干和跨层通路？","卷积成为共同背景。进入具体家族后停止主干分区。",[
+ ["主干设计","对照深度、分支和轻量卷积。",[-2,0],"block2","alexnet vgg inception-family mobilenet-family"],
+ ["跨层信息","残差、密集拼接及跨尺度跳接有不同组合方式。",[1.5,-0.68],"fan","resnet densenet unet"],
+ ["时间感受野","TCN 的区别在时间维，和主干分法不互斥。",[2.68,1.66],"row","tcn-bai"]
+]],
+"SU017":["循环架构改变了状态更新还是组织方式？","门控只解释一部分成员。",[
+ ["门控状态","LSTM 与 GRU 都显式控制状态更新。",[-2,0],"row","SU018 gru"],
+ ["传播方向","双向 RNN 同时使用两个方向的上下文。",[1,-0.92],"row","bidirectional-rnn"],
+ ["储备池设计","比较内部动力系统及读出训练。",[2.65,0.85],"row","neural-reservoir"]
+]],
+"transformer-family":["保留哪几部分 Transformer 架构？","两侧是单侧堆叠，中间保留两侧。间距不表示演化。",[
+ ["堆叠构型","编码端、完整编码解码组合、解码端直接对照。",[0,0],"wide","encoder-transformer encoder-decoder-transformer decoder-transformer"]
+]],
+"ir":["哪些技术定义匹配，哪些负责找到或重排候选？","评估和网页场景退到外围。进入局部后停止沿用外围角色。",[
+ ["匹配依据","查询反馈与文本表示刻画需求和材料，布尔判断与评分给出匹配依据。",[-3.04,-0.55],"block2","query-processing ir-representation boolean-retrieval ir-score"],
+ ["候选访问","索引、求值和近邻查找共同面对候选空间。",[0,-0.55],"fan","ir-index query-evaluation ir-vector"],
+ ["排序与学习","学习相关性、重排和融合均改变比较结果。神经检索也能直接召回。",[3.04,-0.55],"block2","neural-ir learning-to-rank reranking rank-fusion"],
+ ["评测视角","评估可用于多类结果，不能读作执行末步。",[-2,1.83],"row","ir-evaluation"],
+ ["网页环境","网页引入链接等特有证据，独立于评测视角。",[2,1.83],"row","web-retrieval"]
+]],
+"ir-evaluation":["评判证据怎样产生，结果怎样计分？","评估成为主体。离开检索整体的外围位置。",[
+ ["获取评判","汇集候选供判定相关性。",[-2.56,0],"row","trec-pooling"],
+ ["度量结果","覆盖、精度和排名位置可被不同指标强调。",[1.32,0],"block2","precision-recall mean-average-precision mrr ndcg"]
+]],
+"ir-vector":["穷举与缩小搜索空间的方法如何对照？","停止显示检索中的模型与评测分布。",[
+ ["直接基准","逐个比较原向量。",[-2.41,0],"row","flat"],
+ ["候选缩减","分区、哈希、邻近图提供不同的候选访问方式，召回还受参数影响。",[1.38,0],"fan","ivf lsh SU050"]
+]],
+"data-management":["围绕哪些系统管理、移动和共享数据？","进入系统后重新比较访问对象。跨系统的工作不再继续展开。",[
+ ["管理与处理","数据库承担受控存取，集成和分布式处理承担流动与计算，分析架构组织共享环境。对照工作重心，不代表四者皆为产品。",[0,0],"core","dbms data-integration analytics-architecture distributed-processing"],
+ ["定义数据","模型描述数据，查询语言表达访问。它们也能用于其他系统。",[-3.23,-1.24],"column","data-modeling db-languages"],
+ ["落实存取","相对数据库管理系统，引擎落实记录读写。",[-2.96,1.06,-0.94],"row","storage-engines"],
+ ["共享载体","相对分析架构，开放表维护表状态，列式格式组织文件。",[-0.21,1.36,-0.94],"row","open-table-formats columnar-formats"],
+ ["跨系统可用性","目录和验证围绕发现与信任，作用范围跨越多个系统。",[3.18,0],"column","data-catalog data-validation"]
+]],
+"dbms":["各类系统主要管理什么，常见访问方式是什么？","撤去支撑偏移。沿同一圈比较系统，避免把图或时序数据库强制分成另一层。",[
+ ["数据库类别","关系、文档、键值、宽列与时序、向量、图系统共同比较访问契约。环上没有先后与排他边界。",[0,0],"oval","relational-databases document-db kv-db wide-column-db timeseries-db vector-databases graph-db"]
+]],
+"data-modeling":["概念描述、逻辑表示与分析设计各在描述什么？","模型在这里是主体，不再处于数据库侧翼。",[
+ ["概念描述","实体及联系表达业务对象。",[-3,0],"row","er-model"],
+ ["逻辑表示","关系、文档、属性图表达记录及联系。",[0,0],"fan","relational-model document-model property-graph-model"],
+ ["分析设计","维度建模从事实和分析维度组织数据，可落入关系表示。",[3,0],"row","dimensional-modeling"]
+]],
+"distributed-processing":["执行环境提供怎样的编程与运行契约？","处理技术成为主体。单列两侧不表示性能差距。",[
+ ["分布式引擎","Spark 与 Flink 可以比较有界和持续计算。",[0,0],"column","spark flink"],
+ ["SQL 查询","Trino 以分布式查询为切入点。",[-2.8,0],"row","trino"],
+ ["嵌入式流处理","Kafka Streams 作为应用内库使用。",[2.8,0],"row","kafka-streams"]
+]]
+}

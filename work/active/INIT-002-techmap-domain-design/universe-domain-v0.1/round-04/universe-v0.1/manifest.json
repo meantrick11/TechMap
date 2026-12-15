@@ -1,0 +1,39 @@
+{
+  "version": "0.1-review",
+  "source": "../computing-universe-07/",
+  "sha256": "5433f9aad6a3820f5a46981d9274cbe9935880844935688feeb63c4aff1ce0a2",
+  "sourcePage": "cdd147a26e499daf7d88134b80a6c8c7f7af11a6fcde1974680b0d51cd0348f5",
+  "page": "281c3940045e2291e69b0d51bf1fde97a48e8ec857877cfa31ae50fdf3b21859",
+  "coverage": "829c2e9954f30013cc32b1fc30cbda8e80ca6e5073a1f5c697e60858eca9527d",
+  "counts": {
+    "entities": 550,
+    "relations": 250,
+    "regions": 4,
+    "roots": 25
+  },
+  "delta": {
+    "objects": {
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "moved": [],
+    "affectedRelations": [],
+    "relations": {
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "coordinates": {
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "regions": {
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "other": []
+  }
+}

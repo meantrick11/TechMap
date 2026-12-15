@@ -1,0 +1,30 @@
+dynamodb|Amazon DynamoDB|DynamoDB|托管数据库|Dynamo|以主键定位项目、支持键值和文档访问的托管 NoSQL 数据库。|分区键决定数据分布，复合主键还包含排序键。文档属性并不取消按键组织。|按键和分区契约与 Redis 对照，保留文档系统候选。
+couchbase|Couchbase Server|Couchbase|数据库系统|Couch CouchQuery|用唯一键标识文档，支持键值操作及对 JSON 内容的查询。|已知键时可以直接读取文档。字段查询则可按内容选择记录。|文档内部可查询，不能仅凭键访问把它归为不透明值存储。
+neptune|Amazon Neptune|Neptune Database|托管图数据库|Neptune|为高度连接的数据提供托管图存储与查询，支持属性图及 RDF。|SPARQL 面向 RDF，属性图可用 Gremlin 等语言。支持两种模型并不使其数据语义相同。|与 Neo4j 对照模型与接口范围，限定数据库服务。
+milvus|Milvus|Milvus DB|数据库系统|Milvus|面向向量相似检索，能共同管理向量字段和结构化元数据。|可用属性条件约束候选。索引与度量选择影响检索，改变配置不会产生新的数据库身份。|以可管理的数据集合为界，区别于单一索引算法。
+timeseries-db|时间序列数据库|Time Series Database,时序数据库,TSDB|系统类别|Influx Quest|把带时间标记的观测序列作为主要管理对象，专门支持时间范围访问与聚合。|监测数据常按设备分组，再按时间段统计。关键在于组织与查询契约，不能由一列时间戳推导系统类别。|时间在两种代表技术中都是核心组织条件。
+influxdb|InfluxDB|InfluxDB OSS|数据库系统|Influx|面向时间序列观测的数据库，测量点带时间、标签与字段。|以 OSS 2 的表示为例，设备可作标签，温度可作数值字段。并不把各版本查询语言视为恒定。|按测量序列与标签表达比较。
+questdb|QuestDB|QuestDB SQL|数据库系统|Quest|面向时序的数据库，可为表指定用于时间顺序操作的时间戳列。|指定时间戳可支持按时间采样等操作。普通字段是时间类型不意味着已指定其组织角色。|保留 SQL 与时间主轴共同工作的技术方案。
+storage-engines|数据库存储引擎|Database Storage Engines,存储引擎|技术类别|Inno Wired RocksEngine|承担记录持久化、访问和更新的可辨认软件实现，可嵌入系统或应用。|数据库服务还可能提供解析、优化、连接管理等职责。对照引擎时看它接受的读写操作和持久化边界。|与数据库存储的完整研究范围分开，不把页、锁、文件逐项建为成员。
+innodb|InnoDB|MySQL InnoDB|存储引擎|Inno|MySQL 中支持事务、提交、回滚和崩溃恢复的存储引擎。|应用可通过 SQL 访问表，底层记录管理与事务支持由引擎承担。MySQL 还包含引擎之外的服务层。|实现可单独识别，不能与 MySQL 等同。
+wiredtiger|WiredTiger|WiredTiger Storage Engine|存储引擎|Wired|MongoDB 使用的存储引擎，提供并发读写、检查点和压缩等能力。|检查点形成一致的磁盘状态，日志可帮助恢复检查点后的操作。文档查询语言不属于检查点机制。|与宿主文档系统分开，可比较持久化机制。
+rocksdb|RocksDB|Rocks DB|嵌入式引擎|RocksEngine Compact|嵌入应用的持久键值存储引擎，按有序键提供访问。|写入形成内存和磁盘上的有序数据，后台合并影响读写开销。宿主可在此之上提供更高层接口。|嵌入边界和存储设计优先，键值数据库也是合理候选。
+sparql|SPARQL|SPARQL 1.1 Query Language|查询语言|SPARQL|以图模式匹配 RDF 数据并返回绑定、图或判断结果的查询语言。|三元组模式可共享变量。与属性图路径查询比较，先分清数据模型与匹配单元。|保留查询语言，不重复纳入已有 RDF 模型。
+airbyte|Airbyte|Airbyte Platform|集成平台|Airbyte|通过源端和目标端连接器组织数据同步作业的数据集成平台。|同步作业在源和目标之间搬运记录。是否增量依赖连接器与所选模式。|以复制和连接器契约比较，不把一次同步任务建成实体。
+nifi|Apache NiFi|NiFi|数据流系统|NiFi|通过处理器和连接组成数据流，用于路由、转换和系统间传输。|处理器负责具体动作，队列衔接数据流。与按源和目标配置的同步工具比较，重点看中间路由。|以跨系统交付为主，不因有流就归入连续分析引擎。
+glue|AWS Glue|AWS Glue ETL|集成服务|Glue|提供数据发现、准备和作业执行等能力的托管数据集成服务。|可在服务中开发和执行转换作业。Glue Data Catalog 另提供供多个引擎使用的元数据接口。|与其目录组件划清范围，保留平台整体。
+flink-cdc|Flink CDC|Apache Flink CDC|增量集成框架|FlinkCDC|基于 Flink 的数据集成框架，用于读取数据库初始数据及持续变化。|初始扫描可并行进行，再衔接变更流。Flink 是执行基础，连接源端和增量交付是此框架的专门职责。|与 Debezium 对照捕获方案，不把 Flink 本身复制为成员。
+distributed-processing|分布式数据处理|Distributed Data Processing|技术体系|Spark Flink Trino KafkaStreams|将数据计算分配给多个并行执行者，协调分区、状态与结果。|这里比较执行框架、引擎和可分布到多实例的计算库。计算可以读取已有数据，也可以持续接收更新。|不收所有具备网络通信能力的软件。
+spark|Apache Spark|Spark|计算引擎|Spark SparkStream|统一处理批数据、流与 SQL 分析等工作的分布式计算引擎。|Structured Streaming 建立在 Spark SQL 引擎上，可把连续输入理解为不断增长的表。|跨批流而不重复入树，区分引擎与具体作业。
+trino|Trino|Trino SQL|查询引擎|Trino|面向大规模数据的分布式 SQL 查询引擎，可查询异构数据源。|连接器让查询能够访问不同来源，实际计算按计划分布执行。统一查询并不要求将所有源先装入仓库。|输出查询结果是主要职责，联邦集成是交叉语义。
+columnar-formats|列式文件格式|Columnar File Formats|格式体系|Parquet ORC|把记录按列划入文件内部的可定位单元，约定元数据和编码以便跨工具读取。|读少数列时可避开部分无关数据。文件布局本身不决定多文件事务如何提交。|与数据库列式存储思想及开放表格式分开。
+parquet|Apache Parquet|Parquet|文件格式|Parquet|以行组划分记录，在组内按列块存放值，列块可再分成页。|读取器可根据文件元数据定位列块。行组是文件内的组织边界，不是表的事务版本。|与 ORC 在同一文件尺度上对照。
+orc|Apache ORC|ORC,Optimized Row Columnar|文件格式|ORC|把记录组织到条带，在条带内以流保存列数据和相关索引信息。|读者可利用元数据跳过不需要的范围，再读取所选列的数据流。|比较条带和列流的契约，非 Parquet 的版本。
+hudi-table|Hudi 表格式|Apache Hudi Table Format,Hudi 表|表格式|Hudi|以时间线记录表操作，按文件组管理数据更新的 Hudi 表层契约。|写时复制在更新时重写基础文件，读时合并可先写日志再合并。这里仅讨论表状态，不涵盖 Hudi 全部工具。|比较更新与读出成本，完整平台留待另审。
+datahub|DataHub|DataHub Catalog|元数据平台|DataHub|围绕数据资产提供目录、发现和血缘等能力的元数据平台。|可从资产查到上游依赖及说明。追溯是帮助理解资产的能力之一，不把所有依赖算法归入产品。|以资产发现为本次比较入口，治理平台也是候选。
+openmetadata|OpenMetadata|OpenMetadata Platform|元数据平台|OpenMeta MetaLineage|通过统一描述和搜索帮助使用者发现资产、查看来源与依赖的元数据平台。|可用血缘辅助发现相关表。记录依赖的接口与实际生成数据的计算任务不同。|对照可供人查找的资产目录与供引擎使用的目录。
+glue-catalog|AWS Glue Data Catalog|Glue Data Catalog|技术目录|GlueCatalog|集中保存数据源、表结构和位置等元数据，向多个数据处理服务提供目录能力。|爬取工具可提取结构写入目录，实际数据仍能留在原存储中。作业执行由其他能力承担。|有独立跨引擎访问职责，不把每个 Glue 功能都建点。
+data-validation|数据质量验证|Data Quality Validation,数据测试|技术体系|GX Deequ Soda|将数据要求表达为可重复执行的检查并报告不符合预期的结果。|例如订单号应唯一、金额应非负。检查结果需要解释，验证本身不负责裁定业务事实或自动修复。|限定可执行检验，不用整个质量管理领域包装工具。
+gx-core|GX Core|Great Expectations,Great Expectations Core|验证工具|GX|以预期条件及预期集合描述数据要求，并对数据批次进行验证。|多个条件可组合成一套检查。条件本身与某次批次执行结果分开。|以可复用的预期声明与其他检验工具比较。
+deequ|Deequ|Amazon Deequ|验证库|Deequ|在 Spark 上对数据计算指标并验证约束的数据测试库。|对记录数、完整性等指标设约束，执行时复用分布式计算能力。Spark 的用途不限于验证。|区分检验库与宿主计算引擎。
+soda-core|Soda Core|Soda Core v3|验证工具|Soda SodaChecks|可执行声明式数据质量检查的开源工具，本例限定 v3 的检查语境。|可用 SodaCL 描述检查并发起扫描。检查配置、执行工具和托管平台具有不同范围。|比较规则表达方式，不把整个平台等同于本地工具。

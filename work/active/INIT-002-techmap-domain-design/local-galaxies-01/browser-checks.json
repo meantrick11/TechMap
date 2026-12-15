@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-10",
+  "checks": [
+    {
+      "name": "五个独立入口与52个单元",
+      "passed": true
+    },
+    {
+      "name": "展开全部20个聚合",
+      "passed": true
+    },
+    {
+      "name": "局部筛选",
+      "passed": true
+    },
+    {
+      "name": "搜索跨域定位且展开祖先",
+      "passed": true
+    },
+    {
+      "name": "塌缩保留身份与详情",
+      "passed": true
+    },
+    {
+      "name": "四层递归定位",
+      "passed": true
+    },
+    {
+      "name": "关系家族筛选",
+      "passed": true
+    },
+    {
+      "name": "源数据不随视角变化",
+      "passed": true
+    }
+  ]
+}

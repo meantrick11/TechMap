@@ -1,0 +1,7841 @@
+{
+  "sha256": "fcd5b3a81cd15f0e2dbaee73a5cc96fae1b943e9ff1ddc82b0c2b206df6e6fab",
+  "archived": {
+    "software": {
+      "unit": {
+        "id": "software",
+        "name": "软件 · Software",
+        "label": "软件",
+        "aliases": [
+          "Software"
+        ],
+        "summary": "语言描述程序，编译器和运行时使程序可执行。Web 是开发场景，框架提供组件，工具执行构建，工程方法管理变更。可以从一门语言出发，也可以从要解决的问题进入。",
+        "detail": "这里看软件的构造与演化。数据库管理系统和操作系统虽由软件实现，仍按其专门职责独立定位。",
+        "refs": [
+          "https://ieeecs-media.computer.org/media/education/swebok/swebok-v4.pdf",
+          "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Web_frameworks",
+          "https://docs.gradle.org/current/userguide/java_plugin.html"
+        ],
+        "members": [
+          "macro-programs",
+          "web",
+          "application-frameworks",
+          "build-tools",
+          "macro-software"
+        ],
+        "origin": "03 试放",
+        "guide": [
+          "一个想法如何变成可以运行和维护的软件？",
+          "语言描述程序，编译器和运行时使程序可执行。Web 是开发场景，框架提供组件，工具执行构建，工程方法管理变更。可以从一门语言出发，也可以从要解决的问题进入。",
+          "这里看软件的构造与演化。数据库管理系统和操作系统虽由软件实现，仍按其专门职责独立定位。"
+        ],
+        "path": [
+          "@",
+          "software"
+        ]
+      },
+      "review": "这里看软件的构造与演化。数据库管理系统和操作系统虽由软件实现，仍按其专门职责独立定位。",
+      "area": {
+        "q": "一个想法如何变成可以运行和维护的软件？",
+        "why": "语言描述程序，编译器和运行时使程序可执行。Web 是开发场景，框架提供组件，工具执行构建，工程方法管理变更。可以从一门语言出发，也可以从要解决的问题进入。",
+        "contrast": "这里看软件的构造与演化。数据库管理系统和操作系统虽由软件实现，仍按其专门职责独立定位。",
+        "peer": "systems",
+        "placement": "位于算法与机器系统之间。软件工程研究整个生命周期，开发框架只解决其中的具体技术问题。",
+        "refs": [
+          "https://ieeecs-media.computer.org/media/education/swebok/swebok-v4.pdf",
+          "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Web_frameworks",
+          "https://docs.gradle.org/current/userguide/java_plugin.html"
+        ]
+      },
+      "location": {
+        "xyz": [
+          0.02,
+          0.02,
+          0.24
+        ],
+        "scale": 0.355,
+        "color": "#82e5ca",
+        "role": "宏观候选"
+      }
+    },
+    "systems": {
+      "unit": {
+        "id": "systems",
+        "name": "计算机系统 · Computer systems",
+        "label": "计算机系统",
+        "aliases": [
+          "Computer systems"
+        ],
+        "summary": "操作系统管理共享资源，并行计算拆分同时推进的任务，分布式计算面对跨机协调和局部失效。",
+        "detail": "单机可以并行，跨机传输也不能代替副本协议。这里取资源组织与协作视角。",
+        "refs": [
+          "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/"
+        ],
+        "members": [
+          "macro-os",
+          "parallel-computing",
+          "distributed-computing"
+        ],
+        "origin": "03 试放",
+        "guide": [
+          "一台或多台机器怎样共同完成工作？",
+          "操作系统管理共享资源，并行计算拆分同时推进的任务，分布式计算面对跨机协调和局部失效。",
+          "单机可以并行，跨机传输也不能代替副本协议。这里取资源组织与协作视角。"
+        ],
+        "path": [
+          "@",
+          "systems"
+        ]
+      },
+      "review": "单机可以并行，跨机传输也不能代替副本协议。这里取资源组织与协作视角。",
+      "area": {
+        "q": "一台或多台机器怎样共同完成工作？",
+        "why": "操作系统管理共享资源，并行计算拆分同时推进的任务，分布式计算面对跨机协调和局部失效。",
+        "contrast": "单机可以并行，跨机传输也不能代替副本协议。这里取资源组织与协作视角。",
+        "peer": "macro-network",
+        "placement": "紧邻硬件、软件和网络。网络仍独立解释互联问题。",
+        "refs": [
+          "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/"
+        ]
+      },
+      "location": {
+        "xyz": [
+          0.69,
+          0.33,
+          0.12
+        ],
+        "scale": 0.265,
+        "color": "#7ac3ff",
+        "role": "宏观候选"
+      }
+    },
+    "application-frameworks": {
+      "unit": {
+        "id": "application-frameworks",
+        "name": "应用开发框架 · Application frameworks",
+        "label": "应用开发框架",
+        "aliases": [
+          "Application frameworks"
+        ],
+        "summary": "如何让应用组件协作、获得依赖并随应用启动？",
+        "detail": "以三个 JVM 生态的应用框架体系为例。比较组件装配和启动方式，Web 请求仅是其中一种场景。并非所有框架或 Java 包都属于这里。",
+        "refs": [
+          "https://docs.spring.io/spring-framework/reference/overview.html",
+          "https://docs.spring.io/spring-framework/reference/core/beans/introduction.html",
+          "https://quarkus.io/about/",
+          "https://micronaut.io/"
+        ],
+        "members": [
+          "spring",
+          "quarkus",
+          "micronaut"
+        ],
+        "origin": "03 试放",
+        "path": [
+          "@",
+          "software",
+          "application-frameworks"
+        ]
+      },
+      "review": "以三个 JVM 生态的应用框架体系为例。比较组件装配和启动方式，Web 请求仅是其中一种场景。并非所有框架或 Java 包都属于这里。",
+      "location": {
+        "xyz": [
+          0.22234999999999996,
+          0.005800000000000001,
+          0.21514999999999998
+        ],
+        "scale": 0.11218,
+        "color": "#82e5ca",
+        "role": "递归整体"
+      }
+    }
+  },
+  "ledger": [
+    {
+      "id": "@",
+      "state": "成员调整",
+      "before": [
+        "@"
+      ],
+      "after": [
+        "@"
+      ]
+    },
+    {
+      "id": "macro-ai",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai"
+      ],
+      "after": [
+        "@",
+        "macro-ai"
+      ]
+    },
+    {
+      "id": "ml",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml"
+      ]
+    },
+    {
+      "id": "predictive-models",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "predictive-models"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "predictive-models"
+      ]
+    },
+    {
+      "id": "SU001",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "SU001"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "SU001"
+      ]
+    },
+    {
+      "id": "SU002",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "SU002"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "SU002"
+      ]
+    },
+    {
+      "id": "SU003",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "SU003"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "SU003"
+      ]
+    },
+    {
+      "id": "SU004",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "SU004"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "SU004"
+      ]
+    },
+    {
+      "id": "ensemble",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "ensemble"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "ensemble"
+      ]
+    },
+    {
+      "id": "random-forest",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "ensemble",
+        "random-forest"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "ensemble",
+        "random-forest"
+      ]
+    },
+    {
+      "id": "gradient-boosting",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "ensemble",
+        "gradient-boosting"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "ensemble",
+        "gradient-boosting"
+      ]
+    },
+    {
+      "id": "bagging",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "ensemble",
+        "bagging"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "ensemble",
+        "bagging"
+      ]
+    },
+    {
+      "id": "naive-bayes",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "naive-bayes"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "naive-bayes"
+      ]
+    },
+    {
+      "id": "gaussian-nb",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "naive-bayes",
+        "gaussian-nb"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "naive-bayes",
+        "gaussian-nb"
+      ]
+    },
+    {
+      "id": "multinomial-nb",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "naive-bayes",
+        "multinomial-nb"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "naive-bayes",
+        "multinomial-nb"
+      ]
+    },
+    {
+      "id": "gp-regression",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "gp-regression"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "gp-regression"
+      ]
+    },
+    {
+      "id": "dl",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl"
+      ]
+    },
+    {
+      "id": "nn",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn"
+      ]
+    },
+    {
+      "id": "SU015",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU015"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU015"
+      ]
+    },
+    {
+      "id": "mlp-mixer",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU015",
+        "mlp-mixer"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU015",
+        "mlp-mixer"
+      ]
+    },
+    {
+      "id": "gmlp",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU015",
+        "gmlp"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU015",
+        "gmlp"
+      ]
+    },
+    {
+      "id": "SU016",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016"
+      ]
+    },
+    {
+      "id": "alexnet",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "alexnet"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "alexnet"
+      ]
+    },
+    {
+      "id": "vgg",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "vgg"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "vgg"
+      ]
+    },
+    {
+      "id": "inception-family",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "inception-family"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "inception-family"
+      ]
+    },
+    {
+      "id": "googlenet",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "inception-family",
+        "googlenet"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "inception-family",
+        "googlenet"
+      ]
+    },
+    {
+      "id": "inception-v3",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "inception-family",
+        "inception-v3"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "inception-family",
+        "inception-v3"
+      ]
+    },
+    {
+      "id": "inception-resnet",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "inception-family",
+        "inception-resnet"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "inception-family",
+        "inception-resnet"
+      ]
+    },
+    {
+      "id": "resnet",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "resnet"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "resnet"
+      ]
+    },
+    {
+      "id": "resnext",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "resnet",
+        "resnext"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "resnet",
+        "resnext"
+      ]
+    },
+    {
+      "id": "densenet",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "densenet"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "densenet"
+      ]
+    },
+    {
+      "id": "mobilenet-family",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "mobilenet-family"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "mobilenet-family"
+      ]
+    },
+    {
+      "id": "mobilenet-v1",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "mobilenet-family",
+        "mobilenet-v1"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "mobilenet-family",
+        "mobilenet-v1"
+      ]
+    },
+    {
+      "id": "mobilenet-v2",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "mobilenet-family",
+        "mobilenet-v2"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "mobilenet-family",
+        "mobilenet-v2"
+      ]
+    },
+    {
+      "id": "mobilenet-v3",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "mobilenet-family",
+        "mobilenet-v3"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "mobilenet-family",
+        "mobilenet-v3"
+      ]
+    },
+    {
+      "id": "unet",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "unet"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "unet"
+      ]
+    },
+    {
+      "id": "tcn-bai",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "tcn-bai"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "tcn-bai"
+      ]
+    },
+    {
+      "id": "SU017",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU017"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU017"
+      ]
+    },
+    {
+      "id": "SU018",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU017",
+        "SU018"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU017",
+        "SU018"
+      ]
+    },
+    {
+      "id": "convlstm",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU017",
+        "SU018",
+        "convlstm"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU017",
+        "SU018",
+        "convlstm"
+      ]
+    },
+    {
+      "id": "tree-lstm",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU017",
+        "SU018",
+        "tree-lstm"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU017",
+        "SU018",
+        "tree-lstm"
+      ]
+    },
+    {
+      "id": "gru",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU017",
+        "gru"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU017",
+        "gru"
+      ]
+    },
+    {
+      "id": "bidirectional-rnn",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU017",
+        "bidirectional-rnn"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU017",
+        "bidirectional-rnn"
+      ]
+    },
+    {
+      "id": "neural-reservoir",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU017",
+        "neural-reservoir"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU017",
+        "neural-reservoir"
+      ]
+    },
+    {
+      "id": "echo-state",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU017",
+        "neural-reservoir",
+        "echo-state"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU017",
+        "neural-reservoir",
+        "echo-state"
+      ]
+    },
+    {
+      "id": "liquid-state",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU017",
+        "neural-reservoir",
+        "liquid-state"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU017",
+        "neural-reservoir",
+        "liquid-state"
+      ]
+    },
+    {
+      "id": "transformer-family",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family"
+      ]
+    },
+    {
+      "id": "encoder-decoder-transformer",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family",
+        "encoder-decoder-transformer"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family",
+        "encoder-decoder-transformer"
+      ]
+    },
+    {
+      "id": "SU019",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family",
+        "encoder-decoder-transformer",
+        "SU019"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family",
+        "encoder-decoder-transformer",
+        "SU019"
+      ]
+    },
+    {
+      "id": "longformer-encoder-decoder",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family",
+        "encoder-decoder-transformer",
+        "longformer-encoder-decoder"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family",
+        "encoder-decoder-transformer",
+        "longformer-encoder-decoder"
+      ]
+    },
+    {
+      "id": "encoder-transformer",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family",
+        "encoder-transformer"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family",
+        "encoder-transformer"
+      ]
+    },
+    {
+      "id": "vit",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family",
+        "encoder-transformer",
+        "vit"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family",
+        "encoder-transformer",
+        "vit"
+      ]
+    },
+    {
+      "id": "swin",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family",
+        "encoder-transformer",
+        "swin"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family",
+        "encoder-transformer",
+        "swin"
+      ]
+    },
+    {
+      "id": "longformer-encoder",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family",
+        "encoder-transformer",
+        "longformer-encoder"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family",
+        "encoder-transformer",
+        "longformer-encoder"
+      ]
+    },
+    {
+      "id": "decoder-transformer",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family",
+        "decoder-transformer"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family",
+        "decoder-transformer"
+      ]
+    },
+    {
+      "id": "transformer-xl",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family",
+        "decoder-transformer",
+        "transformer-xl"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family",
+        "decoder-transformer",
+        "transformer-xl"
+      ]
+    },
+    {
+      "id": "sparse-transformer",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family",
+        "decoder-transformer",
+        "sparse-transformer"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family",
+        "decoder-transformer",
+        "sparse-transformer"
+      ]
+    },
+    {
+      "id": "gnn",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "gnn"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "gnn"
+      ]
+    },
+    {
+      "id": "gcn",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "gnn",
+        "gcn"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "gnn",
+        "gcn"
+      ]
+    },
+    {
+      "id": "gat",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "gnn",
+        "gat"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "gnn",
+        "gat"
+      ]
+    },
+    {
+      "id": "graphsage",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "gnn",
+        "graphsage"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "gnn",
+        "graphsage"
+      ]
+    },
+    {
+      "id": "gin",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "gnn",
+        "gin"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "gnn",
+        "gin"
+      ]
+    },
+    {
+      "id": "ggnn",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "gnn",
+        "ggnn"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "gnn",
+        "ggnn"
+      ]
+    },
+    {
+      "id": "stgcn-yu",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "gnn",
+        "stgcn-yu"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "gnn",
+        "stgcn-yu"
+      ]
+    },
+    {
+      "id": "neural-ssm",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "neural-ssm"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "neural-ssm"
+      ]
+    },
+    {
+      "id": "s4",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "neural-ssm",
+        "s4"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "neural-ssm",
+        "s4"
+      ]
+    },
+    {
+      "id": "s4d",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "neural-ssm",
+        "s4",
+        "s4d"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "neural-ssm",
+        "s4",
+        "s4d"
+      ]
+    },
+    {
+      "id": "mamba-family",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "neural-ssm",
+        "mamba-family"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "neural-ssm",
+        "mamba-family"
+      ]
+    },
+    {
+      "id": "mamba",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "neural-ssm",
+        "mamba-family",
+        "mamba"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "neural-ssm",
+        "mamba-family",
+        "mamba"
+      ]
+    },
+    {
+      "id": "mamba-2",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "neural-ssm",
+        "mamba-family",
+        "mamba-2"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "neural-ssm",
+        "mamba-family",
+        "mamba-2"
+      ]
+    },
+    {
+      "id": "rbf-network",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "rbf-network"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "rbf-network"
+      ]
+    },
+    {
+      "id": "hopfield-family",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "hopfield-family"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "hopfield-family"
+      ]
+    },
+    {
+      "id": "hopfield-classic",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "hopfield-family",
+        "hopfield-classic"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "hopfield-family",
+        "hopfield-classic"
+      ]
+    },
+    {
+      "id": "hopfield-modern",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "hopfield-family",
+        "hopfield-modern"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "hopfield-family",
+        "hopfield-modern"
+      ]
+    },
+    {
+      "id": "boltzmann-machine",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "boltzmann-machine"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "boltzmann-machine"
+      ]
+    },
+    {
+      "id": "rbm",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "boltzmann-machine",
+        "rbm"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "boltzmann-machine",
+        "rbm"
+      ]
+    },
+    {
+      "id": "dbm",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "boltzmann-machine",
+        "dbm"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "boltzmann-machine",
+        "dbm"
+      ]
+    },
+    {
+      "id": "spiking-nets",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "spiking-nets"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "spiking-nets"
+      ]
+    },
+    {
+      "id": "sew-resnet",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "spiking-nets",
+        "sew-resnet"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "spiking-nets",
+        "sew-resnet"
+      ]
+    },
+    {
+      "id": "spikformer",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "spiking-nets",
+        "spikformer"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "spiking-nets",
+        "spikformer"
+      ]
+    },
+    {
+      "id": "neural-ode",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "neural-ode"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "neural-ode"
+      ]
+    },
+    {
+      "id": "SU061",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "SU061"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "SU061"
+      ]
+    },
+    {
+      "id": "lora",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "SU061",
+        "lora"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "SU061",
+        "lora"
+      ]
+    },
+    {
+      "id": "dpo",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "SU061",
+        "dpo"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "SU061",
+        "dpo"
+      ]
+    },
+    {
+      "id": "qlora",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "SU061",
+        "qlora"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "SU061",
+        "qlora"
+      ]
+    },
+    {
+      "id": "mechanisms",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms"
+      ]
+    },
+    {
+      "id": "SU023",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU023"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU023"
+      ]
+    },
+    {
+      "id": "SU014",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU014"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU014"
+      ]
+    },
+    {
+      "id": "SU054",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU054"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU054"
+      ]
+    },
+    {
+      "id": "SU022",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU054",
+        "SU022"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU054",
+        "SU022"
+      ]
+    },
+    {
+      "id": "SU020",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU054",
+        "SU020"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU054",
+        "SU020"
+      ]
+    },
+    {
+      "id": "SU021",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU054",
+        "SU021"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU054",
+        "SU021"
+      ]
+    },
+    {
+      "id": "flash-attention",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU054",
+        "flash-attention"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU054",
+        "flash-attention"
+      ]
+    },
+    {
+      "id": "cross-attention",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU054",
+        "cross-attention"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU054",
+        "cross-attention"
+      ]
+    },
+    {
+      "id": "causal-mask",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU054",
+        "causal-mask"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU054",
+        "causal-mask"
+      ]
+    },
+    {
+      "id": "SU055",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU055"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU055"
+      ]
+    },
+    {
+      "id": "SU056",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU056"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU056"
+      ]
+    },
+    {
+      "id": "residual",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "residual"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "residual"
+      ]
+    },
+    {
+      "id": "convolution",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "convolution"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "convolution"
+      ]
+    },
+    {
+      "id": "pooling",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "pooling"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "pooling"
+      ]
+    },
+    {
+      "id": "activation",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "activation"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "activation"
+      ]
+    },
+    {
+      "id": "relu",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "activation",
+        "relu"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "activation",
+        "relu"
+      ]
+    },
+    {
+      "id": "softmax",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "activation",
+        "softmax"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "activation",
+        "softmax"
+      ]
+    },
+    {
+      "id": "gelu",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "activation",
+        "gelu"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "activation",
+        "gelu"
+      ]
+    },
+    {
+      "id": "normalization",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "normalization"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "normalization"
+      ]
+    },
+    {
+      "id": "SU053",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "normalization",
+        "SU053"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "normalization",
+        "SU053"
+      ]
+    },
+    {
+      "id": "batch-norm",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "normalization",
+        "batch-norm"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "normalization",
+        "batch-norm"
+      ]
+    },
+    {
+      "id": "rmsnorm",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "normalization",
+        "rmsnorm"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "normalization",
+        "rmsnorm"
+      ]
+    },
+    {
+      "id": "rope",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "rope"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "rope"
+      ]
+    },
+    {
+      "id": "positionwise-ffn",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "positionwise-ffn"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "positionwise-ffn"
+      ]
+    },
+    {
+      "id": "objectives",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "objectives"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "objectives"
+      ]
+    },
+    {
+      "id": "SU007",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "objectives",
+        "SU007"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "objectives",
+        "SU007"
+      ]
+    },
+    {
+      "id": "SU009",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "objectives",
+        "SU009"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "objectives",
+        "SU009"
+      ]
+    },
+    {
+      "id": "SU025",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "objectives",
+        "SU025"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "objectives",
+        "SU025"
+      ]
+    },
+    {
+      "id": "regularization",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "regularization"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "regularization"
+      ]
+    },
+    {
+      "id": "SU008",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "regularization",
+        "SU008"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "regularization",
+        "SU008"
+      ]
+    },
+    {
+      "id": "dropout",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "regularization",
+        "dropout"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "regularization",
+        "dropout"
+      ]
+    },
+    {
+      "id": "early-stopping",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "regularization",
+        "early-stopping"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "regularization",
+        "early-stopping"
+      ]
+    },
+    {
+      "id": "cross-validation",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "regularization",
+        "cross-validation"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "regularization",
+        "cross-validation"
+      ]
+    },
+    {
+      "id": "knowledge-distillation",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "regularization",
+        "knowledge-distillation"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "regularization",
+        "knowledge-distillation"
+      ]
+    },
+    {
+      "id": "unsupervised",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "unsupervised"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "unsupervised"
+      ]
+    },
+    {
+      "id": "SU006",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "unsupervised",
+        "SU006"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "unsupervised",
+        "SU006"
+      ]
+    },
+    {
+      "id": "cluster-methods",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "unsupervised",
+        "cluster-methods"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "unsupervised",
+        "cluster-methods"
+      ]
+    },
+    {
+      "id": "SU005",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "unsupervised",
+        "cluster-methods",
+        "SU005"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "unsupervised",
+        "cluster-methods",
+        "SU005"
+      ]
+    },
+    {
+      "id": "dbscan",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "unsupervised",
+        "cluster-methods",
+        "dbscan"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "unsupervised",
+        "cluster-methods",
+        "dbscan"
+      ]
+    },
+    {
+      "id": "agglomerative",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "unsupervised",
+        "cluster-methods",
+        "agglomerative"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "unsupervised",
+        "cluster-methods",
+        "agglomerative"
+      ]
+    },
+    {
+      "id": "spectral-clustering",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "unsupervised",
+        "cluster-methods",
+        "spectral-clustering"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "unsupervised",
+        "cluster-methods",
+        "spectral-clustering"
+      ]
+    },
+    {
+      "id": "representation",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "representation"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "representation"
+      ]
+    },
+    {
+      "id": "SU027",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "representation",
+        "SU027"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "representation",
+        "SU027"
+      ]
+    },
+    {
+      "id": "SU028",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "representation",
+        "SU028"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "representation",
+        "SU028"
+      ]
+    },
+    {
+      "id": "SU057",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "representation",
+        "SU057"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "representation",
+        "SU057"
+      ]
+    },
+    {
+      "id": "sbert",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "representation",
+        "sbert"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "representation",
+        "sbert"
+      ]
+    },
+    {
+      "id": "clip",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "representation",
+        "clip"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "representation",
+        "clip"
+      ]
+    },
+    {
+      "id": "nmf",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "representation",
+        "nmf"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "representation",
+        "nmf"
+      ]
+    },
+    {
+      "id": "seq2seq",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "representation",
+        "seq2seq"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "representation",
+        "seq2seq"
+      ]
+    },
+    {
+      "id": "contrastive-learning",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "representation",
+        "contrastive-learning"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "representation",
+        "contrastive-learning"
+      ]
+    },
+    {
+      "id": "rl",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "rl"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "rl"
+      ]
+    },
+    {
+      "id": "SU063",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "rl",
+        "SU063"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "rl",
+        "SU063"
+      ]
+    },
+    {
+      "id": "value-methods",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "rl",
+        "value-methods"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "rl",
+        "value-methods"
+      ]
+    },
+    {
+      "id": "SU039",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "rl",
+        "value-methods",
+        "SU039"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "rl",
+        "value-methods",
+        "SU039"
+      ]
+    },
+    {
+      "id": "dqn",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "rl",
+        "value-methods",
+        "dqn"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "rl",
+        "value-methods",
+        "dqn"
+      ]
+    },
+    {
+      "id": "sarsa",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "rl",
+        "value-methods",
+        "sarsa"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "rl",
+        "value-methods",
+        "sarsa"
+      ]
+    },
+    {
+      "id": "td-learning",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "rl",
+        "value-methods",
+        "td-learning"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "rl",
+        "value-methods",
+        "td-learning"
+      ]
+    },
+    {
+      "id": "policy-methods",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "rl",
+        "policy-methods"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "rl",
+        "policy-methods"
+      ]
+    },
+    {
+      "id": "ppo",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "rl",
+        "policy-methods",
+        "ppo"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "rl",
+        "policy-methods",
+        "ppo"
+      ]
+    },
+    {
+      "id": "policy-gradient",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "rl",
+        "policy-methods",
+        "policy-gradient"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "rl",
+        "policy-methods",
+        "policy-gradient"
+      ]
+    },
+    {
+      "id": "actor-critic",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "rl",
+        "policy-methods",
+        "actor-critic"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "rl",
+        "policy-methods",
+        "actor-critic"
+      ]
+    },
+    {
+      "id": "a3c",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "rl",
+        "policy-methods",
+        "actor-critic",
+        "a3c"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "rl",
+        "policy-methods",
+        "actor-critic",
+        "a3c"
+      ]
+    },
+    {
+      "id": "sac",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "rl",
+        "policy-methods",
+        "actor-critic",
+        "sac"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "rl",
+        "policy-methods",
+        "actor-critic",
+        "sac"
+      ]
+    },
+    {
+      "id": "td3",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "rl",
+        "policy-methods",
+        "actor-critic",
+        "td3"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "rl",
+        "policy-methods",
+        "actor-critic",
+        "td3"
+      ]
+    },
+    {
+      "id": "density-estimation",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "density-estimation"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "density-estimation"
+      ]
+    },
+    {
+      "id": "gmm",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "density-estimation",
+        "gmm"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "density-estimation",
+        "gmm"
+      ]
+    },
+    {
+      "id": "generation",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "generation"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "generation"
+      ]
+    },
+    {
+      "id": "SU062",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "generation",
+        "SU062"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "generation",
+        "SU062"
+      ]
+    },
+    {
+      "id": "ddpm",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "generation",
+        "SU062",
+        "ddpm"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "generation",
+        "SU062",
+        "ddpm"
+      ]
+    },
+    {
+      "id": "latent-diffusion",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "generation",
+        "SU062",
+        "latent-diffusion"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "generation",
+        "SU062",
+        "latent-diffusion"
+      ]
+    },
+    {
+      "id": "ddim",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "generation",
+        "SU062",
+        "ddim"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "generation",
+        "SU062",
+        "ddim"
+      ]
+    },
+    {
+      "id": "vae",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "generation",
+        "vae"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "generation",
+        "vae"
+      ]
+    },
+    {
+      "id": "gan",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "generation",
+        "gan"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "generation",
+        "gan"
+      ]
+    },
+    {
+      "id": "ar-generation",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "generation",
+        "ar-generation"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "generation",
+        "ar-generation"
+      ]
+    },
+    {
+      "id": "normalizing-flows",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "generation",
+        "normalizing-flows"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "generation",
+        "normalizing-flows"
+      ]
+    },
+    {
+      "id": "real-nvp",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "generation",
+        "normalizing-flows",
+        "real-nvp"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "generation",
+        "normalizing-flows",
+        "real-nvp"
+      ]
+    },
+    {
+      "id": "score-modeling",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "generation",
+        "score-modeling"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "generation",
+        "score-modeling"
+      ]
+    },
+    {
+      "id": "score-sde",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "generation",
+        "score-modeling",
+        "score-sde"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "generation",
+        "score-modeling",
+        "score-sde"
+      ]
+    },
+    {
+      "id": "decision-system",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "decision-system"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "decision-system"
+      ]
+    },
+    {
+      "id": "SU037",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "decision-system",
+        "SU037"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "decision-system",
+        "SU037"
+      ]
+    },
+    {
+      "id": "SU038",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "decision-system",
+        "SU038"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "decision-system",
+        "SU038"
+      ]
+    },
+    {
+      "id": "decision-models",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "decision-system",
+        "decision-models"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "decision-system",
+        "decision-models"
+      ]
+    },
+    {
+      "id": "SU035",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "decision-system",
+        "decision-models",
+        "SU035"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "decision-system",
+        "decision-models",
+        "SU035"
+      ]
+    },
+    {
+      "id": "SU036",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "decision-system",
+        "decision-models",
+        "SU036"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "decision-system",
+        "decision-models",
+        "SU036"
+      ]
+    },
+    {
+      "id": "classical-planning",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "decision-system",
+        "classical-planning"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "decision-system",
+        "classical-planning"
+      ]
+    },
+    {
+      "id": "strips-style",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "decision-system",
+        "classical-planning",
+        "strips-style"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "decision-system",
+        "classical-planning",
+        "strips-style"
+      ]
+    },
+    {
+      "id": "forward-planning",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "decision-system",
+        "classical-planning",
+        "forward-planning"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "decision-system",
+        "classical-planning",
+        "forward-planning"
+      ]
+    },
+    {
+      "id": "regression-planning",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "decision-system",
+        "classical-planning",
+        "regression-planning"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "decision-system",
+        "classical-planning",
+        "regression-planning"
+      ]
+    },
+    {
+      "id": "knowledge",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "knowledge"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "knowledge"
+      ]
+    },
+    {
+      "id": "SU044",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "knowledge",
+        "SU044"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "knowledge",
+        "SU044"
+      ]
+    },
+    {
+      "id": "SU045",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "knowledge",
+        "SU045"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "knowledge",
+        "SU045"
+      ]
+    },
+    {
+      "id": "SU058",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "knowledge",
+        "SU058"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "knowledge",
+        "SU058"
+      ]
+    },
+    {
+      "id": "SU064",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "SU064"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "SU064"
+      ]
+    },
+    {
+      "id": "rag-2020",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "SU064",
+        "rag-2020"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "SU064",
+        "rag-2020"
+      ]
+    },
+    {
+      "id": "fid",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "SU064",
+        "fid"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "SU064",
+        "fid"
+      ]
+    },
+    {
+      "id": "self-rag",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "SU064",
+        "self-rag"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "SU064",
+        "self-rag"
+      ]
+    },
+    {
+      "id": "SU066",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "SU066"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "SU066"
+      ]
+    },
+    {
+      "id": "language-modeling",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-modeling"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-modeling"
+      ]
+    },
+    {
+      "id": "SU026",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "SU026"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "SU026"
+      ]
+    },
+    {
+      "id": "bert",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "bert"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "bert"
+      ]
+    },
+    {
+      "id": "bart",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "bart"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "bart"
+      ]
+    },
+    {
+      "id": "t5",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "t5"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "t5"
+      ]
+    },
+    {
+      "id": "roberta",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "roberta"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "roberta"
+      ]
+    },
+    {
+      "id": "ngram-lm",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "ngram-lm"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "ngram-lm"
+      ]
+    },
+    {
+      "id": "decoding-methods",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "decoding-methods"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "decoding-methods"
+      ]
+    },
+    {
+      "id": "greedy-decoding",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "decoding-methods",
+        "greedy-decoding"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "decoding-methods",
+        "greedy-decoding"
+      ]
+    },
+    {
+      "id": "beam-search",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "decoding-methods",
+        "beam-search"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "decoding-methods",
+        "beam-search"
+      ]
+    },
+    {
+      "id": "tokenization",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "tokenization"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "tokenization"
+      ]
+    },
+    {
+      "id": "SU024",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "tokenization",
+        "SU024"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "tokenization",
+        "SU024"
+      ]
+    },
+    {
+      "id": "wordpiece",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "tokenization",
+        "wordpiece"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "tokenization",
+        "wordpiece"
+      ]
+    },
+    {
+      "id": "sentencepiece",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "tokenization",
+        "sentencepiece"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "tokenization",
+        "sentencepiece"
+      ]
+    },
+    {
+      "id": "language-tasks",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-tasks"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-tasks"
+      ]
+    },
+    {
+      "id": "pos-tagging",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-tasks",
+        "pos-tagging"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-tasks",
+        "pos-tagging"
+      ]
+    },
+    {
+      "id": "named-entity-recognition",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-tasks",
+        "named-entity-recognition"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-tasks",
+        "named-entity-recognition"
+      ]
+    },
+    {
+      "id": "dependency-parsing",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-tasks",
+        "dependency-parsing"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-tasks",
+        "dependency-parsing"
+      ]
+    },
+    {
+      "id": "machine-translation",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-tasks",
+        "machine-translation"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-tasks",
+        "machine-translation"
+      ]
+    },
+    {
+      "id": "text-summarization",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-tasks",
+        "text-summarization"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "SU066",
+        "language-tasks",
+        "text-summarization"
+      ]
+    },
+    {
+      "id": "speech-processing",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "speech-processing"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "speech-processing"
+      ]
+    },
+    {
+      "id": "asr",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "speech-processing",
+        "asr"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "speech-processing",
+        "asr"
+      ]
+    },
+    {
+      "id": "tts",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "speech-processing",
+        "tts"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "speech-processing",
+        "tts"
+      ]
+    },
+    {
+      "id": "computer-vision",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "computer-vision"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "computer-vision"
+      ]
+    },
+    {
+      "id": "vision",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "computer-vision",
+        "vision"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "computer-vision",
+        "vision"
+      ]
+    },
+    {
+      "id": "image-classification",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "computer-vision",
+        "vision",
+        "image-classification"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "computer-vision",
+        "vision",
+        "image-classification"
+      ]
+    },
+    {
+      "id": "SU051",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "computer-vision",
+        "vision",
+        "SU051"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "computer-vision",
+        "vision",
+        "SU051"
+      ]
+    },
+    {
+      "id": "yolo-v1",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "computer-vision",
+        "vision",
+        "SU051",
+        "yolo-v1"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "computer-vision",
+        "vision",
+        "SU051",
+        "yolo-v1"
+      ]
+    },
+    {
+      "id": "SU052",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "computer-vision",
+        "vision",
+        "SU052"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "computer-vision",
+        "vision",
+        "SU052"
+      ]
+    },
+    {
+      "id": "instance-segmentation",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "computer-vision",
+        "vision",
+        "instance-segmentation"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "computer-vision",
+        "vision",
+        "instance-segmentation"
+      ]
+    },
+    {
+      "id": "mask-rcnn",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "computer-vision",
+        "vision",
+        "instance-segmentation",
+        "mask-rcnn"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "computer-vision",
+        "vision",
+        "instance-segmentation",
+        "mask-rcnn"
+      ]
+    },
+    {
+      "id": "sam",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "computer-vision",
+        "sam"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "computer-vision",
+        "sam"
+      ]
+    },
+    {
+      "id": "SU065",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "SU065"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "SU065"
+      ]
+    },
+    {
+      "id": "agent-control",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "SU065",
+        "agent-control"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "SU065",
+        "agent-control"
+      ]
+    },
+    {
+      "id": "reactive-agent",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "SU065",
+        "agent-control",
+        "reactive-agent"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "SU065",
+        "agent-control",
+        "reactive-agent"
+      ]
+    },
+    {
+      "id": "llm-agent-methods",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "SU065",
+        "llm-agent-methods"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "SU065",
+        "llm-agent-methods"
+      ]
+    },
+    {
+      "id": "react",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "SU065",
+        "llm-agent-methods",
+        "react"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "SU065",
+        "llm-agent-methods",
+        "react"
+      ]
+    },
+    {
+      "id": "tool-calling",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "SU065",
+        "llm-agent-methods",
+        "tool-calling"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "SU065",
+        "llm-agent-methods",
+        "tool-calling"
+      ]
+    },
+    {
+      "id": "macro-math",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-math"
+      ],
+      "after": [
+        "@",
+        "macro-math"
+      ]
+    },
+    {
+      "id": "linear-algebra",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-math",
+        "linear-algebra"
+      ],
+      "after": [
+        "@",
+        "macro-math",
+        "linear-algebra"
+      ]
+    },
+    {
+      "id": "vector",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-math",
+        "linear-algebra",
+        "vector"
+      ],
+      "after": [
+        "@",
+        "macro-math",
+        "linear-algebra",
+        "vector"
+      ]
+    },
+    {
+      "id": "matrix",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-math",
+        "linear-algebra",
+        "matrix"
+      ],
+      "after": [
+        "@",
+        "macro-math",
+        "linear-algebra",
+        "matrix"
+      ]
+    },
+    {
+      "id": "matrix-product",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-math",
+        "linear-algebra",
+        "matrix-product"
+      ],
+      "after": [
+        "@",
+        "macro-math",
+        "linear-algebra",
+        "matrix-product"
+      ]
+    },
+    {
+      "id": "inner-product",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-math",
+        "linear-algebra",
+        "inner-product"
+      ],
+      "after": [
+        "@",
+        "macro-math",
+        "linear-algebra",
+        "inner-product"
+      ]
+    },
+    {
+      "id": "svd",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-math",
+        "linear-algebra",
+        "svd"
+      ],
+      "after": [
+        "@",
+        "macro-math",
+        "linear-algebra",
+        "svd"
+      ]
+    },
+    {
+      "id": "norm",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-math",
+        "linear-algebra",
+        "norm"
+      ],
+      "after": [
+        "@",
+        "macro-math",
+        "linear-algebra",
+        "norm"
+      ]
+    },
+    {
+      "id": "SU049",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-math",
+        "linear-algebra",
+        "SU049"
+      ],
+      "after": [
+        "@",
+        "macro-math",
+        "linear-algebra",
+        "SU049"
+      ]
+    },
+    {
+      "id": "calculus",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-math",
+        "calculus"
+      ],
+      "after": [
+        "@",
+        "macro-math",
+        "calculus"
+      ]
+    },
+    {
+      "id": "gradient",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-math",
+        "calculus",
+        "gradient"
+      ],
+      "after": [
+        "@",
+        "macro-math",
+        "calculus",
+        "gradient"
+      ]
+    },
+    {
+      "id": "chain-rule",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-math",
+        "calculus",
+        "chain-rule"
+      ],
+      "after": [
+        "@",
+        "macro-math",
+        "calculus",
+        "chain-rule"
+      ]
+    },
+    {
+      "id": "partial-derivative",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-math",
+        "calculus",
+        "partial-derivative"
+      ],
+      "after": [
+        "@",
+        "macro-math",
+        "calculus",
+        "partial-derivative"
+      ]
+    },
+    {
+      "id": "autodiff",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-math",
+        "calculus",
+        "autodiff"
+      ],
+      "after": [
+        "@",
+        "macro-math",
+        "calculus",
+        "autodiff"
+      ]
+    },
+    {
+      "id": "SU013",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-math",
+        "calculus",
+        "autodiff",
+        "SU013"
+      ],
+      "after": [
+        "@",
+        "macro-math",
+        "calculus",
+        "autodiff",
+        "SU013"
+      ]
+    },
+    {
+      "id": "reverse-ad",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-math",
+        "calculus",
+        "autodiff",
+        "reverse-ad"
+      ],
+      "after": [
+        "@",
+        "macro-math",
+        "calculus",
+        "autodiff",
+        "reverse-ad"
+      ]
+    },
+    {
+      "id": "probability",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-math",
+        "probability"
+      ],
+      "after": [
+        "@",
+        "macro-math",
+        "probability"
+      ]
+    },
+    {
+      "id": "conditional-probability",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-math",
+        "probability",
+        "conditional-probability"
+      ],
+      "after": [
+        "@",
+        "macro-math",
+        "probability",
+        "conditional-probability"
+      ]
+    },
+    {
+      "id": "SU040",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-math",
+        "probability",
+        "SU040"
+      ],
+      "after": [
+        "@",
+        "macro-math",
+        "probability",
+        "SU040"
+      ]
+    },
+    {
+      "id": "entropy",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-math",
+        "probability",
+        "entropy"
+      ],
+      "after": [
+        "@",
+        "macro-math",
+        "probability",
+        "entropy"
+      ]
+    },
+    {
+      "id": "expectation",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-math",
+        "probability",
+        "expectation"
+      ],
+      "after": [
+        "@",
+        "macro-math",
+        "probability",
+        "expectation"
+      ]
+    },
+    {
+      "id": "kl",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-math",
+        "probability",
+        "kl"
+      ],
+      "after": [
+        "@",
+        "macro-math",
+        "probability",
+        "kl"
+      ]
+    },
+    {
+      "id": "opt",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-math",
+        "opt"
+      ],
+      "after": [
+        "@",
+        "macro-math",
+        "opt"
+      ]
+    },
+    {
+      "id": "SU010",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-math",
+        "opt",
+        "SU010"
+      ],
+      "after": [
+        "@",
+        "macro-math",
+        "opt",
+        "SU010"
+      ]
+    },
+    {
+      "id": "SU011",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-math",
+        "opt",
+        "SU011"
+      ],
+      "after": [
+        "@",
+        "macro-math",
+        "opt",
+        "SU011"
+      ]
+    },
+    {
+      "id": "SU012",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-math",
+        "opt",
+        "SU012"
+      ],
+      "after": [
+        "@",
+        "macro-math",
+        "opt",
+        "SU012"
+      ]
+    },
+    {
+      "id": "ir",
+      "state": "保留",
+      "before": [
+        "@",
+        "ir"
+      ],
+      "after": [
+        "@",
+        "ir"
+      ]
+    },
+    {
+      "id": "dense-retrieval",
+      "state": "保留",
+      "before": [
+        "@",
+        "ir",
+        "dense-retrieval"
+      ],
+      "after": [
+        "@",
+        "ir",
+        "dense-retrieval"
+      ]
+    },
+    {
+      "id": "dpr",
+      "state": "保留",
+      "before": [
+        "@",
+        "ir",
+        "dense-retrieval",
+        "dpr"
+      ],
+      "after": [
+        "@",
+        "ir",
+        "dense-retrieval",
+        "dpr"
+      ]
+    },
+    {
+      "id": "ir-vector",
+      "state": "保留",
+      "before": [
+        "@",
+        "ir",
+        "ir-vector"
+      ],
+      "after": [
+        "@",
+        "ir",
+        "ir-vector"
+      ]
+    },
+    {
+      "id": "flat",
+      "state": "保留",
+      "before": [
+        "@",
+        "ir",
+        "ir-vector",
+        "flat"
+      ],
+      "after": [
+        "@",
+        "ir",
+        "ir-vector",
+        "flat"
+      ]
+    },
+    {
+      "id": "ivf",
+      "state": "保留",
+      "before": [
+        "@",
+        "ir",
+        "ir-vector",
+        "ivf"
+      ],
+      "after": [
+        "@",
+        "ir",
+        "ir-vector",
+        "ivf"
+      ]
+    },
+    {
+      "id": "SU050",
+      "state": "保留",
+      "before": [
+        "@",
+        "ir",
+        "ir-vector",
+        "SU050"
+      ],
+      "after": [
+        "@",
+        "ir",
+        "ir-vector",
+        "SU050"
+      ]
+    },
+    {
+      "id": "SU048",
+      "state": "保留",
+      "before": [
+        "@",
+        "ir",
+        "SU048"
+      ],
+      "after": [
+        "@",
+        "ir",
+        "SU048"
+      ]
+    },
+    {
+      "id": "reranking",
+      "state": "保留",
+      "before": [
+        "@",
+        "ir",
+        "reranking"
+      ],
+      "after": [
+        "@",
+        "ir",
+        "reranking"
+      ]
+    },
+    {
+      "id": "bert-reranker",
+      "state": "保留",
+      "before": [
+        "@",
+        "ir",
+        "reranking",
+        "bert-reranker"
+      ],
+      "after": [
+        "@",
+        "ir",
+        "reranking",
+        "bert-reranker"
+      ]
+    },
+    {
+      "id": "SU046",
+      "state": "保留",
+      "before": [
+        "@",
+        "ir",
+        "SU046"
+      ],
+      "after": [
+        "@",
+        "ir",
+        "SU046"
+      ]
+    },
+    {
+      "id": "data-management",
+      "state": "成员调整",
+      "before": [
+        "@",
+        "data-management"
+      ],
+      "after": [
+        "@",
+        "data-management"
+      ]
+    },
+    {
+      "id": "dbms",
+      "state": "成员调整",
+      "before": [
+        "@",
+        "data-management",
+        "dbms"
+      ],
+      "after": [
+        "@",
+        "data-management",
+        "dbms"
+      ]
+    },
+    {
+      "id": "vector-databases",
+      "state": "保留",
+      "before": [
+        "@",
+        "data-management",
+        "dbms",
+        "vector-databases"
+      ],
+      "after": [
+        "@",
+        "data-management",
+        "dbms",
+        "vector-databases"
+      ]
+    },
+    {
+      "id": "qdrant",
+      "state": "保留",
+      "before": [
+        "@",
+        "data-management",
+        "dbms",
+        "vector-databases",
+        "qdrant"
+      ],
+      "after": [
+        "@",
+        "data-management",
+        "dbms",
+        "vector-databases",
+        "qdrant"
+      ]
+    },
+    {
+      "id": "milvus",
+      "state": "保留",
+      "before": [
+        "@",
+        "data-management",
+        "dbms",
+        "vector-databases",
+        "milvus"
+      ],
+      "after": [
+        "@",
+        "data-management",
+        "dbms",
+        "vector-databases",
+        "milvus"
+      ]
+    },
+    {
+      "id": "data-structures",
+      "state": "保留",
+      "before": [
+        "@",
+        "foundations",
+        "data-structures"
+      ],
+      "after": [
+        "@",
+        "foundations",
+        "data-structures"
+      ]
+    },
+    {
+      "id": "graph",
+      "state": "保留",
+      "before": [
+        "@",
+        "foundations",
+        "data-structures",
+        "graph"
+      ],
+      "after": [
+        "@",
+        "foundations",
+        "data-structures",
+        "graph"
+      ]
+    },
+    {
+      "id": "adjacency-list",
+      "state": "保留",
+      "before": [
+        "@",
+        "foundations",
+        "data-structures",
+        "graph",
+        "adjacency-list"
+      ],
+      "after": [
+        "@",
+        "foundations",
+        "data-structures",
+        "graph",
+        "adjacency-list"
+      ]
+    },
+    {
+      "id": "array",
+      "state": "保留",
+      "before": [
+        "@",
+        "foundations",
+        "data-structures",
+        "array"
+      ],
+      "after": [
+        "@",
+        "foundations",
+        "data-structures",
+        "array"
+      ]
+    },
+    {
+      "id": "priority-queue",
+      "state": "保留",
+      "before": [
+        "@",
+        "foundations",
+        "data-structures",
+        "adt",
+        "priority-queue"
+      ],
+      "after": [
+        "@",
+        "foundations",
+        "data-structures",
+        "adt",
+        "priority-queue"
+      ]
+    },
+    {
+      "id": "search",
+      "state": "保留",
+      "before": [
+        "@",
+        "foundations",
+        "algorithms",
+        "search"
+      ],
+      "after": [
+        "@",
+        "foundations",
+        "algorithms",
+        "search"
+      ]
+    },
+    {
+      "id": "search-uninformed",
+      "state": "保留",
+      "before": [
+        "@",
+        "foundations",
+        "algorithms",
+        "search",
+        "search-uninformed"
+      ],
+      "after": [
+        "@",
+        "foundations",
+        "algorithms",
+        "search",
+        "search-uninformed"
+      ]
+    },
+    {
+      "id": "SU029",
+      "state": "保留",
+      "before": [
+        "@",
+        "foundations",
+        "algorithms",
+        "search",
+        "search-uninformed",
+        "SU029"
+      ],
+      "after": [
+        "@",
+        "foundations",
+        "algorithms",
+        "search",
+        "search-uninformed",
+        "SU029"
+      ]
+    },
+    {
+      "id": "SU030",
+      "state": "保留",
+      "before": [
+        "@",
+        "foundations",
+        "algorithms",
+        "search",
+        "search-uninformed",
+        "SU030"
+      ],
+      "after": [
+        "@",
+        "foundations",
+        "algorithms",
+        "search",
+        "search-uninformed",
+        "SU030"
+      ]
+    },
+    {
+      "id": "SU031",
+      "state": "保留",
+      "before": [
+        "@",
+        "foundations",
+        "algorithms",
+        "search",
+        "search-uninformed",
+        "SU031"
+      ],
+      "after": [
+        "@",
+        "foundations",
+        "algorithms",
+        "search",
+        "search-uninformed",
+        "SU031"
+      ]
+    },
+    {
+      "id": "search-informed",
+      "state": "保留",
+      "before": [
+        "@",
+        "foundations",
+        "algorithms",
+        "search",
+        "search-informed"
+      ],
+      "after": [
+        "@",
+        "foundations",
+        "algorithms",
+        "search",
+        "search-informed"
+      ]
+    },
+    {
+      "id": "SU032",
+      "state": "保留",
+      "before": [
+        "@",
+        "foundations",
+        "algorithms",
+        "search",
+        "search-informed",
+        "SU032"
+      ],
+      "after": [
+        "@",
+        "foundations",
+        "algorithms",
+        "search",
+        "search-informed",
+        "SU032"
+      ]
+    },
+    {
+      "id": "greedy-search",
+      "state": "保留",
+      "before": [
+        "@",
+        "foundations",
+        "algorithms",
+        "search",
+        "search-informed",
+        "greedy-search"
+      ],
+      "after": [
+        "@",
+        "foundations",
+        "algorithms",
+        "search",
+        "search-informed",
+        "greedy-search"
+      ]
+    },
+    {
+      "id": "SU034",
+      "state": "保留",
+      "before": [
+        "@",
+        "foundations",
+        "algorithms",
+        "search",
+        "SU034"
+      ],
+      "after": [
+        "@",
+        "foundations",
+        "algorithms",
+        "search",
+        "SU034"
+      ]
+    },
+    {
+      "id": "constraint-solving",
+      "state": "保留",
+      "before": [
+        "@",
+        "foundations",
+        "algorithms",
+        "search",
+        "constraint-solving"
+      ],
+      "after": [
+        "@",
+        "foundations",
+        "algorithms",
+        "search",
+        "constraint-solving"
+      ]
+    },
+    {
+      "id": "backtracking",
+      "state": "保留",
+      "before": [
+        "@",
+        "foundations",
+        "algorithms",
+        "search",
+        "constraint-solving",
+        "backtracking"
+      ],
+      "after": [
+        "@",
+        "foundations",
+        "algorithms",
+        "search",
+        "constraint-solving",
+        "backtracking"
+      ]
+    },
+    {
+      "id": "arc-consistency",
+      "state": "保留",
+      "before": [
+        "@",
+        "foundations",
+        "algorithms",
+        "search",
+        "constraint-solving",
+        "arc-consistency"
+      ],
+      "after": [
+        "@",
+        "foundations",
+        "algorithms",
+        "search",
+        "constraint-solving",
+        "arc-consistency"
+      ]
+    },
+    {
+      "id": "relational-databases",
+      "state": "保留",
+      "before": [
+        "@",
+        "data-management",
+        "dbms",
+        "relational-databases"
+      ],
+      "after": [
+        "@",
+        "data-management",
+        "dbms",
+        "relational-databases"
+      ]
+    },
+    {
+      "id": "mysql",
+      "state": "保留",
+      "before": [
+        "@",
+        "data-management",
+        "dbms",
+        "relational-databases",
+        "mysql"
+      ],
+      "after": [
+        "@",
+        "data-management",
+        "dbms",
+        "relational-databases",
+        "mysql"
+      ]
+    },
+    {
+      "id": "storage-engines",
+      "state": "保留",
+      "before": [
+        "@",
+        "data-management",
+        "storage-engines"
+      ],
+      "after": [
+        "@",
+        "data-management",
+        "storage-engines"
+      ]
+    },
+    {
+      "id": "innodb",
+      "state": "保留",
+      "before": [
+        "@",
+        "data-management",
+        "storage-engines",
+        "innodb"
+      ],
+      "after": [
+        "@",
+        "data-management",
+        "storage-engines",
+        "innodb"
+      ]
+    },
+    {
+      "id": "tree",
+      "state": "保留",
+      "before": [
+        "@",
+        "foundations",
+        "data-structures",
+        "tree"
+      ],
+      "after": [
+        "@",
+        "foundations",
+        "data-structures",
+        "tree"
+      ]
+    },
+    {
+      "id": "multiway-search-tree",
+      "state": "保留",
+      "before": [
+        "@",
+        "foundations",
+        "data-structures",
+        "tree",
+        "multiway-search-tree"
+      ],
+      "after": [
+        "@",
+        "foundations",
+        "data-structures",
+        "tree",
+        "multiway-search-tree"
+      ]
+    },
+    {
+      "id": "b-tree",
+      "state": "保留",
+      "before": [
+        "@",
+        "foundations",
+        "data-structures",
+        "tree",
+        "multiway-search-tree",
+        "b-tree"
+      ],
+      "after": [
+        "@",
+        "foundations",
+        "data-structures",
+        "tree",
+        "multiway-search-tree",
+        "b-tree"
+      ]
+    },
+    {
+      "id": "macro-hci",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-hci"
+      ],
+      "after": [
+        "@",
+        "macro-hci"
+      ]
+    },
+    {
+      "id": "ui-prototyping",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-hci",
+        "ui-prototyping"
+      ],
+      "after": [
+        "@",
+        "macro-hci",
+        "ui-prototyping"
+      ]
+    },
+    {
+      "id": "usability-testing",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-hci",
+        "usability-testing"
+      ],
+      "after": [
+        "@",
+        "macro-hci",
+        "usability-testing"
+      ]
+    },
+    {
+      "id": "computer-graphics",
+      "state": "保留",
+      "before": [
+        "@",
+        "computer-graphics"
+      ],
+      "after": [
+        "@",
+        "computer-graphics"
+      ]
+    },
+    {
+      "id": "ray-tracing",
+      "state": "保留",
+      "before": [
+        "@",
+        "computer-graphics",
+        "ray-tracing"
+      ],
+      "after": [
+        "@",
+        "computer-graphics",
+        "ray-tracing"
+      ]
+    },
+    {
+      "id": "volume-rendering",
+      "state": "保留",
+      "before": [
+        "@",
+        "computer-graphics",
+        "volume-rendering"
+      ],
+      "after": [
+        "@",
+        "computer-graphics",
+        "volume-rendering"
+      ]
+    },
+    {
+      "id": "visualization",
+      "state": "保留",
+      "before": [
+        "@",
+        "visualization"
+      ],
+      "after": [
+        "@",
+        "visualization"
+      ]
+    },
+    {
+      "id": "scatter-plot",
+      "state": "保留",
+      "before": [
+        "@",
+        "visualization",
+        "scatter-plot"
+      ],
+      "after": [
+        "@",
+        "visualization",
+        "scatter-plot"
+      ]
+    },
+    {
+      "id": "node-link",
+      "state": "保留",
+      "before": [
+        "@",
+        "visualization",
+        "node-link"
+      ],
+      "after": [
+        "@",
+        "visualization",
+        "node-link"
+      ]
+    },
+    {
+      "id": "macro-software",
+      "state": "直接改挂",
+      "before": [
+        "@",
+        "software",
+        "macro-software"
+      ],
+      "after": [
+        "@",
+        "macro-software"
+      ]
+    },
+    {
+      "id": "requirements-engineering",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "software",
+        "macro-software",
+        "requirements-engineering"
+      ],
+      "after": [
+        "@",
+        "macro-software",
+        "requirements-engineering"
+      ]
+    },
+    {
+      "id": "software-testing",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "software",
+        "macro-software",
+        "software-testing"
+      ],
+      "after": [
+        "@",
+        "macro-software",
+        "software-testing"
+      ]
+    },
+    {
+      "id": "macro-programs",
+      "state": "直接改挂",
+      "before": [
+        "@",
+        "software",
+        "macro-programs"
+      ],
+      "after": [
+        "@",
+        "macro-programs"
+      ]
+    },
+    {
+      "id": "type-system",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "software",
+        "macro-programs",
+        "type-system"
+      ],
+      "after": [
+        "@",
+        "macro-programs",
+        "type-system"
+      ]
+    },
+    {
+      "id": "compiler",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "software",
+        "macro-programs",
+        "compiler"
+      ],
+      "after": [
+        "@",
+        "macro-programs",
+        "compiler"
+      ]
+    },
+    {
+      "id": "computer-security",
+      "state": "保留",
+      "before": [
+        "@",
+        "computer-security"
+      ],
+      "after": [
+        "@",
+        "computer-security"
+      ]
+    },
+    {
+      "id": "authentication",
+      "state": "保留",
+      "before": [
+        "@",
+        "computer-security",
+        "authentication"
+      ],
+      "after": [
+        "@",
+        "computer-security",
+        "authentication"
+      ]
+    },
+    {
+      "id": "access-control",
+      "state": "保留",
+      "before": [
+        "@",
+        "computer-security",
+        "access-control"
+      ],
+      "after": [
+        "@",
+        "computer-security",
+        "access-control"
+      ]
+    },
+    {
+      "id": "information-privacy",
+      "state": "保留",
+      "before": [
+        "@",
+        "information-privacy"
+      ],
+      "after": [
+        "@",
+        "information-privacy"
+      ]
+    },
+    {
+      "id": "data-minimization",
+      "state": "保留",
+      "before": [
+        "@",
+        "information-privacy",
+        "data-minimization"
+      ],
+      "after": [
+        "@",
+        "information-privacy",
+        "data-minimization"
+      ]
+    },
+    {
+      "id": "differential-privacy",
+      "state": "保留",
+      "before": [
+        "@",
+        "information-privacy",
+        "differential-privacy"
+      ],
+      "after": [
+        "@",
+        "information-privacy",
+        "differential-privacy"
+      ]
+    },
+    {
+      "id": "macro-os",
+      "state": "直接改挂",
+      "before": [
+        "@",
+        "systems",
+        "macro-os"
+      ],
+      "after": [
+        "@",
+        "macro-os"
+      ]
+    },
+    {
+      "id": "cpu-scheduling",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "systems",
+        "macro-os",
+        "cpu-scheduling"
+      ],
+      "after": [
+        "@",
+        "macro-os",
+        "cpu-scheduling"
+      ]
+    },
+    {
+      "id": "virtual-memory",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "systems",
+        "macro-os",
+        "virtual-memory"
+      ],
+      "after": [
+        "@",
+        "macro-os",
+        "virtual-memory"
+      ]
+    },
+    {
+      "id": "file-system",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "systems",
+        "macro-os",
+        "file-system"
+      ],
+      "after": [
+        "@",
+        "macro-os",
+        "file-system"
+      ]
+    },
+    {
+      "id": "parallel-computing",
+      "state": "直接改挂",
+      "before": [
+        "@",
+        "systems",
+        "parallel-computing"
+      ],
+      "after": [
+        "@",
+        "parallel-computing"
+      ]
+    },
+    {
+      "id": "data-parallelism",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "systems",
+        "parallel-computing",
+        "data-parallelism"
+      ],
+      "after": [
+        "@",
+        "parallel-computing",
+        "data-parallelism"
+      ]
+    },
+    {
+      "id": "task-parallelism",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "systems",
+        "parallel-computing",
+        "task-parallelism"
+      ],
+      "after": [
+        "@",
+        "parallel-computing",
+        "task-parallelism"
+      ]
+    },
+    {
+      "id": "distributed-computing",
+      "state": "直接改挂",
+      "before": [
+        "@",
+        "systems",
+        "distributed-computing"
+      ],
+      "after": [
+        "@",
+        "distributed-computing"
+      ]
+    },
+    {
+      "id": "rpc",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "systems",
+        "distributed-computing",
+        "rpc"
+      ],
+      "after": [
+        "@",
+        "distributed-computing",
+        "rpc"
+      ]
+    },
+    {
+      "id": "raft-consensus",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "systems",
+        "distributed-computing",
+        "raft-consensus"
+      ],
+      "after": [
+        "@",
+        "distributed-computing",
+        "raft-consensus"
+      ]
+    },
+    {
+      "id": "macro-network",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-network"
+      ],
+      "after": [
+        "@",
+        "macro-network"
+      ]
+    },
+    {
+      "id": "ipv6",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-network",
+        "net-protocols",
+        "ipv6"
+      ],
+      "after": [
+        "@",
+        "macro-network",
+        "net-protocols",
+        "ipv6"
+      ]
+    },
+    {
+      "id": "tcp",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-network",
+        "net-protocols",
+        "tcp"
+      ],
+      "after": [
+        "@",
+        "macro-network",
+        "net-protocols",
+        "tcp"
+      ]
+    },
+    {
+      "id": "macro-hardware",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-hardware"
+      ],
+      "after": [
+        "@",
+        "macro-hardware"
+      ]
+    },
+    {
+      "id": "instruction-set-architecture",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-hardware",
+        "computer-architecture",
+        "instruction-set-architecture"
+      ],
+      "after": [
+        "@",
+        "macro-hardware",
+        "computer-architecture",
+        "instruction-set-architecture"
+      ]
+    },
+    {
+      "id": "cpu-pipeline",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-hardware",
+        "computer-architecture",
+        "cpu-pipeline"
+      ],
+      "after": [
+        "@",
+        "macro-hardware",
+        "computer-architecture",
+        "cpu-pipeline"
+      ]
+    },
+    {
+      "id": "cpu-cache",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-hardware",
+        "computer-architecture",
+        "cpu-cache"
+      ],
+      "after": [
+        "@",
+        "macro-hardware",
+        "computer-architecture",
+        "cpu-cache"
+      ]
+    },
+    {
+      "id": "computation-theory",
+      "state": "保留",
+      "before": [
+        "@",
+        "foundations",
+        "computation-theory"
+      ],
+      "after": [
+        "@",
+        "foundations",
+        "computation-theory"
+      ]
+    },
+    {
+      "id": "finite-automata",
+      "state": "保留",
+      "before": [
+        "@",
+        "foundations",
+        "computation-theory",
+        "finite-automata"
+      ],
+      "after": [
+        "@",
+        "foundations",
+        "computation-theory",
+        "finite-automata"
+      ]
+    },
+    {
+      "id": "turing-machine",
+      "state": "保留",
+      "before": [
+        "@",
+        "foundations",
+        "computation-theory",
+        "turing-machine"
+      ],
+      "after": [
+        "@",
+        "foundations",
+        "computation-theory",
+        "turing-machine"
+      ]
+    },
+    {
+      "id": "computational-complexity",
+      "state": "保留",
+      "before": [
+        "@",
+        "foundations",
+        "computation-theory",
+        "computational-complexity"
+      ],
+      "after": [
+        "@",
+        "foundations",
+        "computation-theory",
+        "computational-complexity"
+      ]
+    },
+    {
+      "id": "algorithms",
+      "state": "保留",
+      "before": [
+        "@",
+        "foundations",
+        "algorithms"
+      ],
+      "after": [
+        "@",
+        "foundations",
+        "algorithms"
+      ]
+    },
+    {
+      "id": "sorting-algorithms",
+      "state": "保留",
+      "before": [
+        "@",
+        "foundations",
+        "algorithms",
+        "sorting-algorithms"
+      ],
+      "after": [
+        "@",
+        "foundations",
+        "algorithms",
+        "sorting-algorithms"
+      ]
+    },
+    {
+      "id": "merge-sort",
+      "state": "保留",
+      "before": [
+        "@",
+        "foundations",
+        "algorithms",
+        "sorting-algorithms",
+        "merge-sort"
+      ],
+      "after": [
+        "@",
+        "foundations",
+        "algorithms",
+        "sorting-algorithms",
+        "merge-sort"
+      ]
+    },
+    {
+      "id": "counting-sort",
+      "state": "保留",
+      "before": [
+        "@",
+        "foundations",
+        "algorithms",
+        "sorting-algorithms",
+        "counting-sort"
+      ],
+      "after": [
+        "@",
+        "foundations",
+        "algorithms",
+        "sorting-algorithms",
+        "counting-sort"
+      ]
+    },
+    {
+      "id": "discrete-math",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-math",
+        "discrete-math"
+      ],
+      "after": [
+        "@",
+        "macro-math",
+        "discrete-math"
+      ]
+    },
+    {
+      "id": "graph-theory",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-math",
+        "discrete-math",
+        "graph-theory"
+      ],
+      "after": [
+        "@",
+        "macro-math",
+        "discrete-math",
+        "graph-theory"
+      ]
+    },
+    {
+      "id": "propositional-logic",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-math",
+        "discrete-math",
+        "propositional-logic"
+      ],
+      "after": [
+        "@",
+        "macro-math",
+        "discrete-math",
+        "propositional-logic"
+      ]
+    },
+    {
+      "id": "statistics",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-math",
+        "statistics"
+      ],
+      "after": [
+        "@",
+        "macro-math",
+        "statistics"
+      ]
+    },
+    {
+      "id": "digital-logic",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-hardware",
+        "digital-logic"
+      ],
+      "after": [
+        "@",
+        "macro-hardware",
+        "digital-logic"
+      ]
+    },
+    {
+      "id": "combinational-circuit",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-hardware",
+        "digital-logic",
+        "combinational-circuit"
+      ],
+      "after": [
+        "@",
+        "macro-hardware",
+        "digital-logic",
+        "combinational-circuit"
+      ]
+    },
+    {
+      "id": "sequential-circuit",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-hardware",
+        "digital-logic",
+        "sequential-circuit"
+      ],
+      "after": [
+        "@",
+        "macro-hardware",
+        "digital-logic",
+        "sequential-circuit"
+      ]
+    },
+    {
+      "id": "computer-architecture",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-hardware",
+        "computer-architecture"
+      ],
+      "after": [
+        "@",
+        "macro-hardware",
+        "computer-architecture"
+      ]
+    },
+    {
+      "id": "os-kernels",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "systems",
+        "macro-os",
+        "os-kernels"
+      ],
+      "after": [
+        "@",
+        "macro-os",
+        "os-kernels"
+      ]
+    },
+    {
+      "id": "linux-kernel",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "systems",
+        "macro-os",
+        "os-kernels",
+        "linux-kernel"
+      ],
+      "after": [
+        "@",
+        "macro-os",
+        "os-kernels",
+        "linux-kernel"
+      ]
+    },
+    {
+      "id": "xv6",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "systems",
+        "macro-os",
+        "os-kernels",
+        "xv6"
+      ],
+      "after": [
+        "@",
+        "macro-os",
+        "os-kernels",
+        "xv6"
+      ]
+    },
+    {
+      "id": "java-language",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "software",
+        "macro-programs",
+        "languages",
+        "java-language"
+      ],
+      "after": [
+        "@",
+        "macro-programs",
+        "languages",
+        "java-language"
+      ]
+    },
+    {
+      "id": "jvm",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "software",
+        "macro-programs",
+        "runtime",
+        "jvm"
+      ],
+      "after": [
+        "@",
+        "macro-programs",
+        "runtime",
+        "jvm"
+      ]
+    },
+    {
+      "id": "javac",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "software",
+        "macro-programs",
+        "compiler",
+        "javac"
+      ],
+      "after": [
+        "@",
+        "macro-programs",
+        "compiler",
+        "javac"
+      ]
+    },
+    {
+      "id": "postgresql",
+      "state": "保留",
+      "before": [
+        "@",
+        "data-management",
+        "dbms",
+        "relational-databases",
+        "postgresql"
+      ],
+      "after": [
+        "@",
+        "data-management",
+        "dbms",
+        "relational-databases",
+        "postgresql"
+      ]
+    },
+    {
+      "id": "sqlite",
+      "state": "保留",
+      "before": [
+        "@",
+        "data-management",
+        "dbms",
+        "relational-databases",
+        "sqlite"
+      ],
+      "after": [
+        "@",
+        "data-management",
+        "dbms",
+        "relational-databases",
+        "sqlite"
+      ]
+    },
+    {
+      "id": "clang",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "software",
+        "macro-programs",
+        "compiler",
+        "clang"
+      ],
+      "after": [
+        "@",
+        "macro-programs",
+        "compiler",
+        "clang"
+      ]
+    },
+    {
+      "id": "adt",
+      "state": "保留",
+      "before": [
+        "@",
+        "foundations",
+        "data-structures",
+        "adt"
+      ],
+      "after": [
+        "@",
+        "foundations",
+        "data-structures",
+        "adt"
+      ]
+    },
+    {
+      "id": "stack",
+      "state": "保留",
+      "before": [
+        "@",
+        "foundations",
+        "data-structures",
+        "adt",
+        "stack"
+      ],
+      "after": [
+        "@",
+        "foundations",
+        "data-structures",
+        "adt",
+        "stack"
+      ]
+    },
+    {
+      "id": "queue",
+      "state": "保留",
+      "before": [
+        "@",
+        "foundations",
+        "data-structures",
+        "adt",
+        "queue"
+      ],
+      "after": [
+        "@",
+        "foundations",
+        "data-structures",
+        "adt",
+        "queue"
+      ]
+    },
+    {
+      "id": "software",
+      "state": "撤出试放",
+      "before": [
+        "@",
+        "software"
+      ]
+    },
+    {
+      "id": "systems",
+      "state": "撤出试放",
+      "before": [
+        "@",
+        "systems"
+      ]
+    },
+    {
+      "id": "foundations",
+      "state": "保留",
+      "before": [
+        "@",
+        "foundations"
+      ],
+      "after": [
+        "@",
+        "foundations"
+      ]
+    },
+    {
+      "id": "net-protocols",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-network",
+        "net-protocols"
+      ],
+      "after": [
+        "@",
+        "macro-network",
+        "net-protocols"
+      ]
+    },
+    {
+      "id": "udp",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-network",
+        "net-protocols",
+        "udp"
+      ],
+      "after": [
+        "@",
+        "macro-network",
+        "net-protocols",
+        "udp"
+      ]
+    },
+    {
+      "id": "quic",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-network",
+        "net-protocols",
+        "quic"
+      ],
+      "after": [
+        "@",
+        "macro-network",
+        "net-protocols",
+        "quic"
+      ]
+    },
+    {
+      "id": "http",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-network",
+        "net-protocols",
+        "http"
+      ],
+      "after": [
+        "@",
+        "macro-network",
+        "net-protocols",
+        "http"
+      ]
+    },
+    {
+      "id": "dns",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-network",
+        "dns"
+      ],
+      "after": [
+        "@",
+        "macro-network",
+        "dns"
+      ]
+    },
+    {
+      "id": "router",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-network",
+        "router"
+      ],
+      "after": [
+        "@",
+        "macro-network",
+        "router"
+      ]
+    },
+    {
+      "id": "languages",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "software",
+        "macro-programs",
+        "languages"
+      ],
+      "after": [
+        "@",
+        "macro-programs",
+        "languages"
+      ]
+    },
+    {
+      "id": "runtime",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "software",
+        "macro-programs",
+        "runtime"
+      ],
+      "after": [
+        "@",
+        "macro-programs",
+        "runtime"
+      ]
+    },
+    {
+      "id": "clr",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "software",
+        "macro-programs",
+        "runtime",
+        "clr"
+      ],
+      "after": [
+        "@",
+        "macro-programs",
+        "runtime",
+        "clr"
+      ]
+    },
+    {
+      "id": "nodejs",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "software",
+        "macro-programs",
+        "runtime",
+        "nodejs"
+      ],
+      "after": [
+        "@",
+        "macro-programs",
+        "runtime",
+        "nodejs"
+      ]
+    },
+    {
+      "id": "cpython",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "software",
+        "macro-programs",
+        "runtime",
+        "cpython"
+      ],
+      "after": [
+        "@",
+        "macro-programs",
+        "runtime",
+        "cpython"
+      ]
+    },
+    {
+      "id": "rustc",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "software",
+        "macro-programs",
+        "compiler",
+        "rustc"
+      ],
+      "after": [
+        "@",
+        "macro-programs",
+        "compiler",
+        "rustc"
+      ]
+    },
+    {
+      "id": "c-language",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "software",
+        "macro-programs",
+        "languages",
+        "c-language"
+      ],
+      "after": [
+        "@",
+        "macro-programs",
+        "languages",
+        "c-language"
+      ]
+    },
+    {
+      "id": "cpp",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "software",
+        "macro-programs",
+        "languages",
+        "cpp"
+      ],
+      "after": [
+        "@",
+        "macro-programs",
+        "languages",
+        "cpp"
+      ]
+    },
+    {
+      "id": "rust",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "software",
+        "macro-programs",
+        "languages",
+        "rust"
+      ],
+      "after": [
+        "@",
+        "macro-programs",
+        "languages",
+        "rust"
+      ]
+    },
+    {
+      "id": "go",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "software",
+        "macro-programs",
+        "languages",
+        "go"
+      ],
+      "after": [
+        "@",
+        "macro-programs",
+        "languages",
+        "go"
+      ]
+    },
+    {
+      "id": "kotlin",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "software",
+        "macro-programs",
+        "languages",
+        "kotlin"
+      ],
+      "after": [
+        "@",
+        "macro-programs",
+        "languages",
+        "kotlin"
+      ]
+    },
+    {
+      "id": "csharp",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "software",
+        "macro-programs",
+        "languages",
+        "csharp"
+      ],
+      "after": [
+        "@",
+        "macro-programs",
+        "languages",
+        "csharp"
+      ]
+    },
+    {
+      "id": "python",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "software",
+        "macro-programs",
+        "languages",
+        "python"
+      ],
+      "after": [
+        "@",
+        "macro-programs",
+        "languages",
+        "python"
+      ]
+    },
+    {
+      "id": "ruby",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "software",
+        "macro-programs",
+        "languages",
+        "ruby"
+      ],
+      "after": [
+        "@",
+        "macro-programs",
+        "languages",
+        "ruby"
+      ]
+    },
+    {
+      "id": "javascript",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "software",
+        "macro-programs",
+        "languages",
+        "javascript"
+      ],
+      "after": [
+        "@",
+        "macro-programs",
+        "languages",
+        "javascript"
+      ]
+    },
+    {
+      "id": "typescript",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "software",
+        "macro-programs",
+        "languages",
+        "typescript"
+      ],
+      "after": [
+        "@",
+        "macro-programs",
+        "languages",
+        "typescript"
+      ]
+    },
+    {
+      "id": "haskell",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "software",
+        "macro-programs",
+        "languages",
+        "haskell"
+      ],
+      "after": [
+        "@",
+        "macro-programs",
+        "languages",
+        "haskell"
+      ]
+    },
+    {
+      "id": "lisp-family",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "software",
+        "macro-programs",
+        "languages",
+        "lisp-family"
+      ],
+      "after": [
+        "@",
+        "macro-programs",
+        "languages",
+        "lisp-family"
+      ]
+    },
+    {
+      "id": "scheme",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "software",
+        "macro-programs",
+        "languages",
+        "lisp-family",
+        "scheme"
+      ],
+      "after": [
+        "@",
+        "macro-programs",
+        "languages",
+        "lisp-family",
+        "scheme"
+      ]
+    },
+    {
+      "id": "common-lisp",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "software",
+        "macro-programs",
+        "languages",
+        "lisp-family",
+        "common-lisp"
+      ],
+      "after": [
+        "@",
+        "macro-programs",
+        "languages",
+        "lisp-family",
+        "common-lisp"
+      ]
+    },
+    {
+      "id": "clojure",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "software",
+        "macro-programs",
+        "languages",
+        "lisp-family",
+        "clojure"
+      ],
+      "after": [
+        "@",
+        "macro-programs",
+        "languages",
+        "lisp-family",
+        "clojure"
+      ]
+    },
+    {
+      "id": "web",
+      "state": "直接改挂",
+      "before": [
+        "@",
+        "software",
+        "web"
+      ],
+      "after": [
+        "@",
+        "web"
+      ]
+    },
+    {
+      "id": "ui-web",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "software",
+        "web",
+        "ui-web"
+      ],
+      "after": [
+        "@",
+        "web",
+        "ui-web"
+      ]
+    },
+    {
+      "id": "react-ui",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "software",
+        "web",
+        "ui-web",
+        "react-ui"
+      ],
+      "after": [
+        "@",
+        "web",
+        "ui-web",
+        "react-ui"
+      ]
+    },
+    {
+      "id": "vue",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "software",
+        "web",
+        "ui-web",
+        "vue"
+      ],
+      "after": [
+        "@",
+        "web",
+        "ui-web",
+        "vue"
+      ]
+    },
+    {
+      "id": "web-frameworks",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "software",
+        "web",
+        "web-frameworks"
+      ],
+      "after": [
+        "@",
+        "web",
+        "web-frameworks"
+      ]
+    },
+    {
+      "id": "django",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "software",
+        "web",
+        "web-frameworks",
+        "django"
+      ],
+      "after": [
+        "@",
+        "web",
+        "web-frameworks",
+        "django"
+      ]
+    },
+    {
+      "id": "flask",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "software",
+        "web",
+        "web-frameworks",
+        "flask"
+      ],
+      "after": [
+        "@",
+        "web",
+        "web-frameworks",
+        "flask"
+      ]
+    },
+    {
+      "id": "express",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "software",
+        "web",
+        "web-frameworks",
+        "express"
+      ],
+      "after": [
+        "@",
+        "web",
+        "web-frameworks",
+        "express"
+      ]
+    },
+    {
+      "id": "application-frameworks",
+      "state": "撤出试放",
+      "before": [
+        "@",
+        "software",
+        "application-frameworks"
+      ]
+    },
+    {
+      "id": "quarkus",
+      "state": "直接改挂",
+      "before": [
+        "@",
+        "software",
+        "application-frameworks",
+        "quarkus"
+      ],
+      "after": [
+        "@",
+        "jvm-apps",
+        "quarkus"
+      ]
+    },
+    {
+      "id": "micronaut",
+      "state": "直接改挂",
+      "before": [
+        "@",
+        "software",
+        "application-frameworks",
+        "micronaut"
+      ],
+      "after": [
+        "@",
+        "jvm-apps",
+        "micronaut"
+      ]
+    },
+    {
+      "id": "spring",
+      "state": "直接改挂",
+      "before": [
+        "@",
+        "software",
+        "application-frameworks",
+        "spring"
+      ],
+      "after": [
+        "@",
+        "jvm-apps",
+        "spring"
+      ]
+    },
+    {
+      "id": "spring-framework",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "software",
+        "application-frameworks",
+        "spring",
+        "spring-framework"
+      ],
+      "after": [
+        "@",
+        "jvm-apps",
+        "spring",
+        "spring-framework"
+      ]
+    },
+    {
+      "id": "spring-mvc",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "software",
+        "application-frameworks",
+        "spring",
+        "spring-framework",
+        "spring-mvc"
+      ],
+      "after": [
+        "@",
+        "jvm-apps",
+        "spring",
+        "spring-framework",
+        "spring-mvc"
+      ]
+    },
+    {
+      "id": "spring-container",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "software",
+        "application-frameworks",
+        "spring",
+        "spring-framework",
+        "spring-container"
+      ],
+      "after": [
+        "@",
+        "jvm-apps",
+        "spring",
+        "spring-framework",
+        "spring-container"
+      ]
+    },
+    {
+      "id": "spring-boot",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "software",
+        "application-frameworks",
+        "spring",
+        "spring-boot"
+      ],
+      "after": [
+        "@",
+        "jvm-apps",
+        "spring",
+        "spring-boot"
+      ]
+    },
+    {
+      "id": "spring-data",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "software",
+        "application-frameworks",
+        "spring",
+        "spring-data"
+      ],
+      "after": [
+        "@",
+        "jvm-apps",
+        "spring",
+        "spring-data"
+      ]
+    },
+    {
+      "id": "spring-jpa",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "software",
+        "application-frameworks",
+        "spring",
+        "spring-data",
+        "spring-jpa"
+      ],
+      "after": [
+        "@",
+        "jvm-apps",
+        "spring",
+        "spring-data",
+        "spring-jpa"
+      ]
+    },
+    {
+      "id": "spring-redis",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "software",
+        "application-frameworks",
+        "spring",
+        "spring-data",
+        "spring-redis"
+      ],
+      "after": [
+        "@",
+        "jvm-apps",
+        "spring",
+        "spring-data",
+        "spring-redis"
+      ]
+    },
+    {
+      "id": "build-tools",
+      "state": "直接改挂",
+      "before": [
+        "@",
+        "software",
+        "build-tools"
+      ],
+      "after": [
+        "@",
+        "build-tools"
+      ]
+    },
+    {
+      "id": "maven",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "software",
+        "build-tools",
+        "maven"
+      ],
+      "after": [
+        "@",
+        "build-tools",
+        "maven"
+      ]
+    },
+    {
+      "id": "gradle",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "software",
+        "build-tools",
+        "gradle"
+      ],
+      "after": [
+        "@",
+        "build-tools",
+        "gradle"
+      ]
+    },
+    {
+      "id": "dl-frameworks",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "dl-frameworks"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "dl-frameworks"
+      ]
+    },
+    {
+      "id": "pytorch",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "dl-frameworks",
+        "pytorch"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "dl-frameworks",
+        "pytorch"
+      ]
+    },
+    {
+      "id": "tensorflow",
+      "state": "保留",
+      "before": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "dl-frameworks",
+        "tensorflow"
+      ],
+      "after": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "dl-frameworks",
+        "tensorflow"
+      ]
+    },
+    {
+      "id": "document-db",
+      "state": "保留",
+      "before": [
+        "@",
+        "data-management",
+        "dbms",
+        "document-db"
+      ],
+      "after": [
+        "@",
+        "data-management",
+        "dbms",
+        "document-db"
+      ]
+    },
+    {
+      "id": "mongodb",
+      "state": "保留",
+      "before": [
+        "@",
+        "data-management",
+        "dbms",
+        "document-db",
+        "mongodb"
+      ],
+      "after": [
+        "@",
+        "data-management",
+        "dbms",
+        "document-db",
+        "mongodb"
+      ]
+    },
+    {
+      "id": "graph-db",
+      "state": "保留",
+      "before": [
+        "@",
+        "data-management",
+        "dbms",
+        "graph-db"
+      ],
+      "after": [
+        "@",
+        "data-management",
+        "dbms",
+        "graph-db"
+      ]
+    },
+    {
+      "id": "neo4j",
+      "state": "保留",
+      "before": [
+        "@",
+        "data-management",
+        "dbms",
+        "graph-db",
+        "neo4j"
+      ],
+      "after": [
+        "@",
+        "data-management",
+        "dbms",
+        "graph-db",
+        "neo4j"
+      ]
+    },
+    {
+      "id": "software-architecture",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "software",
+        "macro-software",
+        "software-architecture"
+      ],
+      "after": [
+        "@",
+        "macro-software",
+        "software-architecture"
+      ]
+    },
+    {
+      "id": "microservices",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "software",
+        "macro-software",
+        "software-architecture",
+        "microservices"
+      ],
+      "after": [
+        "@",
+        "macro-software",
+        "software-architecture",
+        "microservices"
+      ]
+    },
+    {
+      "id": "event-driven-architecture",
+      "state": "随上级移动",
+      "before": [
+        "@",
+        "software",
+        "macro-software",
+        "software-architecture",
+        "event-driven-architecture"
+      ],
+      "after": [
+        "@",
+        "macro-software",
+        "software-architecture",
+        "event-driven-architecture"
+      ]
+    },
+    {
+      "id": "jvm-apps",
+      "state": "新增",
+      "after": [
+        "@",
+        "jvm-apps"
+      ]
+    },
+    {
+      "id": "angular",
+      "state": "新增",
+      "after": [
+        "@",
+        "web",
+        "ui-web",
+        "angular"
+      ]
+    },
+    {
+      "id": "svelte",
+      "state": "新增",
+      "after": [
+        "@",
+        "web",
+        "ui-web",
+        "svelte"
+      ]
+    },
+    {
+      "id": "web-fullstack",
+      "state": "新增",
+      "after": [
+        "@",
+        "web",
+        "web-fullstack"
+      ]
+    },
+    {
+      "id": "nextjs",
+      "state": "新增",
+      "after": [
+        "@",
+        "web",
+        "web-fullstack",
+        "nextjs"
+      ]
+    },
+    {
+      "id": "nuxt",
+      "state": "新增",
+      "after": [
+        "@",
+        "web",
+        "web-fullstack",
+        "nuxt"
+      ]
+    },
+    {
+      "id": "app-ui",
+      "state": "新增",
+      "after": [
+        "@",
+        "app-ui"
+      ]
+    },
+    {
+      "id": "qt",
+      "state": "新增",
+      "after": [
+        "@",
+        "app-ui",
+        "qt"
+      ]
+    },
+    {
+      "id": "flutter",
+      "state": "新增",
+      "after": [
+        "@",
+        "app-ui",
+        "flutter"
+      ]
+    },
+    {
+      "id": "compose-android",
+      "state": "新增",
+      "after": [
+        "@",
+        "app-ui",
+        "compose-android"
+      ]
+    },
+    {
+      "id": "swiftui",
+      "state": "新增",
+      "after": [
+        "@",
+        "app-ui",
+        "swiftui"
+      ]
+    },
+    {
+      "id": "electron",
+      "state": "新增",
+      "after": [
+        "@",
+        "app-ui",
+        "electron"
+      ]
+    },
+    {
+      "id": "persistence",
+      "state": "新增",
+      "after": [
+        "@",
+        "persistence"
+      ]
+    },
+    {
+      "id": "hibernate-orm",
+      "state": "新增",
+      "after": [
+        "@",
+        "persistence",
+        "hibernate-orm"
+      ]
+    },
+    {
+      "id": "mybatis",
+      "state": "新增",
+      "after": [
+        "@",
+        "persistence",
+        "mybatis"
+      ]
+    },
+    {
+      "id": "sqlalchemy-orm",
+      "state": "新增",
+      "after": [
+        "@",
+        "persistence",
+        "sqlalchemy-orm"
+      ]
+    },
+    {
+      "id": "test-frameworks",
+      "state": "新增",
+      "after": [
+        "@",
+        "macro-software",
+        "software-testing",
+        "test-frameworks"
+      ]
+    },
+    {
+      "id": "junit",
+      "state": "新增",
+      "after": [
+        "@",
+        "macro-software",
+        "software-testing",
+        "test-frameworks",
+        "junit"
+      ]
+    },
+    {
+      "id": "pytest",
+      "state": "新增",
+      "after": [
+        "@",
+        "macro-software",
+        "software-testing",
+        "test-frameworks",
+        "pytest"
+      ]
+    },
+    {
+      "id": "version-control",
+      "state": "新增",
+      "after": [
+        "@",
+        "macro-software",
+        "version-control"
+      ]
+    },
+    {
+      "id": "git",
+      "state": "新增",
+      "after": [
+        "@",
+        "macro-software",
+        "version-control",
+        "git"
+      ]
+    },
+    {
+      "id": "svn",
+      "state": "新增",
+      "after": [
+        "@",
+        "macro-software",
+        "version-control",
+        "svn"
+      ]
+    },
+    {
+      "id": "cargo",
+      "state": "新增",
+      "after": [
+        "@",
+        "build-tools",
+        "cargo"
+      ]
+    },
+    {
+      "id": "llvm",
+      "state": "新增",
+      "after": [
+        "@",
+        "macro-programs",
+        "llvm"
+      ]
+    },
+    {
+      "id": "virtualization",
+      "state": "新增",
+      "after": [
+        "@",
+        "virtualization"
+      ]
+    },
+    {
+      "id": "kvm",
+      "state": "新增",
+      "after": [
+        "@",
+        "virtualization",
+        "kvm"
+      ]
+    },
+    {
+      "id": "hyper-v",
+      "state": "新增",
+      "after": [
+        "@",
+        "virtualization",
+        "hyper-v"
+      ]
+    },
+    {
+      "id": "container-tools",
+      "state": "新增",
+      "after": [
+        "@",
+        "container-tools"
+      ]
+    },
+    {
+      "id": "docker",
+      "state": "新增",
+      "after": [
+        "@",
+        "container-tools",
+        "docker"
+      ]
+    },
+    {
+      "id": "podman",
+      "state": "新增",
+      "after": [
+        "@",
+        "container-tools",
+        "podman"
+      ]
+    },
+    {
+      "id": "kubernetes",
+      "state": "新增",
+      "after": [
+        "@",
+        "container-tools",
+        "kubernetes"
+      ]
+    },
+    {
+      "id": "distributed-processing",
+      "state": "C 版复用",
+      "after": [
+        "@",
+        "data-management",
+        "distributed-processing"
+      ]
+    },
+    {
+      "id": "spark",
+      "state": "C 版复用",
+      "after": [
+        "@",
+        "data-management",
+        "distributed-processing",
+        "spark"
+      ]
+    },
+    {
+      "id": "flink",
+      "state": "C 版复用",
+      "after": [
+        "@",
+        "data-management",
+        "distributed-processing",
+        "flink"
+      ]
+    },
+    {
+      "id": "kv-db",
+      "state": "C 版复用",
+      "after": [
+        "@",
+        "data-management",
+        "dbms",
+        "kv-db"
+      ]
+    },
+    {
+      "id": "redis",
+      "state": "C 版复用",
+      "after": [
+        "@",
+        "data-management",
+        "dbms",
+        "kv-db",
+        "redis"
+      ]
+    }
+  ]
+}

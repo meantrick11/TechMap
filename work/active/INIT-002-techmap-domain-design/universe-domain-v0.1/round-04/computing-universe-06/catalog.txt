@@ -1,0 +1,87 @@
+# 新增实体。字段依次为 ID、名称、职责、辨别要点、依据、别名。
+php|PHP|面向 Web 开发的通用脚本语言。|Composer 管理项目依赖，Laravel 提供应用框架。|www.php.net/manual/en/intro-whatis.php
+swift|Swift|用于系统和应用开发的静态类型语言。|SwiftUI 是使用 Swift 描述界面的框架。|www.swift.org/about/
+dart|Dart|可用于构建多平台应用的编程语言。|Flutter 使用 Dart，包由 pub 管理。|dart.dev/overview
+pypy|PyPy|一个带有即时编译器的 Python 实现。|比较 CPython 的执行路线，不要把语言等同于某个实现。|pypy.org/
+v8|V8|执行 JavaScript 和 WebAssembly 的引擎。|Node.js 在引擎之外提供文件和网络等接口。|v8.dev/
+gcc|GCC|支持多种源语言的编译器集合。|C 和 C++ 都可以使用这套工具链。|gcc.gnu.org/
+tsc|tsc|TypeScript 编译器。|可以检查类型或按配置生成 JavaScript。|www.typescriptlang.org/docs/handbook/compiler-options.html
+paradigms|编程范式|组织计算、状态和控制流的不同方式。|同一门语言可以支持多种范式。这里比较几种有代表性的组织思想。|csed.acm.org/wp-content/uploads/2025/11/CS2023-Report.htm
+oop|面向对象编程|把状态与行为组织成相互协作的对象。|不同语言可以通过类或原型等机制组织对象。|docs.oracle.com/javase/tutorial/java/concepts/|OOP
+functional|函数式编程|用函数求值和组合来表达计算。|函数式程序常减少对可变状态的依赖。|docs.python.org/3/howto/functional.html|FP
+logic-programming|逻辑编程|用事实与规则描述关系，通过查询寻找满足条件的解。|Prolog 是典型实现，关系可按不同的输入方向查询。|www.swi-prolog.org/pldoc/man?section=quickstart
+app-frameworks|应用框架|提供应用结构和运行约定，协调请求、组件或生命周期。|从服务端 Web 任务或 JVM 平台进入。范围会重叠，Spring MVC 可从 Web 方向交叉访问。|developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Web_frameworks
+fastapi|FastAPI|用 Python 类型标注声明 Web API 的框架。|可以根据参数与数据模型生成 OpenAPI 描述。|fastapi.tiangolo.com/
+gin-go|Gin · Go|用于在 Go 中开发 HTTP 服务的框架。|通过路由和中间件组织处理函数。|gin-gonic.com/en/docs/|Gin
+axum|Axum|Rust 的异步 Web 框架。|从 HTTP 请求中提取类型化参数，将处理函数组合成路由。|docs.rs/axum/latest/axum/
+laravel|Laravel|PHP Web 应用框架。|集成路由、服务容器、队列等应用能力。|laravel.com/docs/
+rails|Ruby on Rails|以约定组织 Ruby Web 应用的框架。|Active Record 负责关系数据映射，不能用来概括整个框架。|rubyonrails.org/|Rails
+aspnet|ASP.NET Core|在 .NET 平台构建 Web 应用和 API 的框架。|C# 可用于编写端点。.NET 还承载其他应用类型。|learn.microsoft.com/en-us/aspnet/core/overview
+nestjs|NestJS|基于 Node.js 的服务端应用框架。|常用 TypeScript，也支持 JavaScript。|docs.nestjs.com/
+ktor|Ktor|在 Kotlin 中构建异步客户端和服务端应用的框架。|这里从服务端路由进入，亦可单独使用客户端。|ktor.io/
+api-design|HTTP API 设计|约定客户端如何请求资源、提交数据和理解响应。|API 的设计约束、查询语言与描述规范作用不同，可应用于不同语言的服务。|learn.microsoft.com/en-us/azure/architecture/best-practices/api-design
+rest|REST|以统一接口、无状态交互等约束定义的架构风格。|HTTP 接口不一定满足全部 REST 约束。|ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm
+openapi|OpenAPI|描述 HTTP API 的机器可读规范。|可以声明路径、参数、请求体和响应，供文档和代码工具使用。|spec.openapis.org/oas/latest.html|OAS
+graphql|GraphQL|用类型系统和查询语言描述可请求的数据。|调用方可以选择字段。经常使用 HTTP，也可以采用其他传输方式。|graphql.org/learn/
+react-native|React Native|用 React 开发原生界面的框架。|可用 JavaScript 或 TypeScript 编写组件，目标包括 Android 与 iOS。|reactnative.dev/docs/getting-started
+tauri|Tauri|使用系统 WebView 与原生后端构建应用。|可以用 Rust 编写后端，前端技术有多种选择。|v2.tauri.app/start/
+wpf|WPF|.NET 上的 Windows 桌面界面框架。|可以用 XAML 描述界面，用 C# 组织交互。|learn.microsoft.com/en-us/dotnet/desktop/wpf/overview/
+data-access|数据访问|应用程序怎样连接数据源、执行操作和接收结果。|访问接口约定如何调用，映射技术处理行、列和对象。数据库系统另有自己的存储与查询机制。|learn.microsoft.com/en-us/dotnet/framework/data/adonet/
+db-api|数据库访问接口|为连接、执行命令和读取结果提供约定。|同一接口可以由不同驱动实现。|peps.python.org/pep-0249/
+jdbc|JDBC|Java 平台访问表格数据的标准 API。|具体数据库通常提供对应的驱动。|docs.oracle.com/javase/tutorial/jdbc/overview/
+odbc|ODBC|通过驱动访问不同数据库的接口规范。|应用使用统一接口，驱动负责与相应数据源通信。|learn.microsoft.com/en-us/sql/odbc/reference/odbc-overview
+pep249|Python DB-API|Python 数据库模块的公共接口约定。|PEP 249 约定连接、游标、事务等操作。|peps.python.org/pep-0249/|PEP 249
+orm|对象关系映射|在程序对象和关系表之间维护映射。|框架可以构造查询与跟踪对象状态。显式 SQL 映射又是另一条路线。|docs.sqlalchemy.org/en/20/orm/|ORM
+ef-core|EF Core|面向 .NET 的对象关系映射框架。|可用 C# 定义实体，并用 LINQ 查询。|learn.microsoft.com/en-us/ef/core/|Entity Framework Core
+gorm|GORM|Go 的对象关系映射库。|使用结构体描述模型，提供查询和关联操作。|gorm.io/docs/
+diesel|Diesel|Rust 的查询构建器与 ORM。|在编译期检查多种查询和类型约束。|diesel.rs/
+activerecord|Active Record · Rails|Rails 提供的 Ruby 对象关系映射组件。|这里指 Rails 组件，同名的设计模式可用于其他实现。|guides.rubyonrails.org/active_record_basics.html
+typeorm|TypeORM|适用于 TypeScript 和 JavaScript 的 ORM。|可以采用实体与仓储等方式组织访问。|typeorm.io/
+dev-tools|开发工具|帮助编写、检查、构建和分发程序的软件。|按工具承担的主要工作比较。多功能工具使用同一身份，测试框架和版本控制从软件工程进入。|csed.acm.org/wp-content/uploads/2025/11/CS2023-Report.htm
+editors|代码编辑器|以编辑源文件为中心，提供语法和导航支持。|插件可以扩展调试与语言服务，与 IDE 的功能有重叠。|code.visualstudio.com/docs
+vscode|Visual Studio Code|可通过扩展支持多种编程语言的编辑器。|针对具体语言安装扩展。这里保留通用工具身份。|code.visualstudio.com/docs|VS Code
+neovim|Neovim|支持脚本与插件的模态编辑器。|可组合语言服务器与外部工具。|neovim.io/
+ide|集成开发环境|把编辑、构建、运行与调试集中在一个工作环境。|可面向一种语言、一个平台或者多种工程。|www.jetbrains.com/idea/|IDE
+idea|IntelliJ IDEA|面向 Java、Kotlin 等开发的集成环境。|提供代码理解、重构和调试。|www.jetbrains.com/idea/
+visual-studio|Visual Studio|支持 .NET、C++ 等工作负载的开发环境。|与 Visual Studio Code 是不同产品。|visualstudio.microsoft.com/vs/
+xcode|Xcode|面向 Apple 平台的集成开发工具。|提供构建、调试、模拟器和性能分析等能力。|developer.apple.com/xcode/
+debuggers|调试器|控制程序执行并检查运行状态。|可通过断点、单步和变量检查定位异常。|sourceware.org/gdb/
+gdb|GDB|支持多种语言与体系结构的调试器。|可检查运行中的程序或转储文件。|sourceware.org/gdb/
+lldb|LLDB|LLVM 项目的调试器。|提供命令行和可集成到开发环境的调试接口。|lldb.llvm.org/
+cmake|CMake|跨平台构建系统生成工具。|可生成 Ninja 等工具执行的构建文件。|cmake.org/cmake/help/latest/guide/tutorial/
+ninja|Ninja|按构建文件中的依赖关系执行构建命令。|常与生成构建文件的上层工具配合。|ninja-build.org/manual.html
+msbuild|MSBuild|微软的项目构建引擎。|处理项目文件、目标与任务，可用于多种项目类型。|learn.microsoft.com/en-us/visualstudio/msbuild/msbuild
+packages|包与依赖管理|项目怎样声明、解析和获取外部软件包。|工具负责操作，注册服务提供可检索的包与发行信息。Cargo 同时负责构建，保留在构建工具中。|packaging.python.org/en/latest/tutorials/installing-packages/
+package-tools|包管理工具|解析依赖、获取或安装软件包。|包管理工具和托管软件包的服务可以分别选择。|docs.npmjs.com/about-npm
+registries|软件包注册服务|提供软件包及其版本和元数据的发布与查询。|同一工具可以使用默认源、私有源或本地文件。|packaging.python.org/en/latest/guides/hosting-your-own-index/
+pip|pip|Python 包安装工具。|可以从 PyPI、其他索引或本地文件安装发行包。|pip.pypa.io/en/stable/cli/pip_install/
+uv|uv|管理 Python 版本、项目与依赖的工具。|自身用 Rust 编写，所管理的项目属于 Python 生态。|docs.astral.sh/uv/
+npm|npm CLI|安装和管理 JavaScript 软件包的命令行工具。|npm CLI 与 npm Registry 分别承担客户端和服务职责。|docs.npmjs.com/about-npm
+pnpm|pnpm|用于 JavaScript 项目的包管理器。|利用内容寻址存储复用依赖文件。|pnpm.io/
+nuget|NuGet|.NET 的包管理体系。|通过工具创建、发布、还原包，NuGet Gallery 是公共服务。|learn.microsoft.com/en-us/nuget/what-is-nuget
+composer|Composer|管理 PHP 项目依赖的工具。|依据项目声明解析依赖版本，将结果写入锁文件。|getcomposer.org/doc/00-intro.md
+bundler|Bundler|为 Ruby 应用选择和锁定 gem 依赖。|项目使用 Gemfile 声明依赖及来源。|bundler.io/
+pub|pub|Dart 的包管理工具。|通过 dart pub 执行项目依赖操作。|dart.dev/tools/pub/packages
+spm|Swift Package Manager|构建 Swift 包并管理其依赖。|可以直接使用源码仓库中的包。|www.swift.org/documentation/package-manager/
+gomod|Go Modules|Go 的模块与依赖管理机制。|go.mod 声明模块和版本，go 命令执行相应操作。|go.dev/ref/mod
+pypi|PyPI|Python 软件包索引。|一个项目可以发布多个版本和适用平台不同的发行包。|pypi.org/
+npm-registry|npm Registry|发布和获取 JavaScript 包的公共注册服务。|npm CLI 和 pnpm 都能从这个服务获取包。|docs.npmjs.com/about-the-public-npm-registry
+crates|crates.io|Rust 社区的软件包注册服务。|Cargo 也可以使用其他注册服务或本地依赖。|doc.rust-lang.org/cargo/reference/registries.html
+packagist|Packagist|Composer 的默认公共软件包仓库。|项目可以另外配置私有仓库。|getcomposer.org/doc/05-repositories.md
+nuget-gallery|NuGet Gallery|托管 .NET 软件包的公共服务。|可以通过 NuGet 工具连接不同的包源。|www.nuget.org/
+pub-dev|pub.dev|Dart 与 Flutter 包的公共站点。|提供包搜索、版本和发布信息。|pub.dev/
+design|软件设计|把需求转化为职责、接口和模块之间的协作。|设计模式提供可复用的组织方式，具体选择受约束影响。|refactoring.guru/design-patterns
+patterns|设计模式|针对反复出现的设计问题总结的结构与协作方案。|按创建对象、组织结构与协调行为选取三个例子。|refactoring.guru/design-patterns/catalog
+factory|工厂方法|通过可重定义的创建方法选择具体产品。|客户端可面向抽象产品工作。|refactoring.guru/design-patterns/factory-method
+adapter|适配器|让已有对象能通过调用方期待的接口使用。|主要解决接口不匹配。|refactoring.guru/design-patterns/adapter
+observer|观察者|在对象状态变化时通知已订阅的对象。|事件发布方无须逐一了解具体接收者。|refactoring.guru/design-patterns/observer
+ci|持续集成|频繁合并变更并自动构建和验证。|一次集成可以包含编译、测试、检查等多个任务。|docs.github.com/en/actions/about-github-actions/understanding-github-actions
+jest|Jest|JavaScript 测试框架。|支持断言、模拟和快照测试。|jestjs.io/
+nunit|NUnit|.NET 平台的测试框架。|可以使用 C# 编写测试。|docs.nunit.org/
+gtest|GoogleTest|C++ 测试框架。|以断言、测试用例和夹具组织测试。|google.github.io/googletest/
+gotest|testing · Go|Go 标准库的测试支持包。|配合 go test 发现并执行测试。|pkg.go.dev/testing
+phpunit|PHPUnit|PHP 的测试框架。|提供测试组织与断言能力。|phpunit.de/
+rspec|RSpec|Ruby 的行为驱动测试工具。|用示例描述预期行为。|rspec.info/
+make-tool|GNU Make|根据目标、依赖和规则决定需要更新哪些文件。|Makefile 描述规则，make 负责选择和执行命令。|www.gnu.org/software/make/|Make
+ghc|GHC|格拉斯哥 Haskell 编译器。|提供交互环境 GHCi，供逐步求值和试验。|www.haskell.org/ghc/
+cabal|Cabal|Haskell 软件包的构建与分发体系。|cabal-install 客户端用于项目构建与依赖管理。|www.haskell.org/cabal/

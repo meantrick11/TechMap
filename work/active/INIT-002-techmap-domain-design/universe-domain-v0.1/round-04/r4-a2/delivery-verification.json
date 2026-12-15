@@ -1,0 +1,16 @@
+{
+  "status": "pass",
+  "markdownFiles": 20,
+  "missingLocalLinks": [],
+  "markdownUtf8NoBomLf": true,
+  "threeReviewPayloadsMatchData": true,
+  "dataSha256": "51a9d6bb0e4736b3600e34754ae2a4ef2c0cd720158d4706836f9603d8368eca",
+  "domainStatus": "pending_user_review",
+  "notExecuted": [
+    "R4-B",
+    "R4-C",
+    "R4-D",
+    "R5",
+    "Concept Demo"
+  ]
+}

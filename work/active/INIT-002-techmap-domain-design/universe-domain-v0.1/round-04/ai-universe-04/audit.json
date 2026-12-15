@@ -1,0 +1,3677 @@
+{
+  "sha256": "220b5e451c4e6c9dd5fcf13f0042cd8eb47df20cb9a6004b73ea49c60a828a1a",
+  "ledger": [
+    {
+      "id": "@",
+      "role": "导航入口",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "macro-ai",
+      "role": "递归整体",
+      "review": "学习与决策提供方法，视觉、语言、语音对应问题背景。保留不同入口，不作互斥分类。"
+    },
+    {
+      "id": "ml",
+      "role": "递归整体",
+      "review": "预测、表示、决策和深度学习有交叉。保留从数据学习这一共同问题，不解读为互斥门类。"
+    },
+    {
+      "id": "predictive-models",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "SU001",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "SU002",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "SU003",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "SU004",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "ensemble",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "random-forest",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "gradient-boosting",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "bagging",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "naive-bayes",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "gaussian-nb",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "multinomial-nb",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "gp-regression",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "dl",
+      "role": "递归整体",
+      "review": "架构、机制、目标与适配分别回答信息通路、局部运算、反馈与参数复用。"
+    },
+    {
+      "id": "nn",
+      "role": "递归整体",
+      "review": "按信息通路对照，局部聚集不建立人工类别。网络压缩与调优不因常用而加入架构家族。"
+    },
+    {
+      "id": "SU015",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "mlp-mixer",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "gmlp",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "SU016",
+      "role": "递归整体",
+      "review": "共享局部计算能支持整体准入，内部保留主干、跨层和时间卷积差异。"
+    },
+    {
+      "id": "alexnet",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "vgg",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "inception-family",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "googlenet",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "inception-v3",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "inception-resnet",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "resnet",
+      "role": "递归整体",
+      "review": "视觉残差网络与残差连接分判。保留家族，ResNeXt 的聚合有谱系比较价值，单成员覆盖不完整。"
+    },
+    {
+      "id": "resnext",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "densenet",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "mobilenet-family",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "mobilenet-v1",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "mobilenet-v2",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "mobilenet-v3",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "unet",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "tcn-bai",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "SU017",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "SU018",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "convlstm",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "tree-lstm",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "gru",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "bidirectional-rnn",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "neural-reservoir",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "echo-state",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "liquid-state",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "transformer-family",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "encoder-decoder-transformer",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "SU019",
+      "role": "独立点",
+      "review": "2017 原型不同于整个架构族。原论文的训练配置不得投影成整个家族的必要条件。"
+    },
+    {
+      "id": "longformer-encoder-decoder",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "encoder-transformer",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "vit",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "swin",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "longformer-encoder",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "decoder-transformer",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "transformer-xl",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "sparse-transformer",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "gnn",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "gcn",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "gat",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "graphsage",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "gin",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "ggnn",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "stgcn-yu",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "neural-ssm",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "s4",
+      "role": "递归整体",
+      "review": "S4D 有独立参数化选择，一条后续路线不足以概括状态空间家族。"
+    },
+    {
+      "id": "s4d",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "mamba-family",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "mamba",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "mamba-2",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "rbf-network",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "hopfield-family",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "hopfield-classic",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "hopfield-modern",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "boltzmann-machine",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "rbm",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "dbm",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "spiking-nets",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "sew-resnet",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "spikformer",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "neural-ode",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "SU061",
+      "role": "递归整体",
+      "review": "微调属于适配方法；偏好优化与参数高效方法在本层交叉，不按同类关系绘线。"
+    },
+    {
+      "id": "lora",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "dpo",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "qlora",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "mechanisms",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "SU023",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "SU014",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "SU054",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "SU022",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "SU020",
+      "role": "独立点",
+      "review": "缩放点积计算既能独立解释又能引用矩阵运算，保留。"
+    },
+    {
+      "id": "SU021",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "flash-attention",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "cross-attention",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "causal-mask",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "SU055",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "SU056",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "residual",
+      "role": "独立点",
+      "review": "跨卷积、注意力两处共享，独立点保留在计算机制。"
+    },
+    {
+      "id": "convolution",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "pooling",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "activation",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "relu",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "softmax",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "gelu",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "normalization",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "SU053",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "batch-norm",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "rmsnorm",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "rope",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "positionwise-ffn",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "objectives",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "SU007",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "SU009",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "SU025",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "regularization",
+      "role": "递归整体",
+      "review": "交叉验证主要用于评估和选择，蒸馏涉及知识迁移。保留历史位置，聚合边界待审。"
+    },
+    {
+      "id": "SU008",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "dropout",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "early-stopping",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "cross-validation",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "knowledge-distillation",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "unsupervised",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "SU006",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "cluster-methods",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "SU005",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "dbscan",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "agglomerative",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "spectral-clustering",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "representation",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "SU027",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "SU028",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "SU057",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "sbert",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "clip",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "nmf",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "seq2seq",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "contrastive-learning",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "rl",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "SU063",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "value-methods",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "SU039",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "dqn",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "sarsa",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "td-learning",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "policy-methods",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "ppo",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "policy-gradient",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "actor-critic",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "a3c",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "sac",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "td3",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "density-estimation",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "gmm",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "generation",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "SU062",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "ddpm",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "latent-diffusion",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "ddim",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "vae",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "gan",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "ar-generation",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "normalizing-flows",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "real-nvp",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "score-modeling",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "score-sde",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "decision-system",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "SU037",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "SU038",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "decision-models",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "SU035",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "SU036",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "classical-planning",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "strips-style",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "forward-planning",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "regression-planning",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "knowledge",
+      "role": "递归整体",
+      "review": "逻辑、规则和知识图谱共处，形式语言与表示技术的尺度仍待复核。"
+    },
+    {
+      "id": "SU044",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "SU045",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "SU058",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "SU064",
+      "role": "主题索引",
+      "review": "保留技术身份、卡片、检索入口及原始路径，撤销默认星位。组合多个领域不意味着所有参与者都成为其成员。"
+    },
+    {
+      "id": "rag-2020",
+      "role": "独立点",
+      "review": "保留论文方案的独立身份，放在生成与语言邻域。只在该方案下说明 DPR 与 BART 的采用。"
+    },
+    {
+      "id": "fid",
+      "role": "独立点",
+      "review": "多段落独立编码、解码融合，有独立技术差异。与原始方案并置，不等同同一实现。"
+    },
+    {
+      "id": "self-rag",
+      "role": "独立点",
+      "review": "按需检索和自我反思具有可比较的设计，保留独立点。"
+    },
+    {
+      "id": "SU066",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "language-modeling",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "SU026",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "bert",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "bart",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "t5",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "roberta",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "ngram-lm",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "decoding-methods",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "greedy-decoding",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "beam-search",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "tokenization",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "SU024",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "wordpiece",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "sentencepiece",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "language-tasks",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "pos-tagging",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "named-entity-recognition",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "dependency-parsing",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "machine-translation",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "text-summarization",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "speech-processing",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "asr",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "tts",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "computer-vision",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "vision",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "image-classification",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "SU051",
+      "role": "递归整体",
+      "review": "YOLO 是解决检测问题的方案，不能概括全部检测技术。"
+    },
+    {
+      "id": "yolo-v1",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "SU052",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "instance-segmentation",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "mask-rcnn",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "sam",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "SU065",
+      "role": "递归整体",
+      "review": "行动主体和具体语言模型方法尺度不同，暂保留入口，等待独立审核。"
+    },
+    {
+      "id": "agent-control",
+      "role": "递归整体",
+      "review": "控制架构与语言模型方法的组织依据不同。现有单例不能证明是完整类别。保留候选，暂不扩展。"
+    },
+    {
+      "id": "reactive-agent",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "llm-agent-methods",
+      "role": "递归整体",
+      "review": "ReAct 组织推理与行动，工具调用是可复用接口能力。直接并列是否协调仍待审。"
+    },
+    {
+      "id": "react",
+      "role": "独立点",
+      "review": "具体方法可独立比较。将推理轨迹、动作和环境反馈作为过程说明。不能由自回归目标反推 Agent 身份。"
+    },
+    {
+      "id": "tool-calling",
+      "role": "独立点",
+      "review": "保留历史 ID，接口能力与独立方法的边界待审，不推导所有智能体都需要工具调用。"
+    },
+    {
+      "id": "macro-math",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "linear-algebra",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "vector",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "matrix",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "matrix-product",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "inner-product",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "svd",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "norm",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "SU049",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "calculus",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "gradient",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "chain-rule",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "partial-derivative",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "autodiff",
+      "role": "递归整体",
+      "review": "微积分是原理来源，自动微分是否转入计算方法待审。"
+    },
+    {
+      "id": "SU013",
+      "role": "独立点",
+      "review": "反向传播用于算梯度，不是优化器。自动微分下与反向模式存在边界重叠，待复审。"
+    },
+    {
+      "id": "reverse-ad",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "probability",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "conditional-probability",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "SU040",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "entropy",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "expectation",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "kl",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "opt",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "SU010",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "SU011",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "SU012",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "ir",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "dense-retrieval",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "dpr",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "ir-vector",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "flat",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "ivf",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "SU050",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "SU048",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "reranking",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "bert-reranker",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "SU046",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "data-management",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "dbms",
+      "role": "递归整体",
+      "review": "支撑样本只有向量库一个已展开分支。保留上下文，不能据此推出 DBMS 只有一种类别。"
+    },
+    {
+      "id": "vector-databases",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "qdrant",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "milvus",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "relational-databases",
+      "role": "递归整体",
+      "review": "沿用 C 版身份与本位，仅接入案例路径。从客户端服务到进程内引擎、跨地域事务。SQLite 与 DuckDB 都可嵌入，分析取向并不相同。"
+    },
+    {
+      "id": "mysql",
+      "role": "独立点",
+      "review": "沿用 C 版身份与本位，仅接入案例路径。补充常用服务式关系系统，不按存储引擎建多个 MySQL。"
+    },
+    {
+      "id": "storage-engines",
+      "role": "递归整体",
+      "review": "沿用 C 版身份与本位，仅接入案例路径。比较面向关系事务、文档存储及嵌入式键值访问的引擎。"
+    },
+    {
+      "id": "innodb",
+      "role": "独立点",
+      "review": "沿用 C 版身份与本位，仅接入案例路径。实现可单独识别，不能与 MySQL 等同。"
+    },
+    {
+      "id": "data-structures",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "graph",
+      "role": "递归整体",
+      "review": "邻接表承担图的表示，不能解读为一种图。"
+    },
+    {
+      "id": "adjacency-list",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "array",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "priority-queue",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "tree",
+      "role": "递归整体",
+      "review": "沿用 C 版身份与本位，仅接入案例路径。null"
+    },
+    {
+      "id": "multiway-search-tree",
+      "role": "递归整体",
+      "review": "沿用 C 版身份与本位，仅接入案例路径。null"
+    },
+    {
+      "id": "b-tree",
+      "role": "独立点",
+      "review": "沿用 C 版身份与本位，仅接入案例路径。null"
+    },
+    {
+      "id": "search",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "search-uninformed",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "SU029",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "SU030",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "SU031",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "search-informed",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "SU032",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "greedy-search",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "SU034",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "constraint-solving",
+      "role": "递归整体",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "backtracking",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    },
+    {
+      "id": "arc-consistency",
+      "role": "独立点",
+      "review": "继承上版候选，结构校验通过，未逐项重新裁决"
+    }
+  ],
+  "relations": [
+    {
+      "id": "R004",
+      "a": "SU048",
+      "b": "SU046",
+      "v": "可使用索引统计进行评分",
+      "kind": "Association",
+      "display": "link",
+      "group": "检索与存取",
+      "why": "说明索引、数据组织或评分依据；保留替换实现的条件。",
+      "note": "基于词项匹配的BM25检索实现；不是唯一实现方式",
+      "refs": [
+        "https://nlp.stanford.edu/IR-book/html/htmledition/okapi-bm25-a-non-binary-model-1.html",
+        "https://nlp.stanford.edu/IR-book/html/htmledition/an-example-information-retrieval-problem-1.html"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R005",
+      "a": "ivf",
+      "b": "flat",
+      "v": "可组合分区内原向量比较",
+      "kind": "Association",
+      "display": "link",
+      "group": "检索与存取",
+      "why": "说明索引、数据组织或评分依据；保留替换实现的条件。",
+      "note": "IVFFlat只在所探测分区内精确比较，不保证全局精确",
+      "refs": [
+        "https://github.com/facebookresearch/faiss/wiki/Faiss-indexes"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R006",
+      "a": "SU050",
+      "b": "ir-vector",
+      "v": "实现近似检索",
+      "kind": "Association",
+      "display": "card",
+      "group": "卡片",
+      "why": "分类已由聚合表达。",
+      "note": "使用分层近邻图搜索；不是所有近邻任务都必须使用",
+      "refs": [
+        "https://arxiv.org/abs/1603.09320"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R010",
+      "a": "SU019",
+      "b": "SU022",
+      "v": "采用",
+      "kind": "Composition",
+      "display": "link",
+      "group": "架构机制",
+      "why": "解释信息经过哪些局部机制，原型采用不推广为所有变体必需。",
+      "note": "2017原始Transformer架构，不泛化到所有后续变体",
+      "refs": [
+        "https://arxiv.org/html/1706.03762v7"
+      ],
+      "check": "重点路径复核"
+    },
+    {
+      "id": "R011",
+      "a": "SU019",
+      "b": "SU023",
+      "v": "采用",
+      "kind": "Composition",
+      "display": "link",
+      "group": "架构机制",
+      "why": "解释信息经过哪些局部机制，原型采用不推广为所有变体必需。",
+      "note": "2017原始Transformer架构，不泛化到所有后续变体",
+      "refs": [
+        "https://arxiv.org/html/1706.03762v7"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R012",
+      "a": "SU019",
+      "b": "SU053",
+      "v": "采用",
+      "kind": "Composition",
+      "display": "link",
+      "group": "架构机制",
+      "why": "解释信息经过哪些局部机制，原型采用不推广为所有变体必需。",
+      "note": "2017原始Transformer架构，不泛化到所有后续变体",
+      "refs": [
+        "https://arxiv.org/html/1706.03762v7"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R013",
+      "a": "SU022",
+      "b": "SU020",
+      "v": "每个头采用",
+      "kind": "Composition",
+      "display": "link",
+      "group": "架构机制",
+      "why": "解释信息经过哪些局部机制，原型采用不推广为所有变体必需。",
+      "note": "原始Transformer的多头注意力定义",
+      "refs": [
+        "https://arxiv.org/html/1706.03762v7"
+      ],
+      "check": "重点路径复核"
+    },
+    {
+      "id": "R014",
+      "a": "SU015",
+      "b": "SU013",
+      "v": "训练时可用其计算梯度",
+      "kind": "Association",
+      "display": "link",
+      "group": "训练选择",
+      "why": "明确梯度计算、目标和参数更新的分工，区分可选训练方法和论文配置。",
+      "note": "使用可微运算与基于梯度的训练方案；并非架构身份的运行依赖",
+      "refs": [
+        "https://www.deeplearningbook.org/contents/mlp.html",
+        "https://arxiv.org/html/1706.03762v7"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R015",
+      "a": "SU016",
+      "b": "SU013",
+      "v": "训练时可用其计算梯度",
+      "kind": "Association",
+      "display": "link",
+      "group": "训练选择",
+      "why": "明确梯度计算、目标和参数更新的分工，区分可选训练方法和论文配置。",
+      "note": "使用可微运算与基于梯度的训练方案；并非架构身份的运行依赖",
+      "refs": [
+        "https://www.deeplearningbook.org/contents/mlp.html",
+        "https://arxiv.org/html/1706.03762v7"
+      ],
+      "check": "重点路径复核"
+    },
+    {
+      "id": "R016",
+      "a": "SU017",
+      "b": "SU013",
+      "v": "训练时可用其计算梯度",
+      "kind": "Association",
+      "display": "link",
+      "group": "训练选择",
+      "why": "明确梯度计算、目标和参数更新的分工，区分可选训练方法和论文配置。",
+      "note": "使用可微运算与基于梯度的训练方案；并非架构身份的运行依赖",
+      "refs": [
+        "https://www.deeplearningbook.org/contents/mlp.html",
+        "https://arxiv.org/html/1706.03762v7"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R017",
+      "a": "SU019",
+      "b": "SU013",
+      "v": "训练时可用其计算梯度",
+      "kind": "Association",
+      "display": "link",
+      "group": "训练选择",
+      "why": "明确梯度计算、目标和参数更新的分工，区分可选训练方法和论文配置。",
+      "note": "使用可微运算与基于梯度的训练方案；并非架构身份的运行依赖",
+      "refs": [
+        "https://www.deeplearningbook.org/contents/mlp.html",
+        "https://arxiv.org/html/1706.03762v7"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R018",
+      "a": "SU013",
+      "b": "SU010",
+      "v": "可提供更新所需梯度",
+      "kind": "Association",
+      "display": "link",
+      "group": "训练选择",
+      "why": "明确梯度计算、目标和参数更新的分工，区分可选训练方法和论文配置。",
+      "note": "可微网络的训练场景；优化器并非必须通过反传获得梯度",
+      "refs": [
+        "https://www.deeplearningbook.org/contents/mlp.html",
+        "https://www.deeplearningbook.org/contents/optimization.html"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R019",
+      "a": "SU013",
+      "b": "SU011",
+      "v": "可提供更新所需梯度",
+      "kind": "Association",
+      "display": "link",
+      "group": "训练选择",
+      "why": "明确梯度计算、目标和参数更新的分工，区分可选训练方法和论文配置。",
+      "note": "可微网络的训练场景；优化器并非必须通过反传获得梯度",
+      "refs": [
+        "https://www.deeplearningbook.org/contents/mlp.html",
+        "https://www.deeplearningbook.org/contents/optimization.html"
+      ],
+      "check": "重点路径复核"
+    },
+    {
+      "id": "R020",
+      "a": "SU013",
+      "b": "SU012",
+      "v": "可提供更新所需梯度",
+      "kind": "Association",
+      "display": "link",
+      "group": "训练选择",
+      "why": "明确梯度计算、目标和参数更新的分工，区分可选训练方法和论文配置。",
+      "note": "可微网络的训练场景；优化器并非必须通过反传获得梯度",
+      "refs": [
+        "https://www.deeplearningbook.org/contents/mlp.html",
+        "https://www.deeplearningbook.org/contents/optimization.html"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R021",
+      "a": "SU011",
+      "b": "SU010",
+      "v": "使用随机梯度估计的变体",
+      "kind": "Association",
+      "display": "link",
+      "group": "方案演进",
+      "why": "对照具体设计变化，不推导完全替代或逆向继承。",
+      "note": "样本或小批量估计；不等同全量梯度的确定性迭代",
+      "refs": [
+        "https://www.deeplearningbook.org/contents/optimization.html"
+      ],
+      "check": "重点路径复核"
+    },
+    {
+      "id": "R022",
+      "a": "SU032",
+      "b": "SU031",
+      "v": "零启发式时对应",
+      "kind": "Association",
+      "display": "link",
+      "group": "方案演进",
+      "why": "对照具体设计变化，不推导完全替代或逆向继承。",
+      "note": "相同图搜索、代价与重复节点处理约定下",
+      "refs": [
+        "https://artint.info/3e/html/ArtInt3e.Ch3.S6.html"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R026",
+      "a": "bert",
+      "b": "SU025",
+      "v": "采用预训练目标",
+      "kind": "Association",
+      "display": "link",
+      "group": "训练选择",
+      "why": "明确梯度计算、目标和参数更新的分工，区分可选训练方法和论文配置。",
+      "note": "原始BERT使用掩码语言建模并另有下一句预测目标。",
+      "refs": [
+        "https://arxiv.org/abs/1810.04805"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R027",
+      "a": "bert",
+      "b": "SU055",
+      "v": "采用Transformer编码器实现该角色",
+      "kind": "Association",
+      "display": "card",
+      "group": "卡片",
+      "why": "编码器角色与具体架构不能混为一谈，优先看 R092。",
+      "note": "原始BERT使用双向Transformer编码器；不等同完整原始编码器—解码器。",
+      "refs": [
+        "https://arxiv.org/abs/1810.04805"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R029",
+      "a": "bert",
+      "b": "SU061",
+      "v": "可进行任务适配",
+      "kind": "Association",
+      "display": "link",
+      "group": "训练选择",
+      "why": "明确梯度计算、目标和参数更新的分工，区分可选训练方法和论文配置。",
+      "note": "原始BERT用任务数据微调参数与输出层。",
+      "refs": [
+        "https://arxiv.org/abs/1810.04805"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R031",
+      "a": "linear-algebra",
+      "b": "lora",
+      "v": "为低秩参数化提供矩阵基础",
+      "kind": "Foundation",
+      "display": "link",
+      "group": "原理依据",
+      "why": "联系具体数学对象与计算，方向按事实阅读，不能解释成调用或时间顺序。",
+      "note": "理解权重更新的矩阵形式与秩约束。",
+      "refs": [
+        "https://arxiv.org/abs/2106.09685",
+        "https://www.deeplearningbook.org/contents/linear_algebra.html"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R033",
+      "a": "resnet",
+      "b": "residual",
+      "v": "采用残差结构",
+      "kind": "Composition",
+      "display": "link",
+      "group": "架构机制",
+      "why": "解释信息经过哪些局部机制，原型采用不推广为所有变体必需。",
+      "note": "原始残差网络的捷径与残差变换。",
+      "refs": [
+        "https://arxiv.org/abs/1512.03385"
+      ],
+      "check": "重点路径复核"
+    },
+    {
+      "id": "R034",
+      "a": "SU016",
+      "b": "convolution",
+      "v": "采用局部共享核计算",
+      "kind": "Composition",
+      "display": "link",
+      "group": "架构机制",
+      "why": "解释信息经过哪些局部机制，原型采用不推广为所有变体必需。",
+      "note": "CNN定义中的卷积层；不要求网络全部由卷积层组成。",
+      "refs": [
+        "https://www.deeplearningbook.org/contents/convnets.html"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R035",
+      "a": "SU016",
+      "b": "pooling",
+      "v": "可采用局部汇聚",
+      "kind": "Association",
+      "display": "link",
+      "group": "实现路径",
+      "why": "明确实现角色、计算方式或可复用技术，保留具体成立语境。",
+      "note": "部分CNN采用池化，但不是所有CNN必需。",
+      "refs": [
+        "https://www.deeplearningbook.org/contents/convnets.html"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R036",
+      "a": "SU015",
+      "b": "relu",
+      "v": "可采用为非线性激活",
+      "kind": "Association",
+      "display": "link",
+      "group": "实现路径",
+      "why": "明确实现角色、计算方式或可复用技术，保留具体成立语境。",
+      "note": "ReLU是MLP激活的选项，非唯一选项。",
+      "refs": [
+        "https://www.deeplearningbook.org/contents/mlp.html"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R037",
+      "a": "SU020",
+      "b": "softmax",
+      "v": "采用Softmax归一化注意力得分",
+      "kind": "Composition",
+      "display": "link",
+      "group": "架构机制",
+      "why": "解释信息经过哪些局部机制，原型采用不推广为所有变体必需。",
+      "note": "原始缩放点积注意力沿key维度归一化。",
+      "refs": [
+        "https://arxiv.org/html/1706.03762v7"
+      ],
+      "check": "重点路径复核"
+    },
+    {
+      "id": "R038",
+      "a": "SU020",
+      "b": "matrix-product",
+      "v": "使用查询键与值矩阵运算",
+      "kind": "Composition",
+      "display": "link",
+      "group": "架构机制",
+      "why": "解释信息经过哪些局部机制，原型采用不推广为所有变体必需。",
+      "note": "原始注意力QK转置及加权V。",
+      "refs": [
+        "https://arxiv.org/html/1706.03762v7"
+      ],
+      "check": "重点路径复核"
+    },
+    {
+      "id": "R039",
+      "a": "SU019",
+      "b": "dropout",
+      "v": "训练中采用",
+      "kind": "Association",
+      "display": "link",
+      "group": "训练选择",
+      "why": "明确梯度计算、目标和参数更新的分工，区分可选训练方法和论文配置。",
+      "note": "原始Transformer训练正则化设置，不代表所有后续变体。",
+      "refs": [
+        "https://arxiv.org/html/1706.03762v7"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R040",
+      "a": "SU019",
+      "b": "SU012",
+      "v": "训练中使用",
+      "kind": "Association",
+      "display": "link",
+      "group": "训练选择",
+      "why": "明确梯度计算、目标和参数更新的分工，区分可选训练方法和论文配置。",
+      "note": "原始Transformer实验采用特定Adam参数与学习率调度。",
+      "refs": [
+        "https://arxiv.org/html/1706.03762v7"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R041",
+      "a": "vae",
+      "b": "kl",
+      "v": "变分训练目标包含KL项",
+      "kind": "Association",
+      "display": "link",
+      "group": "训练选择",
+      "why": "明确梯度计算、目标和参数更新的分工，区分可选训练方法和论文配置。",
+      "note": "AEVB常见ELBO中的近似后验/先验差异；不是VAE推理运行时必须显式计算的组件。",
+      "refs": [
+        "https://arxiv.org/abs/1312.6114"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R043",
+      "a": "ddpm",
+      "b": "SU012",
+      "v": "实验训练采用",
+      "kind": "Association",
+      "display": "link",
+      "group": "训练选择",
+      "why": "明确梯度计算、目标和参数更新的分工，区分可选训练方法和论文配置。",
+      "note": "原始DDPM训练配置，非模型身份的必需依赖。",
+      "refs": [
+        "https://arxiv.org/abs/2006.11239"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R044",
+      "a": "yolo-v1",
+      "b": "SU051",
+      "v": "实现目标检测",
+      "kind": "Association",
+      "display": "card",
+      "group": "卡片",
+      "why": "任务与实例已由路径传达。",
+      "note": "原始YOLO单网络检测方案。",
+      "refs": [
+        "https://arxiv.org/abs/1506.02640"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R045",
+      "a": "yolo-v1",
+      "b": "SU016",
+      "v": "采用卷积网络",
+      "kind": "Composition",
+      "display": "link",
+      "group": "架构机制",
+      "why": "解释信息经过哪些局部机制，原型采用不推广为所有变体必需。",
+      "note": "原论文检测网络的主要结构。",
+      "refs": [
+        "https://arxiv.org/abs/1506.02640"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R046",
+      "a": "dqn",
+      "b": "SU039",
+      "v": "以神经近似扩展动作价值学习",
+      "kind": "Association",
+      "display": "link",
+      "group": "方案演进",
+      "why": "对照具体设计变化，不推导完全替代或逆向继承。",
+      "note": "2013DQN方案，表格Q-learning的收敛性质不能直接移植。",
+      "refs": [
+        "https://arxiv.org/abs/1312.5602",
+        "https://artint.info/3e/html/ArtInt3e.Ch13.S4.html"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R047",
+      "a": "dqn",
+      "b": "SU016",
+      "v": "用卷积网络估计动作价值",
+      "kind": "Association",
+      "display": "link",
+      "group": "决策方法",
+      "why": "限定策略、状态或任务环境，避免从一种实现推出普遍依赖。",
+      "note": "原始Atari图像观测方案。",
+      "refs": [
+        "https://arxiv.org/abs/1312.5602"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R048",
+      "a": "ppo",
+      "b": "SU063",
+      "v": "可作为部分RLHF流程的策略优化",
+      "kind": "Association",
+      "display": "link",
+      "group": "训练选择",
+      "why": "明确梯度计算、目标和参数更新的分工，区分可选训练方法和论文配置。",
+      "note": "InstructGPT实例采用PPO；不声明所有RLHF都需要PPO。",
+      "refs": [
+        "https://arxiv.org/abs/1707.06347",
+        "https://arxiv.org/abs/2203.02155"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R049",
+      "a": "SU039",
+      "b": "SU035",
+      "v": "用于决策模型上的控制学习",
+      "kind": "Association",
+      "display": "link",
+      "group": "决策方法",
+      "why": "限定策略、状态或任务环境，避免从一种实现推出普遍依赖。",
+      "note": "有限MDP表格算法，假设与探索条件须满足。",
+      "refs": [
+        "https://artint.info/3e/html/ArtInt3e.Ch13.S4.html",
+        "https://artint.info/3e/html/ArtInt3e.Ch12.S5.html"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R050",
+      "a": "SU038",
+      "b": "SU037",
+      "v": "反复应用最优性更新",
+      "kind": "Association",
+      "display": "link",
+      "group": "决策方法",
+      "why": "限定策略、状态或任务环境，避免从一种实现推出普遍依赖。",
+      "note": "有限折扣MDP中的价值迭代。",
+      "refs": [
+        "https://artint.info/3e/html/ArtInt3e.Ch12.S5.html"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R051",
+      "a": "conditional-probability",
+      "b": "SU036",
+      "v": "为信念更新提供条件概率基础",
+      "kind": "Foundation",
+      "display": "link",
+      "group": "原理依据",
+      "why": "联系具体数学对象与计算，方向按事实阅读，不能解释成调用或时间顺序。",
+      "note": "模型已知时根据动作和观测更新信念。",
+      "refs": [
+        "https://people.csail.mit.edu/lpk/papers/aij98-pomdp.pdf",
+        "https://www.deeplearningbook.org/contents/prob.html"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R053",
+      "a": "conditional-probability",
+      "b": "SU040",
+      "v": "为贝叶斯恒等式提供条件概率基础",
+      "kind": "Foundation",
+      "display": "link",
+      "group": "原理依据",
+      "why": "联系具体数学对象与计算，方向按事实阅读，不能解释成调用或时间顺序。",
+      "note": "条件事件非零时的概率恒等式。",
+      "refs": [
+        "https://artint.info/3e/html/ArtInt3e.Ch9.S1.html"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R054",
+      "a": "random-forest",
+      "b": "SU003",
+      "v": "组合随机化决策树",
+      "kind": "Composition",
+      "display": "link",
+      "group": "架构机制",
+      "why": "解释信息经过哪些局部机制，原型采用不推广为所有变体必需。",
+      "note": "标准分类/回归随机森林。",
+      "refs": [
+        "https://scikit-learn.org/stable/modules/ensemble.html"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R055",
+      "a": "random-forest",
+      "b": "bagging",
+      "v": "采用重采样集成思想",
+      "kind": "Association",
+      "display": "link",
+      "group": "实现路径",
+      "why": "明确实现角色、计算方式或可复用技术，保留具体成立语境。",
+      "note": "典型实现另含特征随机化；可配置是否bootstrap。",
+      "refs": [
+        "https://scikit-learn.org/stable/modules/ensemble.html"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R056",
+      "a": "gradient",
+      "b": "gradient-boosting",
+      "v": "为损失伪残差提供微分基础",
+      "kind": "Foundation",
+      "display": "link",
+      "group": "原理依据",
+      "why": "联系具体数学对象与计算，方向按事实阅读，不能解释成调用或时间顺序。",
+      "note": "经典函数空间梯度提升。",
+      "refs": [
+        "https://scikit-learn.org/stable/modules/ensemble.html"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R058",
+      "a": "SU002",
+      "b": "SU009",
+      "v": "可用作训练目标",
+      "kind": "Association",
+      "display": "link",
+      "group": "训练选择",
+      "why": "明确梯度计算、目标和参数更新的分工，区分可选训练方法和论文配置。",
+      "note": "二元概率分类负对数似然。",
+      "refs": [
+        "https://www.deeplearningbook.org/contents/mlp.html",
+        "https://cs229.stanford.edu/main_notes.pdf"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R059",
+      "a": "SU006",
+      "b": "svd",
+      "v": "可通过矩阵分解求解",
+      "kind": "Association",
+      "display": "link",
+      "group": "实现路径",
+      "why": "明确实现角色、计算方式或可复用技术，保留具体成立语境。",
+      "note": "中心化数据的主方向求解；PCA不等同任意SVD。",
+      "refs": [
+        "https://www.deeplearningbook.org/contents/linear_algebra.html",
+        "https://cs229.stanford.edu/main_notes.pdf"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R060",
+      "a": "SU027",
+      "b": "SU057",
+      "v": "学习词向量实例",
+      "kind": "Association",
+      "display": "link",
+      "group": "实现路径",
+      "why": "明确实现角色、计算方式或可复用技术，保留具体成立语境。",
+      "note": "Skip-gram的词上下文训练设定。",
+      "refs": [
+        "https://arxiv.org/abs/1310.4546"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R061",
+      "a": "SU024",
+      "b": "SU026",
+      "v": "可提供输入词元",
+      "kind": "Association",
+      "display": "card",
+      "group": "卡片",
+      "why": "词元通常送给具体模型，语言建模目标不是接收组件。",
+      "note": "某些自回归模型的子词分词，非必需方案。",
+      "refs": [
+        "https://aclanthology.org/P16-1162/"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R062",
+      "a": "SU057",
+      "b": "ir-vector",
+      "v": "可提供待检索表示",
+      "kind": "Association",
+      "display": "card",
+      "group": "卡片",
+      "why": "任意嵌入并不必然适配同一检索空间，采用 R113 的具体对象。",
+      "note": "稠密语义检索等具体方案；并非所有向量来自学习式嵌入。",
+      "refs": [
+        "https://web.stanford.edu/~jurafsky/slp3/5.pdf",
+        "https://arxiv.org/abs/1603.09320"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R063",
+      "a": "ir-vector",
+      "b": "SU049",
+      "v": "可使用该相似函数",
+      "kind": "Association",
+      "display": "link",
+      "group": "检索与存取",
+      "why": "说明索引、数据组织或评分依据；保留替换实现的条件。",
+      "note": "非零向量归一化方向比较；也可选择其他度量。",
+      "refs": [
+        "https://nlp.stanford.edu/IR-book/html/htmledition/queries-as-vectors-1.html"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R068",
+      "a": "chain-rule",
+      "b": "SU013",
+      "v": "为反向传播提供局部导数组合规则",
+      "kind": "Foundation",
+      "display": "link",
+      "group": "原理依据",
+      "why": "联系具体数学对象与计算，方向按事实阅读，不能解释成调用或时间顺序。",
+      "note": "可微计算图中的反向传播，不包含优化器更新。",
+      "refs": [
+        "https://www.deeplearningbook.org/contents/mlp.html"
+      ],
+      "check": "重点路径复核"
+    },
+    {
+      "id": "R069",
+      "a": "chain-rule",
+      "b": "autodiff",
+      "v": "为自动微分提供链式导数规则",
+      "kind": "Foundation",
+      "display": "link",
+      "group": "原理依据",
+      "why": "联系具体数学对象与计算，方向按事实阅读，不能解释成调用或时间顺序。",
+      "note": "按程序基本运算组合导数。",
+      "refs": [
+        "https://www.tensorflow.org/guide/autodiff"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R070",
+      "a": "gradient",
+      "b": "SU010",
+      "v": "为下降更新提供方向信息",
+      "kind": "Foundation",
+      "display": "link",
+      "group": "原理依据",
+      "why": "联系具体数学对象与计算，方向按事实阅读，不能解释成调用或时间顺序。",
+      "note": "可微目标，不保证任意非凸目标全局最优。",
+      "refs": [
+        "https://www.deeplearningbook.org/contents/numerical.html",
+        "https://www.deeplearningbook.org/contents/optimization.html"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R072",
+      "a": "SU012",
+      "b": "gradient",
+      "v": "累计一阶与二阶矩估计",
+      "kind": "Association",
+      "display": "link",
+      "group": "训练选择",
+      "why": "明确梯度计算、目标和参数更新的分工，区分可选训练方法和论文配置。",
+      "note": "梯度逐元素二阶矩，不是Hessian。",
+      "refs": [
+        "https://arxiv.org/abs/1412.6980"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R073",
+      "a": "SU008",
+      "b": "norm",
+      "v": "在目标中采用参数范数惩罚",
+      "kind": "Association",
+      "display": "link",
+      "group": "训练选择",
+      "why": "明确梯度计算、目标和参数更新的分工，区分可选训练方法和论文配置。",
+      "note": "参数平方L2范数正则化；数学运算使用不自动意味着空间组成或解耦weight decay。",
+      "refs": [
+        "https://www.deeplearningbook.org/contents/regularization.html"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R078",
+      "a": "probability",
+      "b": "expectation",
+      "v": "为期望提供概率分布基础",
+      "kind": "Foundation",
+      "display": "card",
+      "group": "卡片",
+      "why": "学科与其数学对象层次相差过大。",
+      "note": "可积条件成立时。",
+      "refs": [
+        "https://www.deeplearningbook.org/contents/prob.html"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R079",
+      "a": "probability",
+      "b": "kl",
+      "v": "为分布差异提供概率与期望基础",
+      "kind": "Foundation",
+      "display": "card",
+      "group": "卡片",
+      "why": "优先解释 KL 公式，避免把概率论整体当成运行组件。",
+      "note": "绝对连续等支持条件影响有限性。",
+      "refs": [
+        "https://www.deeplearningbook.org/contents/prob.html"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R080",
+      "a": "entropy",
+      "b": "SU009",
+      "v": "有助理解熵与交叉熵的区别",
+      "kind": "Foundation",
+      "display": "card",
+      "group": "卡片",
+      "why": "有助理解不能推出技术依赖。",
+      "note": "分类目标与预测分布；不是目标分布自身的熵。",
+      "refs": [
+        "https://www.deeplearningbook.org/contents/mlp.html",
+        "https://www.deeplearningbook.org/contents/prob.html"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R083",
+      "a": "SU032",
+      "b": "priority-queue",
+      "v": "可维护按f值排序的前沿",
+      "kind": "Association",
+      "display": "link",
+      "group": "检索与存取",
+      "why": "说明索引、数据组织或评分依据；保留替换实现的条件。",
+      "note": "标准最佳优先图搜索实现，重复状态处理另述。",
+      "refs": [
+        "https://artint.info/3e/html/ArtInt3e.Ch3.S6.html",
+        "https://algs4.cs.princeton.edu/24pq/"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R085",
+      "a": "SU050",
+      "b": "adjacency-list",
+      "v": "可用邻接结构保存近邻图",
+      "kind": "Association",
+      "display": "link",
+      "group": "检索与存取",
+      "why": "说明索引、数据组织或评分依据；保留替换实现的条件。",
+      "note": "图索引存储实现，具体工程布局可变。",
+      "refs": [
+        "https://arxiv.org/abs/1603.09320",
+        "https://algs4.cs.princeton.edu/41graph/"
+      ],
+      "check": "重点路径复核"
+    },
+    {
+      "id": "R092",
+      "a": "bert",
+      "b": "encoder-transformer",
+      "v": "采用该架构实现",
+      "kind": "Association",
+      "display": "link",
+      "group": "实现路径",
+      "why": "明确实现角色、计算方式或可复用技术，保留具体成立语境。",
+      "note": "原始BERT双向Transformer编码器。",
+      "refs": [
+        "https://arxiv.org/abs/1810.04805"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R101",
+      "a": "SU028",
+      "b": "representation",
+      "v": "通过重建学习表示",
+      "kind": "Association",
+      "display": "card",
+      "group": "卡片",
+      "why": "表示学习是上级研究目标，不是重建步骤的去向。",
+      "note": "普通自编码器不自动具有可采样生成分布。",
+      "refs": [
+        "https://www.deeplearningbook.org/contents/autoencoders.html"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R102",
+      "a": "vae",
+      "b": "SU028",
+      "v": "采用编码与重建思想并加入概率建模",
+      "kind": "Association",
+      "display": "link",
+      "group": "方案演进",
+      "why": "对照具体设计变化，不推导完全替代或逆向继承。",
+      "note": "VAE有概率生成解释，不把所有Autoencoder宣称为生成器。",
+      "refs": [
+        "https://arxiv.org/abs/1312.6114",
+        "https://www.deeplearningbook.org/contents/autoencoders.html"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R107",
+      "a": "latent-diffusion",
+      "b": "SU028",
+      "v": "采用预训练自编码器构造潜空间",
+      "kind": "Composition",
+      "display": "link",
+      "group": "架构机制",
+      "why": "解释信息经过哪些局部机制，原型采用不推广为所有变体必需。",
+      "note": "论文中使用感知压缩模型，不是任意普通AE都可直接替换。",
+      "refs": [
+        "https://arxiv.org/abs/2112.10752"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R108",
+      "a": "SU026",
+      "b": "ar-generation",
+      "v": "可训练自回归语言生成模型",
+      "kind": "Association",
+      "display": "link",
+      "group": "实现路径",
+      "why": "明确实现角色、计算方式或可复用技术，保留具体成立语境。",
+      "note": "训练目标与模型类别是不同对象。",
+      "refs": [
+        "https://web.stanford.edu/~jurafsky/slp3/7.pdf"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R109",
+      "a": "decoder-transformer",
+      "b": "SU026",
+      "v": "可实现因果语言建模",
+      "kind": "Association",
+      "display": "link",
+      "group": "实现路径",
+      "why": "明确实现角色、计算方式或可复用技术，保留具体成立语境。",
+      "note": "因果掩码和逐词元预测。",
+      "refs": [
+        "https://web.stanford.edu/~jurafsky/slp3/7.pdf"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R112",
+      "a": "dpr",
+      "b": "bert",
+      "v": "用预训练BERT初始化编码器",
+      "kind": "Association",
+      "display": "link",
+      "group": "训练选择",
+      "why": "明确梯度计算、目标和参数更新的分工，区分可选训练方法和论文配置。",
+      "note": "原论文问题/段落双编码器，不指任意BERT都可直接检索。",
+      "refs": [
+        "https://arxiv.org/abs/2004.04906"
+      ],
+      "check": "重点路径复核"
+    },
+    {
+      "id": "R113",
+      "a": "dpr",
+      "b": "SU057",
+      "v": "学习查询与段落表示",
+      "kind": "Association",
+      "display": "link",
+      "group": "检索与存取",
+      "why": "说明索引、数据组织或评分依据；保留替换实现的条件。",
+      "note": "稠密向量表示用于候选检索。",
+      "refs": [
+        "https://arxiv.org/abs/2004.04906"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R114",
+      "a": "dpr",
+      "b": "ir-vector",
+      "v": "用近邻搜索查找高分段落",
+      "kind": "Association",
+      "display": "link",
+      "group": "检索与存取",
+      "why": "说明索引、数据组织或评分依据；保留替换实现的条件。",
+      "note": "原DPR使用最大内积搜索；HNSW不是必需实现。",
+      "refs": [
+        "https://arxiv.org/abs/2004.04906"
+      ],
+      "check": "重点路径复核"
+    },
+    {
+      "id": "R115",
+      "a": "sbert",
+      "b": "bert",
+      "v": "采用孪生BERT结构",
+      "kind": "Association",
+      "display": "link",
+      "group": "方案演进",
+      "why": "对照具体设计变化，不推导完全替代或逆向继承。",
+      "note": "2019句向量学习方案。",
+      "refs": [
+        "https://arxiv.org/abs/1908.10084"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R116",
+      "a": "sbert",
+      "b": "SU049",
+      "v": "可按余弦比较句向量",
+      "kind": "Association",
+      "display": "link",
+      "group": "检索与存取",
+      "why": "说明索引、数据组织或评分依据；保留替换实现的条件。",
+      "note": "原方法语义相似应用。",
+      "refs": [
+        "https://arxiv.org/abs/1908.10084"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R117",
+      "a": "bert-reranker",
+      "b": "bert",
+      "v": "采用BERT联合编码查询段落",
+      "kind": "Association",
+      "display": "link",
+      "group": "检索与存取",
+      "why": "说明索引、数据组织或评分依据；保留替换实现的条件。",
+      "note": "初检后重评分，不移动BERT默认星系。",
+      "refs": [
+        "https://arxiv.org/abs/1901.04085"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R121",
+      "a": "policy-gradient",
+      "b": "rl",
+      "v": "用于奖励驱动的策略学习",
+      "kind": "Association",
+      "display": "card",
+      "group": "卡片",
+      "why": "目标背景已由强化学习路径交代。",
+      "note": "策略梯度是强化学习中直接优化期望回报的一类方法，不以领域空间归属代替算法类型。",
+      "refs": [
+        "https://spinningup.openai.com/en/latest/algorithms/vpg.html"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R122",
+      "a": "ppo",
+      "b": "policy-gradient",
+      "v": "采用策略梯度优化",
+      "kind": "Association",
+      "display": "link",
+      "group": "决策方法",
+      "why": "限定策略、状态或任务环境，避免从一种实现推出普遍依赖。",
+      "note": "裁剪或KL约束方案，原论文包含变体。",
+      "refs": [
+        "https://arxiv.org/abs/1707.06347"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R124",
+      "a": "actor-critic",
+      "b": "policy-gradient",
+      "v": "可用价值估计辅助策略梯度",
+      "kind": "Association",
+      "display": "link",
+      "group": "决策方法",
+      "why": "限定策略、状态或任务环境，避免从一种实现推出普遍依赖。",
+      "note": "部分方法共享构件，不将分类当互斥。",
+      "refs": [
+        "https://spinningup.openai.com/en/latest/algorithms/vpg.html",
+        "https://arxiv.org/abs/1602.01783"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R125",
+      "a": "ppo",
+      "b": "actor-critic",
+      "v": "常结合价值估计实现",
+      "kind": "Association",
+      "display": "link",
+      "group": "决策方法",
+      "why": "限定策略、状态或任务环境，避免从一种实现推出普遍依赖。",
+      "note": "原论文及常见实现，非定义所有PPO变体必须结构。",
+      "refs": [
+        "https://arxiv.org/abs/1707.06347"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R127",
+      "a": "SU038",
+      "b": "SU035",
+      "v": "使用模型进行价值迭代求解",
+      "kind": "Association",
+      "display": "link",
+      "group": "决策方法",
+      "why": "限定策略、状态或任务环境，避免从一种实现推出普遍依赖。",
+      "note": "模型已知的有限折扣MDP，不是通过交互学习模型。",
+      "refs": [
+        "https://artint.info/3e/html/ArtInt3e.Ch12.S5.html"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R128",
+      "a": "linear-algebra",
+      "b": "nn",
+      "v": "支撑参数与表示运算的理解",
+      "kind": "Foundation",
+      "display": "card",
+      "group": "卡片",
+      "why": "线性代数作为认识背景，精确运算改循 R038、T140。",
+      "note": "矩阵/向量运算，非强制学习路线。",
+      "refs": [
+        "https://www.deeplearningbook.org/contents/linear_algebra.html",
+        "https://www.deeplearningbook.org/contents/mlp.html"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R129",
+      "a": "linear-algebra",
+      "b": "SU006",
+      "v": "支撑主方向与分解的理解",
+      "kind": "Foundation",
+      "display": "card",
+      "group": "卡片",
+      "why": "理解提示保留在内容，具体计算循 R059。",
+      "note": "PCA的线性投影与矩阵分解。",
+      "refs": [
+        "https://cs229.stanford.edu/main_notes.pdf",
+        "https://www.deeplearningbook.org/contents/linear_algebra.html"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R130",
+      "a": "calculus",
+      "b": "autodiff",
+      "v": "提供导数与链式规则基础",
+      "kind": "Foundation",
+      "display": "card",
+      "group": "卡片",
+      "why": "计算方法与学科背景过宽，直接看 R069。",
+      "note": "自动微分是程序机制，不是微分学全部。",
+      "refs": [
+        "https://www.deeplearningbook.org/contents/mlp.html",
+        "https://www.tensorflow.org/guide/autodiff"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R131",
+      "a": "data-structures",
+      "b": "search",
+      "v": "提供前沿与图存储实现",
+      "kind": "Association",
+      "display": "card",
+      "group": "卡片",
+      "why": "两端过宽，换用 R083、R085 的实现事实。",
+      "note": "队列/栈/优先队列按具体算法选择，不是所有算法都需全部结构。",
+      "refs": [
+        "https://artint.info/3e/html/ArtInt3e.Ch3.S5.html",
+        "https://algs4.cs.princeton.edu/13stacks/",
+        "https://algs4.cs.princeton.edu/24pq/"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R136",
+      "a": "bart",
+      "b": "transformer-family",
+      "v": "采用编码器—解码器结构",
+      "kind": "Association",
+      "display": "link",
+      "group": "实现路径",
+      "why": "明确实现角色、计算方式或可复用技术，保留具体成立语境。",
+      "note": "原始BART结合双向编码器与自回归解码器。",
+      "refs": [
+        "https://arxiv.org/abs/1910.13461"
+      ],
+      "check": "重点路径复核"
+    },
+    {
+      "id": "R137",
+      "a": "bart",
+      "b": "ar-generation",
+      "v": "采用条件自回归生成",
+      "kind": "Association",
+      "display": "link",
+      "group": "实现路径",
+      "why": "明确实现角色、计算方式或可复用技术，保留具体成立语境。",
+      "note": "解码器根据编码输入逐词元生成；不是所有自编码器都具备同样生成模型。",
+      "refs": [
+        "https://arxiv.org/abs/1910.13461"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R138",
+      "a": "dpr",
+      "b": "bart",
+      "v": "在原始RAG中协同检索与生成",
+      "kind": "Association",
+      "display": "card",
+      "group": "卡片",
+      "why": "方案协作没有通用的单向依赖。在 2020 方案内用检索证据的去向解释。",
+      "note": "2020RAG使用DPR式检索器和BART生成器；不是二者的一般强制依赖。",
+      "refs": [
+        "https://arxiv.org/abs/2005.11401",
+        "https://arxiv.org/abs/2004.04906",
+        "https://arxiv.org/abs/1910.13461"
+      ],
+      "check": "重点路径复核"
+    },
+    {
+      "id": "R146",
+      "a": "SU064",
+      "b": "reranking",
+      "v": "部分方案可引入重排",
+      "kind": "Association",
+      "display": "topic",
+      "group": "主题条件",
+      "why": "可选方案说明，不把主题设为星体端点。",
+      "note": "在初检候选之上进一步选择内容；原始2020RAG非必备。",
+      "refs": [
+        "https://arxiv.org/abs/2312.10997",
+        "https://arxiv.org/abs/1901.04085"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R147",
+      "a": "rag-2020",
+      "b": "dpr",
+      "v": "采用DPR式稠密检索器",
+      "kind": "Composition",
+      "display": "link",
+      "group": "架构机制",
+      "why": "解释信息经过哪些局部机制，原型采用不推广为所有变体必需。",
+      "note": "原论文固定文档编码器/索引并训练查询编码器等设置须按原文区分。",
+      "refs": [
+        "https://arxiv.org/abs/2005.11401",
+        "https://arxiv.org/abs/2004.04906"
+      ],
+      "check": "重点路径复核"
+    },
+    {
+      "id": "R148",
+      "a": "rag-2020",
+      "b": "bart",
+      "v": "采用BART生成器",
+      "kind": "Composition",
+      "display": "link",
+      "group": "架构机制",
+      "why": "解释信息经过哪些局部机制，原型采用不推广为所有变体必需。",
+      "note": "限定2020原论文的序列生成组件。",
+      "refs": [
+        "https://arxiv.org/abs/2005.11401",
+        "https://arxiv.org/abs/1910.13461"
+      ],
+      "check": "重点路径复核"
+    },
+    {
+      "id": "R156",
+      "a": "fid",
+      "b": "t5",
+      "v": "采用T5编码器与解码器",
+      "kind": "Composition",
+      "display": "link",
+      "group": "架构机制",
+      "why": "解释信息经过哪些局部机制，原型采用不推广为所有变体必需。",
+      "note": "原FiD的开放域问答模型配置。",
+      "refs": [
+        "https://arxiv.org/abs/2007.01282",
+        "https://arxiv.org/abs/1910.10683"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R158",
+      "a": "t5",
+      "b": "transformer-family",
+      "v": "采用编码器—解码器架构",
+      "kind": "Association",
+      "display": "link",
+      "group": "实现路径",
+      "why": "明确实现角色、计算方式或可复用技术，保留具体成立语境。",
+      "note": "原始T5结构及文本到文本任务形式。",
+      "refs": [
+        "https://arxiv.org/abs/1910.10683"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R159",
+      "a": "roberta",
+      "b": "bert",
+      "v": "扩展BERT预训练方案",
+      "kind": "Association",
+      "display": "link",
+      "group": "方案演进",
+      "why": "对照具体设计变化，不推导完全替代或逆向继承。",
+      "note": "修改数据、训练规模和目标设置，不是替换所有BERT应用。",
+      "refs": [
+        "https://arxiv.org/abs/1907.11692"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R160",
+      "a": "roberta",
+      "b": "encoder-transformer",
+      "v": "采用双向编码器结构",
+      "kind": "Association",
+      "display": "link",
+      "group": "实现路径",
+      "why": "明确实现角色、计算方式或可复用技术，保留具体成立语境。",
+      "note": "架构与预训练优化方法分开。",
+      "refs": [
+        "https://arxiv.org/abs/1907.11692"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R161",
+      "a": "roberta",
+      "b": "SU025",
+      "v": "采用动态掩码预训练",
+      "kind": "Association",
+      "display": "link",
+      "group": "训练选择",
+      "why": "明确梯度计算、目标和参数更新的分工，区分可选训练方法和论文配置。",
+      "note": "MLM保留，原论文对其他训练选择进行了比较。",
+      "refs": [
+        "https://arxiv.org/abs/1907.11692"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R162",
+      "a": "vit",
+      "b": "encoder-transformer",
+      "v": "采用图像块序列编码",
+      "kind": "Association",
+      "display": "card",
+      "group": "卡片",
+      "why": "图像块编码描述 ViT 的做法，箭头容易误读为整个编码器家族的要求。",
+      "note": "原始ViT图像分类使用Transformer编码器。",
+      "refs": [
+        "https://arxiv.org/abs/2010.11929"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R163",
+      "a": "vit",
+      "b": "matrix-product",
+      "v": "计算投影与注意力矩阵运算",
+      "kind": "Association",
+      "display": "link",
+      "group": "实现路径",
+      "why": "明确实现角色、计算方式或可复用技术，保留具体成立语境。",
+      "note": "patch线性映射与注意力等网络运算，非所有算子都只是矩阵乘。",
+      "refs": [
+        "https://arxiv.org/abs/2010.11929",
+        "https://arxiv.org/html/1706.03762v7"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R166",
+      "a": "gat",
+      "b": "SU054",
+      "v": "采用邻居注意力权重",
+      "kind": "Association",
+      "display": "link",
+      "group": "实现路径",
+      "why": "明确实现角色、计算方式或可复用技术，保留具体成立语境。",
+      "note": "原论文的注意力不是必须等同缩放点积公式。",
+      "refs": [
+        "https://arxiv.org/abs/1710.10903"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R167",
+      "a": "gcn",
+      "b": "adjacency-list",
+      "v": "图结构可由邻接表示提供",
+      "kind": "Association",
+      "display": "link",
+      "group": "检索与存取",
+      "why": "说明索引、数据组织或评分依据；保留替换实现的条件。",
+      "note": "图结构语义可相同，具体稀疏矩阵计算实现未必直接使用邻接表。",
+      "refs": [
+        "https://arxiv.org/abs/1609.02907",
+        "https://algs4.cs.princeton.edu/41graph/"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R168",
+      "a": "ddim",
+      "b": "ddpm",
+      "v": "可复用相同训练目标的模型",
+      "kind": "Association",
+      "display": "link",
+      "group": "方案演进",
+      "why": "对照具体设计变化，不推导完全替代或逆向继承。",
+      "note": "原论文非马尔可夫过程与采样方案，不是每次采样都必须重新训练。",
+      "refs": [
+        "https://arxiv.org/abs/2010.02502"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R170",
+      "a": "sam",
+      "b": "vit",
+      "v": "使用ViT图像编码器",
+      "kind": "Composition",
+      "display": "link",
+      "group": "架构机制",
+      "why": "解释信息经过哪些局部机制，原型采用不推广为所有变体必需。",
+      "note": "2023原始SAM架构，不概括全部后续SAM变体。",
+      "refs": [
+        "https://arxiv.org/abs/2304.02643"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R171",
+      "a": "sam",
+      "b": "SU056",
+      "v": "使用轻量掩码解码器角色",
+      "kind": "Composition",
+      "display": "link",
+      "group": "架构机制",
+      "why": "解释信息经过哪些局部机制，原型采用不推广为所有变体必需。",
+      "note": "原模型prompt编码和mask输出，角色不是Transformer解码器家族同义词。",
+      "refs": [
+        "https://arxiv.org/abs/2304.02643"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R172",
+      "a": "sam",
+      "b": "vision",
+      "v": "实现提示式掩码预测",
+      "kind": "Association",
+      "display": "card",
+      "group": "卡片",
+      "why": "任务背景过宽，保留具体说明。",
+      "note": "提示式分割不等同固定语义类别分割任务。",
+      "refs": [
+        "https://arxiv.org/abs/2304.02643"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R174",
+      "a": "clip",
+      "b": "SU049",
+      "v": "用归一化图文表示相似性打分",
+      "kind": "Association",
+      "display": "link",
+      "group": "实现路径",
+      "why": "明确实现角色、计算方式或可复用技术，保留具体成立语境。",
+      "note": "原始CLIP归一化表示的点积/余弦解释；温度尺度另述。",
+      "refs": [
+        "https://arxiv.org/abs/2103.00020"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R175",
+      "a": "clip",
+      "b": "SU009",
+      "v": "采用对称分类式对比训练损失",
+      "kind": "Association",
+      "display": "link",
+      "group": "训练选择",
+      "why": "明确梯度计算、目标和参数更新的分工，区分可选训练方法和论文配置。",
+      "note": "原论文批内图文匹配的双向交叉熵目标。",
+      "refs": [
+        "https://arxiv.org/abs/2103.00020"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R176",
+      "a": "dpo",
+      "b": "SU061",
+      "v": "直接优化偏好适配目标",
+      "kind": "Association",
+      "display": "card",
+      "group": "卡片",
+      "why": "调优方法与上级间不画流程箭头。",
+      "note": "成对偏好下的闭式目标变换，不声称属于必须在线强化学习流程。",
+      "refs": [
+        "https://arxiv.org/abs/2305.18290"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R177",
+      "a": "dpo",
+      "b": "ppo",
+      "v": "提供另一种偏好策略优化路线",
+      "kind": "Association",
+      "display": "card",
+      "group": "卡片",
+      "why": "替代路线不等价，保留比较条件。",
+      "note": "在模型偏好适配任务下比较；DPO不包含PPO运行步骤。",
+      "refs": [
+        "https://arxiv.org/abs/2305.18290",
+        "https://arxiv.org/abs/2203.02155"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R178",
+      "a": "qlora",
+      "b": "lora",
+      "v": "结合低秩适配参数",
+      "kind": "Composition",
+      "display": "link",
+      "group": "架构机制",
+      "why": "解释信息经过哪些局部机制，原型采用不推广为所有变体必需。",
+      "note": "冻结量化基础模型并训练低秩适配器。",
+      "refs": [
+        "https://arxiv.org/abs/2305.14314"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R179",
+      "a": "qlora",
+      "b": "SU061",
+      "v": "实现量化基础权重上的适配",
+      "kind": "Association",
+      "display": "card",
+      "group": "卡片",
+      "why": "保留低秩参数联系 R178，微调由聚合解释。",
+      "note": "量化计算配置与训练目标需区分。",
+      "refs": [
+        "https://arxiv.org/abs/2305.14314"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R180",
+      "a": "flash-attention",
+      "b": "SU020",
+      "v": "实现IO感知的精确注意力计算",
+      "kind": "Association",
+      "display": "link",
+      "group": "实现路径",
+      "why": "明确实现角色、计算方式或可复用技术，保留具体成立语境。",
+      "note": "原算法关注片上/显存读写，不把其称为近似注意力。",
+      "refs": [
+        "https://arxiv.org/abs/2205.14135"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R197",
+      "a": "react",
+      "b": "SU026",
+      "v": "可用语言模型生成行动与推理轨迹",
+      "kind": "Association",
+      "display": "card",
+      "group": "卡片",
+      "why": "自回归语言建模是目标，不能代指 ReAct 所调用的具体语言模型。",
+      "note": "原论文交互任务，不把所有因果语言模型都视为Agent。",
+      "refs": [
+        "https://arxiv.org/abs/2210.03629"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R198",
+      "a": "react",
+      "b": "decision-system",
+      "v": "提供语言交互决策的具体方法",
+      "kind": "Association",
+      "display": "card",
+      "group": "卡片",
+      "why": "规划与决策过宽，ReAct 与具体环境交互待补证。",
+      "note": "与经典规划/MDP形式模型分别理解。",
+      "refs": [
+        "https://arxiv.org/abs/2210.03629"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R201",
+      "a": "SU018",
+      "b": "SU013",
+      "v": "可用反向传播求参数梯度",
+      "kind": "Association",
+      "display": "link",
+      "group": "训练选择",
+      "why": "明确梯度计算、目标和参数更新的分工，区分可选训练方法和论文配置。",
+      "note": "时间展开的门控循环网络训练；不保证长程梯度永不衰减。",
+      "refs": [
+        "https://www.deeplearningbook.org/contents/rnn.html"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R202",
+      "a": "gru",
+      "b": "SU017",
+      "v": "实现门控循环状态更新",
+      "kind": "Association",
+      "display": "card",
+      "group": "卡片",
+      "why": "门控结构属于家族内说明。",
+      "note": "具体门控结构与已有家族关系分开。",
+      "refs": [
+        "https://www.deeplearningbook.org/contents/rnn.html"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R203",
+      "a": "encoder-transformer",
+      "b": "SU021",
+      "v": "采用自注意力交互",
+      "kind": "Composition",
+      "display": "link",
+      "group": "架构机制",
+      "why": "解释信息经过哪些局部机制，原型采用不推广为所有变体必需。",
+      "note": "BERT等标准Transformer编码器结构，不包括任意神经编码器。",
+      "refs": [
+        "https://arxiv.org/abs/1810.04805",
+        "https://arxiv.org/html/1706.03762v7"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R204",
+      "a": "decoder-transformer",
+      "b": "SU021",
+      "v": "采用因果遮罩自注意力",
+      "kind": "Composition",
+      "display": "link",
+      "group": "架构机制",
+      "why": "解释信息经过哪些局部机制，原型采用不推广为所有变体必需。",
+      "note": "自回归解码结构；self不代表必须无mask。",
+      "refs": [
+        "https://web.stanford.edu/~jurafsky/slp3/7.pdf",
+        "https://arxiv.org/html/1706.03762v7"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R205",
+      "a": "bert",
+      "b": "gelu",
+      "v": "采用GELU非线性",
+      "kind": "Composition",
+      "display": "link",
+      "group": "架构机制",
+      "why": "解释信息经过哪些局部机制，原型采用不推广为所有变体必需。",
+      "note": "原始BERT架构配置，不推广所有编码器。",
+      "refs": [
+        "https://arxiv.org/abs/1810.04805"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R206",
+      "a": "bart",
+      "b": "SU055",
+      "v": "以双向编码器处理输入",
+      "kind": "Composition",
+      "display": "link",
+      "group": "架构机制",
+      "why": "解释信息经过哪些局部机制，原型采用不推广为所有变体必需。",
+      "note": "原始BART的编码器角色。",
+      "refs": [
+        "https://arxiv.org/abs/1910.13461"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R207",
+      "a": "bart",
+      "b": "SU056",
+      "v": "以自回归解码器重建输出",
+      "kind": "Composition",
+      "display": "link",
+      "group": "架构机制",
+      "why": "解释信息经过哪些局部机制，原型采用不推广为所有变体必需。",
+      "note": "角色与神经解码器具体架构类别区分。",
+      "refs": [
+        "https://arxiv.org/abs/1910.13461"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R208",
+      "a": "SU028",
+      "b": "SU055",
+      "v": "使用编码器构造潜在表示",
+      "kind": "Composition",
+      "display": "link",
+      "group": "架构机制",
+      "why": "解释信息经过哪些局部机制，原型采用不推广为所有变体必需。",
+      "note": "普通自编码器的编码/重建设定。",
+      "refs": [
+        "https://www.deeplearningbook.org/contents/autoencoders.html"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R209",
+      "a": "SU028",
+      "b": "SU056",
+      "v": "使用解码器重建输入",
+      "kind": "Composition",
+      "display": "link",
+      "group": "架构机制",
+      "why": "解释信息经过哪些局部机制，原型采用不推广为所有变体必需。",
+      "note": "重建模型不自动提供可直接采样的生成分布。",
+      "refs": [
+        "https://www.deeplearningbook.org/contents/autoencoders.html"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R210",
+      "a": "SU027",
+      "b": "representation",
+      "v": "通过词上下文任务学习表示",
+      "kind": "Association",
+      "display": "card",
+      "group": "卡片",
+      "why": "训练目的与默认归属重叠。",
+      "note": "Skip-gram训练目标，不等同整个word2vec软件包。",
+      "refs": [
+        "https://arxiv.org/abs/1310.4546"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R211",
+      "a": "SU005",
+      "b": "unsupervised",
+      "v": "执行质心式聚类",
+      "kind": "Association",
+      "display": "card",
+      "group": "卡片",
+      "why": "由聚合表达。",
+      "note": "给定簇数与平方距离目标的k-means。",
+      "refs": [
+        "https://cs229.stanford.edu/main_notes.pdf"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R212",
+      "a": "SU006",
+      "b": "representation",
+      "v": "可提供线性低维表示",
+      "kind": "Association",
+      "display": "link",
+      "group": "实现路径",
+      "why": "明确实现角色、计算方式或可复用技术，保留具体成立语境。",
+      "note": "中心化数据的线性投影，默认空间仍为降维体系。",
+      "refs": [
+        "https://cs229.stanford.edu/main_notes.pdf"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R216",
+      "a": "dropout",
+      "b": "regularization",
+      "v": "提供随机屏蔽式正则化",
+      "kind": "Association",
+      "display": "card",
+      "group": "卡片",
+      "why": "局部功能由正则化卡片解释。",
+      "note": "训练与推理缩放约定不同。",
+      "refs": [
+        "https://www.deeplearningbook.org/contents/regularization.html"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R217",
+      "a": "early-stopping",
+      "b": "regularization",
+      "v": "通过验证表现控制停止",
+      "kind": "Association",
+      "display": "card",
+      "group": "卡片",
+      "why": "早停条件不是传给上级的数据。",
+      "note": "泛化控制用途，不是强制使用交叉验证。",
+      "refs": [
+        "https://www.deeplearningbook.org/contents/regularization.html"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R218",
+      "a": "cross-validation",
+      "b": "regularization",
+      "v": "支持模型评估与选择",
+      "kind": "Association",
+      "display": "card",
+      "group": "卡片",
+      "why": "评估与选择不能直接解释为正则化依赖，待复核聚合范围。",
+      "note": "体系内承担评估角色，不将CV称为正则化算法。",
+      "refs": [
+        "https://scikit-learn.org/stable/modules/cross_validation.html"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R219",
+      "a": "probability",
+      "b": "SU035",
+      "v": "为随机转移提供形式基础",
+      "kind": "Foundation",
+      "display": "link",
+      "group": "原理依据",
+      "why": "联系具体数学对象与计算，方向按事实阅读，不能解释成调用或时间顺序。",
+      "note": "随机MDP模型的转移概率与期望回报。",
+      "refs": [
+        "https://artint.info/3e/html/ArtInt3e.Ch12.S5.html",
+        "https://www.deeplearningbook.org/contents/prob.html"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R220",
+      "a": "expectation",
+      "b": "SU037",
+      "v": "为价值递归中的期望提供基础",
+      "kind": "Foundation",
+      "display": "link",
+      "group": "原理依据",
+      "why": "联系具体数学对象与计算，方向按事实阅读，不能解释成调用或时间顺序。",
+      "note": "有限折扣MDP的期望形式，非任意控制问题。",
+      "refs": [
+        "https://artint.info/3e/html/ArtInt3e.Ch12.S5.html",
+        "https://www.deeplearningbook.org/contents/prob.html"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R221",
+      "a": "SU035",
+      "b": "SU036",
+      "v": "可扩展为部分可观测模型",
+      "kind": "Association",
+      "display": "link",
+      "group": "方案演进",
+      "why": "对照具体设计变化，不推导完全替代或逆向继承。",
+      "note": "新增观测结构及信念状态，不把POMDP当作特定算法。",
+      "refs": [
+        "https://people.csail.mit.edu/lpk/papers/aij98-pomdp.pdf"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R225",
+      "a": "a3c",
+      "b": "SU017",
+      "v": "可用循环网络处理部分观测",
+      "kind": "Association",
+      "display": "link",
+      "group": "决策方法",
+      "why": "限定策略、状态或任务环境，避免从一种实现推出普遍依赖。",
+      "note": "原论文的部分实验配置，不是A3C定义必需架构。",
+      "refs": [
+        "https://arxiv.org/abs/1602.01783"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R226",
+      "a": "SU034",
+      "b": "SU035",
+      "v": "可用模拟搜索规划行动",
+      "kind": "Association",
+      "display": "link",
+      "group": "决策方法",
+      "why": "限定策略、状态或任务环境，避免从一种实现推出普遍依赖。",
+      "note": "在具有可查询模拟器的决策问题中应用MCTS，不宣称所有MDP必须MCTS。",
+      "refs": [
+        "https://repository.essex.ac.uk/4117/1/MCTS-Survey.pdf",
+        "https://artint.info/3e/html/ArtInt3e.Ch12.S5.html"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R227",
+      "a": "SU031",
+      "b": "priority-queue",
+      "v": "可用优先队列维护累计代价前沿",
+      "kind": "Association",
+      "display": "link",
+      "group": "检索与存取",
+      "why": "说明索引、数据组织或评分依据；保留替换实现的条件。",
+      "note": "一致代价搜索的常见实现。",
+      "refs": [
+        "https://artint.info/3e/html/ArtInt3e.Ch3.S5.html",
+        "https://algs4.cs.princeton.edu/24pq/"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R228",
+      "a": "greedy-search",
+      "b": "priority-queue",
+      "v": "可按启发式值维护前沿",
+      "kind": "Association",
+      "display": "link",
+      "group": "检索与存取",
+      "why": "说明索引、数据组织或评分依据；保留替换实现的条件。",
+      "note": "贪心最佳优先搜索，最优性不保证。",
+      "refs": [
+        "https://artint.info/3e/html/ArtInt3e.Ch3.S6.html",
+        "https://algs4.cs.princeton.edu/24pq/"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R232",
+      "a": "SU044",
+      "b": "SU045",
+      "v": "提供更广逻辑语言的对照",
+      "kind": "Foundation",
+      "display": "card",
+      "group": "卡片",
+      "why": "教学对照缺乏默认导航收益。",
+      "note": "命题定子句前向推理是更受限语言，不是完整一阶推理实现。",
+      "refs": [
+        "https://artint.info/3e/html/ArtInt3e.Ch15.S3.html",
+        "https://artint.info/3e/html/ArtInt3e.Ch5.S3.html"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R234",
+      "a": "flat",
+      "b": "ir-vector",
+      "v": "实现原向量穷举近邻搜索",
+      "kind": "Association",
+      "display": "card",
+      "group": "卡片",
+      "why": "与默认归属重复。",
+      "note": "给定度量与原向量比较，不泛指所有含Flat名称的压缩索引。",
+      "refs": [
+        "https://github.com/facebookresearch/faiss/wiki/Faiss-indexes"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R235",
+      "a": "ivf",
+      "b": "ir-vector",
+      "v": "实现分区候选近邻检索",
+      "kind": "Association",
+      "display": "card",
+      "group": "卡片",
+      "why": "与默认归属重复。",
+      "note": "探测部分分区可能漏掉全局近邻；IVFFlat分区内不压缩向量。",
+      "refs": [
+        "https://github.com/facebookresearch/faiss/wiki/Faiss-indexes"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R239",
+      "a": "sbert",
+      "b": "dense-retrieval",
+      "v": "可为语义检索提供句向量",
+      "kind": "Association",
+      "display": "link",
+      "group": "检索与存取",
+      "why": "说明索引、数据组织或评分依据；保留替换实现的条件。",
+      "note": "原方法的句向量检索应用，不等同DPR训练目标。",
+      "refs": [
+        "https://arxiv.org/abs/1908.10084"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "R240",
+      "a": "bert-reranker",
+      "b": "reranking",
+      "v": "实现候选段落再评分",
+      "kind": "Association",
+      "display": "card",
+      "group": "卡片",
+      "why": "由聚合表达。",
+      "note": "2019方案，初检候选来源与模型配置另述。",
+      "refs": [
+        "https://arxiv.org/abs/1901.04085"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "T135",
+      "a": "SU019",
+      "b": "residual",
+      "v": "子层使用残差连接",
+      "kind": "Composition",
+      "display": "link",
+      "group": "架构机制",
+      "why": "解释信息经过哪些局部机制，原型采用不推广为所有变体必需。",
+      "note": "原始 Transformer 在各子层周围设置残差连接。借用这一机制不意味着它属于卷积网络。",
+      "refs": [
+        "https://arxiv.org/pdf/1706.03762#page=3"
+      ],
+      "check": "重点路径复核"
+    },
+    {
+      "id": "T136",
+      "a": "resnext",
+      "b": "resnet",
+      "v": "扩展残差块",
+      "kind": "Association",
+      "display": "link",
+      "group": "方案演进",
+      "why": "对照具体设计变化，不推导完全替代或逆向继承。",
+      "note": "ResNeXt 聚合多个相同拓扑的变换，考察分支数量。",
+      "refs": [
+        "https://arxiv.org/abs/1611.05431"
+      ],
+      "check": "重点路径复核"
+    },
+    {
+      "id": "T137",
+      "a": "inception-resnet",
+      "b": "residual",
+      "v": "引入残差捷径",
+      "kind": "Composition",
+      "display": "link",
+      "group": "架构机制",
+      "why": "解释信息经过哪些局部机制，原型采用不推广为所有变体必需。",
+      "note": "多分支变换投影到合适的通道数后与捷径相加。",
+      "refs": [
+        "https://arxiv.org/abs/1602.07261"
+      ],
+      "check": "重点路径复核"
+    },
+    {
+      "id": "T138",
+      "a": "vit",
+      "b": "SU019",
+      "v": "沿用编码器设计",
+      "kind": "Association",
+      "display": "link",
+      "group": "方案演进",
+      "why": "对照具体设计变化，不推导完全替代或逆向继承。",
+      "note": "ViT 将图像块投影成序列，使用原始架构的编码器设计，不要求解码器。",
+      "refs": [
+        "https://arxiv.org/abs/2010.11929"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "T139",
+      "a": "SU019",
+      "b": "SU021",
+      "v": "用自注意力汇集上下文",
+      "kind": "Composition",
+      "display": "link",
+      "group": "架构机制",
+      "why": "解释信息经过哪些局部机制，原型采用不推广为所有变体必需。",
+      "note": "原始架构的编码器使用自注意力，解码器使用带掩码的自注意力。",
+      "refs": [
+        "https://arxiv.org/pdf/1706.03762#page=5"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "T140",
+      "a": "SU020",
+      "b": "inner-product",
+      "v": "按内积计算匹配分数",
+      "kind": "Foundation",
+      "display": "link",
+      "group": "原理依据",
+      "why": "联系具体数学对象与计算，方向按事实阅读，不能解释成调用或时间顺序。",
+      "note": "缩放前的查询和键逐对做内积。",
+      "refs": [
+        "https://arxiv.org/pdf/1706.03762#page=4"
+      ],
+      "check": "重点路径复核"
+    },
+    {
+      "id": "T141",
+      "a": "qdrant",
+      "b": "SU050",
+      "v": "支持 HNSW 向量索引",
+      "kind": "Association",
+      "display": "link",
+      "group": "检索与存取",
+      "why": "说明索引、数据组织或评分依据；保留替换实现的条件。",
+      "note": "这里只说明该数据库可用的索引，不推断所有库都用它，也不属于 2020 年 RAG 论文的配置。",
+      "refs": [
+        "https://qdrant.tech/documentation/concepts/indexing/"
+      ],
+      "check": "重点路径复核"
+    },
+    {
+      "id": "T142",
+      "a": "SU064",
+      "b": "SU048",
+      "v": "有些实现可用词法检索",
+      "kind": "Association",
+      "display": "topic",
+      "group": "主题条件",
+      "why": "可选方案说明，不把主题设为星体端点。",
+      "note": "BM25 是可选的词法召回方式，区别于 Lewis 等人论文的 DPR 式稠密检索器。",
+      "refs": [
+        "https://arxiv.org/abs/2312.10997"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "T143",
+      "a": "densenet",
+      "b": "resnet",
+      "v": "跨层组合方式不同",
+      "kind": "Association",
+      "display": "card",
+      "group": "卡片",
+      "why": "比较须限定特征组合方式，箭头容易误示演化，保留卡片。",
+      "note": "在块内，DenseNet 拼接来自多层的特征，典型残差块把变换输出与捷径相加。",
+      "refs": [
+        "https://arxiv.org/abs/1608.06993"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "T144",
+      "a": "SU054",
+      "b": "SU019",
+      "v": "支撑原型的信息交互",
+      "kind": "Foundation",
+      "display": "card",
+      "group": "卡片",
+      "why": "与具体注意力机制论述重叠，避免粗粒度反向重复。",
+      "note": "编码器内部、解码器内部与编码解码之间使用注意力，三者输入来源不同。",
+      "refs": [
+        "https://arxiv.org/pdf/1706.03762#page=5"
+      ],
+      "check": "语义及展示复核，沿用原来源"
+    },
+    {
+      "id": "X01",
+      "a": "mysql",
+      "b": "innodb",
+      "v": "默认表引擎为",
+      "kind": "Association",
+      "display": "link",
+      "group": "检索与存取",
+      "why": "说明索引、数据组织或评分依据；保留替换实现的条件。",
+      "note": "MySQL 8.4 未修改默认设置的建表场景。可选择其他引擎。",
+      "refs": [
+        "https://dev.mysql.com/doc/refman/8.4/en/innodb-introduction.html",
+        "https://dev.mysql.com/doc/dev/mysql-server/8.4.13/classhandler.html"
+      ],
+      "check": "新增有据候选"
+    },
+    {
+      "id": "X02",
+      "a": "innodb",
+      "b": "b-tree",
+      "v": "普通索引采用",
+      "kind": "Association",
+      "display": "link",
+      "group": "检索与存取",
+      "why": "说明索引、数据组织或评分依据；保留替换实现的条件。",
+      "note": "MySQL 8.4，按手册使用 B-tree 表述，空间索引使用 R-tree。",
+      "refs": [
+        "https://dev.mysql.com/doc/refman/8.4/en/innodb-physical-structure.html"
+      ],
+      "check": "新增有据候选"
+    }
+  ]
+}

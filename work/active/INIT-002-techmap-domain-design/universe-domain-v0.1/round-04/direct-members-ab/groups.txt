@@ -1,0 +1,21 @@
+data-management data-modeling db-languages dbms data-integration analytics-architecture stream-processing mdm metadata-management data-quality data-governance|接手一套数据，要认识哪些主要技术体系？|从表达和访问、持久管理与跨源使用，走向分析或连续计算，再辨认对象、描述、质量和责任。每个入口能承接一类完整选择。|去掉质量和治理会使可信使用失去位置；把缓冲和并发细节并列则会在选系统前跳入实现。语言是否过于突出待审。
+data-modeling er-model relational-model document-model property-graph-model dimensional-modeling|选择什么抽象表达业务数据？|实体联系表达概念，关系、文档、属性图比较逻辑表达，维度建模用业务粒度组织分析事实。|概念建模和逻辑模型可接续。保留维度建模的独立设计方法，代价是不能从仓库直接下钻。
+relational-model relational-algebra functional-dependency schema-normalization|关系上怎样运算、约束和设计？|共同对象是关系，代数解释查询，依赖与规范化分别解释约束和设计。|去掉依赖层面的独立对象就难以理解范式依据。SQL 另与其他可用语言对比。
+schema-normalization third-normal-form bcnf fourth-normal-form|分解希望消除什么冗余？|比较函数依赖的例外与更强的多值依赖限制。|这组理论本身就是比较主体。无损连接用内部解释，不把编号当递归次序。
+db-languages sql cypher|用什么语言提出查询？|表上的声明式查询与图模式表达形成对照。|SQL 不专属某个产品，语言的标准和方言留在卡片。两种并不穷尽。
+dbms relational-databases kv-db document-db wide-column-db graph-db vector-databases|先看系统主要管理什么和提供什么访问契约。|关系、键、文档、宽列、图、向量给出不同的系统选择。|保留 A 的局部主体。分布式部署可以横切六类，不再让每种系统吸收整套内部算法。
+relational-databases postgresql mysql sqlite duckdb spanner|关系系统有哪些不同的工程取向？|多用户服务、进程内事务、嵌入分析和跨地域事务共享关系接口，具体产品可直接对照。|加入同样嵌入的 SQLite 与 DuckDB，避免把嵌入和分析绑定。Spanner 的多模型身份仍有争议。
+kv-db redis|按键管理值的系统如何体现这个契约？|Redis 让键对应可操作的数据类型，给出一个可进入的具体系统。|当前仅一个代表，类别仍解释与文档系统的界线；缓存命令不继续展开。
+document-db mongodb|文档字段如何成为可查询对象？|MongoDB 将嵌入和引用落实到产品设计。|文档类别能排除不透明 JSON 值，单个集合结构留详情，代表仍偏单一。
+wide-column-db bigtable cassandra|同属宽列系统，数据分布和寻址怎样不同？|论文 Bigtable 的有序行键范围与 Cassandra 的分区键、分区内排序做对照。|仅保存列式文件不满足访问契约。论文系统与现用产品的适用时期需区分。
+graph-db neo4j|连接本身何时属于系统公开的数据抽象？|Neo4j 提供属性图实例，可与属性图模型和 Cypher 分别查找。|保留类别才能避免把 Neo4j 等同全部图数据库。一般图结构不迁入。
+vector-databases qdrant|管理向量记录比计算近邻多承担什么？|Qdrant 的集合、点和载荷让系统责任可辨。|HNSW 与 Faiss 不能填充产品清单；其他代表仍待研究。
+data-integration schema-mapping entity-resolution data-virtualization etl elt cdc|不同来源怎样变成可共同使用的数据？|模式与记录解决语义对齐，虚拟化和装载模式决定访问方式，CDC 解决持续更新。|这一组是可组合的问题解法。匹配候选放入映射说明，防止把集成画成步骤表。CDC 与其余成员的尺度仍需复审。
+cdc debezium|增量变更怎样由实际工具暴露？|Debezium 的连接器把变更转成事件，便于区分捕获与消费。|保留机制是为了区分来源变化与数据流计算；单一工具能否支撑额外进入待审。
+analytics-architecture data-warehouse data-lake lakehouse open-table-formats|分析数据依靠什么存储与表管理架构？|仓库、湖、湖仓比较持久管理方案，开放表格式提供跨引擎表状态的独立契约。|表格式仍是组成角色，不是第四种架构。移入湖仓会暗示专属，暂保留 A 的混合角色。
+data-warehouse bigquery redshift|能落到哪些代表性分析仓库？|BigQuery 与 Redshift 是云数据仓库实例，可以比较托管计算和并行分析组织。|维度建模是设计方法，放入建模。保留数据集市等说明，避免把仓库理解为只有云服务。
+dimensional-modeling star-schema scd|怎样在明确的事实粒度下表达维度？|星型解释结构，缓慢变化维解释历史，互补而非替代。|去掉变化维会让历史解释消失。单个日期维度和每种覆盖方式不单独建点。
+open-table-formats iceberg delta-protocol|怎样让不同计算引擎读到同一版本的表？|清单快照与日志重建比较两种表状态描述。|普通列式文件缺少表状态承诺；这组比较值得保留。
+stream-processing flink kafka-streams|持续计算可以用什么技术落地？|以有状态计算为共同点，比较独立执行引擎与嵌入应用的库。|窗口和水位线作为共同原理保留。若任务是学习时间语义，A 的直接比较更好。
+metadata-management data-catalog data-provenance|一份数据怎样被找到并解释来历？|目录组织资产和入口，溯源解释活动与责任。|读者可同时需要两者。词汇规范与具体数据流追踪先在各自内部对照。
+data-quality data-profiling dq-measurement data-cleansing|怎样区分发现现象、衡量适用性和纠正问题？|三种职责彼此依赖但可以分别选择方法；保留 A 的自然专业问题。|不能按期待的结果强行排列为唯一执行顺序。每次观测与清洗规则不建点。

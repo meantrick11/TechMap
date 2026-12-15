@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-11",
+  "scope": "文档归整，不代表领域或用户认知收益通过审核",
+  "status": "passed",
+  "checks": [
+    {
+      "name": "变更文档相对链接可解析，UTF8无BOM且LF",
+      "passed": true
+    },
+    {
+      "name": "局部结构及Round01-03全部已登记快照文件未改写",
+      "passed": true,
+      "files": 43
+    },
+    {
+      "name": "已登记原型实现文件未改写",
+      "passed": true,
+      "files": 34
+    },
+    {
+      "name": "26项决定各出现一次，D026保持提议",
+      "passed": true
+    },
+    {
+      "name": "旧三状态与重叠章节已清理，聚合/空间及观察/体验边界明确",
+      "passed": true
+    },
+    {
+      "name": "六层五模型、状态、46项映射及37参考类别覆盖已记录",
+      "passed": true
+    },
+    {
+      "name": "归整交审且不自动进入Round04",
+      "passed": true
+    }
+  ],
+  "changedExistingFiles": [
+    "docs/README.md",
+    "docs/decisions/decision-log.md",
+    "docs/discovery/open-questions.md",
+    "docs/discovery/validation-plan.md",
+    "docs/domain/construction-strategy.md",
+    "docs/domain/entity-system.md",
+    "docs/domain/observation-system.md",
+    "docs/domain/organization-system.md",
+    "docs/domain/relation-system.md",
+    "docs/domain/universe-model.md",
+    "docs/product/capabilities.md",
+    "docs/product/positioning.md",
+    "docs/product/vision.md",
+    "work/active/INIT-002-techmap-domain-design/domain-design.md",
+    "work/active/INIT-002-techmap-domain-design/index.md",
+    "work/active/INIT-003-universe-concept-mvp/index.md"
+  ],
+  "newAuthorityDocuments": [
+    "docs/cognition-overview.md",
+    "docs/domain/aggregation-system.md",
+    "docs/design/experience-principles.md"
+  ],
+  "newReviewRecord": "work\\active\\INIT-002-techmap-domain-design\\evidence\\cognition-consolidation-2026-12-11.md",
+  "mappingEntries": 46,
+  "preservedSnapshotFiles": 43,
+  "preservedPrototypeFiles": 34,
+  "externalSourcesRechecked": false,
+  "resolvedLocalLinks": 280,
+  "finalFileSha256": {
+    "docs/README.md": "178d0a78d773309d69c5e18372cadd93c61292e7ea7a77c193c8a21161351d80",
+    "docs/decisions/decision-log.md": "ac7c31bbab535a57922bca90b04258205dc2b0fe8f79cba554f340075d858100",
+    "docs/discovery/open-questions.md": "512d0616139b70f806b9dd1fe753a308dce9d95d4ee8d9cf6976fe84839de103",
+    "docs/discovery/validation-plan.md": "f3dd1d789db2bc3d8eb5fb1bd2c938a96c3a3412831cd32ff5043369c6adee0f",
+    "docs/domain/construction-strategy.md": "e1dbf7fab8d89e5a76bd9c21cb3683b185791844bd670ae1753c25173ff1e746",
+    "docs/domain/entity-system.md": "1eb3b84ef6d0e54211d38204adbfb8435c7359fe1d1211172fe8f51ebf98864e",
+    "docs/domain/observation-system.md": "dd435e9b4b2e9b74d9034ea3964e1e17e2772afbb6172edb3a0aa53dcc37bccd",
+    "docs/domain/organization-system.md": "4372acfe016aab7a95f6d358744801562b314e97baf60873c54170f80da2b4d9",
+    "docs/domain/relation-system.md": "0ba2473e45af4d41c99758b0011669bd8af1389ac918f33cd50fbd2660492b1e",
+    "docs/domain/universe-model.md": "ba30974274f2134218b5e975e7ea7504e986e5ec089549dda8320cb7b4c3d54b",
+    "docs/product/capabilities.md": "845b9dfe86f6584a2c93c68118d8d01b66abd75756a9b4647513e1ca96b3c120",
+    "docs/product/positioning.md": "6e1d591a7544694e39421ff538d801fa2946b2523f786fae06dc97b11e4a5bf8",
+    "docs/product/vision.md": "d5480e2618967199a469692e2b019da964673fb6914b6b54d6aa709a2675c924",
+    "work/active/INIT-002-techmap-domain-design/domain-design.md": "a6f33105e2d37ef286d977a8ed95947f7e16c9e7c081691b2a49cc6dbc8ff8e4",
+    "work/active/INIT-002-techmap-domain-design/index.md": "b3b5bb9791fe55ae69419fe01d689534aa336a00f02b2ff80c3a4a079c4e0ff0",
+    "work/active/INIT-003-universe-concept-mvp/index.md": "80f39763950040c56e7daaf8dec746c6473f8d377a84824c0e2caec2e455695f",
+    "docs/cognition-overview.md": "0b8124760ad2a29a63fb109987eafcf2d0573a9b5eeaac2475697f4a7b7d9cb7",
+    "docs/domain/aggregation-system.md": "d1c19b9e694ff679e7c980e7f39d2876ef0a03033ede7afa69c1c4368921e469",
+    "docs/design/experience-principles.md": "873a525255da3c1796b4ec7d9b2918bbd303f9c8bb837f454aa68ad8e637e704",
+    "work/active/INIT-002-techmap-domain-design/evidence/cognition-consolidation-2026-12-11.md": "2f63392fef59c0a6b3389c4f47dd0982a2d5f8a4cdf32e536b8c5bff13b2e03a"
+  }
+}

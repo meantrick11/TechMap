@@ -1,0 +1,9 @@
+.cluster09{margin:14px 0;padding:3px 0 1px 13px;border-left:2px solid #528db5}
+.cluster09:last-of-type{border-color:#d0a87a}
+.cluster09 strong{font-weight:500;font-size:13px;color:#c4d8ed}
+.cluster09 .sibling{margin:7px 0}
+#panel .atlas{margin:5px 0;padding:9px 12px;border-radius:9px}
+#panel .atlas small{display:block;margin-top:3px;color:#9bb5cd;line-height:1.5}
+#panel .intro{margin:0 0 12px}
+@media(max-width:1510px){#routes button:nth-child(n+4){display:none}}
+@media(max-width:1190px){#routes button{display:none}}

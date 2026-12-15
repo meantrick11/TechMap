@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-11",
+  "status": "passed",
+  "statistics": {
+    "activeUnits": 181,
+    "nonExpandableUnits": 123,
+    "expandableUnits": 58,
+    "semanticRelations": 138,
+    "crossRootRelations": 58,
+    "roots": 17,
+    "foundationRoots": 6,
+    "unplacedUnits": [
+      "SU049",
+      "SU060"
+    ],
+    "identityRedirects": 1,
+    "newUnits": 42,
+    "adjustments": 84
+  },
+  "negativeChecks": [
+    {
+      "case": "重复身份",
+      "rejected": true
+    },
+    {
+      "case": "悬空来源",
+      "rejected": true
+    },
+    {
+      "case": "关系端点无效",
+      "rejected": true
+    },
+    {
+      "case": "聚合循环",
+      "rejected": true
+    },
+    {
+      "case": "成员引用与位置不一致",
+      "rejected": true
+    },
+    {
+      "case": "转向丢失",
+      "rejected": true
+    },
+    {
+      "case": "第一轮快照摘要不一致",
+      "rejected": true
+    },
+    {
+      "case": "观察路线伪端点",
+      "rejected": true
+    }
+  ],
+  "round01Sha256": "0a245f0a8dd8b1f69afa204f40b5371d49273c1ae29e649cce06eb142715c529",
+  "evidenceLimits": "身份/引用/循环/别名/转向/聚合成员/观察数据校验；不证明分类完备或用户认知收益。"
+}

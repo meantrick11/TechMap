@@ -1,0 +1,142 @@
+data-structures -|按操作契约、结构家族或有专门索引的问题进入。入口可交叉，默认只放一次。算法、应用和参数不占位置。
+adt data-structures|按可观察的操作与约束比较接口。数组、链表和堆是可选实现。
+list-adt adt|
+stack adt|
+queue adt|
+deque adt|
+priority-queue adt|
+set-adt adt|
+multiset adt|多重集合|Multiset;Bag|接口|bag|同一个值可出现多次，能区分各值的出现次数。
+ordered-set adt|有序集合|Ordered Set;Sorted Set|接口|ods|维护元素之间的次序，支持按序寻找邻近的键。
+dictionary-adt adt|
+sequence-storage data-structures|数组与序列结构|Sequence Structures|结构体系|ods text piece|研究如何保存有次序的元素并支持定位与编辑。|比较连续槽位、链接、缓冲区和分层分块。操作接口在抽象数据类型中。
+array sequence-storage|比较可变容量、按位打包和分块扩展。数组的维数与是否有序可以独立变化。
+dynamic-array array|
+bit-vector array|
+rootish-array array|Rootish 数组栈|RootishArrayStack;Rootish Array Stack|分块结构|ods2|第一个块放一个元素，后续块逐次增加一个位置，按索引计算块号。
+linked-list sequence-storage|比较链接方向和是否首尾相接。循环与双向可以并存。跳表另按有序索引定位。
+singly-linked-list linked-list|
+doubly-linked-list linked-list|
+circular-list linked-list|
+ring-buffer sequence-storage|环形缓冲区|Circular Buffer;Ring Buffer|缓冲结构|ring|读写位置在有限缓冲区内循环前进，复用已经释放的空间。
+gap-buffer sequence-storage|间隙缓冲区|Gap Buffer|缓冲结构|gap|把一段空闲空间移到编辑位置，让附近插入与删除主要改变间隙边界。
+sequence-trees sequence-storage|树形序列|Tree-based Sequences|结构族|text piece finger seq|用树维护有序片段，按位置而非比较键寻找元素。|比较分段、定位与拼接方式。限定在序列用途，通用搜索树按键维护次序。
+text-rope sequence-trees|绳索字符串|Rope;Rope String|文本结构|text|以叶片保存字符串片段，内部节点表示连接，支持共享片段。
+piece-tree sequence-trees|片段树|Piece Tree|文本结构|piece|以平衡树管理指向文本缓冲区的片段，并维护长度与换行信息。
+finger-tree sequence-trees|指树|Finger Tree;2-3 Finger Tree|序列结构|finger|两端保留易访问的小块，中间递归分组，可按累积度量分割序列。
+rrb-tree sequence-trees|RRB 树|Relaxed Radix Balanced Tree;RRB Tree|序列结构|seq|在宽分支向量树中允许不等长子树，通过大小信息兼顾索引和拼接。
+tree-search data-structures|树与有序搜索|Trees and Ordered Search|结构体系|ods mit|从层次组织和有序键的导航方式理解查找结构。|树按父子结构展开，跳表通过跨层链接查找。按键片段或整数位导航的专门结构另放。
+tree tree-search|按父子结构比较二叉树与多路键分支。前缀、空间和区间专用树在相应索引中展开。
+binary-tree tree
+binary-search-tree binary-tree|比较平衡、自调整、随机优先级和增广。增广可以叠加在平衡树上，不能从堆序推断左右键序。
+balanced-bst binary-search-tree|比较高度、颜色、秩及重建约束。伸展树按访问调整，不维持同类高度界。
+avl-tree balanced-bst|
+red-black-tree balanced-bst|
+scapegoat-tree balanced-bst|替罪羊树|Scapegoat Tree|搜索树|od8|当插入深度超界时寻找失衡祖先并局部重建，删除累积后可整体重建。
+wavl-tree balanced-bst|弱 AVL 树|WAVL Tree;Weak AVL Tree|搜索树|wavl|用父子秩差为一或二的约束维持对数高度，秩不必等于高度。
+splay-tree binary-search-tree|
+treap binary-search-tree|
+augmented-bst binary-search-tree|增广搜索树|Augmented Search Trees|搜索树族|bst order|在搜索树节点维护额外的子树摘要以支持新查询。|按摘要回答的问题区分。平衡策略独立选择，不把所有区间结构归入这里。
+order-statistic-tree augmented-bst|顺序统计树|Order-Statistic Tree|增广树|order|维护子树大小，支持按秩选取和查询键的排名。
+interval-search-tree augmented-bst|区间搜索树|Interval Search Tree;Augmented Interval Tree|增广树|bst|按区间低端排序，维护子树最大高端，排除不可能重叠的子树。
+threaded-binary-tree binary-tree|
+multiway-search-tree tree|多键分隔子树是共同结构。B 树增加容量与同深约束，缓存无关与缓冲写入方案按设计目标比较，不要求沿用经典节点布局。
+b-tree multiway-search-tree|以 B 树为家族代表，比较数据落点、空间利用与节点度数。限定度数的形态可与其他设计交叉。
+b-plus-tree b-tree|
+b-star-tree b-tree|
+two-three-tree b-tree|
+two-three-four-tree b-tree|
+cache-oblivious-btree multiway-search-tree|缓存无关 B 树|Cache-Oblivious B-tree|有序索引|mit|通过递归布局在不预设传输块大小的条件下组织有序搜索与更新。
+be-tree multiway-search-tree|缓冲写入 Bε 树|Bε-tree;B-epsilon Tree|有序索引|be|在内部节点累积更新消息，批量向子树传递，以查询代价换取更高写入吞吐。
+skip-list tree-search|
+heap-family data-structures|按典型布局和合并方式比较堆。一个堆可以同时满足多种约束，优先队列只规定操作。
+implicit-heaps heap-family|数组隐式堆|Implicit Array Heaps|堆族|ods10 two weak|通过位置计算亲子关系，省去逐节点的子指针。|按分支数和堆序组织比较。最大或最小方向只是选择，弱堆可另存标志位。
+binary-heap implicit-heaps|
+d-ary-heap implicit-heaps|
+weak-heap implicit-heaps|弱堆|Weak Heap|堆结构|weak|放宽常规堆序，只对指定方向的后代约束极值，用标志位区分方向。
+min-max-heap implicit-heaps|最小最大堆|Min-Max Heap|堆结构|two|交替维护最小层和最大层，让两端极值都靠近根。
+meldable-heaps heap-family|可合并堆|Meldable Heaps|堆族|meld pair heap skew|把两个堆合为一个堆是这些设计的核心操作。|按控制合并代价的结构比较。支持合并的接口与采用何种堆分开。
+binomial-heap meldable-heaps|
+fibonacci-heap meldable-heaps|
+leftist-heap meldable-heaps|左偏堆|Leftist Heap|堆结构|heap left|限制右路径长度，沿较短的一侧递归合并。
+skew-heap meldable-heaps|斜堆|Skew Heap|堆结构|skew|合并时交换沿途子树，以自调整代替显式的左偏距离。
+pairing-heap meldable-heaps|配对堆|Pairing Heap|堆结构|pair|通过链接根合并多叉堆，删除极值时对孩子进行配对合并。
+randomized-meldable-heap meldable-heaps|随机可合并堆|Randomized Meldable Heap|堆结构|meld|随机选择递归合并的子树，避免显式维护平衡信息。
+hollow-heap meldable-heaps|空心堆|Hollow Heap|堆结构|hollow|降低键值时可把元素移到新节点，暂时保留无元素的旧节点。
+hash-structures data-structures|散列结构|Hash-based Structures|结构体系|ods hamt|用散列值组织键的查找路径。|比较直接选桶与按散列值分段下钻。验证数据完整性的哈希不以查找为目标。
+hash-table hash-structures|比较受限候选槽、分组元数据和动态分桶。探测步长与冲突处理留在卡片。
+cuckoo-hashing hash-table|
+swiss-table hash-table|Swiss Table|Swiss Tables;SwissTable|散列表设计|swiss|以紧凑控制字节记录槽状态与指纹，成组筛选可能匹配的键。
+dynamic-hashing hash-table|动态散列|Dynamic Hashing|散列表族|hash extend linear|通过逐桶分裂让文件或散列表随数据量增长。|按桶地址和分裂次序区分。常规整表扩容不在此处展开。
+extendible-hashing dynamic-hashing|可扩展散列|Extendible Hashing|动态散列|extend hash|以可扩展目录定位共享前缀或后缀的桶，局部分裂时按需加深目录。
+linear-hashing dynamic-hashing|线性散列|Linear Hashing|动态散列|linear hash|分轮推进分裂位置，逐步切换桶地址函数，不等于线性探测。
+hamt hash-structures|散列数组映射树|Hash Array Mapped Trie;HAMT|散列索引|hamt|逐层消费散列值的位段，以位图和紧凑子数组表示稀疏分支。
+text-index data-structures|字符串与文本索引|String and Text Indexes|索引体系|mit ac sam fm|用前缀、后缀或匹配状态支持字符串定位。|按被索引的对象和导航方式比较。文档集合的词项倒排沿用信息检索身份。
+trie text-index|按键的符号选分支。比较路径压缩、节点布局与字符比较，整数位专用索引另放。
+compact-trie trie|
+adaptive-radix-tree trie|自适应基数树|Adaptive Radix Tree;ART|前缀索引|art|按实际分支数切换节点表示，并压缩单分支路径。
+ternary-search-trie trie|三向单词查找树|Ternary Search Trie;Ternary Search Tree|前缀索引|tst|比较当前字符，小于和大于在同一深度寻找，相等才推进字符位置。
+suffix-index text-index|后缀索引|Suffix Indexes|索引族|mit sa sdsl fm|借文本后缀的位置或顺序定位子串。|比较显式路径、排序位置和压缩导航。匹配状态机独立比较。
+suffix-tree suffix-index|
+compressed-suffix-tree suffix-index|压缩后缀树|Compressed Suffix Tree;CST|全文索引|sdsl mit|紧凑编码树拓扑和后缀次序，仍提供后缀树导航。
+suffix-array suffix-index|后缀数组|Suffix Array|全文索引|sa mit|按后缀字典序排列起始位置，让共享前缀的后缀连续出现。|
+compressed-suffix-array suffix-index|压缩后缀数组|Compressed Suffix Array;CSA|全文索引|sdsl mit|压缩后缀位置序列，按需恢复指定排名处的位置。
+fm-index suffix-index|FM 索引|FM-index|全文索引|fm sdsl|在文本的 BWT 上按字符计数反向缩小匹配区间，可配合采样定位。
+string-automata text-index|字符串匹配自动机|String Matching Automata|索引族|ac sam|预存字符转移和状态，使扫描可以复用已匹配的信息。|按预处理模式集合或单份文本比较。这里只收状态结构，构造和扫描步骤不单列。
+ac-automaton string-automata|AC 自动机|Aho-Corasick Automaton|状态结构|ac|在模式前缀树上保存失败链接与输出，扫描时可识别多个模式。
+suffix-automaton string-automata|后缀自动机|Suffix Automaton;SAM (strings)|状态结构|sam|以结束位置等价类组织子串状态，标记终态后识别文本的后缀。
+range-structures data-structures|区间与序列查询|Range Query Structures|索引体系|seg fen st mit wave|在已有序列上预存摘要，避免每次查询重扫整段。|按静态预处理、动态维护与值分布查询比较。查找重叠区间和几何点集另放。
+static-range range-structures|静态区间查询结构|Static Range Structures|索引族|st mit|针对不频繁改变的序列预计算区间答案。|比较前缀差与二次幂分块。查询任务本身不作为结构。
+prefix-sums static-range|前缀和数组|Prefix Sum Array|序列摘要|st seg|保存各前缀之和，两个边界前缀相减得到区间和。
+sparse-table static-range|稀疏表|Sparse Table|序列索引|st|预存长度为二的幂的区间摘要，幂等操作可组合两个重叠区间。
+fenwick-tree range-structures|树状数组|Fenwick Tree;Binary Indexed Tree;BIT|序列索引|fen|按索引二进制低位确定每项覆盖的区间，支持前缀查询和增量更新。
+segment-tree range-structures|线段树|Segment Tree|序列索引|seg|递归分割下标区间，在各段保存可合并摘要。|比较节点中存放的内容与跨版本复用。延迟标记和按需建点是可组合机制。
+persistent-segment-tree segment-tree|持久化线段树|Persistent Segment Tree|版本索引|seg mit|更新时复制变化路径并共享未改子树，按根访问历史版本，可用多版计数求区间第 k 小。
+merge-sort-tree segment-tree|归并树|Merge Sort Tree|序列索引|seg|在线段树节点保存区间的有序元素表，用于按值统计。典型构造为静态。
+wavelet-family range-structures|小波序列索引|Wavelet Sequence Indexes|索引族|wave sdsl|逐层分解符号值，用位序列把原区间映射到子区间。|比较树节点和整层重排。按序列查询定位，压缩能力另记。
+wavelet-tree wavelet-family|小波树|Wavelet Tree|序列索引|sdsl wave|在符号树各节点记录元素向哪侧分流，支持计数和选择。
+wavelet-matrix wavelet-family|小波矩阵|Wavelet Matrix|序列索引|wave|逐层整体重排符号并记录位图与零的数量，省去逐节点导航信息。
+integer-index data-structures|整数搜索|Integer Search Structures|索引体系|char mit|利用整数值域、二进制前缀或机器字操作加速有序查找。|比较前缀导航、值域递归与字级并行。文本前缀树不要求固定字长。
+binary-trie integer-index|二进制前缀树|Binary Trie|整数索引|char|沿整数各位选择左右分支，叶子按位串次序排列。|比较逐位导航、散列前缀和抽样分桶。Y-fast 只对代表键建上层索引。
+x-fast-trie binary-trie|X-fast Trie|X-fast Trie|整数索引|char mit|按深度散列已有前缀，通过二分深度寻找最长匹配前缀。
+y-fast-trie binary-trie|Y-fast Trie|Y-fast Trie|整数索引|char mit|用 X-fast 索引稀疏代表键，其余键分桶维护有序集合。
+veb-tree integer-index|van Emde Boas 树|van Emde Boas Tree;vEB Tree|整数索引|mit|将整数宇宙递归分成簇，并用摘要记录非空簇，支持前驱和后继查询。
+fusion-tree integer-index|融合树|Fusion Tree|整数索引|mit|抽取区分键的关键位，在一个机器字内并行比较多个分隔键。
+geometry-index data-structures|空间与几何结构|Spatial and Geometric Structures|结构体系|geometric spatial sklearn|组织几何对象、位置或邻接拓扑，支持定位、裁剪或遍历。|比较空间分割、对象包围、正交查询与拓扑。图形应用与数据库产品不作为成员。
+space-partition geometry-index|空间划分树|Space Partition Trees|空间索引族|space sklearn bsp|递归切分对象所在空间，沿相交子区域查找。|按等分、轴向切分和一般超平面比较。包围对象的边界可以重叠，另放。
+quadtree space-partition|四叉树|Quadtree|空间索引|space quad|在二维区域内递归划分四个子区，此处以方形区域等分为例。
+octree space-partition|八叉树|Octree|空间索引|space oct|将三维空间递归分为八个子区，可只细分有细节的区域。
+kd-tree space-partition|KD 树|k-d Tree;KD Tree|空间索引|sklearn geometric|递归选择坐标轴与切分值，把点集分到两侧。
+bsp-tree space-partition|BSP 树|Binary Space Partition Tree;BSP Tree|空间索引|bsp|用超平面递归二分空间，切分方向不必平行于坐标轴。
+bvh geometry-index|包围体层次结构|Bounding Volume Hierarchy;BVH|空间索引族|geometric spatial sklearn|以包围区域概括一组对象，筛除不可能命中的子树。|按包围形状和索引维护方式比较。R 树与球树在此共享剪枝思想，不主张同一派生谱系。
+aabb-tree bvh|AABB 树|AABB Tree|空间索引|geometric|用轴对齐包围盒逐级包住几何图元，缩小相交和距离查询范围。
+ball-tree bvh|球树|Ball Tree|度量索引|sklearn|按中心与半径包围点集，通过距离下界排除整组候选。
+r-tree bvh|R 树|R-tree|空间索引|spatial|以多层包围矩形组织空间对象，查询时可进入多个相交分支。|比较如何减少包围区域重叠。磁盘页的使用不使其归入普通 B 树。
+r-plus-tree r-tree|R+ 树|R+ Tree|空间索引|rplus|限制中间层区域重叠，跨界对象可能在多个区域记录。
+r-star-tree r-tree|R* 树|R* Tree;R-star Tree|空间索引|spatial|通过调整插入和分裂策略，控制包围矩形的重叠与覆盖。
+range-tree geometry-index|范围树|Range Tree|几何索引|mit geometric|在不同坐标维度嵌套有序索引，用于正交范围内的点查询。
+dcel geometry-index|双向连接边表|Doubly Connected Edge List;DCEL|拓扑结构|geod|用成对半边连接顶点、边界和面，支持沿细分边界遍历。
+graph-connectivity data-structures|图与连通性|Graph and Connectivity Structures|结构体系|ods dsu mit|区分边的记录和连接变化时需要维护的状态。|图保存邻接，集合分区和动态森林维护连通性。遍历与求路步骤属于算法。
+graph graph-connectivity|
+dsu graph-connectivity|并查集|Disjoint Set Union;DSU;Union-Find|分区结构|dsu|用代表元维护互不相交的集合，支持合并与查找，不直接支持任意拆分。
+dynamic-forest graph-connectivity|动态森林|Dynamic Forest|动态结构族|mit|维护可连接和切断树边的森林，支持在线查询。|比较按路径和按遍历序列组织。一般图还需要处理非树边。
+link-cut-tree dynamic-forest|动态树 LCT|Link-Cut Tree;LCT|动态森林|mit|把树分解为可调整的路径，支持连接、切断和路径查询。
+euler-tour-tree dynamic-forest|欧拉游览树|Euler Tour Tree;ETT|动态森林|mit|用可切分和连接的序列保存树的欧拉游览，维护森林连通性。
+summaries data-structures|过滤与流式摘要|Filters and Streaming Summaries|摘要体系|redis sketch|用紧凑状态回答有限问题，以误差换空间。|按要回答的问题比较。概率保证和确定性误差界有区别，可合并性也需单独核对。
+membership-filters summaries|近似成员过滤器|Approximate Membership Filters|过滤器族|redis|判断一个键是否可能存在，容许一定误报。|按位标记与指纹桶区分，不返回完整键值。
+bloom-filter membership-filters|布隆过滤器|Bloom Filter|过滤器|redis|将一个键映射到多个位，标准只增版本中任一位未置位即可排除。
+cuckoo-filter membership-filters|布谷鸟过滤器|Cuckoo Filter|过滤器|redis|在候选桶中存短指纹而非完整键，支持删除已知存在的条目。
+count-min-sketch summaries|Count-Min 摘要|Count-Min Sketch;CMS|频率摘要|cm redis|更新多行散列计数器，在非负更新下取最小计数估计某项频率。
+distinct-sketches summaries|基数摘要|Distinct Count Sketches|摘要族|sketch data|估计不同元素数量，避免保存全集。|比较寄存器统计与阈值采样。单项频率和集合相似度另放。
+hyperloglog distinct-sketches|HyperLogLog|HyperLogLog;HLL|基数摘要|sketch data|分桶维护哈希位串的极值统计，组合估计去重数量。
+theta-sketch distinct-sketches|Theta 摘要|Theta Sketch|集合摘要|sketch data|保留阈值以下的不同散列值，支持集合运算后的基数估计。
+minhash summaries|MinHash 签名|MinHash Signature;MinHash|相似度摘要|minhash|保留多组最小哈希值，通过签名一致比例估计集合的 Jaccard 相似度。
+quantile-sketches summaries|分位数摘要|Quantile Sketches|摘要族|redis kll|近似回答数据流中的排名和分位点。|按保留样本或聚类中心区分。尾部精度和误差保证不能互换。
+kll-sketch quantile-sketches|KLL 摘要|KLL Sketch|分位数摘要|kll|分层压缩带权样本，以受控的秩误差估计分位数。
+t-digest quantile-sketches|t-digest|T-Digest|分位数摘要|redis|使用大小受限的带权中心概括分布，尤其关注尾部分位点。
+compact-structures data-structures|紧凑存储与导航|Space-Efficient Structures|结构体系|succ mit sdsl oroar|在减少存储的同时保留查询或导航能力。|这里收编码直接决定访问方式的结构。已形成独立家族的全文与序列索引不重复。
+rank-select-vector compact-structures|秩选位向量|Rank/Select Bit Vector|位索引|succ sdsl|为位串补充索引，快速回答前缀置位数与第几个置位出现在哪里。
+rrr-vector compact-structures|RRR 位向量|RRR Bit Vector|压缩位索引|rrr sdsl|按块中一的数量和同类序号编码位串，配合采样支持秩选查询。
+elias-fano compact-structures|Elias–Fano 表示|Elias-Fano Representation|单调序列编码|ef|拆分单调整数的高低位，用一元形式表达高位并紧凑保存低位。
+roaring-bitmap compact-structures|Roaring 位图|Roaring Bitmap|压缩位图|oroar|把整数按高位分块，再按块内分布选择数组、位图或游程容器。
+succinct-tree compact-structures|简洁树|Succinct Trees|树编码|mit succ sdsl|以接近拓扑信息下界的空间编码树形并支持导航。

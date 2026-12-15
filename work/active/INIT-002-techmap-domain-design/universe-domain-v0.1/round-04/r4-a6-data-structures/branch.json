@@ -1,0 +1,2019 @@
+{
+  "stats": {
+    "stars": 39,
+    "cards": 16,
+    "groups": 11,
+    "total": 129
+  },
+  "units": {
+    "data-structures": {
+      "id": "data-structures",
+      "name": "数据结构",
+      "label": "数据结构",
+      "aliases": [
+        "data structure"
+      ],
+      "path": [
+        "data-structures"
+      ],
+      "members": [
+        "array",
+        "linked-list",
+        "stack",
+        "queue",
+        "set-adt",
+        "dictionary-adt",
+        "tree",
+        "heap-family",
+        "hash-table",
+        "graph"
+      ],
+      "kind": "体系",
+      "summary": "组织、存取和维护数据的方式。",
+      "rule": "比较访问规则、存储方式和结构家族。栈、队列等描述操作，数组、链表等描述组织方式。",
+      "previousPath": [
+        "data-structures"
+      ],
+      "sourceIds": [
+        "NIST · data structure",
+        "ODS 目录"
+      ],
+      "origin": "A5 复用",
+      "status": "候选待审",
+      "card": "抽象数据类型约定可以做什么。比如列表按位置访问，可以用数组或链表实现。",
+      "topics": [
+        {
+          "id": "adt",
+          "label": "抽象数据类型",
+          "aliases": [
+            "abstract data type",
+            "ADT"
+          ],
+          "sourceIds": [
+            "NIST · abstract data type",
+            "ODS 目录"
+          ]
+        },
+        {
+          "id": "list-adt",
+          "label": "列表",
+          "aliases": [
+            "list"
+          ],
+          "sourceIds": [
+            "NIST · list"
+          ]
+        }
+      ]
+    },
+    "array": {
+      "id": "array",
+      "name": "数组",
+      "label": "数组",
+      "aliases": [
+        "array"
+      ],
+      "path": [
+        "data-structures",
+        "array"
+      ],
+      "members": [
+        "dynamic-array",
+        "bit-vector"
+      ],
+      "kind": "结构",
+      "summary": "通过下标直接定位元素，常见实现利用连续区域与定长槽位。",
+      "rule": "动态数组改变容量管理，位数组改变元素的存储粒度。两者可以组合。",
+      "previousPath": [
+        "data-structures",
+        "array"
+      ],
+      "sourceIds": [
+        "NIST · array"
+      ],
+      "origin": "A5 复用",
+      "status": "候选待审",
+      "card": "有序数组按键排列，这一约束可以和动态扩容并存。",
+      "topics": [
+        {
+          "id": "sorted-array",
+          "label": "有序数组",
+          "aliases": [
+            "sorted array"
+          ],
+          "sourceIds": [
+            "NIST · sorted array"
+          ]
+        }
+      ]
+    },
+    "dynamic-array": {
+      "id": "dynamic-array",
+      "name": "动态数组",
+      "label": "动态数组",
+      "aliases": [
+        "dynamic array"
+      ],
+      "path": [
+        "data-structures",
+        "array",
+        "dynamic-array"
+      ],
+      "members": [],
+      "kind": "结构",
+      "summary": "维护长度与容量，必要时重新分配存储以容纳增长。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "array",
+        "dynamic-array"
+      ],
+      "sourceIds": [
+        "NIST · dynamic array"
+      ],
+      "origin": "A5 复用",
+      "status": "候选待审",
+      "card": null,
+      "topics": []
+    },
+    "bit-vector": {
+      "id": "bit-vector",
+      "name": "位数组",
+      "label": "位数组",
+      "aliases": [
+        "bit vector"
+      ],
+      "path": [
+        "data-structures",
+        "array",
+        "bit-vector"
+      ],
+      "members": [],
+      "kind": "结构",
+      "summary": "每个逻辑位置表示一个二值状态，通常把多个状态打包到机器字。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "array",
+        "bit-vector"
+      ],
+      "sourceIds": [
+        "NIST · bit vector"
+      ],
+      "origin": "A5 复用",
+      "status": "候选待审",
+      "card": null,
+      "topics": []
+    },
+    "linked-list": {
+      "id": "linked-list",
+      "name": "链表",
+      "label": "链表",
+      "aliases": [
+        "linked list"
+      ],
+      "path": [
+        "data-structures",
+        "linked-list"
+      ],
+      "members": [
+        "singly-linked-list",
+        "doubly-linked-list",
+        "circular-list",
+        "skip-list"
+      ],
+      "kind": "结构",
+      "summary": "通过节点间的链接表示顺序，访问后继无须相邻内存地址。",
+      "rule": "按链接方向、首尾连接和跨层索引比较。双向链表也可以首尾相连。",
+      "previousPath": [
+        "data-structures",
+        "linked-list"
+      ],
+      "sourceIds": [
+        "NIST · linked list",
+        "ODS 目录"
+      ],
+      "origin": "A5 复用",
+      "status": "候选待审",
+      "card": null,
+      "topics": []
+    },
+    "singly-linked-list": {
+      "id": "singly-linked-list",
+      "name": "单向链表",
+      "label": "单向链表",
+      "aliases": [
+        "linked list"
+      ],
+      "path": [
+        "data-structures",
+        "linked-list",
+        "singly-linked-list"
+      ],
+      "members": [],
+      "kind": "结构",
+      "summary": "每个节点仅保留到后继的遍历链接。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "linked-list",
+        "singly-linked-list"
+      ],
+      "sourceIds": [
+        "NIST · linked list",
+        "ODS §3.1"
+      ],
+      "origin": "A5 复用",
+      "status": "候选待审",
+      "card": null,
+      "topics": []
+    },
+    "doubly-linked-list": {
+      "id": "doubly-linked-list",
+      "name": "双向链表",
+      "label": "双向链表",
+      "aliases": [
+        "doubly linked list"
+      ],
+      "path": [
+        "data-structures",
+        "linked-list",
+        "doubly-linked-list"
+      ],
+      "members": [],
+      "kind": "结构",
+      "summary": "同时保存前驱与后继链接，可双向遍历。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "linked-list",
+        "doubly-linked-list"
+      ],
+      "sourceIds": [
+        "NIST · doubly linked list"
+      ],
+      "origin": "A5 复用",
+      "status": "候选待审",
+      "card": null,
+      "topics": []
+    },
+    "circular-list": {
+      "id": "circular-list",
+      "name": "循环链表",
+      "label": "循环链表",
+      "aliases": [
+        "circular list"
+      ],
+      "path": [
+        "data-structures",
+        "linked-list",
+        "circular-list"
+      ],
+      "members": [],
+      "kind": "结构",
+      "summary": "尾节点的后继回到首节点，循环性可与双向链接共存。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "linked-list",
+        "circular-list"
+      ],
+      "sourceIds": [
+        "NIST · circular list"
+      ],
+      "origin": "A5 复用",
+      "status": "候选待审",
+      "card": null,
+      "topics": []
+    },
+    "skip-list": {
+      "id": "skip-list",
+      "name": "跳表",
+      "label": "跳表",
+      "aliases": [
+        "skip list"
+      ],
+      "path": [
+        "data-structures",
+        "linked-list",
+        "skip-list"
+      ],
+      "members": [],
+      "kind": "结构",
+      "summary": "在有序链表之上增加稀疏层级，允许查找时跳过一段元素。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "linked-list",
+        "skip-list"
+      ],
+      "sourceIds": [
+        "NIST · skip list"
+      ],
+      "origin": "A5 复用",
+      "status": "候选待审",
+      "card": null,
+      "topics": []
+    },
+    "stack": {
+      "id": "stack",
+      "name": "Stack（栈）",
+      "label": "栈",
+      "aliases": [
+        "stack",
+        "Stack"
+      ],
+      "path": [
+        "data-structures",
+        "stack"
+      ],
+      "members": [],
+      "kind": "接口",
+      "summary": "在同一端压入和弹出，最后压入的元素先取出。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "adt",
+        "stack"
+      ],
+      "sourceIds": [
+        "NIST · stack"
+      ],
+      "origin": "A5 复用",
+      "status": "候选待审",
+      "card": null,
+      "topics": []
+    },
+    "queue": {
+      "id": "queue",
+      "name": "Queue（队列）",
+      "label": "队列",
+      "aliases": [
+        "queue",
+        "Queue"
+      ],
+      "path": [
+        "data-structures",
+        "queue"
+      ],
+      "members": [
+        "deque",
+        "priority-queue"
+      ],
+      "kind": "接口",
+      "summary": "按到达顺序取出，先入先出。",
+      "rule": "以普通队列为参照。双端队列可在两端操作，优先队列按优先级取出。两者都不要求严格先进先出。",
+      "previousPath": [
+        "data-structures",
+        "adt",
+        "queue"
+      ],
+      "sourceIds": [
+        "NIST · queue"
+      ],
+      "origin": "A5 复用",
+      "status": "候选待审",
+      "card": null,
+      "topics": []
+    },
+    "deque": {
+      "id": "deque",
+      "name": "双端队列",
+      "label": "双端队列",
+      "aliases": [
+        "deque"
+      ],
+      "path": [
+        "data-structures",
+        "queue",
+        "deque"
+      ],
+      "members": [],
+      "kind": "接口",
+      "summary": "允许在序列两端分别插入与删除。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "adt",
+        "deque"
+      ],
+      "sourceIds": [
+        "NIST · deque"
+      ],
+      "origin": "A5 复用",
+      "status": "候选待审",
+      "card": null,
+      "topics": []
+    },
+    "priority-queue": {
+      "id": "priority-queue",
+      "name": "Priority Queue（优先队列）",
+      "label": "优先队列",
+      "aliases": [
+        "priority queue",
+        "Priority Queue"
+      ],
+      "path": [
+        "data-structures",
+        "queue",
+        "priority-queue"
+      ],
+      "members": [],
+      "kind": "接口",
+      "summary": "按优先级而非入队时间取出元素。实现可以使用堆，也可以使用其他结构。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "adt",
+        "priority-queue"
+      ],
+      "sourceIds": [
+        "NIST · priority queue"
+      ],
+      "origin": "A5 复用",
+      "status": "候选待审",
+      "card": null,
+      "topics": []
+    },
+    "set-adt": {
+      "id": "set-adt",
+      "name": "集合",
+      "label": "集合",
+      "aliases": [
+        "set"
+      ],
+      "path": [
+        "data-structures",
+        "set-adt"
+      ],
+      "members": [],
+      "kind": "接口",
+      "summary": "用成员资格描述不重复的元素，关注加入、移除及查找。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "adt",
+        "set-adt"
+      ],
+      "sourceIds": [
+        "NIST · set"
+      ],
+      "origin": "A5 复用",
+      "status": "候选待审",
+      "card": null,
+      "topics": []
+    },
+    "dictionary-adt": {
+      "id": "dictionary-adt",
+      "name": "字典",
+      "label": "字典",
+      "aliases": [
+        "dictionary",
+        "Map",
+        "映射"
+      ],
+      "path": [
+        "data-structures",
+        "dictionary-adt"
+      ],
+      "members": [],
+      "kind": "接口",
+      "summary": "通过键定位关联值，支持查询、插入与移除。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "adt",
+        "dictionary-adt"
+      ],
+      "sourceIds": [
+        "NIST · dictionary"
+      ],
+      "origin": "A5 复用",
+      "status": "候选待审",
+      "card": null,
+      "topics": []
+    },
+    "tree": {
+      "id": "tree",
+      "name": "树",
+      "label": "树",
+      "aliases": [
+        "tree"
+      ],
+      "path": [
+        "data-structures",
+        "tree"
+      ],
+      "members": [
+        "binary-tree",
+        "b-tree",
+        "trie"
+      ],
+      "kind": "结构族",
+      "summary": "从根出发按父子关系组织节点，每个非根节点只有一个父节点。",
+      "rule": "分别按左右孩子、分隔键和公共前缀认识三种树族。",
+      "previousPath": [
+        "data-structures",
+        "tree"
+      ],
+      "sourceIds": [
+        "NIST · tree"
+      ],
+      "origin": "A5 复用",
+      "status": "候选待审",
+      "card": null,
+      "topics": []
+    },
+    "binary-tree": {
+      "id": "binary-tree",
+      "name": "二叉树",
+      "label": "二叉树",
+      "aliases": [
+        "binary tree"
+      ],
+      "path": [
+        "data-structures",
+        "tree",
+        "binary-tree"
+      ],
+      "members": [
+        "binary-search-tree",
+        "threaded-binary-tree"
+      ],
+      "kind": "结构族",
+      "summary": "每个节点至多有左、右两个子节点，左右位置有区别。",
+      "rule": "二叉搜索树增加键序，线索二叉树记录遍历线索。两种性质可以同时成立。",
+      "previousPath": [
+        "data-structures",
+        "tree",
+        "binary-tree"
+      ],
+      "sourceIds": [
+        "NIST · binary tree"
+      ],
+      "origin": "A5 复用",
+      "status": "候选待审",
+      "card": "完全二叉树的末层从左填充，其余层填满。严格二叉树的节点有零或两个孩子。完美二叉树还要求所有叶子同深。",
+      "topics": [
+        {
+          "id": "complete-binary-tree",
+          "label": "完全二叉树",
+          "aliases": [
+            "complete binary tree"
+          ],
+          "sourceIds": [
+            "NIST · complete binary tree"
+          ]
+        },
+        {
+          "id": "full-binary-tree",
+          "label": "严格二叉树",
+          "aliases": [
+            "full binary tree"
+          ],
+          "sourceIds": [
+            "NIST · full binary tree"
+          ]
+        },
+        {
+          "id": "perfect-binary-tree",
+          "label": "完美二叉树",
+          "aliases": [
+            "perfect binary tree"
+          ],
+          "sourceIds": [
+            "NIST · perfect binary tree"
+          ]
+        }
+      ]
+    },
+    "binary-search-tree": {
+      "id": "binary-search-tree",
+      "name": "Binary Search Tree（BST）",
+      "label": "二叉搜索树",
+      "aliases": [
+        "binary search tree",
+        "BST",
+        "二叉查找树"
+      ],
+      "path": [
+        "data-structures",
+        "tree",
+        "binary-tree",
+        "binary-search-tree"
+      ],
+      "members": [
+        "balanced-bst",
+        "splay-tree",
+        "treap"
+      ],
+      "kind": "结构族",
+      "summary": "左子树的键小于根键，右子树的键大于根键，递归保持该性质。重复键需单独约定。",
+      "rule": "按维持查找效率的策略比较。二叉堆的父子极值约束不保证左右子树有序。",
+      "previousPath": [
+        "data-structures",
+        "tree",
+        "binary-tree",
+        "binary-search-tree"
+      ],
+      "sourceIds": [
+        "NIST · binary search tree"
+      ],
+      "origin": "A5 复用",
+      "status": "候选待审",
+      "card": null,
+      "topics": []
+    },
+    "balanced-bst": {
+      "id": "balanced-bst",
+      "name": "平衡二叉搜索树",
+      "label": "平衡二叉搜索树",
+      "aliases": [
+        "balanced binary search tree",
+        "平衡BST"
+      ],
+      "path": [
+        "data-structures",
+        "tree",
+        "binary-tree",
+        "binary-search-tree",
+        "balanced-bst"
+      ],
+      "members": [
+        "avl-tree",
+        "red-black-tree"
+      ],
+      "kind": "结构族",
+      "summary": "在搜索次序之外增加平衡约束，使树高保持在对数级。",
+      "rule": "AVL 与红黑树分别用高度和颜色约束控制树高。伸展树只保证摊还代价。",
+      "previousPath": [
+        "data-structures",
+        "tree",
+        "binary-tree",
+        "binary-search-tree",
+        "balanced-bst"
+      ],
+      "sourceIds": [
+        "NIST · balanced binary search tree"
+      ],
+      "origin": "A5 复用",
+      "status": "候选待审",
+      "card": null,
+      "topics": []
+    },
+    "avl-tree": {
+      "id": "avl-tree",
+      "name": "AVL 树",
+      "label": "AVL 树",
+      "aliases": [
+        "avl tree"
+      ],
+      "path": [
+        "data-structures",
+        "tree",
+        "binary-tree",
+        "binary-search-tree",
+        "balanced-bst",
+        "avl-tree"
+      ],
+      "members": [],
+      "kind": "结构",
+      "summary": "每个节点左右子树高度差不超过一，通过旋转恢复平衡。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "tree",
+        "binary-tree",
+        "binary-search-tree",
+        "balanced-bst",
+        "avl-tree"
+      ],
+      "sourceIds": [
+        "NIST · avl tree"
+      ],
+      "origin": "A5 复用",
+      "status": "候选待审",
+      "card": null,
+      "topics": []
+    },
+    "red-black-tree": {
+      "id": "red-black-tree",
+      "name": "红黑树",
+      "label": "红黑树",
+      "aliases": [
+        "red-black tree",
+        "RB Tree"
+      ],
+      "path": [
+        "data-structures",
+        "tree",
+        "binary-tree",
+        "binary-search-tree",
+        "balanced-bst",
+        "red-black-tree"
+      ],
+      "members": [],
+      "kind": "结构",
+      "summary": "以节点颜色、红节点邻接限制和黑高约束控制树高。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "tree",
+        "binary-tree",
+        "binary-search-tree",
+        "balanced-bst",
+        "red-black-tree"
+      ],
+      "sourceIds": [
+        "NIST · red-black tree"
+      ],
+      "origin": "A5 复用",
+      "status": "候选待审",
+      "card": null,
+      "topics": []
+    },
+    "splay-tree": {
+      "id": "splay-tree",
+      "name": "伸展树",
+      "label": "伸展树",
+      "aliases": [
+        "splay tree"
+      ],
+      "path": [
+        "data-structures",
+        "tree",
+        "binary-tree",
+        "binary-search-tree",
+        "splay-tree"
+      ],
+      "members": [],
+      "kind": "结构",
+      "summary": "通过旋转将访问节点提升到根附近，适应访问局部性，单次操作可较慢。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "tree",
+        "binary-tree",
+        "binary-search-tree",
+        "splay-tree"
+      ],
+      "sourceIds": [
+        "NIST · splay tree"
+      ],
+      "origin": "A5 复用",
+      "status": "候选待审",
+      "card": null,
+      "topics": []
+    },
+    "treap": {
+      "id": "treap",
+      "name": "树堆",
+      "label": "树堆",
+      "aliases": [
+        "treap"
+      ],
+      "path": [
+        "data-structures",
+        "tree",
+        "binary-tree",
+        "binary-search-tree",
+        "treap"
+      ],
+      "members": [],
+      "kind": "结构",
+      "summary": "按键维持二叉搜索次序，同时按优先级维持堆序，默认沿键查找路径定位。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "tree",
+        "binary-tree",
+        "binary-search-tree",
+        "treap"
+      ],
+      "sourceIds": [
+        "NIST · treap"
+      ],
+      "origin": "A5 复用",
+      "status": "候选待审",
+      "card": null,
+      "topics": []
+    },
+    "threaded-binary-tree": {
+      "id": "threaded-binary-tree",
+      "name": "线索二叉树",
+      "label": "线索二叉树",
+      "aliases": [
+        "threaded binary tree"
+      ],
+      "path": [
+        "data-structures",
+        "tree",
+        "binary-tree",
+        "threaded-binary-tree"
+      ],
+      "members": [],
+      "kind": "结构",
+      "summary": "利用空链接记录遍历前驱或后继，帮助沿遍历顺序移动。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "tree",
+        "binary-tree",
+        "threaded-binary-tree"
+      ],
+      "sourceIds": [
+        "NIST · threaded binary tree"
+      ],
+      "origin": "A5 复用",
+      "status": "候选待审",
+      "card": null,
+      "topics": []
+    },
+    "b-tree": {
+      "id": "b-tree",
+      "name": "B 树",
+      "label": "B 树",
+      "aliases": [
+        "b-tree"
+      ],
+      "path": [
+        "data-structures",
+        "tree",
+        "b-tree"
+      ],
+      "members": [
+        "b-plus-tree",
+        "b-star-tree",
+        "two-three-tree",
+        "two-three-four-tree"
+      ],
+      "kind": "结构族",
+      "summary": "平衡多路搜索树，用节点容量和占用约束维持等深叶层。",
+      "rule": "比较多路平衡搜索树的节点容量和数据存放方式。",
+      "previousPath": [
+        "data-structures",
+        "tree",
+        "multiway-search-tree",
+        "b-tree"
+      ],
+      "sourceIds": [
+        "NIST · b-tree"
+      ],
+      "origin": "A5 复用",
+      "status": "候选待审",
+      "card": "多路搜索树通过多个分隔键选择分支。B 树还约束节点容量，并让叶子保持同深。",
+      "topics": [
+        {
+          "id": "multiway-search-tree",
+          "label": "多路搜索树",
+          "aliases": [
+            "b-tree"
+          ],
+          "sourceIds": [
+            "NIST · b-tree"
+          ]
+        }
+      ]
+    },
+    "b-plus-tree": {
+      "id": "b-plus-tree",
+      "name": "B+ 树",
+      "label": "B+ 树",
+      "aliases": [
+        "b+-tree",
+        "B+ tree",
+        "B+树"
+      ],
+      "path": [
+        "data-structures",
+        "tree",
+        "b-tree",
+        "b-plus-tree"
+      ],
+      "members": [],
+      "kind": "变体",
+      "summary": "内部节点用于路由，数据条目集中在叶层，常借叶间链接支持区间扫描。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "tree",
+        "multiway-search-tree",
+        "b-tree",
+        "b-plus-tree"
+      ],
+      "sourceIds": [
+        "NIST · b+-tree"
+      ],
+      "origin": "A5 复用",
+      "status": "候选待审",
+      "card": null,
+      "topics": []
+    },
+    "b-star-tree": {
+      "id": "b-star-tree",
+      "name": "B* 树",
+      "label": "B* 树",
+      "aliases": [
+        "b*-tree"
+      ],
+      "path": [
+        "data-structures",
+        "tree",
+        "b-tree",
+        "b-star-tree"
+      ],
+      "members": [],
+      "kind": "变体",
+      "summary": "在分裂前优先向邻近节点重分配，通常要求更高的节点利用率。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "tree",
+        "multiway-search-tree",
+        "b-tree",
+        "b-star-tree"
+      ],
+      "sourceIds": [
+        "NIST · b*-tree"
+      ],
+      "origin": "A5 复用",
+      "status": "候选待审",
+      "card": null,
+      "topics": []
+    },
+    "two-three-tree": {
+      "id": "two-three-tree",
+      "name": "2-3 树",
+      "label": "2-3 树",
+      "aliases": [
+        "2-3 tree"
+      ],
+      "path": [
+        "data-structures",
+        "tree",
+        "b-tree",
+        "two-three-tree"
+      ],
+      "members": [],
+      "kind": "变体",
+      "summary": "内部节点有两个或三个孩子，叶子保持同深。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "tree",
+        "multiway-search-tree",
+        "b-tree",
+        "two-three-tree"
+      ],
+      "sourceIds": [
+        "NIST · 2-3 tree"
+      ],
+      "origin": "A5 复用",
+      "status": "候选待审",
+      "card": null,
+      "topics": []
+    },
+    "two-three-four-tree": {
+      "id": "two-three-four-tree",
+      "name": "2-3-4 树",
+      "label": "2-3-4 树",
+      "aliases": [
+        "2-3-4 tree"
+      ],
+      "path": [
+        "data-structures",
+        "tree",
+        "b-tree",
+        "two-three-four-tree"
+      ],
+      "members": [],
+      "kind": "变体",
+      "summary": "内部节点允许二至四个孩子，沿等深叶层组织有序键。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "tree",
+        "multiway-search-tree",
+        "b-tree",
+        "two-three-four-tree"
+      ],
+      "sourceIds": [
+        "NIST · 2-3-4 tree"
+      ],
+      "origin": "A5 复用",
+      "status": "候选待审",
+      "card": null,
+      "topics": []
+    },
+    "trie": {
+      "id": "trie",
+      "name": "前缀树",
+      "label": "前缀树",
+      "aliases": [
+        "trie",
+        "字典树"
+      ],
+      "path": [
+        "data-structures",
+        "tree",
+        "trie"
+      ],
+      "members": [
+        "compact-trie",
+        "suffix-tree"
+      ],
+      "kind": "结构族",
+      "summary": "沿键的字符或位逐步选择分支，让公共前缀共享路径。",
+      "rule": "以键片段导航，区别于比较完整分隔键的搜索树。",
+      "previousPath": [
+        "data-structures",
+        "tree",
+        "trie"
+      ],
+      "sourceIds": [
+        "NIST · trie"
+      ],
+      "origin": "A5 复用",
+      "status": "候选待审",
+      "card": null,
+      "topics": []
+    },
+    "compact-trie": {
+      "id": "compact-trie",
+      "name": "压缩前缀树",
+      "label": "压缩前缀树",
+      "aliases": [
+        "compact trie"
+      ],
+      "path": [
+        "data-structures",
+        "tree",
+        "trie",
+        "compact-trie"
+      ],
+      "members": [],
+      "kind": "变体",
+      "summary": "把连续单分支路径压缩为一条带多个键片段的边。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "tree",
+        "trie",
+        "compact-trie"
+      ],
+      "sourceIds": [
+        "NIST · compact trie"
+      ],
+      "origin": "A5 复用",
+      "status": "候选待审",
+      "card": null,
+      "topics": []
+    },
+    "suffix-tree": {
+      "id": "suffix-tree",
+      "name": "后缀树",
+      "label": "后缀树",
+      "aliases": [
+        "suffix tree"
+      ],
+      "path": [
+        "data-structures",
+        "tree",
+        "trie",
+        "suffix-tree"
+      ],
+      "members": [],
+      "kind": "专用结构",
+      "summary": "为字符串的后缀建立压缩前缀组织，支持子串查找。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "tree",
+        "trie",
+        "suffix-tree"
+      ],
+      "sourceIds": [
+        "NIST · suffix tree"
+      ],
+      "origin": "A5 复用",
+      "status": "候选待审",
+      "card": null,
+      "topics": []
+    },
+    "heap-family": {
+      "id": "heap-family",
+      "name": "堆结构",
+      "label": "堆",
+      "aliases": [
+        "heap",
+        "堆"
+      ],
+      "path": [
+        "data-structures",
+        "heap-family"
+      ],
+      "members": [
+        "binary-heap",
+        "d-ary-heap",
+        "binomial-heap",
+        "fibonacci-heap"
+      ],
+      "kind": "结构族",
+      "summary": "按优先级维持局部堆序，使极值可快速访问。这里涵盖单树和可合并的多树结构。",
+      "rule": "以堆序为主。优先队列是行为接口，二叉堆也具有完全二叉树形状。区别内存分配的堆。",
+      "previousPath": [
+        "data-structures",
+        "heap-family"
+      ],
+      "sourceIds": [
+        "NIST · heap",
+        "ODS 目录"
+      ],
+      "origin": "A5 复用",
+      "status": "候选待审",
+      "card": null,
+      "topics": []
+    },
+    "binary-heap": {
+      "id": "binary-heap",
+      "name": "Binary Heap（二叉堆）",
+      "label": "二叉堆",
+      "aliases": [
+        "binary heap",
+        "Binary Heap"
+      ],
+      "path": [
+        "data-structures",
+        "heap-family",
+        "binary-heap"
+      ],
+      "members": [],
+      "kind": "结构",
+      "summary": "以完全二叉树组织，父键按最小堆或最大堆规则不大于或不小于子键。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "heap-family",
+        "binary-heap"
+      ],
+      "sourceIds": [
+        "NIST · binary heap"
+      ],
+      "origin": "A5 复用",
+      "status": "候选待审",
+      "card": null,
+      "topics": []
+    },
+    "d-ary-heap": {
+      "id": "d-ary-heap",
+      "name": "多叉堆",
+      "label": "多叉堆",
+      "aliases": [
+        "k-ary heap"
+      ],
+      "path": [
+        "data-structures",
+        "heap-family",
+        "d-ary-heap"
+      ],
+      "members": [],
+      "kind": "结构",
+      "summary": "将二叉堆推广到每个节点至多有 d 个孩子的紧凑树形。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "heap-family",
+        "d-ary-heap"
+      ],
+      "sourceIds": [
+        "NIST · k-ary heap"
+      ],
+      "origin": "A5 复用",
+      "status": "候选待审",
+      "card": null,
+      "topics": []
+    },
+    "binomial-heap": {
+      "id": "binomial-heap",
+      "name": "二项堆",
+      "label": "二项堆",
+      "aliases": [
+        "binomial heap"
+      ],
+      "path": [
+        "data-structures",
+        "heap-family",
+        "binomial-heap"
+      ],
+      "members": [],
+      "kind": "结构",
+      "summary": "以一组堆序二项树表示，按阶合并相同规模的树。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "heap-family",
+        "binomial-heap"
+      ],
+      "sourceIds": [
+        "NIST · binomial heap"
+      ],
+      "origin": "A5 复用",
+      "status": "候选待审",
+      "card": null,
+      "topics": []
+    },
+    "fibonacci-heap": {
+      "id": "fibonacci-heap",
+      "name": "斐波那契堆",
+      "label": "斐波那契堆",
+      "aliases": [
+        "fibonacci heap"
+      ],
+      "path": [
+        "data-structures",
+        "heap-family",
+        "fibonacci-heap"
+      ],
+      "members": [],
+      "kind": "结构",
+      "summary": "用堆序树集合延缓合并，通过切断与级联调整支持高效降低键值。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "heap-family",
+        "fibonacci-heap"
+      ],
+      "sourceIds": [
+        "NIST · fibonacci heap"
+      ],
+      "origin": "A5 复用",
+      "status": "候选待审",
+      "card": null,
+      "topics": []
+    },
+    "hash-table": {
+      "id": "hash-table",
+      "name": "Hash Table（散列表）",
+      "label": "散列表",
+      "aliases": [
+        "hash table",
+        "哈希表"
+      ],
+      "path": [
+        "data-structures",
+        "hash-table"
+      ],
+      "members": [],
+      "kind": "结构族",
+      "summary": "将键散列到槽位或桶，结合冲突处理完成查找与更新。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "hash-table"
+      ],
+      "sourceIds": [
+        "NIST · hash table"
+      ],
+      "origin": "A5 复用",
+      "status": "候选待审",
+      "card": "冲突可以在同一个桶中处理，也可以继续寻找其他槽位。具体策略见资料。",
+      "topics": [
+        {
+          "id": "chaining",
+          "label": "链地址法",
+          "aliases": [
+            "chaining"
+          ],
+          "sourceIds": [
+            "NIST · chaining"
+          ]
+        },
+        {
+          "id": "open-addressing",
+          "label": "开放寻址",
+          "aliases": [
+            "open addressing"
+          ],
+          "sourceIds": [
+            "NIST · open addressing"
+          ]
+        },
+        {
+          "id": "linear-probing",
+          "label": "线性探测",
+          "aliases": [
+            "linear probing"
+          ],
+          "sourceIds": [
+            "NIST · linear probing"
+          ]
+        },
+        {
+          "id": "quadratic-probing",
+          "label": "二次探测",
+          "aliases": [
+            "quadratic probing"
+          ],
+          "sourceIds": [
+            "NIST · quadratic probing"
+          ]
+        },
+        {
+          "id": "double-hashing",
+          "label": "双重散列",
+          "aliases": [
+            "double hashing"
+          ],
+          "sourceIds": [
+            "NIST · double hashing"
+          ]
+        },
+        {
+          "id": "cuckoo-hashing",
+          "label": "布谷鸟散列",
+          "aliases": [
+            "cuckoo hashing"
+          ],
+          "sourceIds": [
+            "NIST · cuckoo hashing"
+          ]
+        }
+      ]
+    },
+    "graph": {
+      "id": "graph",
+      "name": "图（Graph）",
+      "label": "图",
+      "aliases": [
+        "Graph"
+      ],
+      "kind": "结构",
+      "path": [
+        "data-structures",
+        "graph"
+      ],
+      "previousPath": [],
+      "members": [],
+      "rule": null,
+      "origin": "新增候选",
+      "summary": "用顶点表示对象，用边表示对象之间的连接。",
+      "status": "候选待审",
+      "sourceIds": [
+        "ODS §12"
+      ],
+      "card": "邻接表为每个顶点列出邻居，邻接矩阵按顶点对记录边。方向和权重用来描述边。",
+      "topics": [
+        {
+          "id": "graph-representation",
+          "label": "图的存储表示",
+          "aliases": [
+            "adjacency-list representation"
+          ],
+          "sourceIds": [
+            "NIST · adjacency-list representation",
+            "NIST · adjacency-matrix representation"
+          ]
+        },
+        {
+          "id": "adjacency-list",
+          "label": "邻接表",
+          "aliases": [
+            "adjacency-list representation",
+            "Adjacency List"
+          ],
+          "sourceIds": [
+            "NIST · adjacency-list representation"
+          ]
+        },
+        {
+          "id": "adjacency-matrix",
+          "label": "邻接矩阵",
+          "aliases": [
+            "adjacency-matrix representation"
+          ],
+          "sourceIds": [
+            "NIST · adjacency-matrix representation"
+          ]
+        }
+      ]
+    }
+  },
+  "review": {
+    "data-structures": {
+      "label": "数据结构",
+      "action": "星体",
+      "target": "-",
+      "reason": "保留技术体系入口，移除按教材章节组织的父级。",
+      "oldPath": [
+        "data-structures"
+      ]
+    },
+    "array": {
+      "label": "数组",
+      "action": "星体",
+      "target": "data-structures",
+      "reason": "按下标访问的基础组织方式，能与链表直接比较。",
+      "oldPath": [
+        "data-structures",
+        "array"
+      ]
+    },
+    "dynamic-array": {
+      "label": "动态数组",
+      "action": "星体",
+      "target": "array",
+      "reason": "容量变化会改变存储管理方式，可与位数组分别定位。",
+      "oldPath": [
+        "data-structures",
+        "array",
+        "dynamic-array"
+      ]
+    },
+    "sorted-array": {
+      "label": "有序数组",
+      "action": "卡片",
+      "target": "array",
+      "reason": "有序是元素排列约束，不改变按下标访问的身份。",
+      "oldPath": [
+        "data-structures",
+        "array",
+        "sorted-array"
+      ]
+    },
+    "bit-vector": {
+      "label": "位数组",
+      "action": "星体",
+      "target": "array",
+      "reason": "按位表示集合和状态，有独立的空间与操作语义。",
+      "oldPath": [
+        "data-structures",
+        "array",
+        "bit-vector"
+      ]
+    },
+    "linked-list": {
+      "label": "链表",
+      "action": "星体",
+      "target": "data-structures",
+      "reason": "节点链接决定遍历方式，稳定承载链表家族。",
+      "oldPath": [
+        "data-structures",
+        "linked-list"
+      ]
+    },
+    "singly-linked-list": {
+      "label": "单向链表",
+      "action": "星体",
+      "target": "linked-list",
+      "reason": "单向遍历是最基本的链接结构。",
+      "oldPath": [
+        "data-structures",
+        "linked-list",
+        "singly-linked-list"
+      ]
+    },
+    "doubly-linked-list": {
+      "label": "双向链表",
+      "action": "星体",
+      "target": "linked-list",
+      "reason": "双向链接允许反向遍历，值得同屏比较。",
+      "oldPath": [
+        "data-structures",
+        "linked-list",
+        "doubly-linked-list"
+      ]
+    },
+    "circular-list": {
+      "label": "循环链表",
+      "action": "星体",
+      "target": "linked-list",
+      "reason": "首尾连接改变遍历终止条件，可与双向同时成立。",
+      "oldPath": [
+        "data-structures",
+        "linked-list",
+        "circular-list"
+      ]
+    },
+    "skip-list": {
+      "label": "跳表",
+      "action": "星体",
+      "target": "linked-list",
+      "reason": "独立有序索引，按多层链表的结构来源定位。",
+      "oldPath": [
+        "data-structures",
+        "linked-list",
+        "skip-list"
+      ]
+    },
+    "stack": {
+      "label": "栈",
+      "action": "星体",
+      "target": "data-structures",
+      "reason": "后进先出具有独立访问语义，可由多种结构实现。",
+      "oldPath": [
+        "data-structures",
+        "adt",
+        "stack"
+      ]
+    },
+    "queue": {
+      "label": "队列",
+      "action": "星体",
+      "target": "data-structures",
+      "reason": "先入先出的基准接口，也作为比较其他队列的入口。",
+      "oldPath": [
+        "data-structures",
+        "adt",
+        "queue"
+      ]
+    },
+    "deque": {
+      "label": "双端队列",
+      "action": "星体",
+      "target": "queue",
+      "reason": "操作端点不同，作为队列家族成员比较。",
+      "oldPath": [
+        "data-structures",
+        "adt",
+        "deque"
+      ]
+    },
+    "priority-queue": {
+      "label": "优先队列",
+      "action": "星体",
+      "target": "queue",
+      "reason": "按优先级取出，对比普通队列；不放在实现它的堆之下。",
+      "oldPath": [
+        "data-structures",
+        "adt",
+        "priority-queue"
+      ]
+    },
+    "set-adt": {
+      "label": "集合",
+      "action": "星体",
+      "target": "data-structures",
+      "reason": "成员资格和去重具有独立价值，不绑定散列表实现。",
+      "oldPath": [
+        "data-structures",
+        "adt",
+        "set-adt"
+      ]
+    },
+    "dictionary-adt": {
+      "label": "字典",
+      "action": "星体",
+      "target": "data-structures",
+      "reason": "按键关联值，与集合和具体散列实现区分。",
+      "oldPath": [
+        "data-structures",
+        "adt",
+        "dictionary-adt"
+      ]
+    },
+    "adt": {
+      "label": "抽象数据类型",
+      "action": "卡片",
+      "target": "data-structures",
+      "reason": "保留抽象接口和实现的区别，不强制以此统领所有接口。",
+      "oldPath": [
+        "data-structures",
+        "adt"
+      ]
+    },
+    "list-adt": {
+      "label": "列表",
+      "action": "卡片",
+      "target": "data-structures",
+      "reason": "用列表举例说明接口与数组和链表的差异。",
+      "oldPath": [
+        "data-structures",
+        "adt",
+        "list-adt"
+      ]
+    },
+    "tree": {
+      "label": "树",
+      "action": "星体",
+      "target": "data-structures",
+      "reason": "先理解父子层次，再比较具体树族。",
+      "oldPath": [
+        "data-structures",
+        "tree"
+      ]
+    },
+    "binary-tree": {
+      "label": "二叉树",
+      "action": "星体",
+      "target": "tree",
+      "reason": "左右孩子是后续搜索和线索结构的共同约束。",
+      "oldPath": [
+        "data-structures",
+        "tree",
+        "binary-tree"
+      ]
+    },
+    "binary-search-tree": {
+      "label": "二叉搜索树",
+      "action": "星体",
+      "target": "binary-tree",
+      "reason": "左右子树按键有序，不由二叉形状推出。",
+      "oldPath": [
+        "data-structures",
+        "tree",
+        "binary-tree",
+        "binary-search-tree"
+      ]
+    },
+    "balanced-bst": {
+      "label": "平衡二叉搜索树",
+      "action": "星体",
+      "target": "binary-search-tree",
+      "reason": "独立说明为何要控制树高，再比较不同平衡策略。",
+      "oldPath": [
+        "data-structures",
+        "tree",
+        "binary-tree",
+        "binary-search-tree",
+        "balanced-bst"
+      ]
+    },
+    "avl-tree": {
+      "label": "AVL 树",
+      "action": "星体",
+      "target": "balanced-bst",
+      "reason": "高度差约束区别于颜色约束。",
+      "oldPath": [
+        "data-structures",
+        "tree",
+        "binary-tree",
+        "binary-search-tree",
+        "balanced-bst",
+        "avl-tree"
+      ]
+    },
+    "red-black-tree": {
+      "label": "红黑树",
+      "action": "星体",
+      "target": "balanced-bst",
+      "reason": "颜色约束形成独立可比较的平衡方案。",
+      "oldPath": [
+        "data-structures",
+        "tree",
+        "binary-tree",
+        "binary-search-tree",
+        "balanced-bst",
+        "red-black-tree"
+      ]
+    },
+    "splay-tree": {
+      "label": "伸展树",
+      "action": "星体",
+      "target": "binary-search-tree",
+      "reason": "按访问调整，不承诺每次都保持高度平衡。",
+      "oldPath": [
+        "data-structures",
+        "tree",
+        "binary-tree",
+        "binary-search-tree",
+        "splay-tree"
+      ]
+    },
+    "treap": {
+      "label": "树堆",
+      "action": "星体",
+      "target": "binary-search-tree",
+      "reason": "按键查找为主，优先级堆序作为附加约束。",
+      "oldPath": [
+        "data-structures",
+        "tree",
+        "binary-tree",
+        "binary-search-tree",
+        "treap"
+      ]
+    },
+    "complete-binary-tree": {
+      "label": "完全二叉树",
+      "action": "卡片",
+      "target": "binary-tree",
+      "reason": "末层位置约束用一句话说明，在堆中可复用。",
+      "oldPath": [
+        "data-structures",
+        "tree",
+        "binary-tree",
+        "complete-binary-tree"
+      ]
+    },
+    "full-binary-tree": {
+      "label": "严格二叉树",
+      "action": "卡片",
+      "target": "binary-tree",
+      "reason": "描述孩子数量限制，与完整填充不是互斥分类。",
+      "oldPath": [
+        "data-structures",
+        "tree",
+        "binary-tree",
+        "full-binary-tree"
+      ]
+    },
+    "perfect-binary-tree": {
+      "label": "完美二叉树",
+      "action": "卡片",
+      "target": "binary-tree",
+      "reason": "叶子同深且内部节点均有两个孩子，和其他形状重叠。",
+      "oldPath": [
+        "data-structures",
+        "tree",
+        "binary-tree",
+        "perfect-binary-tree"
+      ]
+    },
+    "threaded-binary-tree": {
+      "label": "线索二叉树",
+      "action": "星体",
+      "target": "binary-tree",
+      "reason": "复用空链接记录遍历线索，改变了具体结构。",
+      "oldPath": [
+        "data-structures",
+        "tree",
+        "binary-tree",
+        "threaded-binary-tree"
+      ]
+    },
+    "multiway-search-tree": {
+      "label": "多路搜索树",
+      "action": "卡片",
+      "target": "b-tree",
+      "reason": "当前仅有 B 树家族，先说明多路分隔键，不额外套层。",
+      "oldPath": [
+        "data-structures",
+        "tree",
+        "multiway-search-tree"
+      ]
+    },
+    "b-tree": {
+      "label": "B 树",
+      "action": "星体",
+      "target": "tree",
+      "reason": "节点容纳多个分隔键，独立承载平衡多路树家族。",
+      "oldPath": [
+        "data-structures",
+        "tree",
+        "multiway-search-tree",
+        "b-tree"
+      ]
+    },
+    "b-plus-tree": {
+      "label": "B+ 树",
+      "action": "星体",
+      "target": "b-tree",
+      "reason": "数据项集中在叶层，形成可比较的变体。",
+      "oldPath": [
+        "data-structures",
+        "tree",
+        "multiway-search-tree",
+        "b-tree",
+        "b-plus-tree"
+      ]
+    },
+    "b-star-tree": {
+      "label": "B* 树",
+      "action": "星体",
+      "target": "b-tree",
+      "reason": "节点占用约束和重分配规则形成独立变体。",
+      "oldPath": [
+        "data-structures",
+        "tree",
+        "multiway-search-tree",
+        "b-tree",
+        "b-star-tree"
+      ]
+    },
+    "two-three-tree": {
+      "label": "2-3 树",
+      "action": "星体",
+      "target": "b-tree",
+      "reason": "以二或三路的平衡结构比较节点容量。",
+      "oldPath": [
+        "data-structures",
+        "tree",
+        "multiway-search-tree",
+        "b-tree",
+        "two-three-tree"
+      ]
+    },
+    "two-three-four-tree": {
+      "label": "2-3-4 树",
+      "action": "星体",
+      "target": "b-tree",
+      "reason": "允许四路分支，和 2-3 树直接比较。",
+      "oldPath": [
+        "data-structures",
+        "tree",
+        "multiway-search-tree",
+        "b-tree",
+        "two-three-four-tree"
+      ]
+    },
+    "trie": {
+      "label": "前缀树",
+      "action": "星体",
+      "target": "tree",
+      "reason": "按键片段导航，区别于分隔键比较。",
+      "oldPath": [
+        "data-structures",
+        "tree",
+        "trie"
+      ]
+    },
+    "compact-trie": {
+      "label": "压缩前缀树",
+      "action": "星体",
+      "target": "trie",
+      "reason": "压缩单分支路径形成可独立定位的表示。",
+      "oldPath": [
+        "data-structures",
+        "tree",
+        "trie",
+        "compact-trie"
+      ]
+    },
+    "suffix-tree": {
+      "label": "后缀树",
+      "action": "星体",
+      "target": "trie",
+      "reason": "按后缀组织字符串索引，保留压缩前缀树结构来源。",
+      "oldPath": [
+        "data-structures",
+        "tree",
+        "trie",
+        "suffix-tree"
+      ]
+    },
+    "heap-family": {
+      "label": "堆结构",
+      "action": "星体",
+      "target": "data-structures",
+      "reason": "以堆序聚合，覆盖单树和多树实现。",
+      "oldPath": [
+        "data-structures",
+        "heap-family"
+      ]
+    },
+    "binary-heap": {
+      "label": "二叉堆",
+      "action": "星体",
+      "target": "heap-family",
+      "reason": "以堆序为主，完全二叉树是其形状。",
+      "oldPath": [
+        "data-structures",
+        "heap-family",
+        "binary-heap"
+      ]
+    },
+    "d-ary-heap": {
+      "label": "多叉堆",
+      "action": "星体",
+      "target": "heap-family",
+      "reason": "通过分支数推广二叉堆。",
+      "oldPath": [
+        "data-structures",
+        "heap-family",
+        "d-ary-heap"
+      ]
+    },
+    "binomial-heap": {
+      "label": "二项堆",
+      "action": "星体",
+      "target": "heap-family",
+      "reason": "用多棵二项树支持合并。",
+      "oldPath": [
+        "data-structures",
+        "heap-family",
+        "binomial-heap"
+      ]
+    },
+    "fibonacci-heap": {
+      "label": "斐波那契堆",
+      "action": "星体",
+      "target": "heap-family",
+      "reason": "用堆序森林和延迟合并区别于二项堆。",
+      "oldPath": [
+        "data-structures",
+        "heap-family",
+        "fibonacci-heap"
+      ]
+    },
+    "hash-table": {
+      "label": "散列表",
+      "action": "星体",
+      "target": "data-structures",
+      "reason": "从按键映射到存储槽的组织理解散列表。",
+      "oldPath": [
+        "data-structures",
+        "hash-table"
+      ]
+    },
+    "chaining": {
+      "label": "链地址法",
+      "action": "卡片",
+      "target": "hash-table",
+      "reason": "解释桶内处理冲突即可。",
+      "oldPath": [
+        "data-structures",
+        "hash-table",
+        "chaining"
+      ]
+    },
+    "open-addressing": {
+      "label": "开放寻址",
+      "action": "卡片",
+      "target": "hash-table",
+      "reason": "作为表内寻址策略与链地址法比较。",
+      "oldPath": [
+        "data-structures",
+        "hash-table",
+        "open-addressing"
+      ]
+    },
+    "linear-probing": {
+      "label": "线性探测",
+      "action": "卡片",
+      "target": "hash-table",
+      "reason": "探测步长细节，保留参考资料。",
+      "oldPath": [
+        "data-structures",
+        "hash-table",
+        "open-addressing",
+        "linear-probing"
+      ]
+    },
+    "quadratic-probing": {
+      "label": "二次探测",
+      "action": "卡片",
+      "target": "hash-table",
+      "reason": "探测偏移细节，保留参考资料。",
+      "oldPath": [
+        "data-structures",
+        "hash-table",
+        "open-addressing",
+        "quadratic-probing"
+      ]
+    },
+    "double-hashing": {
+      "label": "双重散列",
+      "action": "卡片",
+      "target": "hash-table",
+      "reason": "计算探测步长的一种策略。",
+      "oldPath": [
+        "data-structures",
+        "hash-table",
+        "open-addressing",
+        "double-hashing"
+      ]
+    },
+    "cuckoo-hashing": {
+      "label": "布谷鸟散列",
+      "action": "卡片",
+      "target": "hash-table",
+      "reason": "可演化为独立表结构，当前按原条目的搬迁机制介绍。",
+      "oldPath": [
+        "data-structures",
+        "hash-table",
+        "cuckoo-hashing"
+      ]
+    },
+    "graph-representation": {
+      "label": "图的存储表示",
+      "action": "卡片",
+      "target": "graph",
+      "reason": "表示方式是认识图的一个方面，不与图本身画等号。",
+      "oldPath": [
+        "data-structures",
+        "graph-representation"
+      ]
+    },
+    "adjacency-list": {
+      "label": "邻接表",
+      "action": "卡片",
+      "target": "graph",
+      "reason": "列出每个顶点的邻居即可解释基本表示。",
+      "oldPath": [
+        "data-structures",
+        "graph-representation",
+        "adjacency-list"
+      ]
+    },
+    "adjacency-matrix": {
+      "label": "邻接矩阵",
+      "action": "卡片",
+      "target": "graph",
+      "reason": "用表格按顶点对记录边，供与邻接表比较。",
+      "oldPath": [
+        "data-structures",
+        "graph-representation",
+        "adjacency-matrix"
+      ]
+    }
+  }
+}

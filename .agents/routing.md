@@ -91,6 +91,8 @@ Scenario 选择后，起始 Workflow、裁剪、跳过、循环和回退由该 S
 
 ### Workflow 选择
 
+- 建设、扩充或审查 TechMap 知识内容 → [Universe Knowledge](workflows/universe-knowledge/WORKFLOW.md)。目标是改变领域模型本身时走 Domain Design。简单问答仍可 Direct。
+
 用户明确要求单个专业阶段时，从 [Workflow 索引](workflows/index.md)选择对应 Workflow：
 
 - 问题/机会探索 → Discovery

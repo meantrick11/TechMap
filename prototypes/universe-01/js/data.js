@@ -44,9 +44,20 @@ export function getVisibleGraph(knowledge, mode = "candidate") {
     statusOf(item) !== "rejected" &&
     (mode !== "approved" || statusOf(item) === "approved");
 
-  const regions = (knowledge.regions ?? []).filter(visible);
-  const entities = (knowledge.entities ?? []).filter(visible);
+  const regionById = new Map((knowledge.regions ?? []).map(item => [item.id, item]));
+  function hasVisibleAncestors(region) {
+    const seen = new Set();
+    while (region) {
+      if (seen.has(region.id) || !visible(region)) return false;
+      seen.add(region.id);
+      if (!region.parentId) return true;
+      region = regionById.get(region.parentId);
+    }
+    return false;
+  }
+  const regions = (knowledge.regions ?? []).filter(hasVisibleAncestors);
   const regionIds = new Set(regions.map((region) => region.id));
+  const entities = (knowledge.entities ?? []).filter(item => visible(item) && regionIds.has(item.anchorRegionId));
   const entityIds = new Set(entities.map((entity) => entity.id));
 
   const relations = (knowledge.relations ?? []).filter(

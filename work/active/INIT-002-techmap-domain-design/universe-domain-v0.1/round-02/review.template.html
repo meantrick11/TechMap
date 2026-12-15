@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TechMap · Universe Domain v0.1 第二轮</title>
+<style>
+:root{color-scheme:dark;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif;background:#101622;color:#e6edf7}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button,a{cursor:pointer}button{background:#223047;color:#dce9fc;border:1px solid #415370;border-radius:7px;padding:6px 12px}button:hover,button:focus-visible{background:#334d72}a{color:#93c8ff}header{padding:28px 34px 16px;border-bottom:1px solid #2c394e}h1{font-size:26px;margin:4px 0}h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:20px 0 6px}p{margin:8px 0}.eyebrow{color:#76cfbd;font-size:12px;letter-spacing:2px}.muted{color:#9eafc5}.badge{font-size:11px;padding:2px 6px;border-radius:4px;background:#2c3e57;color:#b9d2f1;margin-left:7px}.warning{color:#f3ca88}.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}input,select{background:#172335;color:#f1f6ff;border:1px solid #415370;border-radius:7px;padding:7px 12px}input{width:min(320px,100%)}main{display:grid;grid-template-columns:minmax(420px,1fr) 390px;gap:24px;padding:24px 34px;align-items:start}#forest.is-local{grid-template-columns:1fr}#forest{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}.galaxy{border-top:3px solid var(--accent,#76cfbd);background:#172132;border-radius:8px;padding:16px;min-width:0}.galaxy:nth-child(2){--accent:#bcabff}.galaxy:nth-child(3){--accent:#eac287}.galaxy:nth-child(4){--accent:#83bcff}.galaxy:nth-child(5){--accent:#e79ebd}summary{cursor:pointer;list-style-position:outside;margin-left:15px}summary::marker{color:#8fb6d4}ul.branch{list-style:none;padding:3px 0 0 14px;margin:0 0 0 6px;border-left:1px solid #34465c}.branch>li{margin:7px 0}.unit{background:transparent;border:0;text-align:left;padding:3px 5px;overflow-wrap:anywhere;font-size:14px}.unit::before{content:'·';color:#74cbb8;margin-right:6px}.unit.active{background:#334961;outline:1px solid #7f9cc1}.leaf{padding-left:14px}aside{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;background:#1a2639;padding:22px;border-radius:10px;border:1px solid #34445e}#shared,#projected,.conflicts{margin-top:20px;background:#172132;padding:18px;border-radius:8px}.edge,.conflict{padding:10px 0;border-bottom:1px solid #35465a}.edge button{padding:2px 6px;font-size:13px}.edge small{display:block;color:#a5b6ca}.sources{padding-left:20px;font-size:13px}.field{margin-bottom:14px}.field strong{display:block;font-size:12px;color:#92a9c7;margin-bottom:3px}#results{display:flex;gap:7px;flex-wrap:wrap;padding-top:10px}.hidden,[hidden]{display:none!important}#selected-title{font-size:22px;line-height:1.4}#conflicts details{padding:10px 0;border-bottom:1px solid #35465a}.lead{max-width:950px}footer{padding:0 34px 24px;color:#94a4ba;font-size:12px}@media(max-width:1050px){#forest{grid-template-columns:1fr}main{grid-template-columns:minmax(330px,1fr) 340px}}@media(max-width:760px){header,main{padding:20px}main{display:block}aside{position:static;max-height:none;margin-top:20px}#forest{grid-template-columns:1fr}}
+</style>
+<header>
+<div class="eyebrow">TECHMAP / LOCAL STRUCTURES</div>
+<h1>Universe Domain v0.1 · 第二轮组织审核</h1>
+<p class="muted lead">它们不必属于同一层级。展开看内部结构，收起仍是同一个知识单元。点击名称，查看归属依据、技术关系和未决问题。</p>
+<p class="warning">试验结构 · 局部归属已选定不等于正式准入 · 局部入口的上级暂未确定</p>
+<div class="tools"><input id="query" type="search" aria-label="搜索知识单元" placeholder="搜索 BERT、LoRA、PyTorch、基础…"><select id="root-filter" aria-label="选择局部星系"><option value="">全部局部星系</option></select><button id="expand">展开全部</button><button id="collapse">塌缩到星系</button><button id="overview">返回概览</button></div>
+<div id="results" aria-live="polite"></div><p class="muted" id="stats"></p>
+</header>
+<main><section><div id="forest"></div><section id="shared"><h2>知识单元库 · 默认归属暂未定</h2><div id="shared-units"></div></section><section id="projected"><h2>当前尺度的关系</h2><p class="muted">折叠时只汇总可见端点，保留底层关系；聚合之间的显示不代表整个领域彼此依赖。</p><div class="tools"><select id="relation-filter" aria-label="关系家族"><option value="">全部关系家族</option><option>Classification</option><option>Composition</option><option>Association</option></select></div><div id="projected-edges"></div></section><section class="conflicts"><h2>覆盖、支撑体系与延期候选</h2><div id="domain-metadata"></div></section><section class="conflicts"><h2>未解决事项</h2><div id="conflicts"></div></section></section><aside id="inspector" aria-live="polite"><p class="eyebrow">知识单元</p><h2 id="selected-title">选择一个名称</h2><div id="selected-content"><p>左侧是实际组织结构。三角用于展开/塌缩，名称用于查看详情。</p><p>“已选定”“暂放”“未定”都是试验状态；所有条目仍待审核。</p></div></aside></main>
+<footer>这是结构审核视图，不是最终空间布局。所有数据来自同一份结构化试验；不推导完整 AI 树。</footer>
+<script type="application/json" id="structure">__STRUCTURE_DATA__</script>
+<script>
+'use strict';
+const data=JSON.parse(document.querySelector('#structure').textContent);
+const units=new Map(data.units.map(u=>[u.id,u]));
+const placement=new Map(data.placements.map(p=>[p.unitId,p]));
+const sources=new Map(data.sources.map(s=>[s.id,s]));
+const children=new Map(data.units.map(u=>[u.id,[]]));
+for(const p of data.placements) if(p.parentId) children.get(p.parentId).push(p.unitId);
+let selected=null;
+const $=s=>document.querySelector(s);
+const text=(tag,value,className)=>{const el=document.createElement(tag);el.textContent=value;if(className)el.className=className;return el;};
+function ancestry(id){const path=[];while(id){path.unshift(id);id=placement.get(id).parentId;}return path;}
+function unitButton(id){const b=text('button',units.get(id).name,'unit');b.dataset.unit=id;b.onclick=e=>{e.preventDefault();e.stopPropagation();selectUnit(id);};return b;}
+function branch(id){
+ const u=units.get(id), kids=children.get(id), box=document.createElement(kids.length?'details':'div');
+ box.dataset.node=id;
+ if(kids.length){box.id='group-'+id;const sum=document.createElement('summary');sum.append(unitButton(id),text('span',kids.length+' 项','badge'));box.append(sum);const list=text('ul','','branch');for(const child of kids){const li=document.createElement('li');li.append(branch(child));list.append(li);}box.append(list);box.addEventListener('toggle',renderProjection);}
+ else{box.className='leaf';box.append(unitButton(id));}
+ return box;
+}
+for(const id of data.roots){const section=text('article','','galaxy');section.dataset.root=id;section.append(branch(id));$('#forest').append(section);const option=text('option',units.get(id).name);option.value=id;$('#root-filter').append(option);}
+for(const id of data.sharedUnits)$('#shared-units').append(branch(id));
+function field(label,value){const el=text('div','','field');el.append(text('strong',label),text('div',value));return el;}
+function sourceList(ids){const ul=text('ul','','sources');for(const id of [...new Set(ids)]){const s=sources.get(id),li=document.createElement('li'),a=text('a',s.title);a.href=s.url;a.target='_blank';a.rel='noopener noreferrer';li.append(a);ul.append(li);}return ul;}
+function relationCard(r){const el=text('div','','edge');el.dataset.relation=r.id;el.append(unitButton(r.source),text('span',' → '+r.predicate+' → '),unitButton(r.target),text('small',r.id+' · '+r.family+' · '+r.scope),sourceList(r.sourceIds));return el;}
+function selectUnit(id){
+ selected=id;const path=ancestry(id),root=path[0],filter=$('#root-filter');
+ if(filter.value&&root!==filter.value){filter.value='';applyFilter();}
+ for(const parent of path.slice(0,-1)){const detail=document.getElementById('group-'+parent);if(detail)detail.open=true;}
+ document.querySelectorAll('.unit').forEach(b=>b.classList.toggle('active',b.dataset.unit===id));
+ const u=units.get(id),p=placement.get(id),out=$('#selected-content');out.replaceChildren();$('#selected-title').textContent=u.name;
+ const states={selected:'已选定（试验）',provisional:'暂放，存在组织冲突',unresolved:'上级/默认归属未定'};
+ out.append(field('来源批次',u.origin),field('别名',u.aliases.join(' / ')||'无额外别名'),field('覆盖标签（非空间分类）',u.coverageTags.join(' / ')),field('稳定身份 / 审核',id+' · 待用户审核'),field('类型',u.kind),field('定义',u.summary),field('范围',u.scope),field('当前路径',path.map(x=>units.get(x).name).join(' / ')),field('归属状态',states[p.state]),field('成员角色',({local_root:'局部星系入口',shared_unit:'共享基础',system_component:'体系环节',technical_category:'技术类别成员',specialization:'特化/细分',architecture:'架构成员',family_member:'家族成员',used_mechanism:'采用的机制',update_method:'参数更新方法',algorithm:'算法成员',sampling_search_family:'采样搜索家族',model_or_representation:'模型或表示成员'})[p.role]||p.role),field('为何放在这里',p.rationale));
+ if(u.aggregation){const a=u.aggregation;out.append(field('聚合依据',a.basis),field('组织维度',a.dimension),field('覆盖',a.coverage),field('排除边界',a.exclusion));}
+ out.append(text('h3','依据'),sourceList([...u.sourceIds,...p.sourceIds]));
+ out.append(text('h3','直接技术关系（含跨域）'));
+ const rs=data.relations.filter(r=>r.source===id||r.target===id);if(!rs.length)out.append(text('p','此轮未收录直接关系；展示包含不自动等于分类关系。','muted'));for(const r of rs)out.append(relationCard(r));
+ const cs=data.conflicts.filter(c=>c.unitIds.includes(id));if(cs.length)out.append(text('h3','相关未决问题'));for(const c of cs)out.append(field(c.id+' · '+c.title,c.issue+'；'+c.currentHandling));
+ const node=document.querySelector('[data-node="'+id+'"]');if(node)node.scrollIntoView({block:'nearest'});
+ renderProjection();
+}
+function representative(id){for(const n of ancestry(id)){const el=document.getElementById('group-'+n);if(el&&!el.open)return n;}return id;}
+function renderProjection(){
+ const out=$('#projected-edges');out.replaceChildren();const groups=new Map(),family=$('#relation-filter').value,root=$('#root-filter').value;
+ for(const r of data.relations){if(family&&family!==r.family)continue;const endpoint=id=>root&&ancestry(id)[0]!==root?ancestry(id)[0]:representative(id);const a=endpoint(r.source),b=endpoint(r.target);if(a===b)continue;if(root&&ancestry(a)[0]!==root&&ancestry(b)[0]!==root)continue;const key=a+'|'+b+'|'+r.family;if(!groups.has(key))groups.set(key,{a,b,family:r.family,rs:[]});groups.get(key).rs.push(r);}
+ for(const g of groups.values()){const detail=document.createElement('details'),sum=document.createElement('summary');sum.append(text('span',(root&&ancestry(g.a)[0]!==root?'外部 · ':'')+units.get(g.a).name+' → '+(root&&ancestry(g.b)[0]!==root?'外部 · ':'')+units.get(g.b).name+' · '+g.rs.length+' 条 · '+g.family));detail.append(sum);for(const r of g.rs)detail.append(relationCard(r));out.append(detail);}
+ if(!groups.size)out.append(text('p','当前尺度没有跨可见单元的关系；内部关系在展开后可查看。','muted'));
+}
+function applyFilter(){$('#forest').classList.toggle('is-local',!!$('#root-filter').value);for(const section of document.querySelectorAll('[data-root]'))section.hidden=!!$('#root-filter').value&&section.dataset.root!==$('#root-filter').value;renderProjection();}
+$('#root-filter').onchange=applyFilter;$('#relation-filter').onchange=renderProjection;
+$('#expand').onclick=()=>{document.querySelectorAll('#forest details,#shared details').forEach(d=>d.open=true);renderProjection();};
+$('#collapse').onclick=()=>{document.querySelectorAll('#forest details,#shared details').forEach(d=>d.open=false);renderProjection();};
+$('#overview').onclick=()=>{$('#root-filter').value='';$('#query').value='';$('#results').replaceChildren();applyFilter();$('#collapse').click();};
+$('#query').oninput=()=>{const q=$('#query').value.trim().toLowerCase(),out=$('#results');out.replaceChildren();if(!q)return;const matches=data.units.filter(u=>(u.name+' '+u.id+' '+u.aliases.join(' ')).toLowerCase().includes(q));for(const u of matches.slice(0,60))out.append(unitButton(u.id));if(!matches.length)out.append(text('span','没有已建设单元。Embedding、RAG、Agent 等见未解决事项。','muted'));};
+for(const c of data.conflicts){const d=document.createElement('details');d.append(text('summary',c.id+' · '+c.title),field('问题',c.issue),field('当前处理',c.currentHandling),field('复查条件',c.resolutionTrigger));for(const id of c.unitIds)d.append(unitButton(id));$('#conflicts').append(d);}
+$('#stats').textContent=data.roots.length+' 个独立局部星系 · '+data.units.length+' 个知识单元 · '+data.units.filter(u=>u.aggregation).length+' 个可展开单元 · '+data.relations.length+' 条关系 · '+data.conflicts.length+' 项未决事项';
+for(const [title,entries] of [['基础支撑体系',data.foundationSystems],['覆盖与缺口',data.coverage],['下一轮输入',data.thirdRoundInputs]]){const box=document.createElement('details');box.append(text('summary',title));for(const e of entries){const row=text('div','','edge');row.append(text('strong',e.name||e.direction||e.focus),text('p',e.gap||e.organization||e.question));for(const id of e.unitIds)row.append(unitButton(id));box.append(row);}$('#domain-metadata').append(box);}
+const deferred=document.createElement('details');deferred.append(text('summary','延期候选 · '+data.deferredCandidates.length+' 项'));for(const e of data.deferredCandidates)deferred.append(field(e.id+' · '+e.name,e.scope+'；'+e.handling));$('#domain-metadata').append(deferred);
+renderProjection();
+</script>
+</html>

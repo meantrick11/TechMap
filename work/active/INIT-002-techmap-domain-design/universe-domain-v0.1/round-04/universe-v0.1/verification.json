@@ -1,0 +1,19 @@
+{
+  "tests": {
+    "roots": 25,
+    "points": 554,
+    "turned": 25,
+    "pairs": 17,
+    "errors": []
+  },
+  "errors": [],
+  "negativeCases": 5,
+  "questions": 13,
+  "entries": 25,
+  "viewports": [
+    1366,
+    390
+  ],
+  "browser": "160.0.4443.13",
+  "page": "281c3940045e2291e69b0d51bf1fde97a48e8ec857877cfa31ae50fdf3b21859"
+}

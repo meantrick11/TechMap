@@ -1,0 +1,67 @@
+{
+  "count": 14,
+  "checks": [
+    {
+      "check": "macro_initial_13_no_default_lines",
+      "pass": true
+    },
+    {
+      "check": "ordinary_spatial_default",
+      "pass": true
+    },
+    {
+      "check": "empty_domain_keeps_identity_without_fake_children",
+      "pass": true
+    },
+    {
+      "check": "expanded_macro_replaced_by_real_internal_units",
+      "pass": true
+    },
+    {
+      "check": "recursive_replacement_generic_core",
+      "pass": true
+    },
+    {
+      "check": "theme_target_and_fact_trace_survive_zoom",
+      "pass": true
+    },
+    {
+      "check": "theme_macro_projection_without_new_facts",
+      "pass": true
+    },
+    {
+      "check": "three_layouts_actually_change_positions",
+      "pass": true
+    },
+    {
+      "check": "rag_identity_preserved_inside_macro_not_new_macro",
+      "pass": true
+    },
+    {
+      "check": "interactions_did_not_change_domain_payload",
+      "pass": true
+    },
+    {
+      "check": "tree_mapping_cosine_to_shared_math",
+      "pass": true
+    },
+    {
+      "check": "unplaced_ranking_remains_auditable",
+      "pass": true
+    },
+    {
+      "check": "all_269_facts_queued_not_only_237",
+      "pass": true
+    },
+    {
+      "check": "no_projected_edges_misrepresented_as_new_facts",
+      "pass": true
+    }
+  ],
+  "layouts": {
+    "planar": "390.75,88.75",
+    "depth": "263.9432071269488,179.0367483296214",
+    "hybrid": "371.2426900584795,256.24171539961014"
+  },
+  "status": "pass"
+}

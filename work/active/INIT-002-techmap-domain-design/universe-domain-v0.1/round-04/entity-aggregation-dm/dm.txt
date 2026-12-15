@@ -1,0 +1,105 @@
+data-management - 数据管理 Data_Management 领域 IBM SIGMOD GOV|研究如何表达、保存、查询、整合和维护数据，让不同使用者能在约束下持续使用可信数据。|以客户订单为例，模型规定什么算一笔订单，系统确保并发更新，集成识别跨源客户，治理规定口径和保留责任。查找相关材料另见信息检索。|沿用历史领域 ID，扩大原来的局部建设范围；不吸收所有使用数据的计算。
+data-modeling data-management 数据建模 Data_Modeling 体系 DB2 DB6 DB7 Mongo Neo|选择表示对象、联系和约束的抽象，设计符合业务含义的模式。|同一订单可以画概念图、拆成关联表或嵌入文档。模型约束与物理存放位置分开考虑。|比较表达与约束，不按软件品牌建模。
+er-model data-modeling 实体联系模型 ER_Model,Entity_Relationship_Model,实体关系模型 概念模型 DB6|用实体集、联系集和属性表达现实对象及关联。|一位顾客可有多笔订单。基数和参与约束表达能有几个、是否必须有。弱实体的识别可能依赖所有者。|概念联系可映射到多种实现，不能等同一张 SQL 表。
+relational-model data-modeling 关系模型 Relational_Model 数据模型 DB2 DB7|用属性上的元组集合表示关系，以约束限定合法状态，以关系运算导出结果。|关系模式给出属性和域，实例是某一时刻的数据。数学关系无重复元组，SQL 的一般查询结果可保留重复。|让查询表达与依赖理论共享形式对象，不把产品放进理论。
+relational-algebra relational-model 关系代数 Relational_Algebra 形式体系 DB2 DB16|用封闭于关系上的运算表达查询。|选择限制行，投影限制属性，连接按条件组合元组。满足条件时可把选择推入连接，少传中间结果。|给出可变换的逻辑表达，区别于执行算子的物理实现。
+functional-dependency relational-model 函数依赖 Functional_Dependency,FD 约束理论 DB7|若任意合法关系中两行在 X 上相同就必须在 Y 上相同，则 X 决定 Y。|订单号决定下单日期，未必决定单个商品。属性闭包可用于检验超键；样本碰巧没有重复不足以证明依赖。|可独立推断约束与键，不能简化为规范化步骤。
+schema-normalization relational-model 关系规范化 Database_Normalization,数据库范式 设计理论 DB7|依据依赖约束分析冗余和更新异常，并研究如何分解关系。|无损连接要求分解后能还原原关系，依赖保持要求局部检查足以保证原约束。两项未必同时容易满足。|按约束强度比较设计选择，与神经网络归一化无关。
+third-normal-form schema-normalization 第三范式 3NF,Third_Normal_Form 范式 DB7|对每个非平凡函数依赖 X→A，要求 X 是超键或 A 属于某个候选键。|右侧主属性例外允许保留一部分冗余。可综合出无损且保持函数依赖的 3NF 分解。|与 BCNF 的差异直接影响约束能否局部维护。
+bcnf schema-normalization BCNF Boyce-Codd_Normal_Form 范式 DB7|要求每个非平凡函数依赖的决定因素都是超键。|比 3NF 少了右侧主属性例外。分解可做到无损，但可能需要跨表验证某些原始依赖。|保留更强约束的取舍，不以编号作父子。
+fourth-normal-form schema-normalization 第四范式 4NF,Fourth_Normal_Form 范式 DB7|要求每个非平凡多值依赖的左部都是超键。|如果一个人的语言和爱好彼此独立，放在同一关系中会重复枚举组合，可分别表示。|识别仅检查函数依赖难以发现的独立多值冗余。
+document-model data-modeling 文档数据模型 Document_Model 数据模型 Mongo|以带字段、数组和嵌套对象的文档组织数据，文档可具有不同结构。|订单明细可嵌入订单，经常独立更新的对象也可被引用。仍需设计文档边界和验证规则。|嵌套与引用是表达选择，MongoDB 是实现之一。
+property-graph-model data-modeling 属性图模型 Property_Graph,属性图 数据模型 Neo|以节点和有方向、有类型的联系表达连接，并在节点和联系上记录属性。|例如购买边可带数量和日期。图的邻接表如何保存是另一层问题；RDF 三元组也不等于此模型。|表达对象与联系的属性，排除只规定邻接存储的结构。
+db-languages data-management 数据库查询语言 Database_Query_Languages 语言体系 DB3 Neo|用具有确定语义的语言向数据库表达取数、匹配与变换需求。|对照关系表上的集合式表达和图上的模式匹配。声明需求通常不指定实际的访问或连接顺序。|比较可书写的查询语义，区别于查询规划器。
+sql db-languages SQL Structured_Query_Language 语言 DB3 DB4 DB5|以关系数据为核心的声明式语言，涵盖模式定义、查询、更新和权限等能力。|GROUP BY 可将多行汇为组，窗口函数保留各行再计算组内结果。NULL 参与比较可能得到未知。具体方言存在差异。|跨产品的语言身份，不能放进 PostgreSQL 专属目录。
+cypher db-languages Cypher 图模式查询语言 语言 Neo|用节点、关系与路径模式对属性图进行声明式匹配和操作。|例如沿购买关系找到同购商品的用户。变量绑定匹配结果，图数据库也可支持其他语言。|比较模式表达，区别于图模型和 Neo4j 实现。
+dbms data-management 数据库管理系统 DBMS,Database_Management_System 系统类别 DB1 DB10 PG QDRANT|提供数据定义、存取和受控更新等能力，管理数据库的软件系统。|下层按主要数据抽象与访问契约比较。嵌入式与服务式、分析与交易、单机与分布式都可横切这些类别。|保留系统与产品比较，不把数据集合、语言和算法都当作软件。
+relational-databases dbms 关系数据库系统 RDBMS,Relational_DBMS 系统类别 DB2 PG Duck|以关系表、键约束及关系式查询为核心组织数据的管理系统。|同样可使用 SQL，PostgreSQL 可作为多客户端服务，DuckDB 可嵌入分析程序。两者部署边界和工作负载不同。|以主要逻辑接口归类，排除仅能解析 SQL 的工具。
+postgresql relational-databases PostgreSQL Postgres 产品 POSTGRES PG PGiso PGgin|支持扩展类型与访问方法的对象关系数据库管理系统。|MVCC 管理并发可见性，GIN 为复合值提供索引。可扩展向量能力不代表每个部署都有向量扩展。|保留 A3 关系系统路径，扩展支持不构成迁移理由。
+duckdb relational-databases DuckDB Duck_DB 产品 Duck|可在应用进程内运行的分析型关系数据库管理系统。|应用可以用 SQL 直接分析文件或数据库表。进程内执行与分析取向是两个维度。|对照同类系统的部署与分析取向，不按文件用途迁移。
+kv-db dbms 键值数据库系统 Key_Value_Store,KV数据库 系统类别 DB21 Redis|以键标识值，围绕按键读写提供主要访问接口。|值可以是字节串或丰富的数据结构。即便内部有散列表，完整系统还涉及生命周期和访问语义。|用户面对的是按键存取契约，排除仅提供映射的容器。
+redis kv-db Redis Redis_Open_Source 产品 Redis|以键组织多种内存数据类型并提供针对这些类型操作的数据存储系统。|同一个键可指向字符串、列表或有序集合等不同类型之一。缓存是用途，不能覆盖其系统身份。|区分可操作数据类型的产品与抽象字典。
+document-db dbms 文档数据库系统 Document_Database 系统类别 Mongo|以文档为主要读写单位，支持针对文档内部字段的查询。|嵌套字段可被独立检索。只把 JSON 当成不透明值存入键值服务并不体现这种能力。|模型的系统实现，排除普通文档编辑器。
+mongodb document-db MongoDB Mongo_DB 产品 Mongo|以集合组织 BSON 文档，支持字段查询、嵌入与引用的数据库系统。|嵌入可把一起读取的数据放在同一文档，引用可减少重复更新。是否嵌入由关系和工作负载决定。|产品可支持多种建模办法，不为每种办法复制系统。
+wide-column-db dbms 宽列数据库系统 Wide_Column_Store,列族数据库 系统类别 Bigtable|以行键和列族组织稀疏的宽表数据，列限定符可以随行变化。|宽列强调逻辑寻址与列族组织。把关系表按列连续存放属于物理布局，两者可分开。|与分析列存消歧，保留稀疏寻址这一设计差异。
+bigtable wide-column-db Bigtable Google_Bigtable 论文系统 Bigtable|原始 Bigtable 把数据组织成按行键、列键与时间戳索引的分布式有序稀疏映射。|行键范围划分为 tablet，时间戳区分单元格版本。这里限定论文系统，不泛指同名托管服务的全部行为。|主要比较稀疏映射，保留分布式与版本语义。
+graph-db dbms 图数据库系统 Graph_Database 系统类别 Neo DB10|以图及其连接关系为主要管理与查询抽象的数据库系统。|可按路径模式查找关系。属性图是一条实现路线，图算法库本身不提供数据库管理契约。|以公开数据抽象归类，不按内部是否使用图划分。
+neo4j graph-db Neo4j Neo4J 产品 Neo|以属性图组织节点和关系、支持 Cypher 模式查询的图数据库系统。|节点标签与关系类型用于限定匹配。知识图谱可存放于此，但图数据库不等同知识图谱。|保留系统、查询语言与数据内容三种身份。
+vector-databases dbms 向量数据库系统 Vector_Database 系统类别 QDRANT FAISS|以向量及其关联记录的持续管理和相似性查询为核心服务的数据库系统。|可同时处理向量和属性过滤。向量近邻检索定义查找问题，Faiss 提供索引库，均不能单凭搜索能力等同完整产品。|沿用系统类别；有向量扩展的关系系统不自动搬入。
+qdrant vector-databases Qdrant Qdrant_DB 产品 QDRANT Qpoints Qindex|按集合管理带标识、向量和可选载荷的点，支持相似度查询及属性过滤。|载荷可记录语言或来源，HNSW 提供一种近邻索引方案。这里可存放神经模型的输出，并不要求一种特定架构或 RAG。|保留 A3 产品身份，索引算法与生成应用各自独立。
+db-storage data-management 数据库存储 Database_Storage 体系 DB13 DB14|研究怎样把逻辑数据组织为可持久读写的记录、页与访问路径。|访问一行与统计一列的代价取决于布局、缓存和索引。文件系统可承载数据库文件，但两者的记录语义不同。|按持久数据的组织问题展开，排除全部通用介质。
+record-layout db-storage 记录布局 Record_Layout,数据布局 物理组织 DB13|规定一批记录的属性值如何在存储单元中相邻排列。|读完整订单与只汇总金额需要搬运的字节不同。混合布局可在块内按列组织。|比较访问局部性，不按数据库品牌组织。
+row-store record-layout 行式存储 Row_Store,行存 布局 DB13|把同一条记录的多个属性放在相近位置。|点查整行时可一起读取。只访问少数列的大扫描也可能带入不需要的字段。|保留整行局部性的设计取舍，交易用途非必要条件。
+column-store record-layout 列式存储 Column_Store,列存 布局 DB13|跨多条记录连续组织同一属性的值。|扫描少数列时可跳过其他列，相似类型也便于压缩。读取完整记录时需要重新对齐列值。|区别于按列族寻址的宽列数据库。
+buffer-management db-storage 数据库缓冲管理 Buffer_Pool_Management 机制体系 DB13 DB19|管理持久页在内存页框中的驻留、替换和回写。|固定计数限制页面何时可被替换，脏页回写受恢复协议约束。通用替换算法可在其他系统复用。|有数据库页和日志次序约束，排除任意应用缓存。
+db-access db-storage 数据库访问方法 Access_Methods,数据库索引 技术体系 DB14 PGgin Learned|规定如何根据键或谓词定位数据库记录以及如何维护这种定位能力。|范围扫描可用 B+ Tree，等值查找可用散列表。两者仍在数据结构中。此处比较不同定位和维护机制。|索引结构可复用，排除给候选文档打相关分。
+lsm-tree db-access LSM_树 LSM-Tree,Log_Structured_Merge_Tree 结构族 DB14 Rocks Compact|把写入先汇入内存，再批量形成有序磁盘段，通过合并控制跨段查询成本。|查找可能检查多个段，布隆过滤器可排除部分段。分层与分级合并在读放大、写放大和空间之间取舍。|写入与合并机制比树形外观更能解释身份，数据结构侧待审。
+pg-gin db-access PostgreSQL_GIN_索引 Generalized_Inverted_Index,GIN 访问方法 PGgin|PostgreSQL 的通用倒排访问方法，从复合值提取键并定位包含这些键的行。|数组元素或文本词项均可成为键。操作符类规定提取和一致性判断，有时还需回表复查。|相较文本倒排 SU046 有独立的复合值接口，不把二者合并。
+learned-index db-access 学习型索引 Learned_Index 索引方法族 Learned|用学习到的模型预测键的位置或范围，减少定位记录所需的搜索。|有序数组上可近似累积分布，再在误差范围内校正。可采用线性模型或多层感知机（MLP），预测不能替代精确核对。|定位与纠偏定义索引，模型架构保留在原体系。
+db-query-processing data-management 数据库查询处理 Database_Query_Processing 体系 DB15 DB16|把声明式查询转为可执行计划并计算满足语义的结果。|同一 SQL 可通过不同连接顺序和算法执行。EXPLAIN 显示计划，信息检索的查询处理与反馈则会改变查询表达。|沿用 IR 的 query-processing，另立数据库限定身份。
+query-optimization db-query-processing 查询优化 Query_Optimization 专门问题 DB16 Selinger|在保持查询语义的前提下变换表达、搜索和选择执行计划。|把过滤推向输入可减少后续工作，但遇到外连接与空值时要先验证等价。规划本身也消耗时间。|可独立研究等价变换和搜索，不局限某个产品。
+query-rewrite query-optimization 等价查询改写 Query_Rewriting 方法体系 DB16|利用等价规则把逻辑表达改写为更适合计算的形式。|内连接中仅依赖一侧的过滤常可下推。若规则破坏重复数或 NULL 语义就不能应用。|合法性不能从估算成本推导，区别于 IR 扩词。
+cost-optimization query-optimization 基于代价的优化 Cost_Based_Optimization,CBO 方法体系 DB16 Selinger|对候选计划的资源开销建模并在搜索范围中选择估价较低者。|可用动态规划复用子计划。物理顺序也有价值，局部较贵的有序输出可能省去后续排序。|解释选择标准，不把估计最优等同实际最快。
+cardinality-estimation cost-optimization 基数估计 Cardinality_Estimation 估计问题 DB16 Explain|估计谓词或算子输出的记录数，为计划成本和资源分配提供输入。|直方图可近似列分布。城市与邮编高度相关时，简单相乘选择率可能严重低估行数。|估计规模与选择计划可分开评测，排除真实行数本身。
+query-execution db-query-processing 查询执行 Query_Execution 技术体系 DB15 Explain|组织物理算子及其中间数据传递来计算结果。|流水线可边产出边消费，物化则先保存中间结果。排序、聚合和连接具有不同的阻塞条件。|保留执行策略与规划选择的差别。
+join-algorithms query-execution 连接算法 Join_Algorithms 算法体系 DB15|在给定连接谓词下寻找并组合匹配记录。|一个键在两侧各重复两次，等值内连接可产生四对记录。不同算法要保留相同语义。|对照具体执行机制，排除逻辑 JOIN 语法。
+nested-loop-join join-algorithms 嵌套循环连接 Nested_Loop_Join,NLJ 算法族 DB15|对外侧记录或记录块，在内侧寻找符合谓词的记录。|内侧有可用索引时可逐键探测，避免每次完整扫描。外侧规模会显著影响探测次数。|可直接处理多种谓词，不依赖等值散列。
+hash-join join-algorithms 哈希连接 Hash_Join 算法族 DB15|以等值键构建散列表，另一侧按键探测并核实匹配。|内存不足可先分区。相同哈希值不保证键相等，热点键会使某个分区过大。|算法利用散列表，但不是散列表变体。
+merge-join join-algorithms 归并连接 Merge_Join,Sort_Merge_Join 算法族 DB15|按连接键对齐两侧有序输入，处理同键的匹配组。|输入已排序时可直接推进，否则可能需要先排序。重复键要求保留组内全部匹配。|区别于倒排表求交的集合输出。
+transaction-management data-management 事务管理 Transaction_Management 体系 DB17 DB18 DB19|围绕一组操作的提交、隔离与故障后结果，维护数据库状态的正确性。|ACID 概括原子性、一致性、隔离性和持久性。把转账拆成两个独立提交，单条更新成功也可能破坏业务约束。|同时容纳正确性标准和实现机制，不把四个字母逐个建点。
+serializability transaction-management 可串行化 Serializability 正确性条件 DB17 PGiso|要求并发执行在规定的等价意义下对应某个串行执行。|冲突可串行化可用优先图无环判定。可串行化允许实际操作交错，也不自动要求遵守外部实时时序。|用来检验协议，与具体锁机制分开。
+concurrency-control transaction-management 并发控制 Concurrency_Control 体系 DB18 CMU|协调冲突的读写，使并发事务满足选定隔离要求。|锁限制何时访问，版本决定可见内容，验证决定是否重试。实际系统可组合这些机制。|比较操作冲突的处理依据，排除故障后的日志重放。
+two-phase-locking concurrency-control 两阶段锁 2PL,Two_Phase_Locking 协议 DB18|事务先进入可增加锁的阶段，开始释放锁后不再获取新锁。|基本协议保证冲突可串行化但可能死锁。严格两阶段锁还把排他锁保留至提交或中止。|锁的获取与释放约束，不是两阶段提交。
+mvcc concurrency-control 多版本并发控制 MVCC,Multi_Version_Concurrency_Control 机制族 DB18 CMU PGiso|保留多个数据版本，按读者的可见性规则选择版本。|旧读者可继续看旧值。版本回收要考虑仍在使用的快照。不同隔离级别可以共用版本机制。|版本管理不自动保证可串行化，排除把 MVCC 等同快照隔离。
+optimistic-cc concurrency-control 乐观并发控制 OCC,Optimistic_Concurrency_Control 协议族 DB18|允许事务先进行推测性工作，再验证是否存在不可接受的冲突。|验证失败时中止并重试。冲突频繁时，已做工作的浪费可能高于等待成本。|与预先阻止冲突的策略形成对照。
+snapshot-isolation transaction-management 快照隔离 Snapshot_Isolation,SI 隔离语义 DB18 PGiso|从一致快照读取并约束并发写入冲突，允许部分不可串行化的执行。|两位值班者分别看到对方在岗，各自修改不同记录离岗，可能产生写偏差。|按可观察结果定位，避免误读为 MVCC 的必然效果。
+db-recovery transaction-management 数据库恢复 Database_Recovery 技术体系 DB19|在崩溃等故障后恢复应保留的修改，消除未完成事务的不当影响。|允许未提交页落盘时可能需要撤销；提交时未写完所有数据页则可能需要重做。检查点可缩小恢复工作。|有持久化顺序与重启算法，排除将备份等同完整恢复。
+wal db-recovery 预写日志 WAL,Write_Ahead_Logging 持久化原则 DB19|相应修改日志必须先于受影响的数据页持久化。|常规同步提交还要求确认前相关提交日志已持久。数据页可以延迟写回，日志也可作为变更捕获的来源。|约束写入顺序，不能单独指定整个恢复算法。
+aries db-recovery ARIES ARIES_Recovery 恢复算法 DB19|在预写日志基础上，通过分析、重做历史和撤销未完成事务进行恢复。|补偿日志记录撤销工作，使恢复过程中再次崩溃仍可继续。重做历史可能重放随后还要撤销的更新。|依赖 WAL 但不是日志顺序原则的子类。
+distributed-db data-management 分布式数据库 Distributed_Databases 专门领域 DB20 DB21 DB22 DB23 Spanner|在多个节点上共同管理数据，处理位置、故障与跨节点一致性。|一个系统既可使用关系模型又可分布式部署。本支比较跨节点必须解决的问题，不重复列出每个可分布式运行的产品。|按多节点管理约束成立，排除任意并行程序。
+data-partitioning distributed-db 数据分区 Data_Partitioning,分片,Sharding 分布机制 DB21|把逻辑数据划成不同部分以分配存储与计算负载。|范围分区便于连续扫描但可能形成热点；哈希分区可分散键，范围查询却可能跨越多处。|改变数据落点，区别于增加副本。局部分区也可在单机使用。
+data-replication distributed-db 数据复制 Data_Replication 机制体系 DB21|在不同位置维护同一逻辑数据的多个副本并传播更新。|同步路径可能增加确认等待，异步传播可能让读者看见旧值。副本也可能同步错误更新，不能替代历史备份。|同一内容的副本与拆分不同内容的分区可组合。
+distributed-transactions distributed-db 分布式事务 Distributed_Transactions 专门问题 DB23 Spanner|协调多个参与节点上属于同一事务的操作，处理联合提交和隔离。|参与者可能分别持有不同分片。原子提交只决定一起成功或失败，并不解决所有读写冲突。|跨节点不确定性带来独立协议，事务管理为另一合理入口。
+two-phase-commit distributed-transactions 两阶段提交 2PC,Two_Phase_Commit 协议 DB23|协调者先征求参与方的准备结果，再通知统一的提交或中止决定。|准备完成的参与者在失联时可能无法独立判断最终结果。协议解决原子决定，不负责锁的两阶段约束。|与副本一致和两阶段锁分别比较。
+spanner distributed-db Spanner Google_Spanner 具体系统 Spanner|跨地域的分布式数据库系统，利用有界时间不确定性等机制提供外部一致的事务。|若一个事务完成后另一个才开始，外部一致性要求串行次序也反映这个先后。TrueTime 在此解释时间边界。|与关系系统存在双重本位，暂按跨地域事务设计展示。
+data-integration data-management 数据集成 Data_Integration 体系 Integration Lenzerini|把不同来源、模式及语义的数据组织成能一致使用的视图或目标数据。|两套客户库可能用不同字段表示同一含义，也可能用不同记录指向同一人。模式对应与实体解析分别处理这两个问题。|跨源语义协调比单纯复制多出独立问题。
+schema-matching data-integration 模式匹配 Schema_Matching 方法体系 Cupid|识别两个模式之间在语义上相应的元素。|可比较字段名、类型与结构。找到 amount 与 total 的对应后仍需核实币种和含税口径。|产生对应候选，不等同定义可执行转换。
+schema-mapping data-integration 模式映射 Schema_Mapping 形式机制 Lenzerini|用规则规定源模式与目标或全局模式中的数据怎样对应。|GAV 用源查询定义全局项，LAV 用全局查询描述各源内容。两者面对新增数据源时的修改范围不同。|映射语义能支持查询重写，字段相似度不足以给出这种保证。
+entity-resolution data-integration 实体解析 Entity_Resolution,记录链接,Record_Linkage 技术体系 Match GovBook|判断不同记录是否指向同一个现实对象，协调跨源标识。|阻塞可先缩小候选集，再综合姓名、地址等证据。漏掉的候选无法靠后续打分找回。主数据管理会使用这个结果。|同时服务清洗和主数据，按记录身份协调暂放，未归某个业务系统。
+probabilistic-linkage entity-resolution 概率记录链接 Probabilistic_Record_Linkage 方法 GovBook|根据字段一致或不一致对匹配假设提供的统计证据，判断记录配对。|罕见姓氏相同与常见姓氏相同提供的证据强度可能不同。阈值会改变误合并与漏合并的平衡。|证据权重超出精确键相等判断，不为每个阈值建点。
+data-virtualization data-integration 数据虚拟化 Data_Virtualization 技术路线 Integration Lenzerini|通过统一访问层呈现多个来源的数据，无须预先把全部内容集中搬入同一仓库。|查询可被分解后发给不同来源，再合并结果。部分缓存不改变主要访问契约。|与先形成持久副本的集成方案对照，排除机器虚拟化。
+etl data-integration ETL Extract_Transform_Load 集成模式 Integration IBM|先提取数据，在目标装载前完成主要转换，再写入目标系统。|可在装载前统一币种与约束格式。抽取、转换、装载是模式内职责，不为每一步分配技术身份。|转换发生的位置影响原始数据暴露范围和计算资源。
+elt data-integration ELT Extract_Load_Transform 集成模式 Integration IBM|把提取的数据先装入目标环境，再利用目标侧能力执行主要转换。|保留原始层可以反复生成不同的派生表，也要求管理未清洗数据的访问权限。|与 ETL 直接比较转换边界，并非某个产品版本。
+cdc data-integration 变更数据捕获 CDC,Change_Data_Capture 机制体系 Integration Decode|识别数据源中新增、修改与删除的内容，将增量提供给下游。|日志型方案可从预写日志解码逻辑变更。初始快照与后续位置要衔接，下游还需处理重复投递。|捕获变化可用于集成或复制，不自动保证副本一致。
+analytics-architecture data-management 分析数据架构 Analytical_Data_Architecture 架构体系 Lake Azure DB11|研究为分析组织历史与多源数据时，持久存储、表管理和计算之间怎样分工。|比较仓库、湖和湖仓对结构约束、开放文件与一致读取的处理。实际部署可以组合，不以新旧划分。|保留跨架构取舍，不按云厂商分类。
+data-warehouse analytics-architecture 数据仓库 Data_Warehouse,DW 架构 DB11 Lake Kimball|整合多源历史数据，以稳定业务口径支持分析和决策的存储体系。|同一事实要有明确粒度。销售明细和按日汇总都能入仓，但混用会重复计算。数据集市可面向一个主题。|仓库目标独立于具体装载顺序或单一维度模型。
+dimensional-modeling data-warehouse 维度建模 Dimensional_Modeling 方法体系 Kimball|围绕业务过程规定事实粒度，用维度提供分析上下文。|先说明一行代表订单还是订单行，再确定可加度量、日期和产品等维度。维度表与事实表是模式角色。|有独立的历史与汇总约束，数据建模亦为候选上级。
+star-schema dimensional-modeling 星型模式 Star_Schema 模式 Kimball DB11|以事实表为中心，通过键直接连接多个描述性维度表。|日期、商品、门店可各自连接销售事实。若继续将维度层级拆到关联表，可形成雪花模式。|表达连接拓扑，不能把每个维度业务名都建成实体。
+scd dimensional-modeling 缓慢变化维 Slowly_Changing_Dimension,SCD 方法族 Kimball|规定维度属性变化时，如何保留或替换历史含义。|类型 1 覆盖旧值，类型 2 增加版本行，类型 3 用额外列保留有限历史。客户迁址后旧订单归哪个地区取决于口径。|处理分析历史，不等同 MVCC 为并发读者保留版本。
+data-lake analytics-architecture 数据湖 Data_Lake 架构 Lake Azure|在共享存储中保留多种结构和粒度的数据，供不同处理与分析方式使用。|可先保留原始文件再按读取任务解释模式。仍需要目录、权限和质量控制，不能只凭存在对象存储就认定成湖。|比较多样数据的管理约定，区别于单一文件格式。
+lakehouse analytics-architecture 数据湖仓 Lakehouse,湖仓一体 架构 Lake Iceberg|在湖式存储上结合表管理与分析能力，让不同计算任务共享有管理的数据。|表快照和模式演进可以由开放表格式承担。已有数据仓库旁再建一个独立文件区不必然形成统一湖仓。|融合形成共享表语义，不能仅以两类产品共存来判定。
+open-table-formats analytics-architecture 开放表格式 Open_Table_Formats 格式体系 Formats Iceberg Delta Parquet|规定如何用元数据在一组数据文件之上表示和演进一张表，让不同引擎能解释表状态。|可比较从清单定位快照与从日志重建快照。Parquet 组织文件内的列块和页，单靠文件布局无法判断哪些文件属于当前表。|保留跨引擎表管理的组成角色，排除单一文件编码。
+iceberg open-table-formats Apache_Iceberg Iceberg 表格式 Iceberg Parquet|面向大规模分析表的开放表格式，用元数据和快照描述表状态。|快照关联清单信息并指向数据文件。读者可按快照选择文件；Parquet 描述文件内部编码，不定义整张表的提交。|清单与快照组织区别于从事务日志重建表状态。
+delta-protocol open-table-formats Delta表协议 Delta_Lake_表协议,Delta_Transaction_Log_Protocol 表协议 Delta Formats|用版本化事务日志记录文件增删及元数据等动作，规定怎样构造一致的表快照。|检查点概括某版本的状态，读取时可结合后续日志恢复较新快照。此处只讨论协议，不代表所有同名服务。|保留协议身份，不把特定执行引擎放入表格式。
+olap data-management 联机分析处理 OLAP,Online_Analytical_Processing 专门体系 DB11 OLAP|面向多个维度和汇总粒度对数据交互分析。|从年下钻到月、固定某一地区切片，改变观察粒度或范围。可以基于关系表实现，不强制物化所有组合。|查询工作负载不由仓库存储方式定义，直接归属。
+data-cube olap 数据立方体 Data_Cube 多维模型 OLAP DB11|以维度成员的组合作为坐标，组织度量值及其聚合。|商品、门店、时间构成三个维度，也可超过三维。库存余额通常不能简单跨时间相加。|独立解释汇总空间，区别于特定可视化图形。
+stream-processing data-management 数据流处理 Stream_Processing,流式处理 技术体系 Dataflow Beam|对持续到达、可能乱序且没有预定终点的数据进行增量计算。|交易发生时间是事件时间，到达计算节点的时间属于处理时间。离线重放时两者差异会更大。|时间与状态管理使其超出定期批处理，分布式计算侧待审。
+stream-windowing stream-processing 流窗口 Windowing,窗口化 机制族 Beam Dataflow|把事件分配到有限的逻辑范围，让持续输入可以分组聚合。|固定窗口互不重叠，滑动窗口可重复包含事件，会话窗口按不活跃间隔合并。窗口宽度是配置。|界定哪些事件一起算，与何时输出相区分。
+watermark stream-processing 水位线 Watermark,事件时间水印 机制 Beam Dataflow|表达系统对事件时间进展的估计，用于判断某段时间的结果何时可输出。|超过窗口结束时间仍可能有迟到数据。触发器决定何时发出结果，允许迟到范围影响后续更新。|进展估计可独立影响延迟与完整性，排除将其读成绝对到齐保证。
+data-governance data-management 数据治理 Data_Governance 治理体系 GOV GovBook|规定谁对数据负责、谁能决定口径及如何监督数据政策执行。|例如谁能批准客户口径变更，谁处理质量争议。治理给出责任与决策边界，质量检测和目录技术另有独立方法。|不因治理影响全部数据就把整个领域收在其下。
+data-stewardship data-governance 数据管护 Data_Stewardship,数据管家制度 管理实践 GOV GovBook|把数据定义、问题协调和规则维护等日常责任落实到具体业务或技术角色。|例如协调两个部门对活跃客户的定义并记录裁决。管护实践与单个员工、岗位名或软件账号分开。|保留责任落实机制，组织实践是否独立建点待审。
+data-lifecycle data-management 数据生命周期管理 Data_Lifecycle_Management,DLM 管理体系 Lifecycle GovBook|根据使用价值和保留要求管理数据从创建到退出使用的状态变化。|数据可从在线状态转入归档，保留期、冻结要求和处置资格需分别检查。备份副本也有独立生命周期。|跨介质和系统的长期管理问题，不按时间顺序逐项建点。
+data-security data-management 数据安全管理 Data_Security_Management 体系 Security GOV|围绕数据的访问、暴露和保护要求选择控制措施并核验效果。|授权决定哪些操作被允许，脱敏限制展示内容，加密保护特定表示。它们不能相互替换。此处只展开数据访问政策。|限定数据对象，通用密码学与网络安全不并入。
+row-level-security data-security 行级安全 Row_Level_Security,RLS 访问机制 RLS|按策略限制不同主体可读取或修改的记录集合。|同一张订单表中，不同地区的用户可见范围不同。行过滤与隐藏某一列的值解决不同问题。|策略粒度有独立比较意义，不复制每个角色的规则。
+metadata-management data-management 元数据管理 Metadata_Management 体系 DCAT PROV GOV|维护数据的定义、结构、来源和责任等描述，使数据可发现、可解释和可追溯。|业务术语表说明“净销售额”的口径，技术元数据描述字段类型和位置，来源记录解释结果怎样得到。|管理描述信息，不能以目录界面代表全部元数据。
+data-catalog metadata-management 数据目录 Data_Catalog 体系 DCAT GOV|组织数据资产的描述、访问入口和发现信息，支持查找与理解可用数据。|同一数据集可有 CSV 和 API 等不同访问形式。目录可描述它们而无须保存全部原始数据。|区别于数据库系统内部的表清单，也不等同全文搜索算法。
+dcat data-catalog DCAT DCAT_3,Data_Catalog_Vocabulary 词汇规范 DCAT|W3C 的数据目录描述词汇，可用 RDF 交换目录、数据集、分发和服务描述。|数据集代表抽象资源，分发描述具体可获得形式。采用 RDF 不把 RDF 本身变成目录内部知识。|可跨工具复用的交换语义，非具体目录产品。
+data-provenance metadata-management 数据溯源 Data_Provenance 来源描述体系 PROV Lineage|记录数据如何产生、经过哪些活动以及由谁负责，为解释和复核提供依据。|除上下游依赖外，还可询问谁使用了哪个输入、何时生成结果。单靠文件时间戳通常不足以回答。|区分来源证据与当前模式描述。
+data-lineage data-provenance 数据血缘 Data_Lineage 技术体系 Lineage|追踪数据从来源经过变换到下游结果的依赖路径。|字段级血缘能回答修改币种转换会影响哪些报表，表级血缘可能过粗。此处强调数据流依赖。|溯源也涉及责任主体；两者术语范围有交叉，路径待审。
+prov-dm data-provenance PROV-DM W3C_PROV-DM,PROV_Data_Model 概念模型 PROV|以实体、活动和代理者等概念描述生成、使用、派生及责任归属的来源模型。|一次转换是活动，输入输出数据为实体，承担责任的人或软件可作为代理者。不同序列化可表达同一模型。|模型提供共享语义，非采集血缘的具体系统。
+data-quality data-management 数据质量管理 Data_Quality_Management 体系 DQV Profile Clean|围绕预期用途定义、测量和改善数据的适用性。|非空不代表地址正确。完整性、准确性、时效性是不同维度，需注明评估对象和用途。|比较发现、判定与修复，不按每个质量形容词建点。
+data-profiling data-quality 数据剖析 Data_Profiling 方法体系 Profile|统计数据分布、缺失、取值模式和潜在依赖，发现实际特征。|某列几乎唯一可能提示候选键，但仍需验证业务约束。剖析结果也可用于接入新数据源。|描述观察到的现象，不自动给出合格判定。
+dq-measurement data-quality 数据质量度量 Data_Quality_Measurement 方法体系 DQV|把质量维度转为针对具体数据对象可计算或记录的指标及测量结果。|必填字段非空比例是一种指标，某批次的 97% 是测量值。换分母就可能改变解释。|保留指标和观测值的区别，不把单次结果建点。
+data-cleansing data-quality 数据清洗 Data_Cleansing,数据清理 方法体系 Clean Match|识别并修正不一致、错误或重复的数据，形成可用记录。|格式标准化可以统一电话号码，但同号是否同人仍依赖实体解析。含义不确定时需要保留原值和证据。|修正与检测职责不同，不将每条清洗规则实体化。
+mdm data-management 主数据管理 Master_Data_Management,MDM 体系 MDM Match|跨系统协调客户、产品等核心业务对象的标识、属性与权威记录。|可用实体解析链接来源，再按来源可信度和时效选择属性。主记录不等同某次订单交易，也不能仅靠一个主键产生。|跨源对象身份有独立价值，不吸收全部清洗算法。
+reference-data data-management 参考数据管理 Reference_Data_Management,RDM 体系 Ref|维护多个系统共用的代码集、分类值、映射和版本。|币种代码用于解释交易金额。代码停用后，历史记录可能仍要按当时版本解读。|与客户主记录对照，是否归入广义主数据管理保留待审。

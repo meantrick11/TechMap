@@ -4,6 +4,7 @@
 
 | 目录 | 适用任务 | 状态 |
 |---|---|---|
+| [`universe-knowledge/`](universe-knowledge/WORKFLOW.md) | TechMap 专用，独立研究、知识增量、覆盖复核和地图候选 | v0.1 试行 |
 | [`discovery/`](discovery/WORKFLOW.md) | 模糊想法/问题/机会的协作探索、问题框定、用户/市场/竞品研究与机会验证 | V0.1 冻结；待真实探索验证 |
 | [`product-definition/`](product-definition/WORKFLOW.md) | 从 Discovery 认知形成产品目标用户、价值、范围、能力形态和成功指标 | V0.1 冻结；待真实产品定义验证 |
 | [`domain-design/`](domain-design/WORKFLOW.md) | 领域概念、统一语言、对象/关系、规则、生命周期、边界与上下文映射；按领域性质选择 DDD、Ontology/Taxonomy 或事件/过程/状态建模 | V0.1 冻结；待真实验证 |

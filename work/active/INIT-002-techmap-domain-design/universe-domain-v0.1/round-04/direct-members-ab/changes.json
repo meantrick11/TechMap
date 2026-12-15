@@ -1,0 +1,567 @@
+{
+  "data-management": {
+    "action": "成员调整",
+    "reason": "从表达和访问、持久管理与跨源使用，走向分析或连续计算，再辨认对象、描述、质量和责任。每个入口能承接一类完整选择。",
+    "host": null
+  },
+  "data-modeling": {
+    "action": "成员调整",
+    "reason": "实体联系表达概念，关系、文档、属性图比较逻辑表达，维度建模用业务粒度组织分析事实。",
+    "host": null
+  },
+  "er-model": {
+    "action": "保留",
+    "reason": "概念联系可映射到多种实现，不能等同一张 SQL 表。",
+    "host": null
+  },
+  "relational-model": {
+    "action": "保留",
+    "reason": "共同对象是关系，代数解释查询，依赖与规范化分别解释约束和设计。",
+    "host": null
+  },
+  "relational-algebra": {
+    "action": "保留",
+    "reason": "给出可变换的逻辑表达，区别于执行算子的物理实现。",
+    "host": null
+  },
+  "functional-dependency": {
+    "action": "保留",
+    "reason": "可独立推断约束与键，不能简化为规范化步骤。",
+    "host": null
+  },
+  "schema-normalization": {
+    "action": "保留",
+    "reason": "比较函数依赖的例外与更强的多值依赖限制。",
+    "host": null
+  },
+  "third-normal-form": {
+    "action": "保留",
+    "reason": "与 BCNF 的差异直接影响约束能否局部维护。",
+    "host": null
+  },
+  "bcnf": {
+    "action": "保留",
+    "reason": "保留更强约束的取舍，不以编号作父子。",
+    "host": null
+  },
+  "fourth-normal-form": {
+    "action": "保留",
+    "reason": "识别仅检查函数依赖难以发现的独立多值冗余。",
+    "host": null
+  },
+  "document-model": {
+    "action": "保留",
+    "reason": "嵌套与引用是表达选择，MongoDB 是实现之一。",
+    "host": null
+  },
+  "property-graph-model": {
+    "action": "保留",
+    "reason": "表达对象与联系的属性，排除只规定邻接存储的结构。",
+    "host": null
+  },
+  "db-languages": {
+    "action": "保留",
+    "reason": "表上的声明式查询与图模式表达形成对照。",
+    "host": null
+  },
+  "sql": {
+    "action": "保留",
+    "reason": "跨产品的语言身份，不能放进 PostgreSQL 专属目录。",
+    "host": null
+  },
+  "cypher": {
+    "action": "保留",
+    "reason": "比较模式表达，区别于图模型和 Neo4j 实现。",
+    "host": null
+  },
+  "dbms": {
+    "action": "保留",
+    "reason": "关系、键、文档、宽列、图、向量给出不同的系统选择。",
+    "host": null
+  },
+  "relational-databases": {
+    "action": "成员调整",
+    "reason": "多用户服务、进程内事务、嵌入分析和跨地域事务共享关系接口，具体产品可直接对照。",
+    "host": null
+  },
+  "postgresql": {
+    "action": "保留",
+    "reason": "保留 A3 关系系统路径，扩展支持不构成迁移理由。",
+    "host": null
+  },
+  "duckdb": {
+    "action": "保留",
+    "reason": "对照同类系统的部署与分析取向，不按文件用途迁移。",
+    "host": null
+  },
+  "kv-db": {
+    "action": "保留",
+    "reason": "Redis 让键对应可操作的数据类型，给出一个可进入的具体系统。",
+    "host": null
+  },
+  "redis": {
+    "action": "保留",
+    "reason": "区分可操作数据类型的产品与抽象字典。",
+    "host": null
+  },
+  "document-db": {
+    "action": "保留",
+    "reason": "MongoDB 将嵌入和引用落实到产品设计。",
+    "host": null
+  },
+  "mongodb": {
+    "action": "保留",
+    "reason": "产品可支持多种建模办法，不为每种办法复制系统。",
+    "host": null
+  },
+  "wide-column-db": {
+    "action": "成员调整",
+    "reason": "论文 Bigtable 的有序行键范围与 Cassandra 的分区键、分区内排序做对照。",
+    "host": null
+  },
+  "bigtable": {
+    "action": "保留",
+    "reason": "主要比较稀疏映射，保留分布式与版本语义。",
+    "host": null
+  },
+  "graph-db": {
+    "action": "保留",
+    "reason": "Neo4j 提供属性图实例，可与属性图模型和 Cypher 分别查找。",
+    "host": null
+  },
+  "neo4j": {
+    "action": "保留",
+    "reason": "保留系统、查询语言与数据内容三种身份。",
+    "host": null
+  },
+  "vector-databases": {
+    "action": "保留",
+    "reason": "Qdrant 的集合、点和载荷让系统责任可辨。",
+    "host": null
+  },
+  "qdrant": {
+    "action": "保留",
+    "reason": "保留 A3 产品身份，索引算法与生成应用各自独立。",
+    "host": null
+  },
+  "db-storage": {
+    "action": "内部表达",
+    "reason": "选择系统时先解释持久组织与定位记录的职责，具体存储方案不与系统类别竞争。",
+    "host": "dbms"
+  },
+  "record-layout": {
+    "action": "暂缓",
+    "reason": "行列局部性要结合页面与分析访问比较。A 的完整对照保留，B 暂不展开物理布局。",
+    "host": null
+  },
+  "row-store": {
+    "action": "暂缓",
+    "reason": "行列局部性要结合页面与分析访问比较。A 的完整对照保留，B 暂不展开物理布局。",
+    "host": null
+  },
+  "column-store": {
+    "action": "暂缓",
+    "reason": "行列局部性要结合页面与分析访问比较。A 的完整对照保留，B 暂不展开物理布局。",
+    "host": null
+  },
+  "buffer-management": {
+    "action": "暂缓",
+    "reason": "页驻留、替换与回写有专门问题，不能在某产品卡片里代表整个缓冲体系。",
+    "host": null
+  },
+  "db-access": {
+    "action": "内部表达",
+    "reason": "选择系统时先解释持久组织与定位记录的职责，具体存储方案不与系统类别竞争。",
+    "host": "dbms"
+  },
+  "lsm-tree": {
+    "action": "归属待审",
+    "reason": "数据结构与数据库访问方法都有本位依据，合并维护比树的外形更关键。暂不迁入数据结构。",
+    "host": null
+  },
+  "pg-gin": {
+    "action": "内部表达",
+    "reason": "以 PostgreSQL 的复合值访问方法说明一次具体扩展，不与图网络 GIN 合并。",
+    "host": "postgresql"
+  },
+  "learned-index": {
+    "action": "暂缓",
+    "reason": "访问方法专题暂缓，不把所用 MLP 改作索引的宿主。保留 A 的学习与校正机制。",
+    "host": null
+  },
+  "db-query-processing": {
+    "action": "内部表达",
+    "reason": "解释系统怎样由声明需求生成计划。优化仍有独立研究价值，系统类别对照中只需读到选择计划的依据。",
+    "host": "dbms"
+  },
+  "query-optimization": {
+    "action": "内部表达",
+    "reason": "解释系统怎样由声明需求生成计划。优化仍有独立研究价值，系统类别对照中只需读到选择计划的依据。",
+    "host": "dbms"
+  },
+  "query-rewrite": {
+    "action": "暂缓",
+    "reason": "改写合法性、计划代价与行数估计需要共同的规划上下文。留 A 成组对照，避免把算法归给单一语言。",
+    "host": null
+  },
+  "cost-optimization": {
+    "action": "暂缓",
+    "reason": "改写合法性、计划代价与行数估计需要共同的规划上下文。留 A 成组对照，避免把算法归给单一语言。",
+    "host": null
+  },
+  "cardinality-estimation": {
+    "action": "暂缓",
+    "reason": "改写合法性、计划代价与行数估计需要共同的规划上下文。留 A 成组对照，避免把算法归给单一语言。",
+    "host": null
+  },
+  "query-execution": {
+    "action": "暂缓",
+    "reason": "保留 A 中按输入条件选择连接实现的路径，B 不把整组算法塞进系统选型。查连接算法时 A 更直接。",
+    "host": null
+  },
+  "join-algorithms": {
+    "action": "暂缓",
+    "reason": "保留 A 中按输入条件选择连接实现的路径，B 不把整组算法塞进系统选型。查连接算法时 A 更直接。",
+    "host": null
+  },
+  "nested-loop-join": {
+    "action": "暂缓",
+    "reason": "保留 A 中按输入条件选择连接实现的路径，B 不把整组算法塞进系统选型。查连接算法时 A 更直接。",
+    "host": null
+  },
+  "hash-join": {
+    "action": "暂缓",
+    "reason": "保留 A 中按输入条件选择连接实现的路径，B 不把整组算法塞进系统选型。查连接算法时 A 更直接。",
+    "host": null
+  },
+  "merge-join": {
+    "action": "暂缓",
+    "reason": "保留 A 中按输入条件选择连接实现的路径，B 不把整组算法塞进系统选型。查连接算法时 A 更直接。",
+    "host": null
+  },
+  "transaction-management": {
+    "action": "内部表达",
+    "reason": "系统需要保证提交与故障后的结果。用职责解释，不以每项保障要求划分软件类别。",
+    "host": "dbms"
+  },
+  "serializability": {
+    "action": "暂缓",
+    "reason": "这些语义与协议应能成组检验，不能把所有隔离语义归到 PostgreSQL 下。B 暂停该专题。",
+    "host": null
+  },
+  "concurrency-control": {
+    "action": "暂缓",
+    "reason": "这些语义与协议应能成组检验，不能把所有隔离语义归到 PostgreSQL 下。B 暂停该专题。",
+    "host": null
+  },
+  "two-phase-locking": {
+    "action": "暂缓",
+    "reason": "这些语义与协议应能成组检验，不能把所有隔离语义归到 PostgreSQL 下。B 暂停该专题。",
+    "host": null
+  },
+  "mvcc": {
+    "action": "内部表达",
+    "reason": "用版本可见性解释这一产品的实现。其他系统同样可采用，未将身份归给 PostgreSQL。",
+    "host": "postgresql"
+  },
+  "optimistic-cc": {
+    "action": "暂缓",
+    "reason": "这些语义与协议应能成组检验，不能把所有隔离语义归到 PostgreSQL 下。B 暂停该专题。",
+    "host": null
+  },
+  "snapshot-isolation": {
+    "action": "暂缓",
+    "reason": "这些语义与协议应能成组检验，不能把所有隔离语义归到 PostgreSQL 下。B 暂停该专题。",
+    "host": null
+  },
+  "db-recovery": {
+    "action": "内部表达",
+    "reason": "系统需要保证提交与故障后的结果。用职责解释，不以每项保障要求划分软件类别。",
+    "host": "dbms"
+  },
+  "wal": {
+    "action": "暂缓",
+    "reason": "恢复顺序与恢复算法有独立比较价值；日志的使用场合不足以将两者转放到 CDC。",
+    "host": null
+  },
+  "aries": {
+    "action": "暂缓",
+    "reason": "恢复顺序与恢复算法有独立比较价值；日志的使用场合不足以将两者转放到 CDC。",
+    "host": null
+  },
+  "distributed-db": {
+    "action": "内部表达",
+    "reason": "保留分布式这个交叉设计维度；与关系和图并列会迫使多模型系统按部署方式拆分。",
+    "host": "dbms"
+  },
+  "data-partitioning": {
+    "action": "暂缓",
+    "reason": "拆分数据与复制副本不可互代，保留 A 的横向比较。不归给某一个分布式产品。",
+    "host": null
+  },
+  "data-replication": {
+    "action": "暂缓",
+    "reason": "拆分数据与复制副本不可互代，保留 A 的横向比较。不归给某一个分布式产品。",
+    "host": null
+  },
+  "distributed-transactions": {
+    "action": "内部表达",
+    "reason": "以跨地域提交和隔离解释 Spanner 的系统设计，不改变分布式事务的普适范围。",
+    "host": "spanner"
+  },
+  "two-phase-commit": {
+    "action": "暂缓",
+    "reason": "属于原子提交专题，无法只凭分布式产品断定具体协议，不因缩写接近而合入 2PL。",
+    "host": null
+  },
+  "spanner": {
+    "action": "候选迁移",
+    "reason": "改按可直接比较的关系表和 SQL 系统入口试放。跨地域一致性仍是另一合理入口。",
+    "host": null
+  },
+  "data-integration": {
+    "action": "成员调整",
+    "reason": "模式与记录解决语义对齐，虚拟化和装载模式决定访问方式，CDC 解决持续更新。",
+    "host": null
+  },
+  "schema-matching": {
+    "action": "内部表达",
+    "reason": "用匹配解释如何找到候选对应，同时标明对应关系还不足以给出转换规则。",
+    "host": "schema-mapping"
+  },
+  "schema-mapping": {
+    "action": "保留",
+    "reason": "映射语义能支持查询重写，字段相似度不足以给出这种保证。",
+    "host": null
+  },
+  "entity-resolution": {
+    "action": "成员调整",
+    "reason": "保留整体。在对象链接中说明字段证据的权重。暂不把一种方法当成整个方法谱系。",
+    "host": null
+  },
+  "probabilistic-linkage": {
+    "action": "内部表达",
+    "reason": "在对象链接中说明字段证据的权重。暂不把一种方法当成整个方法谱系。",
+    "host": "entity-resolution"
+  },
+  "data-virtualization": {
+    "action": "保留",
+    "reason": "与先形成持久副本的集成方案对照，排除机器虚拟化。",
+    "host": null
+  },
+  "etl": {
+    "action": "保留",
+    "reason": "转换发生的位置影响原始数据暴露范围和计算资源。",
+    "host": null
+  },
+  "elt": {
+    "action": "保留",
+    "reason": "与 ETL 直接比较转换边界，并非某个产品版本。",
+    "host": null
+  },
+  "cdc": {
+    "action": "成员调整",
+    "reason": "Debezium 的连接器把变更转成事件，便于区分捕获与消费。",
+    "host": null
+  },
+  "analytics-architecture": {
+    "action": "保留",
+    "reason": "仓库、湖、湖仓比较持久管理方案，开放表格式提供跨引擎表状态的独立契约。",
+    "host": null
+  },
+  "data-warehouse": {
+    "action": "成员调整",
+    "reason": "BigQuery 与 Redshift 是云数据仓库实例，可以比较托管计算和并行分析组织。",
+    "host": null
+  },
+  "dimensional-modeling": {
+    "action": "候选迁移",
+    "reason": "按粒度、事实与维度的设计方法进入；仓库是主要使用环境。",
+    "host": null
+  },
+  "star-schema": {
+    "action": "候选迁移",
+    "reason": "跟随维度建模移动，直接上级与局部比较不变。",
+    "host": null
+  },
+  "scd": {
+    "action": "候选迁移",
+    "reason": "跟随维度建模移动，直接上级与局部比较不变。",
+    "host": null
+  },
+  "data-lake": {
+    "action": "保留",
+    "reason": "比较多样数据的管理约定，区别于单一文件格式。",
+    "host": null
+  },
+  "lakehouse": {
+    "action": "保留",
+    "reason": "融合形成共享表语义，不能仅以两类产品共存来判定。",
+    "host": null
+  },
+  "open-table-formats": {
+    "action": "保留",
+    "reason": "清单快照与日志重建比较两种表状态描述。",
+    "host": null
+  },
+  "iceberg": {
+    "action": "保留",
+    "reason": "清单与快照组织区别于从事务日志重建表状态。",
+    "host": null
+  },
+  "delta-protocol": {
+    "action": "保留",
+    "reason": "保留协议身份，不把特定执行引擎放入表格式。",
+    "host": null
+  },
+  "olap": {
+    "action": "归属待审",
+    "reason": "属于分析处理与多维模型的交界。独立于仓库实现，保留 A 的父子对照，不移入具体仓库或新领域。",
+    "host": null
+  },
+  "data-cube": {
+    "action": "归属待审",
+    "reason": "属于分析处理与多维模型的交界。独立于仓库实现，保留 A 的父子对照，不移入具体仓库或新领域。",
+    "host": null
+  },
+  "stream-processing": {
+    "action": "成员调整",
+    "reason": "以有状态计算为共同点，比较独立执行引擎与嵌入应用的库。",
+    "host": null
+  },
+  "stream-windowing": {
+    "action": "内部表达",
+    "reason": "保留窗口范围与进展估计的区别，直接成员改比较承载这些机制的技术。",
+    "host": "stream-processing"
+  },
+  "watermark": {
+    "action": "内部表达",
+    "reason": "保留窗口范围与进展估计的区别，直接成员改比较承载这些机制的技术。",
+    "host": "stream-processing"
+  },
+  "data-governance": {
+    "action": "成员调整",
+    "reason": "保留整体。责任落实用作治理的说明，单列岗位实践不足以代表治理内部结构。",
+    "host": null
+  },
+  "data-stewardship": {
+    "action": "内部表达",
+    "reason": "责任落实用作治理的说明，单列岗位实践不足以代表治理内部结构。",
+    "host": "data-governance"
+  },
+  "data-lifecycle": {
+    "action": "内部表达",
+    "reason": "借保留与保护要求解释政策作用范围；只表达其治理侧，未否定两者的工程体系。",
+    "host": "data-governance"
+  },
+  "data-security": {
+    "action": "内部表达",
+    "reason": "借保留与保护要求解释政策作用范围；只表达其治理侧，未否定两者的工程体系。",
+    "host": "data-governance"
+  },
+  "row-level-security": {
+    "action": "归属待审",
+    "reason": "数据安全与访问控制均合理，不能把实现机制当成治理岗位或政策。暂不迁移。",
+    "host": null
+  },
+  "metadata-management": {
+    "action": "保留",
+    "reason": "目录组织资产和入口，溯源解释活动与责任。",
+    "host": null
+  },
+  "data-catalog": {
+    "action": "成员调整",
+    "reason": "保留整体。保留目录交换词汇和分发语义。没有另一项需独立对照的目录方案时先在此解释。",
+    "host": null
+  },
+  "dcat": {
+    "action": "内部表达",
+    "reason": "保留目录交换词汇和分发语义。没有另一项需独立对照的目录方案时先在此解释。",
+    "host": "data-catalog"
+  },
+  "data-provenance": {
+    "action": "成员调整",
+    "reason": "保留整体。解释路径追踪与活动责任表示这两种角色，不把一个模型标准与技术体系当成互斥路线。",
+    "host": null
+  },
+  "data-lineage": {
+    "action": "内部表达",
+    "reason": "解释路径追踪与活动责任表示这两种角色，不把一个模型标准与技术体系当成互斥路线。",
+    "host": "data-provenance"
+  },
+  "prov-dm": {
+    "action": "内部表达",
+    "reason": "解释路径追踪与活动责任表示这两种角色，不把一个模型标准与技术体系当成互斥路线。",
+    "host": "data-provenance"
+  },
+  "data-quality": {
+    "action": "保留",
+    "reason": "三种职责彼此依赖但可以分别选择方法；保留 A 的自然专业问题。",
+    "host": null
+  },
+  "data-profiling": {
+    "action": "保留",
+    "reason": "描述观察到的现象，不自动给出合格判定。",
+    "host": null
+  },
+  "dq-measurement": {
+    "action": "保留",
+    "reason": "保留指标和观测值的区别，不把单次结果建点。",
+    "host": null
+  },
+  "data-cleansing": {
+    "action": "保留",
+    "reason": "修正与检测职责不同，不将每条清洗规则实体化。",
+    "host": null
+  },
+  "mdm": {
+    "action": "保留",
+    "reason": "跨源对象身份有独立价值，不吸收全部清洗算法。",
+    "host": null
+  },
+  "reference-data": {
+    "action": "内部表达",
+    "reason": "通过代码集与客户对象的差别说明主数据边界。属于相邻知识对照，不宣告参考数据是主数据子类。",
+    "host": "mdm"
+  },
+  "mysql": {
+    "action": "新增",
+    "reason": "补充常用服务式关系系统，不按存储引擎建多个 MySQL。",
+    "host": null
+  },
+  "sqlite": {
+    "action": "新增",
+    "reason": "与 DuckDB 共同检验嵌入方式和分析取向能否区分。",
+    "host": null
+  },
+  "cassandra": {
+    "action": "新增",
+    "reason": "使宽列类别可比较不同分区设计，不按分布式部署复制。",
+    "host": null
+  },
+  "debezium": {
+    "action": "新增",
+    "reason": "让 CDC 能找到具体实现，排除仅消费事件的应用。",
+    "host": null
+  },
+  "bigquery": {
+    "action": "新增",
+    "reason": "提供仓库的具体服务实例，保留其他分析能力。",
+    "host": null
+  },
+  "redshift": {
+    "action": "新增",
+    "reason": "补充可核对并行架构的仓库，避免把数据仓库等同维度建模。",
+    "host": null
+  },
+  "flink": {
+    "action": "新增",
+    "reason": "与嵌入式流处理库对照执行边界，保留批处理语义。",
+    "host": null
+  },
+  "kafka-streams": {
+    "action": "新增",
+    "reason": "比较引擎与应用内库，不因同名把整个消息系统收进来。",
+    "host": null
+  }
+}

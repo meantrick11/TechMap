@@ -1,0 +1,749 @@
+{
+  "hash": "8ae16cc91f43b5d6994c06dcd4496c1746a8c1b30b0ecf6d4a870be588c39e5b",
+  "counts": {
+    "entities": 580,
+    "relations": 257,
+    "regions": 4,
+    "roots": 25
+  },
+  "delta": {
+    "objects": {
+      "added": [
+        "query-processing",
+        "query-correction",
+        "query-expansion",
+        "relevance-feedback",
+        "pseudo-feedback",
+        "lexical-models",
+        "boolean-retrieval",
+        "vector-space-model",
+        "SU047",
+        "probabilistic-relevance",
+        "query-likelihood",
+        "ir-index",
+        "positional-index",
+        "index-construction",
+        "lucene",
+        "neural-ir",
+        "learned-sparse",
+        "late-interaction",
+        "ir-ranking",
+        "learning-to-rank",
+        "rank-fusion",
+        "rrf",
+        "ir-evaluation",
+        "trec-pooling",
+        "precision-recall",
+        "ndcg",
+        "web-retrieval",
+        "web-crawling",
+        "pagerank",
+        "multimedia-ir"
+      ],
+      "removed": [],
+      "changed": [
+        "ir",
+        "dense-retrieval",
+        "dpr",
+        "ir-vector",
+        "SU048",
+        "reranking",
+        "bert-reranker",
+        "SU046"
+      ]
+    },
+    "moved": [
+      "dense-retrieval",
+      "dpr",
+      "SU048",
+      "reranking",
+      "bert-reranker",
+      "SU046"
+    ],
+    "affectedRelations": [
+      "R004",
+      "R006",
+      "R062",
+      "R063",
+      "R112",
+      "R113",
+      "R114",
+      "R117",
+      "R138",
+      "R146",
+      "R147",
+      "R234",
+      "R235",
+      "R239",
+      "R240",
+      "T142",
+      "IR01",
+      "IR02",
+      "IR03",
+      "IR04",
+      "IR05",
+      "IR06",
+      "IR07"
+    ],
+    "relations": {
+      "added": [
+        "IR01",
+        "IR02",
+        "IR03",
+        "IR04",
+        "IR05",
+        "IR06",
+        "IR07"
+      ],
+      "removed": [],
+      "changed": []
+    },
+    "coordinates": {
+      "added": [
+        "query-processing",
+        "query-correction",
+        "query-expansion",
+        "relevance-feedback",
+        "pseudo-feedback",
+        "lexical-models",
+        "boolean-retrieval",
+        "vector-space-model",
+        "SU047",
+        "probabilistic-relevance",
+        "query-likelihood",
+        "ir-index",
+        "positional-index",
+        "index-construction",
+        "lucene",
+        "neural-ir",
+        "learned-sparse",
+        "late-interaction",
+        "ir-ranking",
+        "learning-to-rank",
+        "rank-fusion",
+        "rrf",
+        "ir-evaluation",
+        "trec-pooling",
+        "precision-recall",
+        "ndcg",
+        "web-retrieval",
+        "web-crawling",
+        "pagerank",
+        "multimedia-ir"
+      ],
+      "removed": [],
+      "changed": [
+        "dense-retrieval",
+        "dpr",
+        "ir-vector",
+        "flat",
+        "ivf",
+        "SU050",
+        "SU048",
+        "reranking",
+        "bert-reranker",
+        "SU046"
+      ]
+    },
+    "regions": {
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "other": [
+      "review"
+    ]
+  },
+  "paths": [
+    {
+      "id": "ir",
+      "from": [
+        "@",
+        "ir"
+      ],
+      "to": [
+        "@",
+        "ir"
+      ],
+      "label": "信息检索"
+    },
+    {
+      "id": "dense-retrieval",
+      "from": [
+        "@",
+        "ir",
+        "dense-retrieval"
+      ],
+      "to": [
+        "@",
+        "ir",
+        "neural-ir",
+        "dense-retrieval"
+      ],
+      "label": "稠密检索"
+    },
+    {
+      "id": "dpr",
+      "from": [
+        "@",
+        "ir",
+        "dense-retrieval",
+        "dpr"
+      ],
+      "to": [
+        "@",
+        "ir",
+        "neural-ir",
+        "dense-retrieval",
+        "dpr"
+      ],
+      "label": "DPR"
+    },
+    {
+      "id": "ir-vector",
+      "from": [
+        "@",
+        "ir",
+        "ir-vector"
+      ],
+      "to": [
+        "@",
+        "ir",
+        "ir-vector"
+      ],
+      "label": "向量近邻检索"
+    },
+    {
+      "id": "flat",
+      "from": [
+        "@",
+        "ir",
+        "ir-vector",
+        "flat"
+      ],
+      "to": [
+        "@",
+        "ir",
+        "ir-vector",
+        "flat"
+      ],
+      "label": "Flat"
+    },
+    {
+      "id": "ivf",
+      "from": [
+        "@",
+        "ir",
+        "ir-vector",
+        "ivf"
+      ],
+      "to": [
+        "@",
+        "ir",
+        "ir-vector",
+        "ivf"
+      ],
+      "label": "IVF"
+    },
+    {
+      "id": "SU050",
+      "from": [
+        "@",
+        "ir",
+        "ir-vector",
+        "SU050"
+      ],
+      "to": [
+        "@",
+        "ir",
+        "ir-vector",
+        "SU050"
+      ],
+      "label": "HNSW"
+    },
+    {
+      "id": "SU048",
+      "from": [
+        "@",
+        "ir",
+        "SU048"
+      ],
+      "to": [
+        "@",
+        "ir",
+        "lexical-models",
+        "probabilistic-relevance",
+        "SU048"
+      ],
+      "label": "BM25"
+    },
+    {
+      "id": "reranking",
+      "from": [
+        "@",
+        "ir",
+        "reranking"
+      ],
+      "to": [
+        "@",
+        "ir",
+        "ir-ranking",
+        "reranking"
+      ],
+      "label": "候选重排"
+    },
+    {
+      "id": "bert-reranker",
+      "from": [
+        "@",
+        "ir",
+        "reranking",
+        "bert-reranker"
+      ],
+      "to": [
+        "@",
+        "ir",
+        "ir-ranking",
+        "reranking",
+        "bert-reranker"
+      ],
+      "label": "BERT 段落重排"
+    },
+    {
+      "id": "SU046",
+      "from": [
+        "@",
+        "ir",
+        "SU046"
+      ],
+      "to": [
+        "@",
+        "ir",
+        "ir-index",
+        "SU046"
+      ],
+      "label": "倒排索引"
+    },
+    {
+      "id": "query-processing",
+      "from": [
+        "ir",
+        "query-processing"
+      ],
+      "to": [
+        "@",
+        "ir",
+        "query-processing"
+      ],
+      "label": "查询处理与反馈"
+    },
+    {
+      "id": "query-correction",
+      "from": [
+        "ir",
+        "query-processing",
+        "query-correction"
+      ],
+      "to": [
+        "@",
+        "ir",
+        "query-processing",
+        "query-correction"
+      ],
+      "label": "查询纠错"
+    },
+    {
+      "id": "query-expansion",
+      "from": [
+        "ir",
+        "query-processing",
+        "query-expansion"
+      ],
+      "to": [
+        "@",
+        "ir",
+        "query-processing",
+        "query-expansion"
+      ],
+      "label": "查询扩展"
+    },
+    {
+      "id": "relevance-feedback",
+      "from": [
+        "ir",
+        "query-processing",
+        "relevance-feedback"
+      ],
+      "to": [
+        "@",
+        "ir",
+        "query-processing",
+        "relevance-feedback"
+      ],
+      "label": "相关反馈"
+    },
+    {
+      "id": "pseudo-feedback",
+      "from": [
+        "ir",
+        "query-processing",
+        "relevance-feedback",
+        "pseudo-feedback"
+      ],
+      "to": [
+        "@",
+        "ir",
+        "query-processing",
+        "relevance-feedback",
+        "pseudo-feedback"
+      ],
+      "label": "伪相关反馈"
+    },
+    {
+      "id": "lexical-models",
+      "from": null,
+      "to": [
+        "@",
+        "ir",
+        "lexical-models"
+      ],
+      "label": "经典文本检索模型"
+    },
+    {
+      "id": "boolean-retrieval",
+      "from": [
+        "ir",
+        "boolean-retrieval"
+      ],
+      "to": [
+        "@",
+        "ir",
+        "lexical-models",
+        "boolean-retrieval"
+      ],
+      "label": "布尔检索"
+    },
+    {
+      "id": "vector-space-model",
+      "from": [
+        "ir",
+        "ir-score",
+        "vector-space-model"
+      ],
+      "to": [
+        "@",
+        "ir",
+        "lexical-models",
+        "vector-space-model"
+      ],
+      "label": "向量空间检索模型"
+    },
+    {
+      "id": "SU047",
+      "from": [
+        "ir",
+        "ir-representation",
+        "SU047"
+      ],
+      "to": [
+        "@",
+        "ir",
+        "lexical-models",
+        "vector-space-model",
+        "SU047"
+      ],
+      "label": "TF-IDF"
+    },
+    {
+      "id": "probabilistic-relevance",
+      "from": [
+        "ir",
+        "ir-score",
+        "probabilistic-relevance"
+      ],
+      "to": [
+        "@",
+        "ir",
+        "lexical-models",
+        "probabilistic-relevance"
+      ],
+      "label": "概率相关性框架"
+    },
+    {
+      "id": "query-likelihood",
+      "from": [
+        "ir",
+        "ir-score",
+        "query-likelihood"
+      ],
+      "to": [
+        "@",
+        "ir",
+        "lexical-models",
+        "query-likelihood"
+      ],
+      "label": "查询似然模型"
+    },
+    {
+      "id": "ir-index",
+      "from": [
+        "ir",
+        "ir-index"
+      ],
+      "to": [
+        "@",
+        "ir",
+        "ir-index"
+      ],
+      "label": "全文索引"
+    },
+    {
+      "id": "positional-index",
+      "from": [
+        "ir",
+        "ir-index",
+        "SU046",
+        "positional-index"
+      ],
+      "to": [
+        "@",
+        "ir",
+        "ir-index",
+        "SU046",
+        "positional-index"
+      ],
+      "label": "位置倒排索引"
+    },
+    {
+      "id": "index-construction",
+      "from": [
+        "ir",
+        "ir-index",
+        "index-construction"
+      ],
+      "to": [
+        "@",
+        "ir",
+        "ir-index",
+        "index-construction"
+      ],
+      "label": "索引构建"
+    },
+    {
+      "id": "lucene",
+      "from": null,
+      "to": [
+        "@",
+        "ir",
+        "ir-index",
+        "lucene"
+      ],
+      "label": "Apache Lucene"
+    },
+    {
+      "id": "neural-ir",
+      "from": [
+        "ir",
+        "neural-ir"
+      ],
+      "to": [
+        "@",
+        "ir",
+        "neural-ir"
+      ],
+      "label": "神经检索"
+    },
+    {
+      "id": "learned-sparse",
+      "from": [
+        "ir",
+        "neural-ir",
+        "learned-sparse"
+      ],
+      "to": [
+        "@",
+        "ir",
+        "neural-ir",
+        "learned-sparse"
+      ],
+      "label": "学习式稀疏检索"
+    },
+    {
+      "id": "late-interaction",
+      "from": [
+        "ir",
+        "neural-ir",
+        "late-interaction"
+      ],
+      "to": [
+        "@",
+        "ir",
+        "neural-ir",
+        "late-interaction"
+      ],
+      "label": "后期交互检索"
+    },
+    {
+      "id": "ir-ranking",
+      "from": null,
+      "to": [
+        "@",
+        "ir",
+        "ir-ranking"
+      ],
+      "label": "检索排序"
+    },
+    {
+      "id": "learning-to-rank",
+      "from": [
+        "ir",
+        "learning-to-rank"
+      ],
+      "to": [
+        "@",
+        "ir",
+        "ir-ranking",
+        "learning-to-rank"
+      ],
+      "label": "学习排序"
+    },
+    {
+      "id": "rank-fusion",
+      "from": [
+        "ir",
+        "rank-fusion"
+      ],
+      "to": [
+        "@",
+        "ir",
+        "ir-ranking",
+        "rank-fusion"
+      ],
+      "label": "检索结果融合"
+    },
+    {
+      "id": "rrf",
+      "from": [
+        "ir",
+        "rank-fusion",
+        "rrf"
+      ],
+      "to": [
+        "@",
+        "ir",
+        "ir-ranking",
+        "rank-fusion",
+        "rrf"
+      ],
+      "label": "倒数排名融合"
+    },
+    {
+      "id": "ir-evaluation",
+      "from": [
+        "ir",
+        "ir-evaluation"
+      ],
+      "to": [
+        "@",
+        "ir",
+        "ir-evaluation"
+      ],
+      "label": "检索评估"
+    },
+    {
+      "id": "trec-pooling",
+      "from": [
+        "ir",
+        "ir-evaluation",
+        "trec-pooling"
+      ],
+      "to": [
+        "@",
+        "ir",
+        "ir-evaluation",
+        "trec-pooling"
+      ],
+      "label": "汇集评判"
+    },
+    {
+      "id": "precision-recall",
+      "from": [
+        "ir",
+        "ir-evaluation",
+        "precision-recall"
+      ],
+      "to": [
+        "@",
+        "ir",
+        "ir-evaluation",
+        "precision-recall"
+      ],
+      "label": "查准率与查全率"
+    },
+    {
+      "id": "ndcg",
+      "from": [
+        "ir",
+        "ir-evaluation",
+        "ndcg"
+      ],
+      "to": [
+        "@",
+        "ir",
+        "ir-evaluation",
+        "ndcg"
+      ],
+      "label": "nDCG"
+    },
+    {
+      "id": "web-retrieval",
+      "from": [
+        "ir",
+        "web-retrieval"
+      ],
+      "to": [
+        "@",
+        "ir",
+        "web-retrieval"
+      ],
+      "label": "Web 检索"
+    },
+    {
+      "id": "web-crawling",
+      "from": null,
+      "to": [
+        "@",
+        "ir",
+        "web-retrieval",
+        "web-crawling"
+      ],
+      "label": "网页抓取"
+    },
+    {
+      "id": "pagerank",
+      "from": [
+        "ir",
+        "web-retrieval",
+        "link-analysis",
+        "pagerank"
+      ],
+      "to": [
+        "@",
+        "ir",
+        "web-retrieval",
+        "pagerank"
+      ],
+      "label": "PageRank"
+    },
+    {
+      "id": "multimedia-ir",
+      "from": null,
+      "to": [
+        "@",
+        "ir",
+        "multimedia-ir"
+      ],
+      "label": "多媒体检索"
+    }
+  ]
+}

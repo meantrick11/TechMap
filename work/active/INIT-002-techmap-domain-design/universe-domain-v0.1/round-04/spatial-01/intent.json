@@ -1,0 +1,53 @@
+{
+  "@": [
+    ["结构基础","数据结构保持自己的入口，可在检索索引、存储引擎等多处被引用。","W","data-structures"],
+    ["架构构型","神经架构具有独立的构型问题，靠近检索侧便于比较神经检索。","NE","nn"],
+    ["数据与查找","二者都组织可查数据，分别关注持续管理与匹配排序。仅借用宏观试摆的邻近判断。","SE","data-management ir"]
+  ],
+  "data-management": [
+    ["定义与访问","建模描述可表示的数据，语言表达查询，系统负责受控存取，引擎落实记录组织。此处按数据库环境理解，建模的适用范围更广。","W","data-modeling db-languages dbms storage-engines"],
+    ["移动与计算","集成解决来源接入及变化传递，分布式处理关注跨节点执行。二者在数据流上相遇。","N","data-integration distributed-processing"],
+    ["共享分析","分析架构描述数据如何汇集与消费。开放表描述跨文件的表状态，列式文件描述文件内编码。两者均可跨架构使用。","E","analytics-architecture open-table-formats columnar-formats"],
+    ["发现与可信","目录让人找到并理解资产，验证工具检查数据是否符合期望。它们服务多处，无单一被支撑对象。","S","data-catalog data-validation"]
+  ],
+  "dbms": [
+    ["记录组织","比较关系、文档、键值和宽列各自暴露的记录边界。产品可跨模型。","W","relational-databases document-db kv-db wide-column-db"],
+    ["专门访问","沿边遍历、相似性查找、时间窗口各有专门访问需求。图也是数据模型，两侧并不互斥。","E","graph-db vector-databases timeseries-db"]
+  ],
+  "relational-databases": [
+    ["服务端","从独立服务访问关系数据，Spanner 另有分布式事务语境。","W","postgresql mysql spanner"],
+    ["进程内","SQLite 与 DuckDB 都可以嵌入应用，分别便于比较记录更新和分析查询。","E","sqlite duckdb"]
+  ],
+  "data-structures": [
+    ["操作契约","先辨认可执行的操作，具体存储可以变化。","NW","adt"],
+    ["顺序与链接","下标、链接、跳跃链接与缓冲区都能从序列访问切入。","N","array linked-list buffer-structures skip-list"],
+    ["组织与访问","树与堆可对照层次约束，图与并查集可对照连通性表示。","SW","tree heap-family graph dsu"],
+    ["定位与区间","散列定位、前缀累积与区间预处理均以额外组织换取查询便利，操作不同。","S","hash-table fenwick-tree sparse-table"],
+    ["紧凑表示","压缩位图、压缩索引与单调序列编码关注表示开销。","NE","compressed-bitmap fm-index elias-fano"],
+    ["有限空间估计","近似判定与摘要估计允许误差，区别于无损压缩。","SE","membership-filters summaries"]
+  ],
+  "tree": [
+    ["键查找","比较分支方式与键空间分解。二叉树也可用于非搜索场合。","NW","binary-tree multiway-search-tree trie veb-tree fusion-tree"],
+    ["空间检索","空间分割、包围体和距离界都可缩小几何查询范围。","NE","space-partition r-tree bvh ball-tree range-tree"],
+    ["序列与动态维护","区间聚合、序列编辑、动态森林各自维护变化的结构。","SW","segment-tree sequence-trees dynamic-forest"],
+    ["编码与校验","比较序列编码、拓扑压缩和摘要校验，Merkle 树的目标是验证。","SE","wavelet-family succinct-tree merkle-tree"]
+  ],
+  "nn": [
+    ["特征变换","全连接混合、局部卷积和径向基响应提供不同特征变换。","NW","SU015 SU016 rbf-network"],
+    ["上下文交互","注意力可跨位置聚合，图网络沿邻域传播。可组合，不能据此推导谱系。","NE","transformer-family gnn"],
+    ["状态演化","递归状态、状态空间、连续动力学与脉冲事件提供不同演化视角。","SE","SU017 neural-ssm neural-ode spiking-nets"],
+    ["记忆与能量","联想记忆和随机能量模型可比较状态稳定与采样。","SW","hopfield-family boltzmann-machine"]
+  ],
+  "SU016": [
+    ["卷积堆叠","比较卷积主干的深度、分支与轻量化。","W","alexnet vgg inception-family mobilenet-family"],
+    ["跨层传递","残差相加、密集拼接与编码解码跳接提供不同跨层通路。","E","resnet densenet unet"],
+    ["时间卷积","TCN 从时间维组织感受野，仍属于卷积架构。","S","tcn-bai"]
+  ],
+  "ir": [
+    ["查询与匹配","查询表达、文本表示、逻辑匹配和打分共享检索条件如何对应文档的问题。","W","query-processing ir-representation boolean-retrieval ir-score"],
+    ["候选访问","索引组织与求值策略共同影响访问开销，近邻检索也可使用不同索引。","N","ir-index query-evaluation ir-vector"],
+    ["学习与排序","神经表示、重排和学习排序均可改进候选比较，融合还能组合非学习结果。","E","neural-ir reranking learning-to-rank rank-fusion"],
+    ["评测","比较结果质量，跨越多种模型。","SW","ir-evaluation"],
+    ["网页环境","网页链接带来特殊证据，场景不等于一种模型。","SE","web-retrieval"]
+  ]
+}

@@ -1,0 +1,28 @@
+# 上级 | 代表成员 | 局部成立依据与排除条件
+ml|nn ml-frameworks cluster-methods|按学习体系的架构、专用框架与方法族组织。三种角色各自展开，通用数组库不纳入。
+ml-frameworks|tensorflow pytorch|按构建和训练学习模型的框架职责比较，不按编程语言聚合。
+nn|SU016 SU017 transformer-family gnn|按网络信息传递与连接结构比较，不按视觉或文本用途收录。
+SU016|alexnet vgg resnet densenet googlenet|以卷积网络架构谱系为界，排除仅因用于图像的其他架构。
+SU017|SU018 gru bidirectional-rnn|递归状态网络的结构变体，不将所有序列模型归入。
+transformer-family|SU019 encoder-transformer decoder-transformer|原始架构与编码器或解码器变体。以架构为界，暂不展开下游模型。
+gnn|gcn gat|图网络的邻域信息聚合架构，不包含图索引。
+cluster-methods|SU005 dbscan agglomerative spectral-clustering|任务是形成样本簇，不包含单纯降维。
+computer-vision|image-classification SU051 SU052 instance-segmentation|以图像任务输出区分整图分类、定位、像素类别与实例掩码。具体实现暂缓。
+ir|ir-score ir-index ir-evaluation|按检索环节组织，区分查找、相关性评分与结果评价。通用数据库不并入。
+ir-score|SU048 query-likelihood|按查询与文档的匹配评分比较，排除排序结果评价指标。
+ir-index|SU046 ir-vector|按候选访问方式展示倒排与向量检索路线，允许技术交叉，不推导排他类别。
+ir-vector|SU050 ivf lsh|按近邻检索中的图、分区和哈希技术组织，排除向量编码模型。
+ir-evaluation|ndcg mean-average-precision mrr|评价有序检索结果，区别于单篇文档打分。
+data-structures|stack queue priority-queue hash-table binary-search-tree binary-heap|按数据访问接口和组织结构展示。堆是结构，不放入优先队列接口内部。
+search|search-uninformed search-informed|只展示状态空间路径搜索，依据是否使用目标启发估计。检索文档另列。
+search-uninformed|SU029 SU030 SU031|按搜索扩展规则比较，不依赖目标启发估计。
+search-informed|SU032 greedy-search|使用目标启发估计，区别于仅按已累计代价扩展。
+opt|opt-first quasi-newton|以迭代更新的依据比较一阶与拟牛顿方法，不收录框架和具体训练流程。
+opt-first|SU010 SU011 SU012 adagrad rmsprop|基于梯度与其统计量更新，区别于近似曲率矩阵。
+quasi-newton|bfgs lbfgs|以梯度差等信息近似曲率，不含显式计算完整 Hessian 的方法。
+macro-math|linear-algebra probability calculus|共享数学基础导航。只展开向量与矩阵、随机性及微分，统计学暂缺。支撑上层并不表示逐项依赖。
+linear-algebra|vector matrix inner-product matrix-product matrix-rank matrix-decompositions|以线性对象、运算及分解为界，排除采用矩阵运算的模型。
+matrix-decompositions|svd eigendecomposition|将矩阵表示为结构化因子，区别于一般矩阵乘法。
+probability|random-variable conditional-probability expectation variance prob-distributions SU040|概率对象、规律与量度，不把训练方法按使用概率纳入。
+prob-distributions|gaussian bernoulli categorical|按随机变量的概率分布族比较，排除估计程序。
+calculus|partial-derivative gradient chain-rule jacobian hessian|多元微分对象与求导法则，程序自动微分另审。

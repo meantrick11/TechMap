@@ -1,0 +1,98 @@
+[
+  {
+    "id": "map",
+    "reason": "同一训练任务可跨机并行",
+    "status": "covered",
+    "evidence": [
+      {
+        "type": "entity",
+        "id": "parallel-computing"
+      },
+      {
+        "type": "entity",
+        "id": "distributed-computing"
+      }
+    ]
+  },
+  {
+    "id": "os",
+    "reason": "读取文件作为机制例子",
+    "status": "covered",
+    "evidence": [
+      {
+        "type": "entity",
+        "id": "syscall"
+      },
+      {
+        "type": "entity",
+        "id": "file-system"
+      }
+    ]
+  },
+  {
+    "id": "xv6",
+    "reason": "完整教学系统与内核分开",
+    "status": "covered",
+    "evidence": [
+      {
+        "type": "entity",
+        "id": "xv6"
+      },
+      {
+        "type": "entity",
+        "id": "linux-kernel"
+      }
+    ]
+  },
+  {
+    "id": "net",
+    "reason": "设备按转发职责比较",
+    "status": "covered",
+    "evidence": [
+      {
+        "type": "entity",
+        "id": "router"
+      },
+      {
+        "type": "entity",
+        "id": "l2-switch"
+      }
+    ]
+  },
+  {
+    "id": "hw",
+    "reason": "专用类别与技术家族分开",
+    "status": "covered",
+    "evidence": [
+      {
+        "type": "entity",
+        "id": "special-accelerators"
+      },
+      {
+        "type": "entity",
+        "id": "google-tpu"
+      }
+    ]
+  },
+  {
+    "id": "ir",
+    "reason": "共享导航，两种问题",
+    "status": "covered",
+    "evidence": [
+      {
+        "type": "entity",
+        "id": "ir"
+      },
+      {
+        "type": "entity",
+        "id": "data-management"
+      }
+    ]
+  },
+  {
+    "id": "more",
+    "reason": "等嵌入式设备任务与系统边界对照后复审",
+    "status": "deferred",
+    "evidence": []
+  }
+]

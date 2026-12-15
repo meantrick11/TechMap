@@ -1,0 +1,95 @@
+{
+  "stage": "R4-A2",
+  "units": 347,
+  "originalIdentities": 334,
+  "newMacroIdentities": 13,
+  "relations": 269,
+  "changedFacts": 0,
+  "expandable": 100,
+  "mappedExisting": 333,
+  "unplaced": [
+    "SU060"
+  ],
+  "placementChanges": 25,
+  "areas": [
+    {
+      "id": "macro-math",
+      "name": "数学与统计基础",
+      "knownUnits": 67,
+      "state": "partial"
+    },
+    {
+      "id": "macro-algorithms",
+      "name": "计算理论、算法与数据结构",
+      "knownUnits": 21,
+      "state": "partial"
+    },
+    {
+      "id": "macro-hardware",
+      "name": "硬件与计算机体系结构",
+      "knownUnits": 0,
+      "state": "macro_entry"
+    },
+    {
+      "id": "macro-programs",
+      "name": "程序语言与程序执行",
+      "knownUnits": 15,
+      "state": "partial"
+    },
+    {
+      "id": "macro-os",
+      "name": "操作系统与计算平台",
+      "knownUnits": 0,
+      "state": "macro_entry"
+    },
+    {
+      "id": "macro-network",
+      "name": "网络与通信",
+      "knownUnits": 0,
+      "state": "macro_entry"
+    },
+    {
+      "id": "macro-parallel",
+      "name": "并行与分布式计算",
+      "knownUnits": 3,
+      "state": "partial"
+    },
+    {
+      "id": "macro-data",
+      "name": "数据管理与信息检索",
+      "knownUnits": 45,
+      "state": "partial"
+    },
+    {
+      "id": "macro-software",
+      "name": "软件工程与应用构建",
+      "knownUnits": 0,
+      "state": "macro_entry"
+    },
+    {
+      "id": "macro-ai",
+      "name": "人工智能",
+      "knownUnits": 182,
+      "state": "partial"
+    },
+    {
+      "id": "macro-graphics",
+      "name": "图形学与可视化",
+      "knownUnits": 0,
+      "state": "macro_entry"
+    },
+    {
+      "id": "macro-hci",
+      "name": "人机交互",
+      "knownUnits": 0,
+      "state": "macro_entry"
+    },
+    {
+      "id": "macro-security",
+      "name": "安全与隐私",
+      "knownUnits": 0,
+      "state": "macro_entry"
+    }
+  ],
+  "laterStagesExecuted": false
+}

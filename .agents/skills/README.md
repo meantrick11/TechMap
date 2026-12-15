@@ -4,6 +4,8 @@ Skill 是项目内的专业能力资源，提供方法、判断依据或专业�
 
 ## 当前项目 Skill
 
+[techmap-knowledge](techmap-knowledge/SKILL.md) 用于 TechMap 内容的领域研究、遗漏发现和增量复核，由 [Universe Knowledge](../workflows/universe-knowledge/WORKFLOW.md) 编排。
+
 | Skill | 能力 | 使用条件 |
 |---|---|---|
 | [writing-prds](writing-prds/SKILL.md) | 问题陈述、成功标准、范围/非范围、PRD 清晰性 | 早期问题/范围收敛、PRD 表达检查；1-Pager 只作工作稿 |

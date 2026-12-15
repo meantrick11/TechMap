@@ -1,0 +1,44 @@
+{
+  "checks": [
+    {
+      "name": "新VGG有分类事实引用及不永久原子说明",
+      "passed": true
+    },
+    {
+      "name": "跨域搜索并核对SU066身份",
+      "passed": true
+    },
+    {
+      "name": "跨域搜索并核对qdrant身份",
+      "passed": true
+    },
+    {
+      "name": "跨域搜索并核对splade身份",
+      "passed": true
+    },
+    {
+      "name": "同类候选与10个Concept Demo真实输入可审核",
+      "passed": true
+    },
+    {
+      "name": "关系页区分沿用237条与A新增32条",
+      "passed": true
+    },
+    {
+      "name": "新增结构事实筛选准确",
+      "passed": true
+    },
+    {
+      "name": "旧关系仍待C复审，不误标本轮已审",
+      "passed": true
+    },
+    {
+      "name": "扩充CNN家族复用父级替换并呈现真实成员",
+      "passed": true
+    },
+    {
+      "name": "NLP上级与分词体系可递归组织",
+      "passed": true
+    }
+  ]
+}

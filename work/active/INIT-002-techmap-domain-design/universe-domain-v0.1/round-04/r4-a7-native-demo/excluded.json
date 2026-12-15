@@ -1,0 +1,730 @@
+{
+  "sequence-storage": {
+    "reason": "仅取消本次空间聚合，保留 A7 记录",
+    "original": {
+      "id": "sequence-storage",
+      "name": "数组与序列结构（Sequence Structures）",
+      "label": "数组与序列结构",
+      "aliases": [
+        "Sequence Structures"
+      ],
+      "kind": "结构体系",
+      "sourceIds": [
+        "ods",
+        "text",
+        "piece"
+      ],
+      "summary": "研究如何保存有次序的元素并支持定位与编辑。",
+      "origin": "A7 新增",
+      "rule": "比较连续槽位、链接、缓冲区和分层分块。操作接口在抽象数据类型中。",
+      "previousPath": [],
+      "members": [
+        "array",
+        "linked-list",
+        "ring-buffer",
+        "gap-buffer",
+        "sequence-trees"
+      ],
+      "status": "候选待审",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "sequence-storage"
+      ]
+    }
+  },
+  "tree-search": {
+    "reason": "仅取消本次空间聚合，保留 A7 记录",
+    "original": {
+      "id": "tree-search",
+      "name": "树与有序搜索（Trees and Ordered Search）",
+      "label": "树与有序搜索",
+      "aliases": [
+        "Trees and Ordered Search"
+      ],
+      "kind": "结构体系",
+      "sourceIds": [
+        "ods",
+        "mit"
+      ],
+      "summary": "从层次组织和有序键的导航方式理解查找结构。",
+      "origin": "A7 新增",
+      "rule": "树按父子结构展开，跳表通过跨层链接查找。按键片段或整数位导航的专门结构另放。",
+      "previousPath": [],
+      "members": [
+        "tree",
+        "skip-list"
+      ],
+      "status": "候选待审",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "tree-search"
+      ]
+    }
+  },
+  "implicit-heaps": {
+    "reason": "仅取消本次空间聚合，保留 A7 记录",
+    "original": {
+      "id": "implicit-heaps",
+      "name": "数组隐式堆（Implicit Array Heaps）",
+      "label": "数组隐式堆",
+      "aliases": [
+        "Implicit Array Heaps"
+      ],
+      "kind": "堆族",
+      "sourceIds": [
+        "ods10",
+        "two",
+        "weak"
+      ],
+      "summary": "通过位置计算亲子关系，省去逐节点的子指针。",
+      "origin": "A7 新增",
+      "rule": "按分支数和堆序组织比较。最大或最小方向只是选择，弱堆可另存标志位。",
+      "previousPath": [],
+      "members": [
+        "binary-heap",
+        "d-ary-heap",
+        "weak-heap",
+        "min-max-heap"
+      ],
+      "status": "候选待审",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "heap-family",
+        "implicit-heaps"
+      ]
+    }
+  },
+  "meldable-heaps": {
+    "reason": "仅取消本次空间聚合，保留 A7 记录",
+    "original": {
+      "id": "meldable-heaps",
+      "name": "可合并堆（Meldable Heaps）",
+      "label": "可合并堆",
+      "aliases": [
+        "Meldable Heaps"
+      ],
+      "kind": "堆族",
+      "sourceIds": [
+        "meld",
+        "pair",
+        "heap",
+        "skew"
+      ],
+      "summary": "把两个堆合为一个堆是这些设计的核心操作。",
+      "origin": "A7 新增",
+      "rule": "按控制合并代价的结构比较。支持合并的接口与采用何种堆分开。",
+      "previousPath": [],
+      "members": [
+        "binomial-heap",
+        "fibonacci-heap",
+        "leftist-heap",
+        "skew-heap",
+        "pairing-heap",
+        "randomized-meldable-heap",
+        "hollow-heap"
+      ],
+      "status": "候选待审",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "heap-family",
+        "meldable-heaps"
+      ]
+    }
+  },
+  "hash-structures": {
+    "reason": "仅取消本次空间聚合，保留 A7 记录",
+    "original": {
+      "id": "hash-structures",
+      "name": "散列结构（Hash-based Structures）",
+      "label": "散列结构",
+      "aliases": [
+        "Hash-based Structures"
+      ],
+      "kind": "结构体系",
+      "sourceIds": [
+        "ods",
+        "hamt"
+      ],
+      "summary": "用散列值组织键的查找路径。",
+      "origin": "A7 新增",
+      "rule": "比较直接选桶与按散列值分段下钻。验证数据完整性的哈希不以查找为目标。",
+      "previousPath": [],
+      "members": [
+        "hash-table",
+        "hamt"
+      ],
+      "status": "候选待审",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "hash-structures"
+      ]
+    }
+  },
+  "text-index": {
+    "reason": "仅取消本次空间聚合，保留 A7 记录",
+    "original": {
+      "id": "text-index",
+      "name": "字符串与文本索引（String and Text Indexes）",
+      "label": "字符串与文本索引",
+      "aliases": [
+        "String and Text Indexes"
+      ],
+      "kind": "索引体系",
+      "sourceIds": [
+        "mit",
+        "ac",
+        "sam",
+        "fm"
+      ],
+      "summary": "用前缀、后缀或匹配状态支持字符串定位。",
+      "origin": "A7 新增",
+      "rule": "按被索引的对象和导航方式比较。文档集合的词项倒排沿用信息检索身份。",
+      "previousPath": [],
+      "members": [
+        "trie",
+        "suffix-index",
+        "string-automata"
+      ],
+      "status": "候选待审",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "text-index"
+      ]
+    }
+  },
+  "suffix-index": {
+    "reason": "仅取消本次空间聚合，保留 A7 记录",
+    "original": {
+      "id": "suffix-index",
+      "name": "后缀索引（Suffix Indexes）",
+      "label": "后缀索引",
+      "aliases": [
+        "Suffix Indexes"
+      ],
+      "kind": "索引族",
+      "sourceIds": [
+        "mit",
+        "sa",
+        "sdsl",
+        "fm"
+      ],
+      "summary": "借文本后缀的位置或顺序定位子串。",
+      "origin": "A7 新增",
+      "rule": "比较显式路径、排序位置和压缩导航。匹配状态机独立比较。",
+      "previousPath": [],
+      "members": [
+        "suffix-tree",
+        "compressed-suffix-tree",
+        "suffix-array",
+        "compressed-suffix-array",
+        "fm-index"
+      ],
+      "status": "候选待审",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "text-index",
+        "suffix-index"
+      ]
+    }
+  },
+  "string-automata": {
+    "reason": "保留自动机原身份，不迁移",
+    "original": {
+      "id": "string-automata",
+      "name": "字符串匹配自动机（String Matching Automata）",
+      "label": "字符串匹配自动机",
+      "aliases": [
+        "String Matching Automata"
+      ],
+      "kind": "索引族",
+      "sourceIds": [
+        "ac",
+        "sam"
+      ],
+      "summary": "预存字符转移和状态，使扫描可以复用已匹配的信息。",
+      "origin": "A7 新增",
+      "rule": "按预处理模式集合或单份文本比较。这里只收状态结构，构造和扫描步骤不单列。",
+      "previousPath": [],
+      "members": [
+        "ac-automaton",
+        "suffix-automaton"
+      ],
+      "status": "候选待审",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "text-index",
+        "string-automata"
+      ]
+    }
+  },
+  "ac-automaton": {
+    "reason": "保留自动机原身份，不迁移",
+    "original": {
+      "id": "ac-automaton",
+      "name": "AC 自动机（Aho-Corasick Automaton）",
+      "label": "AC 自动机",
+      "aliases": [
+        "Aho-Corasick Automaton"
+      ],
+      "kind": "状态结构",
+      "sourceIds": [
+        "ac"
+      ],
+      "summary": "在模式前缀树上保存失败链接与输出，扫描时可识别多个模式。",
+      "origin": "A7 新增",
+      "rule": null,
+      "previousPath": [],
+      "members": [],
+      "status": "候选待审",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "text-index",
+        "string-automata",
+        "ac-automaton"
+      ]
+    }
+  },
+  "suffix-automaton": {
+    "reason": "保留自动机原身份，不迁移",
+    "original": {
+      "id": "suffix-automaton",
+      "name": "后缀自动机（Suffix Automaton）",
+      "label": "后缀自动机",
+      "aliases": [
+        "Suffix Automaton",
+        "SAM (strings)"
+      ],
+      "kind": "状态结构",
+      "sourceIds": [
+        "sam"
+      ],
+      "summary": "以结束位置等价类组织子串状态，标记终态后识别文本的后缀。",
+      "origin": "A7 新增",
+      "rule": null,
+      "previousPath": [],
+      "members": [],
+      "status": "候选待审",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "text-index",
+        "string-automata",
+        "suffix-automaton"
+      ]
+    }
+  },
+  "range-structures": {
+    "reason": "仅取消本次空间聚合，保留 A7 记录",
+    "original": {
+      "id": "range-structures",
+      "name": "区间与序列查询（Range Query Structures）",
+      "label": "区间与序列查询",
+      "aliases": [
+        "Range Query Structures"
+      ],
+      "kind": "索引体系",
+      "sourceIds": [
+        "seg",
+        "fen",
+        "st",
+        "mit",
+        "wave"
+      ],
+      "summary": "在已有序列上预存摘要，避免每次查询重扫整段。",
+      "origin": "A7 新增",
+      "rule": "按静态预处理、动态维护与值分布查询比较。查找重叠区间和几何点集另放。",
+      "previousPath": [],
+      "members": [
+        "static-range",
+        "fenwick-tree",
+        "segment-tree",
+        "wavelet-family"
+      ],
+      "status": "候选待审",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "range-structures"
+      ]
+    }
+  },
+  "static-range": {
+    "reason": "仅取消本次空间聚合，保留 A7 记录",
+    "original": {
+      "id": "static-range",
+      "name": "静态区间查询结构（Static Range Structures）",
+      "label": "静态区间查询结构",
+      "aliases": [
+        "Static Range Structures"
+      ],
+      "kind": "索引族",
+      "sourceIds": [
+        "st",
+        "mit"
+      ],
+      "summary": "针对不频繁改变的序列预计算区间答案。",
+      "origin": "A7 新增",
+      "rule": "比较前缀差与二次幂分块。查询任务本身不作为结构。",
+      "previousPath": [],
+      "members": [
+        "prefix-sums",
+        "sparse-table"
+      ],
+      "status": "候选待审",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "range-structures",
+        "static-range"
+      ]
+    }
+  },
+  "wavelet-family": {
+    "reason": "仅取消本次空间聚合，保留 A7 记录",
+    "original": {
+      "id": "wavelet-family",
+      "name": "小波序列索引（Wavelet Sequence Indexes）",
+      "label": "小波序列索引",
+      "aliases": [
+        "Wavelet Sequence Indexes"
+      ],
+      "kind": "索引族",
+      "sourceIds": [
+        "wave",
+        "sdsl"
+      ],
+      "summary": "逐层分解符号值，用位序列把原区间映射到子区间。",
+      "origin": "A7 新增",
+      "rule": "比较树节点和整层重排。按序列查询定位，压缩能力另记。",
+      "previousPath": [],
+      "members": [
+        "wavelet-tree",
+        "wavelet-matrix"
+      ],
+      "status": "候选待审",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "range-structures",
+        "wavelet-family"
+      ]
+    }
+  },
+  "integer-index": {
+    "reason": "仅取消本次空间聚合，保留 A7 记录",
+    "original": {
+      "id": "integer-index",
+      "name": "整数搜索（Integer Search Structures）",
+      "label": "整数搜索",
+      "aliases": [
+        "Integer Search Structures"
+      ],
+      "kind": "索引体系",
+      "sourceIds": [
+        "char",
+        "mit"
+      ],
+      "summary": "利用整数值域、二进制前缀或机器字操作加速有序查找。",
+      "origin": "A7 新增",
+      "rule": "比较前缀导航、值域递归与字级并行。文本前缀树不要求固定字长。",
+      "previousPath": [],
+      "members": [
+        "binary-trie",
+        "veb-tree",
+        "fusion-tree"
+      ],
+      "status": "候选待审",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "integer-index"
+      ]
+    }
+  },
+  "geometry-index": {
+    "reason": "仅取消本次空间聚合，保留 A7 记录",
+    "original": {
+      "id": "geometry-index",
+      "name": "空间与几何结构（Spatial and Geometric Structures）",
+      "label": "空间与几何结构",
+      "aliases": [
+        "Spatial and Geometric Structures"
+      ],
+      "kind": "结构体系",
+      "sourceIds": [
+        "geometric",
+        "spatial",
+        "sklearn"
+      ],
+      "summary": "组织几何对象、位置或邻接拓扑，支持定位、裁剪或遍历。",
+      "origin": "A7 新增",
+      "rule": "比较空间分割、对象包围、正交查询与拓扑。图形应用与数据库产品不作为成员。",
+      "previousPath": [],
+      "members": [
+        "space-partition",
+        "bvh",
+        "range-tree",
+        "dcel"
+      ],
+      "status": "候选待审",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "geometry-index"
+      ]
+    }
+  },
+  "graph-connectivity": {
+    "reason": "仅取消本次空间聚合，保留 A7 记录",
+    "original": {
+      "id": "graph-connectivity",
+      "name": "图与连通性（Graph and Connectivity Structures）",
+      "label": "图与连通性",
+      "aliases": [
+        "Graph and Connectivity Structures"
+      ],
+      "kind": "结构体系",
+      "sourceIds": [
+        "ods",
+        "dsu",
+        "mit"
+      ],
+      "summary": "区分边的记录和连接变化时需要维护的状态。",
+      "origin": "A7 新增",
+      "rule": "图保存邻接，集合分区和动态森林维护连通性。遍历与求路步骤属于算法。",
+      "previousPath": [],
+      "members": [
+        "graph",
+        "dsu",
+        "dynamic-forest"
+      ],
+      "status": "候选待审",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "graph-connectivity"
+      ]
+    }
+  },
+  "dynamic-forest": {
+    "reason": "仅取消本次空间聚合，保留 A7 记录",
+    "original": {
+      "id": "dynamic-forest",
+      "name": "动态森林（Dynamic Forest）",
+      "label": "动态森林",
+      "aliases": [
+        "Dynamic Forest"
+      ],
+      "kind": "动态结构族",
+      "sourceIds": [
+        "mit"
+      ],
+      "summary": "维护可连接和切断树边的森林，支持在线查询。",
+      "origin": "A7 新增",
+      "rule": "比较按路径和按遍历序列组织。一般图还需要处理非树边。",
+      "previousPath": [],
+      "members": [
+        "link-cut-tree",
+        "euler-tour-tree"
+      ],
+      "status": "候选待审",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "graph-connectivity",
+        "dynamic-forest"
+      ]
+    }
+  },
+  "summaries": {
+    "reason": "仅取消本次空间聚合，保留 A7 记录",
+    "original": {
+      "id": "summaries",
+      "name": "过滤与流式摘要（Filters and Streaming Summaries）",
+      "label": "过滤与流式摘要",
+      "aliases": [
+        "Filters and Streaming Summaries"
+      ],
+      "kind": "摘要体系",
+      "sourceIds": [
+        "redis",
+        "sketch"
+      ],
+      "summary": "用紧凑状态回答有限问题，以误差换空间。",
+      "origin": "A7 新增",
+      "rule": "按要回答的问题比较。概率保证和确定性误差界有区别，可合并性也需单独核对。",
+      "previousPath": [],
+      "members": [
+        "membership-filters",
+        "count-min-sketch",
+        "distinct-sketches",
+        "minhash",
+        "quantile-sketches"
+      ],
+      "status": "候选待审",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "summaries"
+      ]
+    }
+  },
+  "membership-filters": {
+    "reason": "仅取消本次空间聚合，保留 A7 记录",
+    "original": {
+      "id": "membership-filters",
+      "name": "近似成员过滤器（Approximate Membership Filters）",
+      "label": "近似成员过滤器",
+      "aliases": [
+        "Approximate Membership Filters"
+      ],
+      "kind": "过滤器族",
+      "sourceIds": [
+        "redis"
+      ],
+      "summary": "判断一个键是否可能存在，容许一定误报。",
+      "origin": "A7 新增",
+      "rule": "按位标记与指纹桶区分，不返回完整键值。",
+      "previousPath": [],
+      "members": [
+        "bloom-filter",
+        "cuckoo-filter"
+      ],
+      "status": "候选待审",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "summaries",
+        "membership-filters"
+      ]
+    }
+  },
+  "distinct-sketches": {
+    "reason": "仅取消本次空间聚合，保留 A7 记录",
+    "original": {
+      "id": "distinct-sketches",
+      "name": "基数摘要（Distinct Count Sketches）",
+      "label": "基数摘要",
+      "aliases": [
+        "Distinct Count Sketches"
+      ],
+      "kind": "摘要族",
+      "sourceIds": [
+        "sketch",
+        "data"
+      ],
+      "summary": "估计不同元素数量，避免保存全集。",
+      "origin": "A7 新增",
+      "rule": "比较寄存器统计与阈值采样。单项频率和集合相似度另放。",
+      "previousPath": [],
+      "members": [
+        "hyperloglog",
+        "theta-sketch"
+      ],
+      "status": "候选待审",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "summaries",
+        "distinct-sketches"
+      ]
+    }
+  },
+  "quantile-sketches": {
+    "reason": "仅取消本次空间聚合，保留 A7 记录",
+    "original": {
+      "id": "quantile-sketches",
+      "name": "分位数摘要（Quantile Sketches）",
+      "label": "分位数摘要",
+      "aliases": [
+        "Quantile Sketches"
+      ],
+      "kind": "摘要族",
+      "sourceIds": [
+        "redis",
+        "kll"
+      ],
+      "summary": "近似回答数据流中的排名和分位点。",
+      "origin": "A7 新增",
+      "rule": "按保留样本或聚类中心区分。尾部精度和误差保证不能互换。",
+      "previousPath": [],
+      "members": [
+        "kll-sketch",
+        "t-digest"
+      ],
+      "status": "候选待审",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "summaries",
+        "quantile-sketches"
+      ]
+    }
+  },
+  "compact-structures": {
+    "reason": "仅取消本次空间聚合，保留 A7 记录",
+    "original": {
+      "id": "compact-structures",
+      "name": "紧凑存储与导航（Space-Efficient Structures）",
+      "label": "紧凑存储与导航",
+      "aliases": [
+        "Space-Efficient Structures"
+      ],
+      "kind": "结构体系",
+      "sourceIds": [
+        "succ",
+        "mit",
+        "sdsl",
+        "oroar"
+      ],
+      "summary": "在减少存储的同时保留查询或导航能力。",
+      "origin": "A7 新增",
+      "rule": "这里收编码直接决定访问方式的结构。已形成独立家族的全文与序列索引不重复。",
+      "previousPath": [],
+      "members": [
+        "rank-select-vector",
+        "rrr-vector",
+        "elias-fano",
+        "roaring-bitmap",
+        "succinct-tree"
+      ],
+      "status": "候选待审",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "compact-structures"
+      ]
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "stage": "R4-A",
+  "scope": "领域数据与受影响认知文档；未修改原有工程规范或其格式",
+  "dataChecks": 12,
+  "browserChecks": 10,
+  "localLinksChecked": 280,
+  "historicalSnapshotFilesUnchanged": 52,
+  "dataEqualsThreeReviewPages": true,
+  "units": 334,
+  "expandable": 94,
+  "relations": 269,
+  "created": 121,
+  "reactivated": 2,
+  "newStructuralRelations": 32,
+  "inheritedRelationsNotReaudited": 237,
+  "R4BCDExecuted": false,
+  "baselineFrozen": false,
+  "externalEvidenceLimits": [
+    "R4-A继承来源不重新逐页抓取；新增来源按摘要/对应教材或官方说明核对身份和范围，不进行性能验证。",
+    "IR书和Princeton部分页面直开失败；使用已留存研究/同站索引核对，相关条目仍待用户审核。",
+    "R4-A只补结构性事实，不代表已执行R4-C对237条既有关系的全面审计。"
+  ]
+}

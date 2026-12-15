@@ -1,0 +1,11 @@
+perfect-hashing|完美散列|Perfect Hashing|散列机制|a8-hash a8-meth|为给定键集构造无冲突映射。FKS 通过两级散列为静态字典提供一种实现，最小完美散列另要求值域紧凑到键数。
+edge-list|边表|Edge List|图表示|a8-edges|逐边保存端点和可选数据，适合顺序扫描全部边，找某个顶点的邻居可能要扫全表。
+dynamic-connectivity|动态连通性结构|Dynamic Connectivity Structures|维护结构体系|dsu mit a8-dynamic|维护边发生变化时的连通分量，使连通查询无需每次从头遍历图。
+metric-index|度量空间索引|Metric Space Indexes|索引族|a8-space a8-metric|通过对象间距离和三角不等式排除不可能命中的候选。
+vp-tree|支点树|Vantage-Point Tree;VP Tree|度量索引|a8-metric|按到支点的距离阈值划分内外子集，查询时利用距离界选择分支。
+obb-tree|有向包围盒树|OBB Tree;OBBTree|空间索引|a8-obb|为分组图元选择可旋转的包围盒，逐层排除不相交的对象对。
+sparse-storage|稀疏矩阵存储|Sparse Matrix Storage|存储体系|sparse a8-sparse|存储显式条目、位置及必要索引，避免为矩阵每个位置都分配数值槽。
+coo-matrix|坐标格式|Coordinate Format;COO|稀疏格式|sparse a8-sparse|逐项记录行、列和值，便于收集三元组和转换格式。
+csr-matrix|压缩行格式|Compressed Sparse Row;CSR|稀疏格式|sparse a8-sparse|按行组织数值和列号，用行指针标出每行的起止位置。
+csc-matrix|压缩列格式|Compressed Sparse Column;CSC|稀疏格式|sparse a8-sparse|按列组织数值和行号，借列指针定位一列的条目。
+bsr-matrix|块压缩行格式|Block Sparse Row;BSR|稀疏格式|sparse a8-sparse|以固定大小的稠密块为条目压缩块行，适合非零项成块的矩阵。

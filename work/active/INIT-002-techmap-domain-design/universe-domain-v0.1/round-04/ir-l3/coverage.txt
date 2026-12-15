@@ -1,0 +1,22 @@
+ir|用维修意图与按键查找辨别成功标准。
+ir-index positional-index|比较两侧切词和相邻位置。
+SU046 index-construction|由词定位及新文档可见性。
+boolean-retrieval vector-space-model SU047|交集解决资格，向量和权重提供顺序。
+SU048 query-likelihood|词频饱和与未见词平滑分开处理。
+query-expansion relevance-feedback pseudo-feedback|对照用户标注、自动假设及意图漂移。
+dense-retrieval dpr|同义表达可接近，相邻型号也可能混淆。
+ir-vector flat ivf SU050|同一比较规则下对照穷举和受限搜索。
+rank-fusion rrf|从打分尺度冲突转到按名次合并。
+learning-to-rank|成对偏好提供训练信号。
+reranking bert-reranker|逐对计算解释成本，候选边界解释遗漏。
+ir-evaluation trec-pooling|评判范围限制了已知答案。
+precision-recall|固定相关总量，比较两种分母。
+ndcg|折扣与理想排序解释位置影响。
+web-retrieval web-crawling pagerank|区分收录、全局信号和具体查询。
+lucene SU048|用库的可选打分组件辨别角色。
+dpr rag-2020|还需独立核对生成内容，检索命中不保证忠实。
+multimedia-ir clip|图文表示变化，相关性目标仍在。
+query-processing|从摘要发现歧义并修订查询。
+index-construction|仅交代分块与按词汇集，待做大规模搜索专题时比较分区、通信与容错。
+|跨语言并非跨模态的同义词。缺语言对与可对照语料，补齐翻译和多语检索证据后重审。
+|课程范围不足以支持去偏方案，待取得曝光策略、点击模型和在线实验资料再建。

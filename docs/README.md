@@ -2,20 +2,24 @@
 
 `docs/` 保存跨工作项仍需持续使用的项目认知、约束与设计依据，按知识职责组织。TechMap 已登记模板采用决策（ADR-001）并归并旧版设计基线 V0.1（ADR-002）：已有产品定义基线（定位、用户、范围、能力地图）、产品愿景、领域概念基线、待决问题和验证计划；尚无架构、技术选型和业务代码。目录存在不代表阶段已完成。
 
+项目认知从[TechMap认知体系总览](cognition-overview.md)进入，按六个认知层面及五模型查找权威定义。该总览是导航，不是软件架构。
+
+建设先读[范围与暂缓依据](domain/construction-strategy.md#第一版建设边界)。长期认知保留已确认的基线、适用规则和边界。试放、复盘与阶段计划留在工作记录中。
+
 创建权威文档后，把入口链接补入下表对应行。本表是 `docs/` 的发现入口和导航视图，不在各目录另建第二份索引，也不另立执行规则；具体读写边界、质量门禁和产物路径以对应 Workflow、Context Protocol 和 `docs/standards/README.md` 为准。
 
 ## 1. 知识地图
 
 | 目录 | 维护什么 | 入口与创建时机 |
 |---|---|---|
-| `product/` | 产品愿景、定位、价值、目标用户、范围、原则，以及已确认的能力地图、功能架构和信息架构 | 首个已确认产品基线出现时按主题创建，如 `vision.md`、`positioning.md`、`capabilities.md`；在本行登记入口。当前：[vision.md](product/vision.md)（核心定位共识；3D 为 MVP 形态；视觉本体 D019，收益待验证）、[positioning.md](product/positioning.md)（定位/用户/原则/范围，2026-12-01 已确认）、[capabilities.md](product/capabilities.md)（能力地图/模块，基线） |
-| `domain/` | 统一语言、领域概念/对象、关系语义、业务规则/不变量、生命周期/事件、子域与限界上下文 | 首个已确认领域基线出现时创建，如 `ubiquitous-language.md`、`domain-model.md`、`boundaries.md`；在本行登记入口。当前：[universe-model.md](domain/universe-model.md)、[entity-system.md](domain/entity-system.md)、[organization-system.md](domain/organization-system.md)、[observation-system.md](domain/observation-system.md)（概念基线，含递归聚合/聚合体实体化初版，D016/D019；非正式领域模型） |
+| `product/` | 产品愿景、定位、价值、目标用户、范围、原则，以及已确认的能力地图、功能架构和信息架构 | 首个已确认产品基线出现时按主题创建，如 `vision.md`、`positioning.md`、`capabilities.md`；在本行登记入口。当前：[vision.md](product/vision.md)（价值及认知目标）、[positioning.md](product/positioning.md)（定位/用户/原则/范围，2026-12-01 已确认）、[capabilities.md](product/capabilities.md)（能力地图/产品职责分组，方向已确认） |
+| `domain/` | 知识身份、聚合、语义关系、空间组织、观察及建设认知 | [universe-model.md](domain/universe-model.md)（概念协作）、[entity-system.md](domain/entity-system.md)（实体）、[aggregation-system.md](domain/aggregation-system.md)（知识聚合）、[relation-system.md](domain/relation-system.md)（真实语义）、[organization-system.md](domain/organization-system.md)（空间组织）、[observation-system.md](domain/observation-system.md)（当前可见组织）、[统一知识体系建设指南](domain/construction-strategy.md)（领域建设、实体补充及聚合调整必读）；定义和共识不等于完整领域基线冻结 |
 | `architecture/` | 系统上下文、边界、结构、关键机制、质量属性约束、部署运行方式和关键架构视图 | 首个已确认架构基线出现时创建，如 `overview.md`、`system-context.md`、`deployment.md`；在本行登记入口 |
 | `modules/` | 已确认的模块职责、接口约定、依赖规则和复用边界 | 首个已确认模块约定出现时创建，可按模块分文件或使用 `module-map.md`；在本行登记入口 |
 | `standards/` | 项目适用的工程、测试、构建、安全、依赖、配置、Git、发布等长期标准 | 已有[规范索引](standards/README.md)；项目专属标准确认后新增文件并在索引登记，通用基线不重复复制 |
-| `design/` | 交互与体验设计的长期约定：设计原则、交互模式、视觉/可用性基线 | 首个经确认、跨工作项复用的设计约定出现时创建，如 `design-principles.md`、`interaction-patterns.md`；在本行登记入口 |
-| `discovery/` | 跨工作项长期未决问题和需要持续跟踪的验证计划 | 首个跨工作项问题出现时创建 `open-questions.md`；首个跨工作项验证计划出现时创建 `validation-plan.md`；文件缺失表示没有已登记项。当前：[open-questions.md](discovery/open-questions.md)（Q01–Q10，待决）、[validation-plan.md](discovery/validation-plan.md)（V01–V07，未执行） |
-| `decisions/` | 重要决定、替代方案、依据和状态演变 | 已建立[决策索引](decisions/decision-log.md)（ADR-001：采用模板基线；ADR-002：归并旧版设计基线；D001–D019：初始设计与 2026-12-07 递归聚合决定）；新决策写入该索引，需要完整理由时按需创建 `ADR-<id>-<slug>.md` 并由索引链接 |
+| `design/` | 视觉、交互及认知连续性 | [体验原则](design/experience-principles.md)维护目标和决策边界；[技术宇宙体验建设指南](design/universe-experience-guide.md)提供连续探索、聚合转化、关系与详情的参考做法和复验路径 |
+| `discovery/` | 跨工作项长期未决问题和需要持续跟踪的验证计划 | 首个跨工作项问题出现时创建 `open-questions.md`；首个跨工作项验证计划出现时创建 `validation-plan.md`；文件缺失表示没有已登记项。当前：[open-questions.md](discovery/open-questions.md)（Q01-Q12，待决）、[validation-plan.md](discovery/validation-plan.md)（V01–V11，Round 02方向阶段通过，真实用户认知实验未执行） |
+| `decisions/` | 重要决定、替代方案、依据和状态演变 | 已建立[决策索引](decisions/decision-log.md)（ADR-001：采用模板基线；ADR-002：归并旧版设计基线；D001-D033：初始设计、递归聚合、宏观与局部建设及认知同步）；新决策写入该索引，需要完整理由时按需创建 `ADR-<id>-<slug>.md` 并由索引链接 |
 
 `product/`、`domain/`、`architecture/`、`modules/`、`design/` 的具体文件名由项目按知识边界决定；同一知识只在最小有效作用域维护一份。`discovery/` 与 `decisions/` 的固定文件名是跨 Workflow 的约定入口，缺失时按“尚未登记”处理，不创建空占位。
 
@@ -44,7 +48,7 @@
 - 已确认但尚未实施的目标设计可以进入 `docs/`，但必须标注“已确认/未实现/部分实现”等状态；实现状态可进一步标注“已实施/已验证/已交付/已业务验收”。上下文状态语义和加载规则见[分层上下文协议](../.agents/context-protocol.md)。
 - 未确认假设、候选方案和探索材料留在工作项；跨工作项长期未决问题进入 `discovery/open-questions.md`，不因写入 `docs/` 就自动升级为事实。
 - 可执行的正式规则应写明适用范围与当前状态；设计假设保留“暂定”标记，待决事项保留在发现目录。
-- **示例、模拟访谈、示意数据和概念原型不是项目事实**：需要说明时明确标注“示例/模拟/示意”，不得作为 `docs/` 的权威内容或验收依据。本仓库除通用 `standards/`、已登记的模板采用决策和已归并的初始设计基线外，不包含产品示例或实现。
+- **示例、模拟访谈、示意数据和概念原型不是项目事实**：需要说明时明确标注“示例/模拟/示意”，不得作为 `docs/` 的权威内容或验收依据。本仓库已有领域数据和审核原型，它们保留试验状态，不代表正式产品实现或领域基线。
 - 当前事实与目标分离：已实现行为以代码、配置和运行环境为准；目标设计标注未实现，不描述为当前能力。
 
 ## 4. 单一事实来源与更新

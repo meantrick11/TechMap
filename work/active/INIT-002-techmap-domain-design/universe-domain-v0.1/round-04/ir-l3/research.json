@@ -1,0 +1,175 @@
+{
+  "domain": "信息检索",
+  "depth": "L3",
+  "goal": "从资料库追踪一次查询，解释匹配、取候选、排序与效果，迁移到不同任务和技术路线。",
+  "contrast": "按订单号查一行、学习文本表示、基于证据生成答案各自的成功标准与返回相关材料不同。",
+  "sources": {
+    "I": "Manning 等 Introduction to Information Retrieval https://nlp.stanford.edu/IR-book/ 第1–7章词项与索引、8评价、9反馈、11–12概率与语言模型、19–21网页",
+    "C": "Stanford CS276 Course Description & syllabus https://web.stanford.edu/class/cs276/index.html",
+    "T": "NIST TREC relevance judgments 定义与池化 https://trec.nist.gov/data/reljudge_eng.html",
+    "D": "Karpukhin 等 DPR 摘要与§3 https://aclanthology.org/2020.emnlp-main.550/",
+    "B": "Nogueira & Cho Passage Re-ranking with BERT §2 https://arxiv.org/abs/1901.04085",
+    "H": "Malkov & Yashunin HNSW 摘要 https://arxiv.org/abs/1603.09320",
+    "F": "Elastic RRF 定义与公式 https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion",
+    "L": "Apache Lucene Core 概述 https://lucene.apache.org/core/",
+    "G": "Lewis 等 RAG 摘要 https://arxiv.org/abs/2005.11401",
+    "V": "Radford 等 CLIP 图文匹配 https://arxiv.org/abs/2103.00020"
+  },
+  "findings": [
+    {
+      "id": "q1",
+      "topic": "需求、查询和相关性",
+      "source": "I",
+      "question": "同一短语为何会有不同好答案，和查订单号差在哪？",
+      "required": true
+    },
+    {
+      "id": "q2",
+      "topic": "文档单位与词项处理",
+      "source": "I",
+      "question": "分词不一致会漏掉什么，短语为何要看位置？",
+      "required": true
+    },
+    {
+      "id": "q3",
+      "topic": "倒排与索引维护",
+      "source": "I",
+      "question": "如何避开逐篇扫描，新文档为什么可能搜不到？",
+      "required": true
+    },
+    {
+      "id": "q4",
+      "topic": "布尔、向量空间和词项权重",
+      "source": "I",
+      "question": "满足条件就能决定谁排前面吗？",
+      "required": true
+    },
+    {
+      "id": "q5",
+      "topic": "概率模型及查询似然",
+      "source": "I",
+      "question": "重复罕见词、篇幅与未出现的词怎样影响排序？",
+      "required": true
+    },
+    {
+      "id": "q6",
+      "topic": "查询扩展与反馈",
+      "source": "I",
+      "question": "谁提供相关性信号，自动改写为何可能跑偏？",
+      "required": true
+    },
+    {
+      "id": "q7",
+      "topic": "稠密双编码器",
+      "source": "D",
+      "question": "异词同义如何相遇，具体型号为何仍值得按词查？",
+      "required": true
+    },
+    {
+      "id": "q8",
+      "topic": "近似近邻",
+      "source": "H",
+      "question": "两种向量搜索即便表示相同，结果也可能不同吗？",
+      "required": true
+    },
+    {
+      "id": "q9",
+      "topic": "混合检索与融合",
+      "source": "F",
+      "question": "分数不可比时怎么合并两份榜单？",
+      "required": true
+    },
+    {
+      "id": "q10",
+      "topic": "学习排序",
+      "source": "C",
+      "question": "从例子学次序与手设打分有何不同？",
+      "required": true
+    },
+    {
+      "id": "q11",
+      "topic": "多阶段重排",
+      "source": "B",
+      "question": "为何更贵的联合打分通常只读少数段落？",
+      "required": true
+    },
+    {
+      "id": "q12",
+      "topic": "测试集与判断",
+      "source": "T",
+      "question": "未被评过的材料一定无用吗？",
+      "required": true
+    },
+    {
+      "id": "q13",
+      "topic": "查准与查全",
+      "source": "I",
+      "question": "只给一个正确结果会掩盖什么？",
+      "required": true
+    },
+    {
+      "id": "q14",
+      "topic": "排名评测",
+      "source": "I",
+      "question": "分级相关的结果换位，哪种度量会变？",
+      "required": true
+    },
+    {
+      "id": "q15",
+      "topic": "Web特有问题",
+      "source": "I",
+      "question": "获取网页、链接重要性与当前查询分别解决什么？",
+      "required": true
+    },
+    {
+      "id": "q16",
+      "topic": "引擎实现",
+      "source": "L",
+      "question": "搜索库与评分公式如何协作？",
+      "required": true
+    },
+    {
+      "id": "q17",
+      "topic": "外部接口",
+      "source": "G",
+      "question": "把材料交给生成模型后，谁保证回答质量？",
+      "required": true
+    },
+    {
+      "id": "q18",
+      "topic": "多媒体检索",
+      "source": "V",
+      "question": "跨模态搜索中什么发生变化？",
+      "required": true
+    },
+    {
+      "id": "q19",
+      "topic": "交互与展示",
+      "source": "I",
+      "question": "用户如何据结果决定下一次搜什么？",
+      "required": true
+    },
+    {
+      "id": "q20",
+      "topic": "分布式建索引",
+      "source": "I",
+      "question": "大集合怎样拆分工作？",
+      "required": false
+    },
+    {
+      "id": "q21",
+      "topic": "跨语言检索",
+      "source": "I",
+      "question": "不同语言如何对齐？",
+      "required": false
+    },
+    {
+      "id": "q22",
+      "topic": "在线行为评估",
+      "source": "C",
+      "question": "如何剥离点击中的位置偏差？",
+      "required": false
+    }
+  ],
+  "holdout": "故障手册库里，标准答案在初选第41位，只复读前20篇。把复读器换得更强能修好吗？如果它原本在第8位，目标是让最有用的一篇先出现，又该怎么测？"
+}

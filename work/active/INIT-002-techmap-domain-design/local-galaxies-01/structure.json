@@ -1,0 +1,1980 @@
+{
+  "schemaVersion": "local-galaxies-01",
+  "status": "experimental",
+  "date": "2026-12-10",
+  "decision": "D021",
+  "reviewStatus": "pending",
+  "roots": [
+    "ir",
+    "nn",
+    "opt",
+    "search",
+    "pgm"
+  ],
+  "sharedUnits": [
+    "SU049",
+    "SU013"
+  ],
+  "units": [
+    {
+      "id": "ir",
+      "name": "信息检索",
+      "kind": "聚合知识单元",
+      "summary": "从信息集合中找到并组织与需求相关的内容。当前以文本检索及向量近邻技术为样本。",
+      "scope": "从信息集合中找到并组织与需求相关的内容。当前以文本检索及向量近邻技术为样本。",
+      "sourceIds": [
+        "INDEX",
+        "TFIDF",
+        "BM25",
+        "COS"
+      ],
+      "seedRef": null,
+      "reviewStatus": "pending",
+      "aggregation": {
+        "basisKind": "mature_domain",
+        "basis": "成熟领域及其技术体系",
+        "dimension": "检索体系中的角色；不是互斥算法分类",
+        "coverage": "局部样本，不穷尽该领域或家族",
+        "exclusion": "应用共现不自动形成成员；其他合理分类不被排除。"
+      }
+    },
+    {
+      "id": "nn",
+      "name": "神经网络架构",
+      "kind": "聚合知识单元",
+      "summary": "组织网络连接、参数共享与信息交互的结构。",
+      "scope": "组织网络连接、参数共享与信息交互的结构。",
+      "sourceIds": [
+        "MLP",
+        "CNN",
+        "RNN",
+        "TR"
+      ],
+      "seedRef": null,
+      "reviewStatus": "pending",
+      "aggregation": {
+        "basisKind": "technical_category",
+        "basis": "可比较的架构及架构家族",
+        "dimension": "架构原则；允许复合网络，家族与具体原始架构明确标注",
+        "coverage": "局部样本，不穷尽该领域或家族",
+        "exclusion": "应用共现不自动形成成员；其他合理分类不被排除。"
+      }
+    },
+    {
+      "id": "opt",
+      "name": "数值优化",
+      "kind": "聚合知识单元",
+      "summary": "通过数值迭代寻找目标函数的较优解。本轮只展开部分无约束可微优化方法。",
+      "scope": "通过数值迭代寻找目标函数的较优解。本轮只展开部分无约束可微优化方法。",
+      "sourceIds": [
+        "NUM",
+        "OPT"
+      ],
+      "seedRef": null,
+      "reviewStatus": "pending",
+      "aggregation": {
+        "basisKind": "mature_domain",
+        "basis": "成熟领域中的方法类别",
+        "dimension": "按更新所用导数信息组织局部样本",
+        "coverage": "局部样本，不穷尽该领域或家族",
+        "exclusion": "应用共现不自动形成成员；其他合理分类不被排除。"
+      }
+    },
+    {
+      "id": "search",
+      "name": "搜索算法",
+      "kind": "聚合知识单元",
+      "summary": "在显式或隐式候选空间中选择扩展对象以寻找解或行动。",
+      "scope": "在显式或隐式候选空间中选择扩展对象以寻找解或行动。",
+      "sourceIds": [
+        "SEARCH",
+        "ASTAR",
+        "MCTS"
+      ],
+      "seedRef": null,
+      "reviewStatus": "pending",
+      "aggregation": {
+        "basisKind": "technical_category",
+        "basis": "搜索技术体系",
+        "dimension": "路径搜索策略与采样树搜索分支；不穷尽组合求解",
+        "coverage": "局部样本，不穷尽该领域或家族",
+        "exclusion": "应用共现不自动形成成员；其他合理分类不被排除。"
+      }
+    },
+    {
+      "id": "pgm",
+      "name": "概率图模型",
+      "kind": "聚合知识单元",
+      "summary": "用图表达概率分布结构，并在这些表示上求解概率查询。",
+      "scope": "用图表达概率分布结构，并在这些表示上求解概率查询。",
+      "sourceIds": [
+        "PGM",
+        "BN",
+        "VE"
+      ],
+      "seedRef": null,
+      "reviewStatus": "pending",
+      "aggregation": {
+        "basisKind": "mature_domain",
+        "basis": "成熟领域及模型表示/推断技术体系",
+        "dimension": "模型与表示、推断算法是不同角色，不是同类模型",
+        "coverage": "局部样本，不穷尽该领域或家族",
+        "exclusion": "应用共现不自动形成成员；其他合理分类不被排除。"
+      }
+    },
+    {
+      "id": "ir-vector",
+      "name": "向量近邻检索技术",
+      "kind": "聚合知识单元",
+      "summary": "查找向量近邻的索引/搜索机制，精确与近似都可进入",
+      "scope": "查找向量近邻的索引/搜索机制，精确与近似都可进入",
+      "sourceIds": [
+        "FAISS",
+        "HNSW",
+        "LSH"
+      ],
+      "seedRef": null,
+      "reviewStatus": "pending",
+      "aggregation": {
+        "basisKind": "technical_system",
+        "basis": "共同检索问题及技术类别",
+        "dimension": "查找向量近邻的索引/搜索机制，精确与近似都可进入",
+        "coverage": "局部样本，不穷尽该领域或家族",
+        "exclusion": "应用共现不自动形成成员；其他合理分类不被排除。"
+      }
+    },
+    {
+      "id": "ir-term",
+      "name": "词项索引技术",
+      "kind": "聚合知识单元",
+      "summary": "记录词项出现位置的索引结构",
+      "scope": "记录词项出现位置的索引结构",
+      "sourceIds": [
+        "INDEX",
+        "POSITION"
+      ],
+      "seedRef": null,
+      "reviewStatus": "pending",
+      "aggregation": {
+        "basisKind": "technical_system",
+        "basis": "检索体系中的索引环节",
+        "dimension": "记录词项出现位置的索引结构",
+        "coverage": "局部样本，不穷尽该领域或家族",
+        "exclusion": "应用共现不自动形成成员；其他合理分类不被排除。"
+      }
+    },
+    {
+      "id": "ir-representation",
+      "name": "文本表示",
+      "kind": "聚合知识单元",
+      "summary": "本轮仅词袋与词项权重；不是完整表示学习领域",
+      "scope": "本轮仅词袋与词项权重；不是完整表示学习领域",
+      "sourceIds": [
+        "TFIDF"
+      ],
+      "seedRef": null,
+      "reviewStatus": "pending",
+      "aggregation": {
+        "basisKind": "technical_system",
+        "basis": "检索体系中的表示环节",
+        "dimension": "本轮仅词袋与词项权重；不是完整表示学习领域",
+        "coverage": "局部样本，不穷尽该领域或家族",
+        "exclusion": "应用共现不自动形成成员；其他合理分类不被排除。"
+      }
+    },
+    {
+      "id": "ir-score",
+      "name": "相关性评分",
+      "kind": "聚合知识单元",
+      "summary": "本轮文本查询与文档的评分方法",
+      "scope": "本轮文本查询与文档的评分方法",
+      "sourceIds": [
+        "BM25",
+        "QL"
+      ],
+      "seedRef": null,
+      "reviewStatus": "pending",
+      "aggregation": {
+        "basisKind": "technical_system",
+        "basis": "检索体系中的评分环节",
+        "dimension": "本轮文本查询与文档的评分方法",
+        "coverage": "局部样本，不穷尽该领域或家族",
+        "exclusion": "应用共现不自动形成成员；其他合理分类不被排除。"
+      }
+    },
+    {
+      "id": "SU050",
+      "name": "Hierarchical Navigable Small World（HNSW）",
+      "kind": "近邻索引/搜索算法",
+      "summary": "近邻索引/搜索算法；通过分层邻接图近似寻找近邻。",
+      "scope": "近似不保证每次得到精确最近邻；支持的距离由实现限定。",
+      "sourceIds": [
+        "HNSW"
+      ],
+      "seedRef": "SU050",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "flat",
+      "name": "Flat（原向量穷举近邻搜索）",
+      "kind": "搜索基线",
+      "summary": "逐个比较所有原向量并选出最近邻。",
+      "scope": "限定未压缩原向量与给定距离；不泛指所有名为Flat的压缩实现。",
+      "sourceIds": [
+        "FAISS"
+      ],
+      "seedRef": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "ivf",
+      "name": "IVF（向量分区倒排检索）",
+      "kind": "索引/搜索家族",
+      "summary": "将向量分配到粗分区，查询时选择部分分区中的候选。",
+      "scope": "与文本词项倒排区分；IVFFlat不压缩分区内向量，缩小探测范围仍可能漏掉全局近邻。",
+      "sourceIds": [
+        "FAISS"
+      ],
+      "seedRef": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "lsh",
+      "name": "LSH（近邻检索中的局部敏感哈希）",
+      "kind": "索引方法族",
+      "summary": "用相近对象更易碰撞的哈希构造近邻候选。",
+      "scope": "限定近邻检索方法族，不把Faiss IndexLSH的一种二进制实现等同所有LSH。",
+      "sourceIds": [
+        "LSH"
+      ],
+      "seedRef": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "SU046",
+      "name": "Inverted Index（倒排索引）",
+      "kind": "检索数据结构",
+      "summary": "检索数据结构；把词项映射到出现它的文档/位置记录。",
+      "scope": "本轮限定文本词项倒排；索引不是排序算法。",
+      "sourceIds": [
+        "INDEX"
+      ],
+      "seedRef": "SU046",
+      "reviewStatus": "pending",
+      "aggregation": {
+        "basisKind": "technical_family",
+        "basis": "按倒排记录携带的信息展开具体索引形式。",
+        "dimension": "记录信息与查询能力",
+        "coverage": "仅展示位置扩展，不穷尽压缩/存储实现",
+        "exclusion": "向量分区IVF不因同叫倒排就作为词项索引的子类。"
+      }
+    },
+    {
+      "id": "positional-index",
+      "name": "位置倒排索引",
+      "kind": "索引结构",
+      "summary": "倒排记录中同时保存词项在文档内的位置。",
+      "scope": "是倒排索引的一种细化，用于短语和邻近查询。",
+      "sourceIds": [
+        "POSITION"
+      ],
+      "seedRef": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "bag-of-words",
+      "name": "Bag of Words（词袋表示）",
+      "kind": "文本表示",
+      "summary": "按词项出现情况表示文本，忽略词项顺序。",
+      "scope": "本轮作为检索文本表示；不等同任意向量表示。",
+      "sourceIds": [
+        "TFIDF"
+      ],
+      "seedRef": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "SU047",
+      "name": "TF-IDF",
+      "kind": "词项加权方法族",
+      "summary": "词项加权方法族；结合词频与逆文档频率描述词项权重。",
+      "scope": "存在不同归一化与平滑公式；入库时需写明采用的定义。",
+      "sourceIds": [
+        "TFIDF"
+      ],
+      "seedRef": "SU047",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "SU048",
+      "name": "BM25",
+      "kind": "检索评分函数族",
+      "summary": "检索评分函数族；结合词项匹配、词频饱和与文档长度校正评分。",
+      "scope": "具体参数与变体需注明；不等同完整搜索引擎。",
+      "sourceIds": [
+        "BM25"
+      ],
+      "seedRef": "SU048",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "query-likelihood",
+      "name": "Query Likelihood（查询似然评分）",
+      "kind": "评分模型",
+      "summary": "根据文档语言模型生成查询的似然为文档评分。",
+      "scope": "限定经典词项查询似然；平滑等配置需说明，不指LLM生成回答。",
+      "sourceIds": [
+        "QL"
+      ],
+      "seedRef": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "SU015",
+      "name": "Multilayer Perceptron（MLP）",
+      "kind": "前馈网络架构",
+      "summary": "前馈网络架构；多层参数变换与非线性组成输入到输出映射。",
+      "scope": "不是所有神经网络的同义词；层数与宽度是配置。",
+      "sourceIds": [
+        "MLP"
+      ],
+      "seedRef": "SU015",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "SU016",
+      "name": "Convolutional Neural Network（CNN）",
+      "kind": "网络架构族",
+      "summary": "网络架构族；至少部分层采用卷积结构处理具有局部结构的数据。",
+      "scope": "不限图像；不把所有视觉模型归入 CNN。",
+      "sourceIds": [
+        "CNN"
+      ],
+      "seedRef": "SU016",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "SU017",
+      "name": "Recurrent Neural Network（RNN）",
+      "kind": "网络架构族",
+      "summary": "网络架构族；循环状态与共享参数表达序列依赖。",
+      "scope": "具体单元、单双向、层数不是同一划分维度。",
+      "sourceIds": [
+        "RNN"
+      ],
+      "seedRef": "SU017",
+      "reviewStatus": "pending",
+      "aggregation": {
+        "basisKind": "technical_family",
+        "basis": "循环架构中的门控结构家族",
+        "dimension": "按状态与门控机制展开",
+        "coverage": "局部展开；未列出所有部件或变体",
+        "exclusion": "共有机制不是此架构独占；不复制共享身份。"
+      }
+    },
+    {
+      "id": "SU019",
+      "name": "Transformer（2017 原始架构）",
+      "kind": "编码器—解码器架构",
+      "summary": "编码器—解码器架构；以注意力和前馈层构建序列转换模型。",
+      "scope": "泛称 Transformer 也覆盖 encoder-only / decoder-only；本项不把所有变体当原始结构。",
+      "sourceIds": [
+        "TR"
+      ],
+      "seedRef": "SU019",
+      "reviewStatus": "pending",
+      "aggregation": {
+        "basisKind": "internal_composition",
+        "basis": "原始Transformer采用的主要内部机制",
+        "dimension": "组成/采用关系，不是互斥架构子类",
+        "coverage": "局部展开；未列出所有部件或变体",
+        "exclusion": "共有机制不是此架构独占；不复制共享身份。"
+      }
+    },
+    {
+      "id": "SU018",
+      "name": "Long Short-Term Memory（LSTM）",
+      "kind": "循环网络单元",
+      "summary": "循环网络单元；通过门控调节记忆状态的信息保留与更新。",
+      "scope": "LSTM 单元与整套多层网络需区别。",
+      "sourceIds": [
+        "RNN"
+      ],
+      "seedRef": "SU018",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "SU020",
+      "name": "Scaled Dot-Product Attention",
+      "kind": "注意力计算机制",
+      "summary": "注意力计算机制；以缩放的查询—键点积形成权重并汇聚值。",
+      "scope": "不代表全部 Attention；缩放与归一化是机制组成。",
+      "sourceIds": [
+        "TR"
+      ],
+      "seedRef": "SU020",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "SU022",
+      "name": "Multi-Head Attention（多头注意力）",
+      "kind": "组合机制",
+      "summary": "组合机制；在不同投影子空间并行计算注意力后合并结果。",
+      "scope": "头数是配置；多头不等于多个独立模型。",
+      "sourceIds": [
+        "TR"
+      ],
+      "seedRef": "SU022",
+      "reviewStatus": "pending",
+      "aggregation": {
+        "basisKind": "internal_composition",
+        "basis": "原始多头注意力各头使用缩放点积计算",
+        "dimension": "内部计算机制",
+        "coverage": "局部展开；未列出所有部件或变体",
+        "exclusion": "共有机制不是此架构独占；不复制共享身份。"
+      }
+    },
+    {
+      "id": "SU023",
+      "name": "Positional Encoding（Transformer 位置编码）",
+      "kind": "表示机制",
+      "summary": "表示机制；给注意力网络提供词元位置或相对顺序信息。",
+      "scope": "限定 Transformer 场景下的机制族；绝对、相对方案待内部细分。",
+      "sourceIds": [
+        "TR",
+        "SLP7"
+      ],
+      "seedRef": "SU023",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "SU053",
+      "name": "Layer Normalization（层归一化）",
+      "kind": "归一化机制",
+      "summary": "归一化机制；在单个样本的指定特征维度统计并变换激活值。",
+      "scope": "归一化轴须说明；不等同对一个 batch 统计。",
+      "sourceIds": [
+        "LN"
+      ],
+      "seedRef": "SU053",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "gru",
+      "name": "GRU（门控循环单元）",
+      "kind": "循环网络单元",
+      "summary": "用门控调节循环状态的信息保留和更新。",
+      "scope": "与LSTM是不同门控结构，不等同所有循环网络。",
+      "sourceIds": [
+        "RNN"
+      ],
+      "seedRef": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "opt-first",
+      "name": "一阶更新方法",
+      "kind": "聚合知识单元",
+      "summary": "利用梯度信息形成参数更新。",
+      "scope": "利用梯度信息形成参数更新。",
+      "sourceIds": [
+        "OPT",
+        "ADAM"
+      ],
+      "seedRef": null,
+      "reviewStatus": "pending",
+      "aggregation": {
+        "basisKind": "technical_category",
+        "basis": "导数信息与更新机制",
+        "dimension": "GD、随机估计和自适应方案有不同粒度，非互斥平级目录",
+        "coverage": "局部样本，不穷尽该领域或家族",
+        "exclusion": "应用共现不自动形成成员；其他合理分类不被排除。"
+      }
+    },
+    {
+      "id": "opt-second",
+      "name": "二阶更新方法",
+      "kind": "聚合知识单元",
+      "summary": "利用目标的曲率信息形成更新。",
+      "scope": "利用目标的曲率信息形成更新。",
+      "sourceIds": [
+        "NUM"
+      ],
+      "seedRef": null,
+      "reviewStatus": "pending",
+      "aggregation": {
+        "basisKind": "technical_category",
+        "basis": "导数信息",
+        "dimension": "本轮只放Newton法，未声称覆盖所有二阶方法",
+        "coverage": "局部样本，不穷尽该领域或家族",
+        "exclusion": "应用共现不自动形成成员；其他合理分类不被排除。"
+      }
+    },
+    {
+      "id": "SU010",
+      "name": "Gradient Descent（梯度下降）",
+      "kind": "优化算法",
+      "summary": "优化算法；沿目标函数负梯度更新参数。",
+      "scope": "全量梯度版本与随机估计区分；不保证任意目标全局最优。",
+      "sourceIds": [
+        "OPT"
+      ],
+      "seedRef": "SU010",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "SU011",
+      "name": "Stochastic Gradient Descent（SGD）",
+      "kind": "随机优化算法",
+      "summary": "随机优化算法；以样本或小批量梯度估计更新参数。",
+      "scope": "教材纯 SGD 与工程中含动量的 SGD 配置需区分。",
+      "sourceIds": [
+        "OPT"
+      ],
+      "seedRef": "SU011",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "SU012",
+      "name": "Adam",
+      "kind": "优化算法",
+      "summary": "优化算法；结合梯度一阶与二阶矩估计调整参数更新。",
+      "scope": "不把 AdamW 当作同一更新式。",
+      "sourceIds": [
+        "ADAM"
+      ],
+      "seedRef": "SU012",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "newton",
+      "name": "Newton法（无约束优化）",
+      "kind": "数值优化算法",
+      "summary": "利用梯度与Hessian构造局部二次近似的更新。",
+      "scope": "区别于一般求根称呼；非凸与奇异Hessian情形需修正，不保证无条件收敛。",
+      "sourceIds": [
+        "NUM"
+      ],
+      "seedRef": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "search-uninformed",
+      "name": "无启发式路径搜索",
+      "kind": "聚合知识单元",
+      "summary": "按路径前沿的结构或已付代价扩展，不使用剩余代价启发式。",
+      "scope": "按路径前沿的结构或已付代价扩展，不使用剩余代价启发式。",
+      "sourceIds": [
+        "SEARCH"
+      ],
+      "seedRef": null,
+      "reviewStatus": "pending",
+      "aggregation": {
+        "basisKind": "technical_category",
+        "basis": "按路径前沿的结构或已付代价扩展，不使用剩余代价启发式。",
+        "dimension": "是否及如何使用目标启发式",
+        "coverage": "局部样本，不穷尽该领域或家族",
+        "exclusion": "应用共现不自动形成成员；其他合理分类不被排除。"
+      }
+    },
+    {
+      "id": "search-informed",
+      "name": "启发式路径搜索",
+      "kind": "聚合知识单元",
+      "summary": "利用目标相关的启发式估计选择前沿。",
+      "scope": "利用目标相关的启发式估计选择前沿。",
+      "sourceIds": [
+        "ASTAR"
+      ],
+      "seedRef": null,
+      "reviewStatus": "pending",
+      "aggregation": {
+        "basisKind": "technical_category",
+        "basis": "利用目标相关的启发式估计选择前沿。",
+        "dimension": "是否及如何使用目标启发式",
+        "coverage": "局部样本，不穷尽该领域或家族",
+        "exclusion": "应用共现不自动形成成员；其他合理分类不被排除。"
+      }
+    },
+    {
+      "id": "SU029",
+      "name": "Breadth-First Search（BFS，广度优先搜索）",
+      "kind": "图/状态空间遍历算法",
+      "summary": "图/状态空间遍历算法；优先扩展深度较浅的节点。",
+      "scope": "只有等边代价等条件下，最浅路径才对应最小代价。",
+      "sourceIds": [
+        "SEARCH"
+      ],
+      "seedRef": "SU029",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "SU030",
+      "name": "Depth-First Search（DFS，深度优先搜索）",
+      "kind": "图/状态空间遍历算法",
+      "summary": "图/状态空间遍历算法；优先沿当前分支向深处探索。",
+      "scope": "图搜索需处理重复状态；无限分支不能泛称保证找到解。",
+      "sourceIds": [
+        "SEARCH",
+        "CSP"
+      ],
+      "seedRef": "SU030",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "SU031",
+      "name": "Uniform-Cost Search（一致代价搜索）",
+      "kind": "路径搜索算法",
+      "summary": "路径搜索算法；优先扩展累计路径代价最小的候选。",
+      "scope": "需说明图搜索与终止条件；不把零代价无限路径的完备性省略。",
+      "sourceIds": [
+        "SEARCH",
+        "ASTAR"
+      ],
+      "seedRef": "SU031",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "SU032",
+      "name": "A*",
+      "kind": "启发式路径搜索算法",
+      "summary": "启发式路径搜索算法；按已付代价与剩余代价估计之和选择扩展。",
+      "scope": "最优性依赖启发式和重复节点处理条件，不是无条件保证。",
+      "sourceIds": [
+        "ASTAR"
+      ],
+      "seedRef": "SU032",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "greedy-search",
+      "name": "Greedy Best-First Search（贪心最佳优先搜索）",
+      "kind": "搜索算法",
+      "summary": "优先扩展启发式估计最有希望的候选。",
+      "scope": "不使用累计路径代价排序，不保证一般情况下最优。",
+      "sourceIds": [
+        "ASTAR"
+      ],
+      "seedRef": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "SU034",
+      "name": "Monte Carlo Tree Search（MCTS）",
+      "kind": "搜索方法族",
+      "summary": "搜索方法族；依据采样结果逐步选择和扩展搜索树。",
+      "scope": "不仅用于对抗博弈；具体选择准则及回传方式须限定。",
+      "sourceIds": [
+        "MCTS"
+      ],
+      "seedRef": "SU034",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "pgm-models",
+      "name": "模型与分解表示",
+      "kind": "聚合知识单元",
+      "summary": "以图表达概率分布的结构与因子分解。",
+      "scope": "以图表达概率分布的结构与因子分解。",
+      "sourceIds": [
+        "PGM",
+        "BN"
+      ],
+      "seedRef": null,
+      "reviewStatus": "pending",
+      "aggregation": {
+        "basisKind": "technical_system",
+        "basis": "领域中的表示体系",
+        "dimension": "有向/无向模型与因子表示分别标明，因子图不是第三种互斥分布族",
+        "coverage": "局部样本，不穷尽该领域或家族",
+        "exclusion": "应用共现不自动形成成员；其他合理分类不被排除。"
+      }
+    },
+    {
+      "id": "pgm-inference",
+      "name": "概率推断算法",
+      "kind": "聚合知识单元",
+      "summary": "对给定分解模型计算概率查询。",
+      "scope": "对给定分解模型计算概率查询。",
+      "sourceIds": [
+        "VE"
+      ],
+      "seedRef": null,
+      "reviewStatus": "pending",
+      "aggregation": {
+        "basisKind": "technical_category",
+        "basis": "领域中的推断技术",
+        "dimension": "本轮限定有限离散精确推断，未穷尽推断算法",
+        "coverage": "局部样本，不穷尽该领域或家族",
+        "exclusion": "应用共现不自动形成成员；其他合理分类不被排除。"
+      }
+    },
+    {
+      "id": "SU041",
+      "name": "Bayesian Network（贝叶斯网络）",
+      "kind": "概率图模型",
+      "summary": "概率图模型；以有向无环图和局部条件分布表示联合分布。",
+      "scope": "图边不自动意味着因果；不等同任意知识图谱。",
+      "sourceIds": [
+        "BN"
+      ],
+      "seedRef": "SU041",
+      "reviewStatus": "pending",
+      "aggregation": {
+        "basisKind": "technical_family",
+        "basis": "有向概率图的结构化模型实例",
+        "dimension": "时序结构特化",
+        "coverage": "仅展示HMM，不穷尽贝叶斯网络家族",
+        "exclusion": "图结构不自动代表因果；知识图谱不自动属于本家族。"
+      }
+    },
+    {
+      "id": "SU042",
+      "name": "Hidden Markov Model（HMM）",
+      "kind": "序列概率模型",
+      "summary": "序列概率模型；隐状态按马尔可夫转移并产生观测。",
+      "scope": "不是 RNN 的同义词；常见一阶假设须明示。",
+      "sourceIds": [
+        "HMM"
+      ],
+      "seedRef": "SU042",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "SU043",
+      "name": "Variable Elimination（概率推断的变量消元）",
+      "kind": "精确推断算法",
+      "summary": "精确推断算法；通过因子乘积与求和消去非查询变量。",
+      "scope": "限定概率求和消元，不泛指代数、数据库等一切消元。",
+      "sourceIds": [
+        "VE"
+      ],
+      "seedRef": "SU043",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "mrf",
+      "name": "Markov Random Field（马尔可夫随机场）",
+      "kind": "无向概率图模型",
+      "summary": "用无向图结构与势函数表达概率分布关系。",
+      "scope": "图边不是因果方向；因子归一化与分布条件须明确。",
+      "sourceIds": [
+        "PGM"
+      ],
+      "seedRef": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "factor-graph",
+      "name": "Factor Graph（因子图）",
+      "kind": "概率分解表示",
+      "summary": "用变量节点和因子节点的二部图表达因子分解。",
+      "scope": "可以表达多种模型的分解，不是与贝叶斯网络/随机场互斥的第三种分布。",
+      "sourceIds": [
+        "PGM"
+      ],
+      "seedRef": null,
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "SU049",
+      "name": "Cosine Similarity（余弦相似度）",
+      "kind": "相似度函数",
+      "summary": "相似度函数；计算非零向量归一化后的点积。",
+      "scope": "零向量需单独处理；不保证等于人的语义相似。",
+      "sourceIds": [
+        "COS"
+      ],
+      "seedRef": "SU049",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "SU013",
+      "name": "Backpropagation（反向传播）",
+      "kind": "求导算法",
+      "summary": "求导算法；反向应用链式法则计算目标对中间量及参数的导数。",
+      "scope": "本项指求导过程，不指整个训练循环。",
+      "sourceIds": [
+        "MLP"
+      ],
+      "seedRef": "SU013",
+      "reviewStatus": "pending"
+    }
+  ],
+  "placements": [
+    {
+      "unitId": "ir",
+      "parentId": null,
+      "state": "unresolved",
+      "role": "local_root",
+      "rationale": "本轮建立局部星系；更高层归属未判定，空值不是“无上级”的断言。",
+      "sourceIds": [],
+      "reviewStatus": "pending"
+    },
+    {
+      "unitId": "nn",
+      "parentId": null,
+      "state": "unresolved",
+      "role": "local_root",
+      "rationale": "本轮建立局部星系；更高层归属未判定，空值不是“无上级”的断言。",
+      "sourceIds": [],
+      "reviewStatus": "pending"
+    },
+    {
+      "unitId": "opt",
+      "parentId": null,
+      "state": "unresolved",
+      "role": "local_root",
+      "rationale": "本轮建立局部星系；更高层归属未判定，空值不是“无上级”的断言。",
+      "sourceIds": [],
+      "reviewStatus": "pending"
+    },
+    {
+      "unitId": "search",
+      "parentId": null,
+      "state": "unresolved",
+      "role": "local_root",
+      "rationale": "本轮建立局部星系；更高层归属未判定，空值不是“无上级”的断言。",
+      "sourceIds": [],
+      "reviewStatus": "pending"
+    },
+    {
+      "unitId": "pgm",
+      "parentId": null,
+      "state": "unresolved",
+      "role": "local_root",
+      "rationale": "本轮建立局部星系；更高层归属未判定，空值不是“无上级”的断言。",
+      "sourceIds": [],
+      "reviewStatus": "pending"
+    },
+    {
+      "unitId": "ir-vector",
+      "parentId": "ir",
+      "state": "selected",
+      "role": "system_component",
+      "rationale": "共同检索问题及技术类别",
+      "sourceIds": [
+        "FAISS",
+        "HNSW",
+        "LSH"
+      ],
+      "reviewStatus": "pending"
+    },
+    {
+      "unitId": "ir-term",
+      "parentId": "ir",
+      "state": "selected",
+      "role": "system_component",
+      "rationale": "检索体系中的索引环节",
+      "sourceIds": [
+        "INDEX",
+        "POSITION"
+      ],
+      "reviewStatus": "pending"
+    },
+    {
+      "unitId": "ir-representation",
+      "parentId": "ir",
+      "state": "selected",
+      "role": "system_component",
+      "rationale": "检索体系中的表示环节",
+      "sourceIds": [
+        "TFIDF"
+      ],
+      "reviewStatus": "pending"
+    },
+    {
+      "unitId": "ir-score",
+      "parentId": "ir",
+      "state": "selected",
+      "role": "system_component",
+      "rationale": "检索体系中的评分环节",
+      "sourceIds": [
+        "BM25",
+        "QL"
+      ],
+      "reviewStatus": "pending"
+    },
+    {
+      "unitId": "flat",
+      "parentId": "ir-vector",
+      "state": "selected",
+      "role": "technical_category",
+      "rationale": "直接承担近邻检索的候选生成或扫描；不同机制与精确性以属性和关系解释。",
+      "sourceIds": [
+        "FAISS",
+        "HNSW",
+        "LSH"
+      ],
+      "reviewStatus": "pending"
+    },
+    {
+      "unitId": "ivf",
+      "parentId": "ir-vector",
+      "state": "selected",
+      "role": "technical_category",
+      "rationale": "直接承担近邻检索的候选生成或扫描；不同机制与精确性以属性和关系解释。",
+      "sourceIds": [
+        "FAISS",
+        "HNSW",
+        "LSH"
+      ],
+      "reviewStatus": "pending"
+    },
+    {
+      "unitId": "lsh",
+      "parentId": "ir-vector",
+      "state": "selected",
+      "role": "technical_category",
+      "rationale": "直接承担近邻检索的候选生成或扫描；不同机制与精确性以属性和关系解释。",
+      "sourceIds": [
+        "FAISS",
+        "HNSW",
+        "LSH"
+      ],
+      "reviewStatus": "pending"
+    },
+    {
+      "unitId": "SU050",
+      "parentId": "ir-vector",
+      "state": "selected",
+      "role": "technical_category",
+      "rationale": "直接承担近邻检索的候选生成或扫描；不同机制与精确性以属性和关系解释。",
+      "sourceIds": [
+        "FAISS",
+        "HNSW",
+        "LSH"
+      ],
+      "reviewStatus": "pending"
+    },
+    {
+      "unitId": "SU046",
+      "parentId": "ir-term",
+      "state": "selected",
+      "role": "technical_category",
+      "rationale": "词项到出现记录的基础索引。",
+      "sourceIds": [
+        "INDEX"
+      ],
+      "reviewStatus": "pending"
+    },
+    {
+      "unitId": "positional-index",
+      "parentId": "SU046",
+      "state": "selected",
+      "role": "specialization",
+      "rationale": "在词项倒排记录中增加位置，保留原索引身份及细化关系。",
+      "sourceIds": [
+        "POSITION"
+      ],
+      "reviewStatus": "pending"
+    },
+    {
+      "unitId": "bag-of-words",
+      "parentId": "ir-representation",
+      "state": "selected",
+      "role": "system_component",
+      "rationale": "词袋定义表示方式，TF-IDF给词项赋权；同属表示环节但角色不同。",
+      "sourceIds": [
+        "TFIDF"
+      ],
+      "reviewStatus": "pending"
+    },
+    {
+      "unitId": "SU047",
+      "parentId": "ir-representation",
+      "state": "selected",
+      "role": "system_component",
+      "rationale": "词袋定义表示方式，TF-IDF给词项赋权；同属表示环节但角色不同。",
+      "sourceIds": [
+        "TFIDF"
+      ],
+      "reviewStatus": "pending"
+    },
+    {
+      "unitId": "SU048",
+      "parentId": "ir-score",
+      "state": "selected",
+      "role": "technical_category",
+      "rationale": "对查询与文档的相关性进行评分。",
+      "sourceIds": [
+        "BM25",
+        "QL"
+      ],
+      "reviewStatus": "pending"
+    },
+    {
+      "unitId": "query-likelihood",
+      "parentId": "ir-score",
+      "state": "selected",
+      "role": "technical_category",
+      "rationale": "对查询与文档的相关性进行评分。",
+      "sourceIds": [
+        "BM25",
+        "QL"
+      ],
+      "reviewStatus": "pending"
+    },
+    {
+      "unitId": "SU015",
+      "parentId": "nn",
+      "state": "selected",
+      "role": "architecture",
+      "rationale": "网络连接与信息交互结构的局部归属；不是按应用领域分类。",
+      "sourceIds": [
+        "MLP"
+      ],
+      "reviewStatus": "pending"
+    },
+    {
+      "unitId": "SU016",
+      "parentId": "nn",
+      "state": "selected",
+      "role": "architecture",
+      "rationale": "网络连接与信息交互结构的局部归属；不是按应用领域分类。",
+      "sourceIds": [
+        "CNN"
+      ],
+      "reviewStatus": "pending"
+    },
+    {
+      "unitId": "SU017",
+      "parentId": "nn",
+      "state": "selected",
+      "role": "architecture",
+      "rationale": "网络连接与信息交互结构的局部归属；不是按应用领域分类。",
+      "sourceIds": [
+        "RNN"
+      ],
+      "reviewStatus": "pending"
+    },
+    {
+      "unitId": "SU019",
+      "parentId": "nn",
+      "state": "selected",
+      "role": "architecture",
+      "rationale": "网络连接与信息交互结构的局部归属；不是按应用领域分类。",
+      "sourceIds": [
+        "TR"
+      ],
+      "reviewStatus": "pending"
+    },
+    {
+      "unitId": "SU018",
+      "parentId": "SU017",
+      "state": "selected",
+      "role": "family_member",
+      "rationale": "具体门控循环结构，属于RNN家族。",
+      "sourceIds": [
+        "RNN"
+      ],
+      "reviewStatus": "pending"
+    },
+    {
+      "unitId": "gru",
+      "parentId": "SU017",
+      "state": "selected",
+      "role": "family_member",
+      "rationale": "具体门控循环结构，属于RNN家族。",
+      "sourceIds": [
+        "RNN"
+      ],
+      "reviewStatus": "pending"
+    },
+    {
+      "unitId": "SU022",
+      "parentId": "SU019",
+      "state": "provisional",
+      "role": "used_mechanism",
+      "rationale": "在原始Transformer内部展开其采用的机制；跨架构共享的最终默认位置暂缓。",
+      "sourceIds": [
+        "TR"
+      ],
+      "reviewStatus": "pending"
+    },
+    {
+      "unitId": "SU023",
+      "parentId": "SU019",
+      "state": "provisional",
+      "role": "used_mechanism",
+      "rationale": "在原始Transformer内部展开其采用的机制；跨架构共享的最终默认位置暂缓。",
+      "sourceIds": [
+        "TR"
+      ],
+      "reviewStatus": "pending"
+    },
+    {
+      "unitId": "SU053",
+      "parentId": "SU019",
+      "state": "provisional",
+      "role": "used_mechanism",
+      "rationale": "在原始Transformer内部展开其采用的机制；跨架构共享的最终默认位置暂缓。",
+      "sourceIds": [
+        "TR"
+      ],
+      "reviewStatus": "pending"
+    },
+    {
+      "unitId": "SU020",
+      "parentId": "SU022",
+      "state": "provisional",
+      "role": "used_mechanism",
+      "rationale": "原始多头机制每个头采用该计算；保留同一知识身份。",
+      "sourceIds": [
+        "TR"
+      ],
+      "reviewStatus": "pending"
+    },
+    {
+      "unitId": "opt-first",
+      "parentId": "opt",
+      "state": "selected",
+      "role": "technical_category",
+      "rationale": "按更新使用的信息组织。",
+      "sourceIds": [
+        "OPT"
+      ],
+      "reviewStatus": "pending"
+    },
+    {
+      "unitId": "opt-second",
+      "parentId": "opt",
+      "state": "selected",
+      "role": "technical_category",
+      "rationale": "显式利用曲率，与一阶信息区别。",
+      "sourceIds": [
+        "NUM"
+      ],
+      "reviewStatus": "pending"
+    },
+    {
+      "unitId": "SU010",
+      "parentId": "opt-first",
+      "state": "selected",
+      "role": "update_method",
+      "rationale": "根据梯度及其历史信息形成更新，不把梯度二阶矩当作Hessian。",
+      "sourceIds": [
+        "OPT",
+        "ADAM"
+      ],
+      "reviewStatus": "pending"
+    },
+    {
+      "unitId": "SU011",
+      "parentId": "opt-first",
+      "state": "selected",
+      "role": "update_method",
+      "rationale": "根据梯度及其历史信息形成更新，不把梯度二阶矩当作Hessian。",
+      "sourceIds": [
+        "OPT",
+        "ADAM"
+      ],
+      "reviewStatus": "pending"
+    },
+    {
+      "unitId": "SU012",
+      "parentId": "opt-first",
+      "state": "selected",
+      "role": "update_method",
+      "rationale": "根据梯度及其历史信息形成更新，不把梯度二阶矩当作Hessian。",
+      "sourceIds": [
+        "OPT",
+        "ADAM"
+      ],
+      "reviewStatus": "pending"
+    },
+    {
+      "unitId": "newton",
+      "parentId": "opt-second",
+      "state": "selected",
+      "role": "update_method",
+      "rationale": "显式使用Hessian的局部曲率信息。",
+      "sourceIds": [
+        "NUM"
+      ],
+      "reviewStatus": "pending"
+    },
+    {
+      "unitId": "search-uninformed",
+      "parentId": "search",
+      "state": "selected",
+      "role": "technical_category",
+      "rationale": "按路径前沿的结构或已付代价扩展，不使用剩余代价启发式。",
+      "sourceIds": [
+        "SEARCH"
+      ],
+      "reviewStatus": "pending"
+    },
+    {
+      "unitId": "search-informed",
+      "parentId": "search",
+      "state": "selected",
+      "role": "technical_category",
+      "rationale": "利用目标相关的启发式估计选择前沿。",
+      "sourceIds": [
+        "ASTAR"
+      ],
+      "reviewStatus": "pending"
+    },
+    {
+      "unitId": "SU029",
+      "parentId": "search-uninformed",
+      "state": "selected",
+      "role": "algorithm",
+      "rationale": "不使用目标剩余代价的启发式估计。",
+      "sourceIds": [
+        "SEARCH"
+      ],
+      "reviewStatus": "pending"
+    },
+    {
+      "unitId": "SU030",
+      "parentId": "search-uninformed",
+      "state": "selected",
+      "role": "algorithm",
+      "rationale": "不使用目标剩余代价的启发式估计。",
+      "sourceIds": [
+        "SEARCH"
+      ],
+      "reviewStatus": "pending"
+    },
+    {
+      "unitId": "SU031",
+      "parentId": "search-uninformed",
+      "state": "selected",
+      "role": "algorithm",
+      "rationale": "不使用目标剩余代价的启发式估计。",
+      "sourceIds": [
+        "SEARCH"
+      ],
+      "reviewStatus": "pending"
+    },
+    {
+      "unitId": "SU032",
+      "parentId": "search-informed",
+      "state": "selected",
+      "role": "algorithm",
+      "rationale": "综合已付路径代价与启发式估计。",
+      "sourceIds": [
+        "ASTAR"
+      ],
+      "reviewStatus": "pending"
+    },
+    {
+      "unitId": "greedy-search",
+      "parentId": "search-informed",
+      "state": "selected",
+      "role": "algorithm",
+      "rationale": "使用目标启发式选择前沿。",
+      "sourceIds": [
+        "ASTAR"
+      ],
+      "reviewStatus": "pending"
+    },
+    {
+      "unitId": "SU034",
+      "parentId": "search",
+      "state": "selected",
+      "role": "sampling_search_family",
+      "rationale": "采用模拟采样引导树搜索，可用于规划或博弈，不能强塞进最短路径的二分。",
+      "sourceIds": [
+        "MCTS"
+      ],
+      "reviewStatus": "pending"
+    },
+    {
+      "unitId": "pgm-models",
+      "parentId": "pgm",
+      "state": "selected",
+      "role": "system_component",
+      "rationale": "模型表示是该领域的知识组成。",
+      "sourceIds": [
+        "PGM"
+      ],
+      "reviewStatus": "pending"
+    },
+    {
+      "unitId": "pgm-inference",
+      "parentId": "pgm",
+      "state": "selected",
+      "role": "system_component",
+      "rationale": "推断算法服务模型但不是模型的子类型。",
+      "sourceIds": [
+        "VE"
+      ],
+      "reviewStatus": "pending"
+    },
+    {
+      "unitId": "SU041",
+      "parentId": "pgm-models",
+      "state": "selected",
+      "role": "model_or_representation",
+      "rationale": "直接表达概率结构；具体图语义由单元说明。",
+      "sourceIds": [
+        "PGM",
+        "BN"
+      ],
+      "reviewStatus": "pending"
+    },
+    {
+      "unitId": "mrf",
+      "parentId": "pgm-models",
+      "state": "selected",
+      "role": "model_or_representation",
+      "rationale": "直接表达概率结构；具体图语义由单元说明。",
+      "sourceIds": [
+        "PGM",
+        "BN"
+      ],
+      "reviewStatus": "pending"
+    },
+    {
+      "unitId": "factor-graph",
+      "parentId": "pgm-models",
+      "state": "selected",
+      "role": "model_or_representation",
+      "rationale": "直接表达概率结构；具体图语义由单元说明。",
+      "sourceIds": [
+        "PGM",
+        "BN"
+      ],
+      "reviewStatus": "pending"
+    },
+    {
+      "unitId": "SU042",
+      "parentId": "SU041",
+      "state": "selected",
+      "role": "specialization",
+      "rationale": "有限时序展开可表示为满足特定条件独立结构的贝叶斯网络。",
+      "sourceIds": [
+        "HMM",
+        "BN"
+      ],
+      "reviewStatus": "pending"
+    },
+    {
+      "unitId": "SU043",
+      "parentId": "pgm-inference",
+      "state": "selected",
+      "role": "algorithm",
+      "rationale": "给定因子分解下通过消元完成概率查询。",
+      "sourceIds": [
+        "VE"
+      ],
+      "reviewStatus": "pending"
+    },
+    {
+      "unitId": "SU049",
+      "parentId": null,
+      "state": "unresolved",
+      "role": "shared_unit",
+      "rationale": "通用机制跨多个局部体系使用；保留身份与已有关系，最终默认归属暂未确定。",
+      "sourceIds": [
+        "COS"
+      ],
+      "reviewStatus": "pending"
+    },
+    {
+      "unitId": "SU013",
+      "parentId": null,
+      "state": "unresolved",
+      "role": "shared_unit",
+      "rationale": "通用机制跨多个局部体系使用；保留身份与已有关系，最终默认归属暂未确定。",
+      "sourceIds": [
+        "MLP"
+      ],
+      "reviewStatus": "pending"
+    }
+  ],
+  "relations": [
+    {
+      "id": "R001",
+      "source": "positional-index",
+      "target": "SU046",
+      "predicate": "是一种",
+      "family": "Classification",
+      "scope": "带位置记录的词项倒排索引",
+      "sourceIds": [
+        "POSITION"
+      ],
+      "evidenceState": "supported",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "R002",
+      "source": "SU047",
+      "target": "bag-of-words",
+      "predicate": "可作为词项权重",
+      "family": "Association",
+      "scope": "用TF-IDF构造词袋向量",
+      "sourceIds": [
+        "TFIDF"
+      ],
+      "evidenceState": "supported",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "R003",
+      "source": "SU047",
+      "target": "SU049",
+      "predicate": "可结合进行向量比较",
+      "family": "Association",
+      "scope": "非零TF-IDF文档/查询向量",
+      "sourceIds": [
+        "TFIDF",
+        "COS"
+      ],
+      "evidenceState": "supported",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "R004",
+      "source": "SU048",
+      "target": "SU046",
+      "predicate": "可使用索引统计进行评分",
+      "family": "Association",
+      "scope": "基于词项匹配的BM25检索实现；不是唯一实现方式",
+      "sourceIds": [
+        "BM25",
+        "INDEX"
+      ],
+      "evidenceState": "supported",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "R005",
+      "source": "ivf",
+      "target": "flat",
+      "predicate": "可组合分区内原向量比较",
+      "family": "Association",
+      "scope": "IVFFlat只在所探测分区内精确比较，不保证全局精确",
+      "sourceIds": [
+        "FAISS"
+      ],
+      "evidenceState": "supported",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "R006",
+      "source": "SU050",
+      "target": "ir-vector",
+      "predicate": "实现近似检索",
+      "family": "Association",
+      "scope": "使用分层近邻图搜索；不是所有近邻任务都必须使用",
+      "sourceIds": [
+        "HNSW"
+      ],
+      "evidenceState": "supported",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "R007",
+      "source": "lsh",
+      "target": "ir-vector",
+      "predicate": "提供候选生成方法",
+      "family": "Association",
+      "scope": "选择适合给定距离/相似性的LSH家族",
+      "sourceIds": [
+        "LSH"
+      ],
+      "evidenceState": "supported",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "R008",
+      "source": "SU018",
+      "target": "SU017",
+      "predicate": "属于门控循环结构",
+      "family": "Classification",
+      "scope": "LSTM单元及由其构成的循环网络",
+      "sourceIds": [
+        "RNN"
+      ],
+      "evidenceState": "supported",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "R009",
+      "source": "gru",
+      "target": "SU017",
+      "predicate": "属于门控循环结构",
+      "family": "Classification",
+      "scope": "GRU单元及由其构成的循环网络",
+      "sourceIds": [
+        "RNN"
+      ],
+      "evidenceState": "supported",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "R010",
+      "source": "SU019",
+      "target": "SU022",
+      "predicate": "采用",
+      "family": "Composition",
+      "scope": "2017原始Transformer架构，不泛化到所有后续变体",
+      "sourceIds": [
+        "TR"
+      ],
+      "evidenceState": "supported",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "R011",
+      "source": "SU019",
+      "target": "SU023",
+      "predicate": "采用",
+      "family": "Composition",
+      "scope": "2017原始Transformer架构，不泛化到所有后续变体",
+      "sourceIds": [
+        "TR"
+      ],
+      "evidenceState": "supported",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "R012",
+      "source": "SU019",
+      "target": "SU053",
+      "predicate": "采用",
+      "family": "Composition",
+      "scope": "2017原始Transformer架构，不泛化到所有后续变体",
+      "sourceIds": [
+        "TR"
+      ],
+      "evidenceState": "supported",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "R013",
+      "source": "SU022",
+      "target": "SU020",
+      "predicate": "每个头采用",
+      "family": "Composition",
+      "scope": "原始Transformer的多头注意力定义",
+      "sourceIds": [
+        "TR"
+      ],
+      "evidenceState": "supported",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "R014",
+      "source": "SU015",
+      "target": "SU013",
+      "predicate": "训练时可用其计算梯度",
+      "family": "Association",
+      "scope": "使用可微运算与基于梯度的训练方案；并非架构身份的运行依赖",
+      "sourceIds": [
+        "MLP",
+        "TR"
+      ],
+      "evidenceState": "supported",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "R015",
+      "source": "SU016",
+      "target": "SU013",
+      "predicate": "训练时可用其计算梯度",
+      "family": "Association",
+      "scope": "使用可微运算与基于梯度的训练方案；并非架构身份的运行依赖",
+      "sourceIds": [
+        "MLP",
+        "TR"
+      ],
+      "evidenceState": "supported",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "R016",
+      "source": "SU017",
+      "target": "SU013",
+      "predicate": "训练时可用其计算梯度",
+      "family": "Association",
+      "scope": "使用可微运算与基于梯度的训练方案；并非架构身份的运行依赖",
+      "sourceIds": [
+        "MLP",
+        "TR"
+      ],
+      "evidenceState": "supported",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "R017",
+      "source": "SU019",
+      "target": "SU013",
+      "predicate": "训练时可用其计算梯度",
+      "family": "Association",
+      "scope": "使用可微运算与基于梯度的训练方案；并非架构身份的运行依赖",
+      "sourceIds": [
+        "MLP",
+        "TR"
+      ],
+      "evidenceState": "supported",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "R018",
+      "source": "SU013",
+      "target": "SU010",
+      "predicate": "可提供更新所需梯度",
+      "family": "Association",
+      "scope": "可微网络的训练场景；优化器并非必须通过反传获得梯度",
+      "sourceIds": [
+        "MLP",
+        "OPT"
+      ],
+      "evidenceState": "supported",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "R019",
+      "source": "SU013",
+      "target": "SU011",
+      "predicate": "可提供更新所需梯度",
+      "family": "Association",
+      "scope": "可微网络的训练场景；优化器并非必须通过反传获得梯度",
+      "sourceIds": [
+        "MLP",
+        "OPT"
+      ],
+      "evidenceState": "supported",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "R020",
+      "source": "SU013",
+      "target": "SU012",
+      "predicate": "可提供更新所需梯度",
+      "family": "Association",
+      "scope": "可微网络的训练场景；优化器并非必须通过反传获得梯度",
+      "sourceIds": [
+        "MLP",
+        "OPT"
+      ],
+      "evidenceState": "supported",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "R021",
+      "source": "SU011",
+      "target": "SU010",
+      "predicate": "使用随机梯度估计的变体",
+      "family": "Association",
+      "scope": "样本或小批量估计；不等同全量梯度的确定性迭代",
+      "sourceIds": [
+        "OPT"
+      ],
+      "evidenceState": "supported",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "R022",
+      "source": "SU032",
+      "target": "SU031",
+      "predicate": "零启发式时对应",
+      "family": "Association",
+      "scope": "相同图搜索、代价与重复节点处理约定下",
+      "sourceIds": [
+        "ASTAR"
+      ],
+      "evidenceState": "supported",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "R023",
+      "source": "SU042",
+      "target": "SU041",
+      "predicate": "可表示为时序结构特化",
+      "family": "Classification",
+      "scope": "将有限时序HMM展开为贝叶斯网络",
+      "sourceIds": [
+        "HMM",
+        "BN"
+      ],
+      "evidenceState": "supported",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "R024",
+      "source": "SU043",
+      "target": "SU041",
+      "predicate": "可用于精确推断",
+      "family": "Association",
+      "scope": "有限离散网络；复杂度依赖消元顺序及图结构",
+      "sourceIds": [
+        "VE"
+      ],
+      "evidenceState": "supported",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "R025",
+      "source": "SU043",
+      "target": "factor-graph",
+      "predicate": "可在其因子分解上执行",
+      "family": "Association",
+      "scope": "有限离散乘积/求和表达，不声称所有因子图都可低成本求解",
+      "sourceIds": [
+        "VE",
+        "PGM"
+      ],
+      "evidenceState": "supported",
+      "reviewStatus": "pending"
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "C01",
+      "title": "五个局部星系的共同上级",
+      "unitIds": [
+        "ir",
+        "nn",
+        "opt",
+        "search",
+        "pgm"
+      ],
+      "issue": "全局上级未定",
+      "currentHandling": "保留五个独立根，不创建假想AI父节点。",
+      "resolutionTrigger": "局部结构可先审核；上级后续讨论。",
+      "status": "deferred"
+    },
+    {
+      "id": "C02",
+      "title": "近邻检索的跨域归属",
+      "unitIds": [
+        "ir-vector",
+        "SU050",
+        "ivf",
+        "lsh",
+        "flat"
+      ],
+      "issue": "该技术也属于通用算法/数据索引",
+      "currentHandling": "本轮按IR技术体系选定局部位置，其他归属保留候选。",
+      "resolutionTrigger": "不否定IR聚合；扩展全局时比较导航位置。",
+      "status": "deferred"
+    },
+    {
+      "id": "C03",
+      "title": "共享注意力与归一化机制",
+      "unitIds": [
+        "SU020",
+        "SU022",
+        "SU023",
+        "SU053"
+      ],
+      "issue": "机制并非Transformer独有",
+      "currentHandling": "暂在原始Transformer内展开；归属标provisional，身份不复制。",
+      "resolutionTrigger": "比较其他架构后决定共享锚点。",
+      "status": "deferred"
+    },
+    {
+      "id": "C04",
+      "title": "通用相似度与求导机制",
+      "unitIds": [
+        "SU049",
+        "SU013"
+      ],
+      "issue": "跨检索、优化和架构使用",
+      "currentHandling": "作为共享单元显示，parentId为null；只保留明确语义关系。",
+      "resolutionTrigger": "后续确定默认归属。",
+      "status": "deferred"
+    },
+    {
+      "id": "C05",
+      "title": "架构类别并非互斥",
+      "unitIds": [
+        "nn",
+        "SU016",
+        "SU017",
+        "SU019"
+      ],
+      "issue": "复合网络可同时包含多种结构",
+      "currentHandling": "当前采用可解释的主要结构归属，不声称划分完备或互斥。",
+      "resolutionTrigger": "遇到具体复合架构再增加多重分类。",
+      "status": "deferred"
+    },
+    {
+      "id": "C06",
+      "title": "概率图的不同表达维度",
+      "unitIds": [
+        "pgm-models",
+        "SU041",
+        "mrf",
+        "factor-graph"
+      ],
+      "issue": "因子图可表达不同模型的分解",
+      "currentHandling": "保留模型/表示角色，不当作互斥三分法。",
+      "resolutionTrigger": "转换与等价范围后续细化。",
+      "status": "deferred"
+    },
+    {
+      "id": "C07",
+      "title": "Embedding / RAG / Agent 复杂组织",
+      "unitIds": [],
+      "issue": "跨域机制及组合范围未定",
+      "currentHandling": "只登记待办名称，本轮不创建永久单元或强行安放。",
+      "resolutionTrigger": "局部成熟后单独处理。",
+      "status": "deferred"
+    }
+  ],
+  "sources": [
+    {
+      "id": "ADAM",
+      "url": "https://arxiv.org/abs/1412.6980",
+      "title": "Kingma & Ba，2014 · Adam: A Method for Stochastic Optimization",
+      "evidence": "Seed研究来源，具体章节见标题"
+    },
+    {
+      "id": "ASTAR",
+      "url": "https://artint.info/3e/html/ArtInt3e.Ch3.S6.html",
+      "title": "Poole & Mackworth，§3.6 Heuristic Search",
+      "evidence": "Seed研究来源，具体章节见标题"
+    },
+    {
+      "id": "BM25",
+      "url": "https://nlp.stanford.edu/IR-book/html/htmledition/okapi-bm25-a-non-binary-model-1.html",
+      "title": "Introduction to Information Retrieval，§11.4.3 Okapi BM25",
+      "evidence": "Seed研究来源，具体章节见标题"
+    },
+    {
+      "id": "BN",
+      "url": "https://artint.info/3e/html/ArtInt3e.Ch9.S3.html",
+      "title": "Poole & Mackworth，§9.3 Belief Networks",
+      "evidence": "Seed研究来源，具体章节见标题"
+    },
+    {
+      "id": "CNN",
+      "url": "https://www.deeplearningbook.org/contents/convnets.html",
+      "title": "Deep Learning，第9章 Convolutional Networks",
+      "evidence": "Seed研究来源，具体章节见标题"
+    },
+    {
+      "id": "COS",
+      "url": "https://nlp.stanford.edu/IR-book/html/htmledition/queries-as-vectors-1.html",
+      "title": "Introduction to Information Retrieval，§6.3.2 Queries as vectors（含归一化点积）",
+      "evidence": "Seed研究来源，具体章节见标题"
+    },
+    {
+      "id": "CSP",
+      "url": "https://artint.info/3e/html/ArtInt3e.Ch4.html",
+      "title": "Poole & Mackworth，第4章 Reasoning with Constraints（问题定义与求解）",
+      "evidence": "Seed研究来源，具体章节见标题"
+    },
+    {
+      "id": "FAISS",
+      "url": "https://github.com/facebookresearch/faiss/wiki/Faiss-indexes",
+      "title": "Faiss 官方索引说明：Flat、IVF实现范围",
+      "evidence": "本轮定向核对；IR页面结合搜索索引及作者整书核对"
+    },
+    {
+      "id": "HMM",
+      "url": "https://artint.info/3e/html/ArtInt3e.Ch9.S6.html",
+      "title": "Poole & Mackworth，§9.6 Probabilistic Reasoning over Time",
+      "evidence": "Seed研究来源，具体章节见标题"
+    },
+    {
+      "id": "HNSW",
+      "url": "https://arxiv.org/abs/1603.09320",
+      "title": "Malkov & Yashunin，2016 · Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs",
+      "evidence": "Seed研究来源，具体章节见标题"
+    },
+    {
+      "id": "INDEX",
+      "url": "https://nlp.stanford.edu/IR-book/html/htmledition/an-example-information-retrieval-problem-1.html",
+      "title": "Manning、Raghavan & Schütze · Introduction to Information Retrieval，§1.1 检索问题与倒排索引",
+      "evidence": "Seed研究来源，具体章节见标题"
+    },
+    {
+      "id": "LN",
+      "url": "https://arxiv.org/abs/1607.06450",
+      "title": "Ba、Kiros & Hinton，2016 · Layer Normalization",
+      "evidence": "Seed研究来源，具体章节见标题"
+    },
+    {
+      "id": "LSH",
+      "url": "https://graphics.stanford.edu/courses/cs468-06-fall/Papers/06%20indyk%20motwani%20-%20stoc98.pdf",
+      "title": "Indyk 与 Motwani，1998：近似近邻与局部敏感哈希",
+      "evidence": "本轮定向核对；IR页面结合搜索索引及作者整书核对"
+    },
+    {
+      "id": "MCTS",
+      "url": "https://repository.essex.ac.uk/4117/1/MCTS-Survey.pdf",
+      "title": "Browne 等，2012 · A Survey of Monte Carlo Tree Search Methods（作者机构存档）",
+      "evidence": "Seed研究来源，具体章节见标题"
+    },
+    {
+      "id": "MLP",
+      "url": "https://www.deeplearningbook.org/contents/mlp.html",
+      "title": "Deep Learning，第6章 Deep Feedforward Networks（损失、计算图及反传）",
+      "evidence": "Seed研究来源，具体章节见标题"
+    },
+    {
+      "id": "NUM",
+      "url": "https://www.deeplearningbook.org/contents/numerical.html",
+      "title": "Deep Learning 第4章：数值优化与Newton方法",
+      "evidence": "本轮定向核对；IR页面结合搜索索引及作者整书核对"
+    },
+    {
+      "id": "OPT",
+      "url": "https://www.deeplearningbook.org/contents/optimization.html",
+      "title": "Deep Learning，第8章 Optimization for Training Deep Models",
+      "evidence": "Seed研究来源，具体章节见标题"
+    },
+    {
+      "id": "PGM",
+      "url": "https://www.deeplearningbook.org/contents/graphical_models.html",
+      "title": "Deep Learning 第16章：有向、无向及因子图表示",
+      "evidence": "本轮定向核对；IR页面结合搜索索引及作者整书核对"
+    },
+    {
+      "id": "POSITION",
+      "url": "https://nlp.stanford.edu/IR-book/html/htmledition/positional-indexes-1.html",
+      "title": "Introduction to Information Retrieval §2.4.2：位置索引",
+      "evidence": "本轮定向核对；IR页面结合搜索索引及作者整书核对"
+    },
+    {
+      "id": "QL",
+      "url": "https://nlp.stanford.edu/IR-book/html/htmledition/the-query-likelihood-model-1.html",
+      "title": "Introduction to Information Retrieval §12.2：查询似然",
+      "evidence": "本轮定向核对；IR页面结合搜索索引及作者整书核对"
+    },
+    {
+      "id": "RNN",
+      "url": "https://www.deeplearningbook.org/contents/rnn.html",
+      "title": "Deep Learning，第10章 Sequence Modeling（循环网络、LSTM、编码器—解码器）",
+      "evidence": "Seed研究来源，具体章节见标题"
+    },
+    {
+      "id": "SEARCH",
+      "url": "https://artint.info/3e/html/ArtInt3e.Ch3.S5.html",
+      "title": "Poole & Mackworth · Artificial Intelligence: Foundations of Computational Agents，3e，§3.5 Uninformed Search Strategies",
+      "evidence": "Seed研究来源，具体章节见标题"
+    },
+    {
+      "id": "SLP7",
+      "url": "https://web.stanford.edu/~jurafsky/slp3/7.pdf",
+      "title": "Jurafsky & Martin · Speech and Language Processing，第7章（2026-08-19 草稿）：Transformer 与语言模型",
+      "evidence": "Seed研究来源，具体章节见标题"
+    },
+    {
+      "id": "TFIDF",
+      "url": "https://nlp.stanford.edu/IR-book/html/htmledition/tf-idf-weighting-1.html",
+      "title": "Introduction to Information Retrieval，§6.2.2 Tf-idf weighting",
+      "evidence": "Seed研究来源，具体章节见标题"
+    },
+    {
+      "id": "TR",
+      "url": "https://arxiv.org/html/1706.03762v7",
+      "title": "Vaswani 等，2017 · Attention Is All You Need，§3 架构与组成",
+      "evidence": "Seed研究来源，具体章节见标题"
+    },
+    {
+      "id": "VE",
+      "url": "https://artint.info/3e/html/ArtInt3e.Ch9.S5.html",
+      "title": "Poole & Mackworth，§9.5 Exact Inference（变量消元）",
+      "evidence": "Seed研究来源，具体章节见标题"
+    }
+  ]
+}

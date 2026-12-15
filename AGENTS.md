@@ -29,6 +29,14 @@
 
 简单问答、临时分析或一次性任务可以直接处理，不强制启动完整研发流程。没有适用 Scenario/Workflow 时，按 Routing 的 Direct 轻量临时执行，制定必要局部步骤并遵守项目约束、授权和适用验证。
 
+### TechMap 知识建设必读
+
+默认按任务加载现行基线、相关模型与规则。仅在追溯决策、复现或指定对照时查阅历史复盘和归档样板，不将其作为新领域的预设答案。
+
+当目标是研究、补充或复核 Universe 内容时，进入 [Universe Knowledge Workflow](.agents/workflows/universe-knowledge/WORKFLOW.md)，按其中的 [项目 Skill](.agents/skills/techmap-knowledge/SKILL.md) 先独立研究，再对照库存。若会话未列出新 Skill，直接读取仓库文件。仅讨论规则时按请求范围处理。
+
+进行领域建设、实体补充、聚合调整或已有体系复核时，必须先读取并遵循[统一知识体系建设指南](docs/domain/construction-strategy.md)，再结合对应模型、决策和当前工作项执行。用户指定对象、范围与深度即可。不得仅凭任务中的名称、分类示例或现有清单建树。通用规范与具体试放的批准状态分开记录。
+
 ## 3. Core Principles
 
 - **Goal-driven**：以用户目标和实际结果为中心，不为流程而流程。

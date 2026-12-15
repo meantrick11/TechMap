@@ -1,0 +1,136 @@
+[
+  {
+    "id": "data",
+    "reason": "数据抽象先在任务卡说明，避免强制增设分支。",
+    "evidence": [
+      {
+        "type": "card",
+        "id": "vis-task",
+        "quote": "一行代表一个站点"
+      }
+    ],
+    "status": "covered"
+  },
+  {
+    "id": "task",
+    "reason": "同表切换任务，比较所需字段。",
+    "evidence": [
+      {
+        "type": "card",
+        "id": "vis-task",
+        "quote": "配对读取两个数值字段"
+      }
+    ],
+    "status": "covered"
+  },
+  {
+    "id": "encoding",
+    "reason": "区分画什么和属性怎样变化。",
+    "evidence": [
+      {
+        "type": "group",
+        "id": "vis-encoding",
+        "children": [
+          "vis-mark",
+          "vis-channel"
+        ]
+      },
+      {
+        "type": "card",
+        "id": "vis-encoding",
+        "quote": "位置、长度、颜色"
+      }
+    ],
+    "status": "covered"
+  },
+  {
+    "id": "amount",
+    "reason": "数量比较与零基线例。",
+    "evidence": [
+      {
+        "type": "card",
+        "id": "bar-chart",
+        "quote": "从零开始"
+      },
+      {
+        "type": "edge",
+        "id": "08-bar-chart-vis-channel",
+        "a": "bar-chart",
+        "b": "vis-channel",
+        "v": "用柱长作为"
+      }
+    ],
+    "status": "covered"
+  },
+  {
+    "id": "association",
+    "reason": "两轴对照原表，复用散点图。",
+    "evidence": [
+      {
+        "type": "card",
+        "id": "scatter-plot",
+        "quote": "一对数值"
+      },
+      {
+        "type": "edge",
+        "id": "08-scatter-plot-vis-channel",
+        "a": "scatter-plot",
+        "b": "vis-channel",
+        "v": "用横纵位置作为"
+      }
+    ],
+    "status": "covered"
+  },
+  {
+    "id": "color",
+    "reason": "示例直接标注站名。",
+    "evidence": [
+      {
+        "type": "card",
+        "id": "vis-channel",
+        "quote": "不要只用颜色"
+      }
+    ],
+    "status": "covered"
+  },
+  {
+    "id": "network",
+    "reason": "复用图结构与节点链接图，树布局待专题。",
+    "evidence": [
+      {
+        "type": "edge",
+        "id": "08-node-link-graph",
+        "a": "node-link",
+        "b": "graph",
+        "v": "可表示"
+      }
+    ],
+    "status": "partial"
+  },
+  {
+    "id": "interaction",
+    "reason": "本轮只切换任务，联动筛选待多视图问题出现后再建。",
+    "evidence": [],
+    "status": "deferred"
+  },
+  {
+    "id": "scope",
+    "reason": "小表不验证空间坐标、聚合与大量重叠，另用地图及密集点样本复查。",
+    "evidence": [],
+    "status": "deferred"
+  },
+  {
+    "id": "validation",
+    "reason": "复用人机交互的可用性测试；本轮无真实用户结果。",
+    "evidence": [
+      {
+        "type": "edge",
+        "id": "08-vis-task-usability-testing",
+        "a": "vis-task",
+        "b": "usability-testing",
+        "v": "可提供读图任务用于"
+      }
+    ],
+    "status": "partial"
+  }
+]

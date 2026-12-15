@@ -1,0 +1,523 @@
+{
+  "date": "2026-12-11",
+  "units": 140,
+  "expandableUnits": 24,
+  "relations": 86,
+  "localEntries": 7,
+  "deferredCandidates": 9,
+  "origins": {
+    "local-galaxies-01": 52,
+    "seed-review": 37,
+    "round-01-addition": 51
+  },
+  "placementStates": {
+    "unresolved": 85,
+    "selected": 41,
+    "provisional": 14
+  },
+  "unplacedUnits": [
+    "SU049",
+    "SU013",
+    "SU005",
+    "SU006",
+    "SU007",
+    "SU008",
+    "SU009",
+    "SU014",
+    "SU021",
+    "SU024",
+    "SU025",
+    "SU026",
+    "SU027",
+    "SU028",
+    "SU033",
+    "SU037",
+    "SU038",
+    "SU039",
+    "SU040",
+    "SU044",
+    "SU045",
+    "SU051",
+    "SU052",
+    "SU054",
+    "SU055",
+    "SU056",
+    "SU057",
+    "SU058",
+    "SU059",
+    "SU060",
+    "SU061",
+    "SU062",
+    "SU063",
+    "bert",
+    "residual",
+    "vae",
+    "gan",
+    "ddpm",
+    "yolo-v1",
+    "ppo",
+    "dqn",
+    "bagging",
+    "convolution",
+    "pooling",
+    "relu",
+    "softmax",
+    "dropout",
+    "early-stopping",
+    "autodiff",
+    "reverse-ad",
+    "pytorch",
+    "tensorflow",
+    "jax",
+    "numpy",
+    "hf-transformers",
+    "onnx",
+    "linear-algebra",
+    "probability",
+    "calculus",
+    "numerical-computation",
+    "matrix-product",
+    "svd",
+    "norm",
+    "gradient",
+    "hessian",
+    "chain-rule",
+    "random-variable",
+    "expectation",
+    "conditional-probability",
+    "kl",
+    "entropy",
+    "maximum-likelihood",
+    "cross-validation",
+    "stack",
+    "queue",
+    "priority-queue",
+    "binary-heap",
+    "adjacency-list"
+  ],
+  "foundationSystems": 5,
+  "coverage": [
+    {
+      "direction": "传统机器学习",
+      "unitIds": [
+        "SU001",
+        "SU002",
+        "SU003",
+        "SU004",
+        "SU005",
+        "SU006",
+        "SU007",
+        "SU008",
+        "SU009",
+        "random-forest",
+        "gradient-boosting",
+        "bagging",
+        "maximum-likelihood",
+        "cross-validation"
+      ],
+      "gap": "朴素贝叶斯、概率混合模型及核方法的内部机制尚薄。",
+      "status": "partial",
+      "isSpatialClassification": false,
+      "count": 14
+    },
+    {
+      "direction": "神经网络架构",
+      "unitIds": [
+        "nn",
+        "SU015",
+        "SU016",
+        "SU017",
+        "SU019",
+        "SU018",
+        "SU020",
+        "SU022",
+        "SU023",
+        "gru",
+        "SU021",
+        "predictive-models",
+        "decision-models"
+      ],
+      "gap": "图神经网络、视觉Transformer等家族尚未建设；复合架构分类待审。",
+      "status": "partial",
+      "isSpatialClassification": false,
+      "count": 13
+    },
+    {
+      "direction": "计算机制",
+      "unitIds": [
+        "SU053",
+        "SU013",
+        "SU014",
+        "SU054",
+        "SU055",
+        "SU056",
+        "residual",
+        "convolution",
+        "pooling",
+        "relu",
+        "softmax"
+      ],
+      "gap": "注意力与卷积已有锚点，张量布局、归一化及自动求导内部仍可细化。",
+      "status": "partial",
+      "isSpatialClassification": false,
+      "count": 11
+    },
+    {
+      "direction": "表示学习",
+      "unitIds": [
+        "SU028",
+        "SU057"
+      ],
+      "gap": "对比学习、图表示与句表示尚未建设；Embedding的映射/产物身份待消歧。",
+      "status": "partial",
+      "isSpatialClassification": false,
+      "count": 2
+    },
+    {
+      "direction": "语言建模",
+      "unitIds": [
+        "SU024",
+        "SU025",
+        "SU026",
+        "SU027",
+        "bert"
+      ],
+      "gap": "已建词元、目标和BERT；GPT等版本身份、解码与评估机制待定向建设。",
+      "status": "partial",
+      "isSpatialClassification": false,
+      "count": 5
+    },
+    {
+      "direction": "视觉感知",
+      "unitIds": [
+        "SU051",
+        "SU052",
+        "resnet",
+        "yolo-v1"
+      ],
+      "gap": "检测、分割及原始YOLO已建，实例分割、跟踪、三维感知尚薄。",
+      "status": "partial",
+      "isSpatialClassification": false,
+      "count": 4
+    },
+    {
+      "direction": "生成模型",
+      "unitIds": [
+        "SU062",
+        "vae",
+        "gan",
+        "ddpm"
+      ],
+      "gap": "VAE/GAN/DDPM有具体记录，采样、条件建模和不同概率路线未完整。",
+      "status": "partial",
+      "isSpatialClassification": false,
+      "count": 4
+    },
+    {
+      "direction": "强化学习",
+      "unitIds": [
+        "SU063",
+        "ppo",
+        "dqn"
+      ],
+      "gap": "Q-learning、DQN、PPO有锚点，策略梯度、价值估计和探索方法仍薄。",
+      "status": "partial",
+      "isSpatialClassification": false,
+      "count": 3
+    },
+    {
+      "direction": "知识表示",
+      "unitIds": [
+        "SU044",
+        "SU045",
+        "SU058"
+      ],
+      "gap": "已含一阶逻辑、规则推理和知识图谱候选；本体语言和推理算法尚薄。",
+      "status": "partial",
+      "isSpatialClassification": false,
+      "count": 3
+    },
+    {
+      "direction": "搜索求解",
+      "unitIds": [
+        "search",
+        "search-uninformed",
+        "search-informed",
+        "SU029",
+        "SU030",
+        "SU031",
+        "SU032",
+        "greedy-search",
+        "SU034",
+        "SU033"
+      ],
+      "gap": "路径搜索与MCTS已有组织，约束传播、规划表示与对抗求解尚薄。",
+      "status": "partial",
+      "isSpatialClassification": false,
+      "count": 10
+    },
+    {
+      "direction": "规划决策",
+      "unitIds": [
+        "SU035",
+        "SU036",
+        "SU037",
+        "SU038",
+        "SU039"
+      ],
+      "gap": "MDP/POMDP/价值迭代已建，经典规划、在线规划和控制联系待补。",
+      "status": "partial",
+      "isSpatialClassification": false,
+      "count": 5
+    },
+    {
+      "direction": "训练适配",
+      "unitIds": [
+        "SU061",
+        "lora",
+        "dropout",
+        "early-stopping"
+      ],
+      "gap": "LoRA及微调、RLHF候选已建；量化、蒸馏及训练稳定性未完整。",
+      "status": "partial",
+      "isSpatialClassification": false,
+      "count": 4
+    },
+    {
+      "direction": "信息检索",
+      "unitIds": [
+        "ir",
+        "ir-vector",
+        "ir-term",
+        "ir-representation",
+        "ir-score",
+        "SU050",
+        "flat",
+        "ivf",
+        "lsh",
+        "SU046",
+        "positional-index",
+        "bag-of-words",
+        "SU047",
+        "SU048",
+        "query-likelihood",
+        "SU049",
+        "SU059",
+        "SU060"
+      ],
+      "gap": "索引、表示、评分已有结构；学习排序、重排及检索评估尚薄。",
+      "status": "partial",
+      "isSpatialClassification": false,
+      "count": 18
+    },
+    {
+      "direction": "数值优化",
+      "unitIds": [
+        "opt",
+        "opt-first",
+        "opt-second",
+        "SU010",
+        "SU011",
+        "SU012",
+        "newton"
+      ],
+      "gap": "GD/SGD/Adam/Newton已有组织；约束优化与拟Newton方法待补。",
+      "status": "partial",
+      "isSpatialClassification": false,
+      "count": 7
+    },
+    {
+      "direction": "基础支撑",
+      "unitIds": [
+        "autodiff",
+        "reverse-ad",
+        "linear-algebra",
+        "probability",
+        "calculus",
+        "numerical-computation",
+        "matrix-product",
+        "svd",
+        "norm",
+        "gradient",
+        "hessian",
+        "chain-rule",
+        "random-variable",
+        "expectation",
+        "conditional-probability",
+        "kl",
+        "entropy"
+      ],
+      "gap": "线代、概率、微分、数值与求导只建必要锚点；统计推断与数值误差体系不完整。",
+      "status": "partial",
+      "isSpatialClassification": false,
+      "count": 17
+    },
+    {
+      "direction": "工程框架",
+      "unitIds": [
+        "pytorch",
+        "tensorflow",
+        "jax",
+        "numpy",
+        "hf-transformers",
+        "onnx"
+      ],
+      "gap": "框架/库/规范身份已分开；分布式计算、推理运行时及模型交换依赖尚薄。",
+      "status": "partial",
+      "isSpatialClassification": false,
+      "count": 6
+    },
+    {
+      "direction": "数据结构",
+      "unitIds": [
+        "stack",
+        "queue",
+        "priority-queue",
+        "binary-heap",
+        "adjacency-list"
+      ],
+      "gap": "搜索所需栈、队列、堆、邻接表已建，未建设完整数据结构体系。",
+      "status": "partial",
+      "isSpatialClassification": false,
+      "count": 5
+    }
+  ],
+  "organizationConflicts": [
+    {
+      "id": "C01",
+      "title": "五个局部星系的共同上级",
+      "unitIds": [
+        "ir",
+        "nn",
+        "opt",
+        "search",
+        "pgm"
+      ],
+      "issue": "全局上级未定",
+      "currentHandling": "保留五个独立根，不创建假想AI父节点。",
+      "resolutionTrigger": "局部结构可先审核；上级后续讨论。",
+      "status": "deferred"
+    },
+    {
+      "id": "C02",
+      "title": "近邻检索的跨域归属",
+      "unitIds": [
+        "ir-vector",
+        "SU050",
+        "ivf",
+        "lsh",
+        "flat"
+      ],
+      "issue": "该技术也属于通用算法/数据索引",
+      "currentHandling": "本轮按IR技术体系选定局部位置，其他归属保留候选。",
+      "resolutionTrigger": "不否定IR聚合；扩展全局时比较导航位置。",
+      "status": "deferred"
+    },
+    {
+      "id": "C03",
+      "title": "共享注意力与归一化机制",
+      "unitIds": [
+        "SU020",
+        "SU022",
+        "SU023",
+        "SU053"
+      ],
+      "issue": "机制并非Transformer独有",
+      "currentHandling": "暂在原始Transformer内展开；归属标provisional，身份不复制。",
+      "resolutionTrigger": "比较其他架构后决定共享锚点。",
+      "status": "deferred"
+    },
+    {
+      "id": "C04",
+      "title": "通用相似度与求导机制",
+      "unitIds": [
+        "SU049",
+        "SU013"
+      ],
+      "issue": "跨检索、优化和架构使用",
+      "currentHandling": "作为共享单元显示，parentId为null；只保留明确语义关系。",
+      "resolutionTrigger": "后续确定默认归属。",
+      "status": "deferred"
+    },
+    {
+      "id": "C05",
+      "title": "架构类别并非互斥",
+      "unitIds": [
+        "nn",
+        "SU016",
+        "SU017",
+        "SU019"
+      ],
+      "issue": "复合网络可同时包含多种结构",
+      "currentHandling": "当前采用可解释的主要结构归属，不声称划分完备或互斥。",
+      "resolutionTrigger": "遇到具体复合架构再增加多重分类。",
+      "status": "deferred"
+    },
+    {
+      "id": "C06",
+      "title": "概率图的不同表达维度",
+      "unitIds": [
+        "pgm-models",
+        "SU041",
+        "mrf",
+        "factor-graph"
+      ],
+      "issue": "因子图可表达不同模型的分解",
+      "currentHandling": "保留模型/表示角色，不当作互斥三分法。",
+      "resolutionTrigger": "转换与等价范围后续细化。",
+      "status": "deferred"
+    },
+    {
+      "id": "C07",
+      "title": "Embedding / RAG / Agent 复杂组织",
+      "unitIds": [],
+      "issue": "跨域机制及组合范围未定",
+      "currentHandling": "只登记待办名称，本轮不创建永久单元或强行安放。",
+      "resolutionTrigger": "局部成熟后单独处理。",
+      "status": "deferred"
+    },
+    {
+      "id": "C08",
+      "title": "BERT与Transformer的身份粒度",
+      "unitIds": [
+        "bert",
+        "SU019",
+        "SU055"
+      ],
+      "issue": "原始Transformer与编码器角色、BERT具体模型不在同一分类粒度。",
+      "currentHandling": "BERT保留未定默认归属，以采用编码器架构变体的关系解释。",
+      "resolutionTrigger": "第二轮评审模型家族、架构角色及表示学习的组织方式。",
+      "status": "deferred"
+    },
+    {
+      "id": "C09",
+      "title": "工具生态与计算框架的归属",
+      "unitIds": [
+        "pytorch",
+        "tensorflow",
+        "jax",
+        "hf-transformers",
+        "onnx"
+      ],
+      "issue": "框架、库和表示规范不能因为用于AI就当互斥同类。",
+      "currentHandling": "身份分别建库，当前均未定空间归属。",
+      "resolutionTrigger": "第二轮明确计算框架、模型工具与交换规范的局部边界。",
+      "status": "deferred"
+    },
+    {
+      "id": "C10",
+      "title": "生成模型范围与具体方案",
+      "unitIds": [
+        "gan",
+        "vae",
+        "ddpm",
+        "SU062"
+      ],
+      "issue": "生成能力标签、模型家族与具体方法具有不同粒度。",
+      "currentHandling": "记录具体方案与DDPM归属关系，不建立Generative AI空间父级。",
+      "resolutionTrigger": "第二轮比较模型假设、训练方式与家族边界。",
+      "status": "deferred"
+    }
+  ],
+  "sources": 74
+}

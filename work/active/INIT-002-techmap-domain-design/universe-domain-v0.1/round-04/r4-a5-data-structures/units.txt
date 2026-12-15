@@ -1,0 +1,54 @@
+data-structures|-|数据结构|data structure|体系|研究数据如何组织、访问与维护。这里同时展现抽象接口与具体表示，二者通过角色区分。|按操作契约、存储组织和专用表示展开。搜索与排序算法不作为结构收录。
+adt|data-structures|抽象数据类型|abstract data type|接口体系|只规定允许的值、操作和行为，不指定存储布局。|按可观察的操作区分。数组、链表和堆属于实现选择。
+list-adt|adt|列表|list|接口|按顺序保存元素，支持按位置访问和修改。|
+stack|adt|栈|stack|接口|在同一端压入和弹出，最后压入的元素先取出。|
+queue|adt|队列|queue|接口|按到达顺序取出，先入先出。|
+deque|adt|双端队列|deque|接口|允许在序列两端分别插入与删除。|
+priority-queue|adt|优先队列|priority queue|接口|按优先级而非入队时间取出元素。实现可以使用堆，也可以使用其他结构。|
+set-adt|adt|集合|set|接口|用成员资格描述不重复的元素，关注加入、移除及查找。|
+dictionary-adt|adt|字典|dictionary|接口|通过键定位关联值，支持查询、插入与移除。|
+array|data-structures|数组|array|结构|通过下标直接定位元素，常见实现利用连续区域与定长槽位。|比较扩容、排列或紧凑表示，不把所有使用数组的算法放进来。
+dynamic-array|array|动态数组|dynamic array|结构|维护长度与容量，必要时重新分配存储以容纳增长。|
+sorted-array|array|有序数组|sorted array|结构|元素按键排列，便于通过二分查找定位。|
+bit-vector|array|位数组|bit vector|结构|每个逻辑位置表示一个二值状态，通常把多个状态打包到机器字。|
+linked-list|data-structures|链表|linked list|结构|通过节点间的链接表示顺序，访问后继无须相邻内存地址。|单向与双向描述链接方向，循环描述首尾连接，允许交叉。跳表另加跨层索引。
+singly-linked-list|linked-list|单向链表|linked list|结构|每个节点仅保留到后继的遍历链接。|
+doubly-linked-list|linked-list|双向链表|doubly linked list|结构|同时保存前驱与后继链接，可双向遍历。|
+circular-list|linked-list|循环链表|circular list|结构|尾节点的后继回到首节点，循环性可与双向链接共存。|
+skip-list|linked-list|跳表|skip list|结构|在有序链表之上增加稀疏层级，允许查找时跳过一段元素。|
+tree|data-structures|树|tree|结构族|从根出发按父子关系组织节点，每个非根节点只有一个父节点。|以结构约束与查找方式区分家族。允许交叉，堆按堆序独立比较。
+binary-tree|tree|二叉树|binary tree|结构族|每个节点至多有左、右两个子节点，左右位置有区别。|分别观察键序、形状和遍历线索。满足形状约束不保证键有序。
+binary-search-tree|binary-tree|二叉搜索树|binary search tree|结构族|左子树的键小于根键，右子树的键大于根键，递归保持该性质。重复键需单独约定。|按维持查找效率的策略比较。二叉堆的父子极值约束不保证左右子树有序。
+balanced-bst|binary-search-tree|平衡二叉搜索树|balanced binary search tree|结构族|在搜索次序之外增加平衡约束，使树高保持在对数级。|AVL 与红黑树分别用高度和颜色约束控制树高。伸展树只保证摊还代价。
+avl-tree|balanced-bst|AVL 树|avl tree|结构|每个节点左右子树高度差不超过一，通过旋转恢复平衡。|
+red-black-tree|balanced-bst|红黑树|red-black tree|结构|以节点颜色、红节点邻接限制和黑高约束控制树高。|
+splay-tree|binary-search-tree|伸展树|splay tree|结构|通过旋转将访问节点提升到根附近，适应访问局部性，单次操作可较慢。|
+treap|binary-search-tree|树堆|treap|结构|按键维持二叉搜索次序，同时按优先级维持堆序，默认沿键查找路径定位。|
+complete-binary-tree|binary-tree|完全二叉树|complete binary tree|形状|除末层外各层填满，末层从左连续填充。二叉堆采用这种形状。|
+full-binary-tree|binary-tree|严格二叉树|full binary tree|形状|每个节点恰有零个或两个子节点，不要求所有叶子同深。|
+perfect-binary-tree|binary-tree|完美二叉树|perfect binary tree|形状|每个内部节点有两个孩子且所有叶子同深，同时满足完全与严格两项约束。|
+threaded-binary-tree|binary-tree|线索二叉树|threaded binary tree|结构|利用空链接记录遍历前驱或后继，帮助沿遍历顺序移动。|
+multiway-search-tree|tree|多路搜索树|b-tree|结构族|在节点内用有序分隔键划分多个子树的查找区间。|当前只展示 B 树一家。以分隔键路由为界。Trie 按键片段走分支，不能仅凭多叉归入。
+b-tree|multiway-search-tree|B 树|b-tree|结构族|平衡多路搜索树，用节点容量和占用约束维持等深叶层。|收录采用 B 树组织原则的具体方案，数据库是使用方。
+b-plus-tree|b-tree|B+ 树|b+-tree|变体|内部节点用于路由，数据条目集中在叶层，常借叶间链接支持区间扫描。|
+b-star-tree|b-tree|B* 树|b*-tree|变体|在分裂前优先向邻近节点重分配，通常要求更高的节点利用率。|
+two-three-tree|b-tree|2-3 树|2-3 tree|变体|内部节点有两个或三个孩子，叶子保持同深。|
+two-three-four-tree|b-tree|2-3-4 树|2-3-4 tree|变体|内部节点允许二至四个孩子，沿等深叶层组织有序键。|
+trie|tree|前缀树|trie|结构族|沿键的字符或位逐步选择分支，让公共前缀共享路径。|以键片段导航，区别于比较完整分隔键的搜索树。
+compact-trie|trie|压缩前缀树|compact trie|变体|把连续单分支路径压缩为一条带多个键片段的边。|
+suffix-tree|trie|后缀树|suffix tree|专用结构|为字符串的后缀建立压缩前缀组织，支持子串查找。|
+heap-family|data-structures|堆结构|heap|结构族|按优先级维持局部堆序，使极值可快速访问。这里涵盖单树和可合并的多树结构。|以堆序为主。优先队列是行为接口，二叉堆也具有完全二叉树形状。区别内存分配的堆。
+binary-heap|heap-family|二叉堆|binary heap|结构|以完全二叉树组织，父键按最小堆或最大堆规则不大于或不小于子键。|
+d-ary-heap|heap-family|多叉堆|k-ary heap|结构|将二叉堆推广到每个节点至多有 d 个孩子的紧凑树形。|
+binomial-heap|heap-family|二项堆|binomial heap|结构|以一组堆序二项树表示，按阶合并相同规模的树。|
+fibonacci-heap|heap-family|斐波那契堆|fibonacci heap|结构|用堆序树集合延缓合并，通过切断与级联调整支持高效降低键值。|
+hash-table|data-structures|散列表|hash table|结构族|将键散列到槽位或桶，结合冲突处理完成查找与更新。|展开冲突处理机制及其实现路线。字典是接口，散列函数只是组件。
+chaining|hash-table|链地址法|chaining|机制|冲突元素留在同一个桶关联的集合中，桶内可以使用链表。|
+open-addressing|hash-table|开放寻址|open addressing|机制|冲突时按探测序列在表内寻找其他槽位。|按下一探测位置的计算方法比较，不把桶外链入算作探测。
+linear-probing|open-addressing|线性探测|linear probing|机制|沿固定步长检查后续槽位。|
+quadratic-probing|open-addressing|二次探测|quadratic probing|机制|用含二次项的偏移序列选择下一探测位置。|
+double-hashing|open-addressing|双重散列|double hashing|机制|通过第二个散列函数产生与键相关的探测步长。|
+cuckoo-hashing|hash-table|布谷鸟散列|cuckoo hashing|机制|在多个候选位置间搬迁已有条目，为新键腾出槽位。|
+graph-representation|data-structures|图的存储表示|adjacency-list representation|表示体系|把顶点与边映射到可访问的存储结构，关注邻居与边的查找。|只收录图的表示。图论对象与 BFS 等算法暂不放入。
+adjacency-list|graph-representation|邻接表|adjacency-list representation|表示|为各顶点保存其相邻顶点或出边记录。|
+adjacency-matrix|graph-representation|邻接矩阵|adjacency-matrix representation|表示|用矩阵行列对应顶点，在相应位置记录边或权重。|

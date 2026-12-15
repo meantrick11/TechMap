@@ -1,0 +1,63 @@
+{
+  "status": "passed",
+  "stage": "R4-A",
+  "checks": [
+    {
+      "name": "全量身份、来源、别名、成员、关系和场景引用及快照校验",
+      "passed": true
+    },
+    {
+      "name": "拒绝重复身份",
+      "passed": true
+    },
+    {
+      "name": "拒绝无效来源",
+      "passed": true
+    },
+    {
+      "name": "拒绝包含循环",
+      "passed": true
+    },
+    {
+      "name": "拒绝无效关系端点",
+      "passed": true
+    },
+    {
+      "name": "拒绝把导航位置伪装为不匹配的分类依据",
+      "passed": true
+    },
+    {
+      "name": "拒绝同类派生丢失查询原始类别事实",
+      "passed": true
+    },
+    {
+      "name": "拒绝因不默认画线删除原真实关系",
+      "passed": true
+    },
+    {
+      "name": "拒绝把当前未建内部声明为永久原子",
+      "passed": true
+    },
+    {
+      "name": "拒绝场景虚构聚合路径",
+      "passed": true
+    },
+    {
+      "name": "全237条既有关系原样沿用且标记R4-C未复审",
+      "passed": true
+    },
+    {
+      "name": "同类候选由真实分类事实派生，不产生永久两两边",
+      "passed": true
+    }
+  ],
+  "notApproved": [
+    "具体知识准入",
+    "全部聚合归属",
+    "R4-C系统关系审核",
+    "R4-D综合验收",
+    "产品体验"
+  ],
+  "units": 334,
+  "relations": 269
+}

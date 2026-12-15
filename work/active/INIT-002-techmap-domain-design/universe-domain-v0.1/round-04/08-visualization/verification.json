@@ -1,0 +1,93 @@
+{
+  "tests": {
+    "roots": 25,
+    "points": 560,
+    "turned": 25,
+    "pairs": 17,
+    "errors": []
+  },
+  "errors": [],
+  "negatives": [
+    "遗漏研究处置",
+    "必要项暂缓",
+    "缺少卡片依据",
+    "事实方向颠倒",
+    "同级成员错误"
+  ],
+  "engine": "160.0.4443.13",
+  "sha256": "c3fcf1b68404f8f1fc3ac77ba16154347738fdc3f1435cfee825a2d3acbc3409",
+  "counts": {
+    "entities": 556,
+    "relations": 254,
+    "regions": 4,
+    "roots": 25
+  },
+  "questions": 10,
+  "todo": [
+    "network",
+    "interaction",
+    "scope",
+    "validation"
+  ],
+  "delta": {
+    "objects": {
+      "added": [
+        "vis-task",
+        "vis-encoding",
+        "vis-mark",
+        "vis-channel",
+        "vis-chart",
+        "bar-chart"
+      ],
+      "removed": [],
+      "changed": [
+        "visualization",
+        "scatter-plot",
+        "node-link"
+      ]
+    },
+    "moved": [
+      "scatter-plot",
+      "node-link"
+    ],
+    "affectedRelations": [
+      "08-bar-chart-vis-channel",
+      "08-scatter-plot-vis-channel",
+      "08-node-link-graph",
+      "08-vis-task-usability-testing"
+    ],
+    "relations": {
+      "added": [
+        "08-bar-chart-vis-channel",
+        "08-scatter-plot-vis-channel",
+        "08-node-link-graph",
+        "08-vis-task-usability-testing"
+      ],
+      "removed": [],
+      "changed": []
+    },
+    "coordinates": {
+      "added": [
+        "vis-task",
+        "vis-encoding",
+        "vis-mark",
+        "vis-channel",
+        "vis-chart",
+        "bar-chart"
+      ],
+      "removed": [],
+      "changed": [
+        "scatter-plot",
+        "node-link"
+      ]
+    },
+    "regions": {
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "other": [
+      "review"
+    ]
+  }
+}

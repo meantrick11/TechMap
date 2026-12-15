@@ -1,0 +1,44 @@
+data-structures adt array linked-list tree heap-family hash-table graph skip-list dsu buffer-structures fenwick-tree sparse-table compressed-bitmap membership-filters summaries fm-index elias-fano
+adt list-adt stack queue-family set-family dictionary-adt
+queue-family queue deque priority-queue
+set-family set-adt multiset disjoint-set-adt
+set-adt ordered-set
+dictionary-adt ordered-map multimap
+array dynamic-array segmented-array bit-vector prefix-sums suffix-array
+segmented-array rootish-array
+bit-vector rank-select-vector
+rank-select-vector rrr-vector
+suffix-array compressed-suffix-array
+linked-list singly-linked-list doubly-linked-list circular-list unrolled-linked-list
+tree binary-tree multiway-search-tree trie segment-tree space-partition r-tree bvh sequence-trees dynamic-forest wavelet-family ball-tree range-tree veb-tree fusion-tree succinct-tree
+binary-tree binary-search-tree threaded-binary-tree
+binary-search-tree balanced-bst splay-tree treap augmented-bst
+balanced-bst avl-tree red-black-tree wavl-tree scapegoat-tree
+augmented-bst order-statistic-tree interval-search-tree
+multiway-search-tree b-tree
+b-tree b-plus-tree b-star-tree two-three-tree two-three-four-tree be-tree cache-oblivious-btree
+trie compact-trie binary-trie y-fast-trie ternary-search-trie hamt
+compact-trie adaptive-radix-tree suffix-tree
+suffix-tree compressed-suffix-tree
+binary-trie x-fast-trie
+segment-tree persistent-segment-tree merge-sort-tree
+space-partition quadtree octree kd-tree bsp-tree
+r-tree r-plus-tree r-star-tree
+bvh aabb-tree
+sequence-trees text-rope piece-tree finger-tree rrb-tree
+dynamic-forest link-cut-tree euler-tour-tree
+wavelet-family wavelet-tree wavelet-matrix
+heap-family d-ary-heap meldable-heaps weak-heap min-max-heap
+d-ary-heap binary-heap
+meldable-heaps binomial-heap fibonacci-heap leftist-heap skew-heap pairing-heap randomized-meldable-heap hollow-heap
+hash-table cuckoo-hashing swiss-table dynamic-hashing
+dynamic-hashing extendible-hashing linear-hashing
+graph directed-graph undirected-graph bipartite-graph multigraph
+directed-graph dag
+buffer-structures ring-buffer gap-buffer
+compressed-bitmap roaring-bitmap
+membership-filters bloom-filter cuckoo-filter
+summaries frequency-sketches distinct-sketches quantile-sketches minhash
+frequency-sketches count-min-sketch
+distinct-sketches hyperloglog theta-sketch
+quantile-sketches kll-sketch t-digest

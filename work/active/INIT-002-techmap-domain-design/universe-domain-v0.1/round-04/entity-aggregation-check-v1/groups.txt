@@ -1,0 +1,11 @@
+nn SU015 SU016 SU017 transformer-family gnn neural-ssm
+SU015 mlp-mixer
+SU016 alexnet vgg googlenet resnet densenet mobilenet-v1 unet tcn-bai
+SU017 SU018 gru bidirectional-rnn
+SU018 convlstm
+transformer-family encoder-decoder-transformer encoder-transformer decoder-transformer
+encoder-decoder-transformer SU019
+encoder-transformer vit
+gnn gcn gat graphsage gin
+neural-ssm s4 mamba
+s4 s4d

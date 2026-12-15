@@ -1,0 +1,2693 @@
+{
+  "base": "02",
+  "sha256": "028733897a32410b124cad3ca94d31db2d238a5b4d98c06e37c681a127ed246f",
+  "entries": [
+    {
+      "id": "macro-hci",
+      "before": "人机交互",
+      "after": [
+        "macro-hci"
+      ]
+    },
+    {
+      "id": "computer-graphics",
+      "before": "计算机图形学",
+      "after": [
+        "computer-graphics"
+      ]
+    },
+    {
+      "id": "visualization",
+      "before": "数据可视化",
+      "after": [
+        "visualization"
+      ]
+    },
+    {
+      "id": "macro-ai",
+      "before": "人工智能",
+      "after": [
+        "macro-ai"
+      ]
+    },
+    {
+      "id": "ir",
+      "before": "信息检索",
+      "after": [
+        "ir"
+      ]
+    },
+    {
+      "id": "macro-software",
+      "before": "软件工程",
+      "after": [
+        "software",
+        "macro-software"
+      ]
+    },
+    {
+      "id": "macro-programs",
+      "before": "编程语言与实现",
+      "after": [
+        "software",
+        "macro-programs"
+      ]
+    },
+    {
+      "id": "computer-security",
+      "before": "计算机安全",
+      "after": [
+        "computer-security"
+      ]
+    },
+    {
+      "id": "information-privacy",
+      "before": "信息隐私",
+      "after": [
+        "information-privacy"
+      ]
+    },
+    {
+      "id": "data-management",
+      "before": "数据管理",
+      "after": [
+        "data-management"
+      ]
+    },
+    {
+      "id": "macro-os",
+      "before": "操作系统",
+      "after": [
+        "systems",
+        "macro-os"
+      ]
+    },
+    {
+      "id": "parallel-computing",
+      "before": "并行计算",
+      "after": [
+        "systems",
+        "parallel-computing"
+      ]
+    },
+    {
+      "id": "distributed-computing",
+      "before": "分布式计算",
+      "after": [
+        "systems",
+        "distributed-computing"
+      ]
+    },
+    {
+      "id": "macro-network",
+      "before": "计算机网络",
+      "after": [
+        "macro-network"
+      ]
+    },
+    {
+      "id": "data-structures",
+      "before": "数据结构",
+      "after": [
+        "foundations",
+        "data-structures"
+      ]
+    },
+    {
+      "id": "macro-hardware",
+      "before": "计算机硬件",
+      "after": [
+        "macro-hardware"
+      ]
+    },
+    {
+      "id": "macro-math",
+      "before": "数学基础",
+      "after": [
+        "macro-math"
+      ]
+    },
+    {
+      "id": "computation-theory",
+      "before": "计算理论",
+      "after": [
+        "foundations",
+        "computation-theory"
+      ]
+    },
+    {
+      "id": "algorithms",
+      "before": "算法",
+      "after": [
+        "foundations",
+        "algorithms"
+      ]
+    }
+  ],
+  "moves": [
+    {
+      "id": "computation-theory",
+      "from": [
+        "@",
+        "computation-theory"
+      ],
+      "to": [
+        "@",
+        "foundations",
+        "computation-theory"
+      ]
+    },
+    {
+      "id": "finite-automata",
+      "from": [
+        "@",
+        "computation-theory",
+        "finite-automata"
+      ],
+      "to": [
+        "@",
+        "foundations",
+        "computation-theory",
+        "finite-automata"
+      ]
+    },
+    {
+      "id": "turing-machine",
+      "from": [
+        "@",
+        "computation-theory",
+        "turing-machine"
+      ],
+      "to": [
+        "@",
+        "foundations",
+        "computation-theory",
+        "turing-machine"
+      ]
+    },
+    {
+      "id": "computational-complexity",
+      "from": [
+        "@",
+        "computation-theory",
+        "computational-complexity"
+      ],
+      "to": [
+        "@",
+        "foundations",
+        "computation-theory",
+        "computational-complexity"
+      ]
+    },
+    {
+      "id": "algorithms",
+      "from": [
+        "@",
+        "algorithms"
+      ],
+      "to": [
+        "@",
+        "foundations",
+        "algorithms"
+      ]
+    },
+    {
+      "id": "search",
+      "from": [
+        "@",
+        "algorithms",
+        "search"
+      ],
+      "to": [
+        "@",
+        "foundations",
+        "algorithms",
+        "search"
+      ]
+    },
+    {
+      "id": "search-uninformed",
+      "from": [
+        "@",
+        "algorithms",
+        "search",
+        "search-uninformed"
+      ],
+      "to": [
+        "@",
+        "foundations",
+        "algorithms",
+        "search",
+        "search-uninformed"
+      ]
+    },
+    {
+      "id": "SU029",
+      "from": [
+        "@",
+        "algorithms",
+        "search",
+        "search-uninformed",
+        "SU029"
+      ],
+      "to": [
+        "@",
+        "foundations",
+        "algorithms",
+        "search",
+        "search-uninformed",
+        "SU029"
+      ]
+    },
+    {
+      "id": "SU030",
+      "from": [
+        "@",
+        "algorithms",
+        "search",
+        "search-uninformed",
+        "SU030"
+      ],
+      "to": [
+        "@",
+        "foundations",
+        "algorithms",
+        "search",
+        "search-uninformed",
+        "SU030"
+      ]
+    },
+    {
+      "id": "SU031",
+      "from": [
+        "@",
+        "algorithms",
+        "search",
+        "search-uninformed",
+        "SU031"
+      ],
+      "to": [
+        "@",
+        "foundations",
+        "algorithms",
+        "search",
+        "search-uninformed",
+        "SU031"
+      ]
+    },
+    {
+      "id": "search-informed",
+      "from": [
+        "@",
+        "algorithms",
+        "search",
+        "search-informed"
+      ],
+      "to": [
+        "@",
+        "foundations",
+        "algorithms",
+        "search",
+        "search-informed"
+      ]
+    },
+    {
+      "id": "SU032",
+      "from": [
+        "@",
+        "algorithms",
+        "search",
+        "search-informed",
+        "SU032"
+      ],
+      "to": [
+        "@",
+        "foundations",
+        "algorithms",
+        "search",
+        "search-informed",
+        "SU032"
+      ]
+    },
+    {
+      "id": "greedy-search",
+      "from": [
+        "@",
+        "algorithms",
+        "search",
+        "search-informed",
+        "greedy-search"
+      ],
+      "to": [
+        "@",
+        "foundations",
+        "algorithms",
+        "search",
+        "search-informed",
+        "greedy-search"
+      ]
+    },
+    {
+      "id": "SU034",
+      "from": [
+        "@",
+        "algorithms",
+        "search",
+        "SU034"
+      ],
+      "to": [
+        "@",
+        "foundations",
+        "algorithms",
+        "search",
+        "SU034"
+      ]
+    },
+    {
+      "id": "constraint-solving",
+      "from": [
+        "@",
+        "algorithms",
+        "search",
+        "constraint-solving"
+      ],
+      "to": [
+        "@",
+        "foundations",
+        "algorithms",
+        "search",
+        "constraint-solving"
+      ]
+    },
+    {
+      "id": "backtracking",
+      "from": [
+        "@",
+        "algorithms",
+        "search",
+        "constraint-solving",
+        "backtracking"
+      ],
+      "to": [
+        "@",
+        "foundations",
+        "algorithms",
+        "search",
+        "constraint-solving",
+        "backtracking"
+      ]
+    },
+    {
+      "id": "arc-consistency",
+      "from": [
+        "@",
+        "algorithms",
+        "search",
+        "constraint-solving",
+        "arc-consistency"
+      ],
+      "to": [
+        "@",
+        "foundations",
+        "algorithms",
+        "search",
+        "constraint-solving",
+        "arc-consistency"
+      ]
+    },
+    {
+      "id": "sorting-algorithms",
+      "from": [
+        "@",
+        "algorithms",
+        "sorting-algorithms"
+      ],
+      "to": [
+        "@",
+        "foundations",
+        "algorithms",
+        "sorting-algorithms"
+      ]
+    },
+    {
+      "id": "merge-sort",
+      "from": [
+        "@",
+        "algorithms",
+        "sorting-algorithms",
+        "merge-sort"
+      ],
+      "to": [
+        "@",
+        "foundations",
+        "algorithms",
+        "sorting-algorithms",
+        "merge-sort"
+      ]
+    },
+    {
+      "id": "counting-sort",
+      "from": [
+        "@",
+        "algorithms",
+        "sorting-algorithms",
+        "counting-sort"
+      ],
+      "to": [
+        "@",
+        "foundations",
+        "algorithms",
+        "sorting-algorithms",
+        "counting-sort"
+      ]
+    },
+    {
+      "id": "data-structures",
+      "from": [
+        "@",
+        "data-structures"
+      ],
+      "to": [
+        "@",
+        "foundations",
+        "data-structures"
+      ]
+    },
+    {
+      "id": "graph",
+      "from": [
+        "@",
+        "data-structures",
+        "graph"
+      ],
+      "to": [
+        "@",
+        "foundations",
+        "data-structures",
+        "graph"
+      ]
+    },
+    {
+      "id": "adjacency-list",
+      "from": [
+        "@",
+        "data-structures",
+        "graph",
+        "adjacency-list"
+      ],
+      "to": [
+        "@",
+        "foundations",
+        "data-structures",
+        "graph",
+        "adjacency-list"
+      ]
+    },
+    {
+      "id": "array",
+      "from": [
+        "@",
+        "data-structures",
+        "array"
+      ],
+      "to": [
+        "@",
+        "foundations",
+        "data-structures",
+        "array"
+      ]
+    },
+    {
+      "id": "tree",
+      "from": [
+        "@",
+        "data-structures",
+        "tree"
+      ],
+      "to": [
+        "@",
+        "foundations",
+        "data-structures",
+        "tree"
+      ]
+    },
+    {
+      "id": "multiway-search-tree",
+      "from": [
+        "@",
+        "data-structures",
+        "tree",
+        "multiway-search-tree"
+      ],
+      "to": [
+        "@",
+        "foundations",
+        "data-structures",
+        "tree",
+        "multiway-search-tree"
+      ]
+    },
+    {
+      "id": "b-tree",
+      "from": [
+        "@",
+        "data-structures",
+        "tree",
+        "multiway-search-tree",
+        "b-tree"
+      ],
+      "to": [
+        "@",
+        "foundations",
+        "data-structures",
+        "tree",
+        "multiway-search-tree",
+        "b-tree"
+      ]
+    },
+    {
+      "id": "adt",
+      "from": [
+        "@",
+        "data-structures",
+        "adt"
+      ],
+      "to": [
+        "@",
+        "foundations",
+        "data-structures",
+        "adt"
+      ]
+    },
+    {
+      "id": "stack",
+      "from": [
+        "@",
+        "data-structures",
+        "adt",
+        "stack"
+      ],
+      "to": [
+        "@",
+        "foundations",
+        "data-structures",
+        "adt",
+        "stack"
+      ]
+    },
+    {
+      "id": "queue",
+      "from": [
+        "@",
+        "data-structures",
+        "adt",
+        "queue"
+      ],
+      "to": [
+        "@",
+        "foundations",
+        "data-structures",
+        "adt",
+        "queue"
+      ]
+    },
+    {
+      "id": "priority-queue",
+      "from": [
+        "@",
+        "data-structures",
+        "adt",
+        "priority-queue"
+      ],
+      "to": [
+        "@",
+        "foundations",
+        "data-structures",
+        "adt",
+        "priority-queue"
+      ]
+    },
+    {
+      "id": "macro-os",
+      "from": [
+        "@",
+        "macro-os"
+      ],
+      "to": [
+        "@",
+        "systems",
+        "macro-os"
+      ]
+    },
+    {
+      "id": "cpu-scheduling",
+      "from": [
+        "@",
+        "macro-os",
+        "cpu-scheduling"
+      ],
+      "to": [
+        "@",
+        "systems",
+        "macro-os",
+        "cpu-scheduling"
+      ]
+    },
+    {
+      "id": "virtual-memory",
+      "from": [
+        "@",
+        "macro-os",
+        "virtual-memory"
+      ],
+      "to": [
+        "@",
+        "systems",
+        "macro-os",
+        "virtual-memory"
+      ]
+    },
+    {
+      "id": "file-system",
+      "from": [
+        "@",
+        "macro-os",
+        "file-system"
+      ],
+      "to": [
+        "@",
+        "systems",
+        "macro-os",
+        "file-system"
+      ]
+    },
+    {
+      "id": "os-kernels",
+      "from": [
+        "@",
+        "macro-os",
+        "os-kernels"
+      ],
+      "to": [
+        "@",
+        "systems",
+        "macro-os",
+        "os-kernels"
+      ]
+    },
+    {
+      "id": "linux-kernel",
+      "from": [
+        "@",
+        "macro-os",
+        "os-kernels",
+        "linux-kernel"
+      ],
+      "to": [
+        "@",
+        "systems",
+        "macro-os",
+        "os-kernels",
+        "linux-kernel"
+      ]
+    },
+    {
+      "id": "xv6",
+      "from": [
+        "@",
+        "macro-os",
+        "os-kernels",
+        "xv6"
+      ],
+      "to": [
+        "@",
+        "systems",
+        "macro-os",
+        "os-kernels",
+        "xv6"
+      ]
+    },
+    {
+      "id": "parallel-computing",
+      "from": [
+        "@",
+        "parallel-computing"
+      ],
+      "to": [
+        "@",
+        "systems",
+        "parallel-computing"
+      ]
+    },
+    {
+      "id": "data-parallelism",
+      "from": [
+        "@",
+        "parallel-computing",
+        "data-parallelism"
+      ],
+      "to": [
+        "@",
+        "systems",
+        "parallel-computing",
+        "data-parallelism"
+      ]
+    },
+    {
+      "id": "task-parallelism",
+      "from": [
+        "@",
+        "parallel-computing",
+        "task-parallelism"
+      ],
+      "to": [
+        "@",
+        "systems",
+        "parallel-computing",
+        "task-parallelism"
+      ]
+    },
+    {
+      "id": "distributed-computing",
+      "from": [
+        "@",
+        "distributed-computing"
+      ],
+      "to": [
+        "@",
+        "systems",
+        "distributed-computing"
+      ]
+    },
+    {
+      "id": "rpc",
+      "from": [
+        "@",
+        "distributed-computing",
+        "rpc"
+      ],
+      "to": [
+        "@",
+        "systems",
+        "distributed-computing",
+        "rpc"
+      ]
+    },
+    {
+      "id": "raft-consensus",
+      "from": [
+        "@",
+        "distributed-computing",
+        "raft-consensus"
+      ],
+      "to": [
+        "@",
+        "systems",
+        "distributed-computing",
+        "raft-consensus"
+      ]
+    },
+    {
+      "id": "macro-programs",
+      "from": [
+        "@",
+        "macro-programs"
+      ],
+      "to": [
+        "@",
+        "software",
+        "macro-programs"
+      ]
+    },
+    {
+      "id": "java-language",
+      "from": [
+        "@",
+        "macro-programs",
+        "java-language"
+      ],
+      "to": [
+        "@",
+        "software",
+        "macro-programs",
+        "languages",
+        "java-language"
+      ]
+    },
+    {
+      "id": "compiler",
+      "from": [
+        "@",
+        "macro-programs",
+        "compiler"
+      ],
+      "to": [
+        "@",
+        "software",
+        "macro-programs",
+        "compiler"
+      ]
+    },
+    {
+      "id": "javac",
+      "from": [
+        "@",
+        "macro-programs",
+        "compiler",
+        "javac"
+      ],
+      "to": [
+        "@",
+        "software",
+        "macro-programs",
+        "compiler",
+        "javac"
+      ]
+    },
+    {
+      "id": "clang",
+      "from": [
+        "@",
+        "macro-programs",
+        "compiler",
+        "clang"
+      ],
+      "to": [
+        "@",
+        "software",
+        "macro-programs",
+        "compiler",
+        "clang"
+      ]
+    },
+    {
+      "id": "jvm",
+      "from": [
+        "@",
+        "macro-programs",
+        "jvm"
+      ],
+      "to": [
+        "@",
+        "software",
+        "macro-programs",
+        "runtime",
+        "jvm"
+      ]
+    },
+    {
+      "id": "type-system",
+      "from": [
+        "@",
+        "macro-programs",
+        "type-system"
+      ],
+      "to": [
+        "@",
+        "software",
+        "macro-programs",
+        "type-system"
+      ]
+    },
+    {
+      "id": "macro-software",
+      "from": [
+        "@",
+        "macro-software"
+      ],
+      "to": [
+        "@",
+        "software",
+        "macro-software"
+      ]
+    },
+    {
+      "id": "requirements-engineering",
+      "from": [
+        "@",
+        "macro-software",
+        "requirements-engineering"
+      ],
+      "to": [
+        "@",
+        "software",
+        "macro-software",
+        "requirements-engineering"
+      ]
+    },
+    {
+      "id": "software-testing",
+      "from": [
+        "@",
+        "macro-software",
+        "software-testing"
+      ],
+      "to": [
+        "@",
+        "software",
+        "macro-software",
+        "software-testing"
+      ]
+    },
+    {
+      "id": "ipv6",
+      "from": [
+        "@",
+        "macro-network",
+        "ipv6"
+      ],
+      "to": [
+        "@",
+        "macro-network",
+        "net-protocols",
+        "ipv6"
+      ]
+    },
+    {
+      "id": "tcp",
+      "from": [
+        "@",
+        "macro-network",
+        "tcp"
+      ],
+      "to": [
+        "@",
+        "macro-network",
+        "net-protocols",
+        "tcp"
+      ]
+    }
+  ],
+  "additions": [
+    {
+      "id": "software",
+      "name": "软件 · Software",
+      "label": "软件",
+      "aliases": [
+        "Software"
+      ],
+      "summary": "语言描述程序，编译器和运行时使程序可执行。Web 是开发场景，框架提供组件，工具执行构建，工程方法管理变更。可以从一门语言出发，也可以从要解决的问题进入。",
+      "detail": "这里看软件的构造与演化。数据库管理系统和操作系统虽由软件实现，仍按其专门职责独立定位。",
+      "refs": [
+        "https://ieeecs-media.computer.org/media/education/swebok/swebok-v4.pdf",
+        "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Web_frameworks",
+        "https://docs.gradle.org/current/userguide/java_plugin.html"
+      ],
+      "members": [
+        "macro-programs",
+        "web",
+        "application-frameworks",
+        "build-tools",
+        "macro-software"
+      ],
+      "origin": "03 试放",
+      "guide": [
+        "一个想法如何变成可以运行和维护的软件？",
+        "语言描述程序，编译器和运行时使程序可执行。Web 是开发场景，框架提供组件，工具执行构建，工程方法管理变更。可以从一门语言出发，也可以从要解决的问题进入。",
+        "这里看软件的构造与演化。数据库管理系统和操作系统虽由软件实现，仍按其专门职责独立定位。"
+      ],
+      "path": [
+        "@",
+        "software"
+      ]
+    },
+    {
+      "id": "systems",
+      "name": "计算机系统 · Computer systems",
+      "label": "计算机系统",
+      "aliases": [
+        "Computer systems"
+      ],
+      "summary": "操作系统管理共享资源，并行计算拆分同时推进的任务，分布式计算面对跨机协调和局部失效。",
+      "detail": "单机可以并行，跨机传输也不能代替副本协议。这里取资源组织与协作视角。",
+      "refs": [
+        "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/"
+      ],
+      "members": [
+        "macro-os",
+        "parallel-computing",
+        "distributed-computing"
+      ],
+      "origin": "03 试放",
+      "guide": [
+        "一台或多台机器怎样共同完成工作？",
+        "操作系统管理共享资源，并行计算拆分同时推进的任务，分布式计算面对跨机协调和局部失效。",
+        "单机可以并行，跨机传输也不能代替副本协议。这里取资源组织与协作视角。"
+      ],
+      "path": [
+        "@",
+        "systems"
+      ]
+    },
+    {
+      "id": "foundations",
+      "name": "计算基础 · Foundations of computing",
+      "label": "计算基础",
+      "aliases": [
+        "Foundations of computing"
+      ],
+      "summary": "计算理论研究能力和代价，算法给出求解过程，数据结构组织计算所需的数据。",
+      "detail": "三者共同解释问题、表示与求解。具体硬件的实现代价另看计算机硬件。",
+      "refs": [
+        "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/",
+        "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
+      ],
+      "members": [
+        "computation-theory",
+        "algorithms",
+        "data-structures"
+      ],
+      "origin": "03 试放",
+      "guide": [
+        "一个问题能算吗，怎样算，用什么表示？",
+        "计算理论研究能力和代价，算法给出求解过程，数据结构组织计算所需的数据。",
+        "三者共同解释问题、表示与求解。具体硬件的实现代价另看计算机硬件。"
+      ],
+      "path": [
+        "@",
+        "foundations"
+      ]
+    },
+    {
+      "id": "net-protocols",
+      "name": "网络协议 · Networking protocols",
+      "label": "网络协议",
+      "aliases": [
+        "Networking protocols"
+      ],
+      "summary": "不同设备用哪些约定交换信息？",
+      "detail": "IP 处理寻址与转发，TCP 提供可靠字节流，UDP 传递数据报，QUIC 在 UDP 上提供安全的多路传输，HTTP 规定应用语义。",
+      "refs": [
+        "https://www.rfc-editor.org/rfc/rfc1122.html",
+        "https://www.rfc-editor.org/rfc/rfc8200.html",
+        "https://www.rfc-editor.org/rfc/rfc768.html",
+        "https://www.rfc-editor.org/rfc/rfc9000.html",
+        "https://www.rfc-editor.org/rfc/rfc9110.html"
+      ],
+      "members": [
+        "ipv6",
+        "tcp",
+        "udp",
+        "quic",
+        "http"
+      ],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "macro-network",
+        "net-protocols"
+      ]
+    },
+    {
+      "id": "udp",
+      "name": "UDP · User Datagram Protocol",
+      "label": "UDP",
+      "aliases": [
+        "User Datagram Protocol"
+      ],
+      "summary": "通过端口交换数据报，保留消息边界。",
+      "detail": "UDP 本身不承诺送达和顺序。采用它的上层协议仍可以实现可靠传输。",
+      "refs": [
+        "https://www.rfc-editor.org/rfc/rfc768.html"
+      ],
+      "members": [],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "macro-network",
+        "net-protocols",
+        "udp"
+      ]
+    },
+    {
+      "id": "quic",
+      "name": "QUIC · QUIC transport",
+      "label": "QUIC",
+      "aliases": [
+        "QUIC transport"
+      ],
+      "summary": "在 UDP 数据报之上构造安全连接与多条流。",
+      "detail": "不同流可以独立推进。QUIC 并非把 UDP 本身变成可靠协议。",
+      "refs": [
+        "https://www.rfc-editor.org/rfc/rfc9000.html"
+      ],
+      "members": [],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "macro-network",
+        "net-protocols",
+        "quic"
+      ]
+    },
+    {
+      "id": "http",
+      "name": "HTTP · Hypertext Transfer Protocol",
+      "label": "HTTP",
+      "aliases": [
+        "Hypertext Transfer Protocol"
+      ],
+      "summary": "约定资源、请求方法、响应状态与表示的语义。",
+      "detail": "例如 GET 请求取得资源的表示。不同 HTTP 版本可采用不同传输协议。",
+      "refs": [
+        "https://www.rfc-editor.org/rfc/rfc9110.html"
+      ],
+      "members": [],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "macro-network",
+        "net-protocols",
+        "http"
+      ]
+    },
+    {
+      "id": "dns",
+      "name": "DNS · Domain Name System",
+      "label": "DNS",
+      "aliases": [
+        "Domain Name System"
+      ],
+      "summary": "按分层名称查找资源记录的分布式命名系统。",
+      "detail": "地址记录能帮助客户端定位主机。DNS 还包含其他记录，查名字与转发分组是两件事。",
+      "refs": [
+        "https://www.rfc-editor.org/rfc/rfc1034.html",
+        "https://www.cloudflare.com/learning/dns/what-is-dns/"
+      ],
+      "members": [],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "macro-network",
+        "dns"
+      ]
+    },
+    {
+      "id": "router",
+      "name": "路由器 · Router",
+      "label": "路由器",
+      "aliases": [
+        "Router"
+      ],
+      "summary": "在网络之间根据目的地址等信息转发分组。",
+      "detail": "转发选下一跳，不替用户解释网页内容。家用设备常把路由和无线接入整合在一起。",
+      "refs": [
+        "https://www.cloudflare.com/learning/network-layer/what-is-a-router/",
+        "https://www.rfc-editor.org/rfc/rfc1812.html"
+      ],
+      "members": [],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "macro-network",
+        "router"
+      ]
+    },
+    {
+      "id": "languages",
+      "name": "编程语言 · Programming languages",
+      "label": "编程语言",
+      "aliases": [
+        "Programming languages",
+        "Programming languages"
+      ],
+      "summary": "用怎样的规则表达计算？",
+      "detail": "比较 C、C++ 与 Rust 的资源管理，或 Java、Kotlin 与 C# 的类型和平台。另一侧从脚本、Web 和函数式语言切入。邻近提示比较角度，多范式语言不强制归入单一类别。",
+      "refs": [
+        "https://en.cppreference.com/w/c/language.html",
+        "https://www.stroustrup.com/bs_faq.html",
+        "https://kotlinlang.org/docs/command-line.html",
+        "https://docs.python.org/3/tutorial/",
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+        "https://www.haskell.org/"
+      ],
+      "members": [
+        "c-language",
+        "cpp",
+        "rust",
+        "go",
+        "java-language",
+        "kotlin",
+        "csharp",
+        "python",
+        "ruby",
+        "javascript",
+        "typescript",
+        "lisp-family",
+        "haskell"
+      ],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "software",
+        "macro-programs",
+        "languages"
+      ]
+    },
+    {
+      "id": "runtime",
+      "name": "语言运行时 · Language runtimes",
+      "label": "语言运行时",
+      "aliases": [
+        "Language runtimes"
+      ],
+      "summary": "程序交给谁加载、执行和管理？",
+      "detail": "JVM、CLR 规定或提供托管执行环境。Node.js 是应用运行时，CPython 同时包含编译与执行。它们不是同一层次的虚拟机。",
+      "refs": [
+        "https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html",
+        "https://learn.microsoft.com/en-us/dotnet/standard/clr",
+        "https://docs.python.org/3/glossary.html",
+        "https://nodejs.org/en/about"
+      ],
+      "members": [
+        "jvm",
+        "clr",
+        "cpython",
+        "nodejs"
+      ],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "software",
+        "macro-programs",
+        "runtime"
+      ]
+    },
+    {
+      "id": "clr",
+      "name": "CLR · Common Language Runtime",
+      "label": "CLR",
+      "aliases": [
+        "Common Language Runtime"
+      ],
+      "summary": ".NET 的公共语言运行时为托管代码提供执行服务。",
+      "detail": "类型信息和垃圾回收由运行时支持。C# 与 CLR 分属语言和执行环境。",
+      "refs": [
+        "https://learn.microsoft.com/en-us/dotnet/standard/clr"
+      ],
+      "members": [],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "software",
+        "macro-programs",
+        "runtime",
+        "clr"
+      ]
+    },
+    {
+      "id": "nodejs",
+      "name": "Node.js · Node",
+      "label": "Node.js",
+      "aliases": [
+        "Node"
+      ],
+      "summary": "在浏览器之外运行 JavaScript 的运行时。",
+      "detail": "它使用 V8 引擎并提供网络与文件等接口。V8 还可嵌入其他宿主。",
+      "refs": [
+        "https://nodejs.org/en/about",
+        "https://nodejs.org/en/learn/getting-started/the-v8-javascript-engine"
+      ],
+      "members": [],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "software",
+        "macro-programs",
+        "runtime",
+        "nodejs"
+      ]
+    },
+    {
+      "id": "cpython",
+      "name": "CPython · CPython interpreter",
+      "label": "CPython",
+      "aliases": [
+        "CPython interpreter"
+      ],
+      "summary": "Python 语言的一种实现，会把代码编译为字节码并执行。",
+      "detail": "实现相关行为不必适用于其他 Python 实现。",
+      "refs": [
+        "https://docs.python.org/3/glossary.html"
+      ],
+      "members": [],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "software",
+        "macro-programs",
+        "runtime",
+        "cpython"
+      ]
+    },
+    {
+      "id": "rustc",
+      "name": "rustc · Rust compiler",
+      "label": "rustc",
+      "aliases": [
+        "Rust compiler"
+      ],
+      "summary": "将 Rust 源码编译为库或可执行程序的编译器。",
+      "detail": "Cargo 可以调度构建。构建管理与翻译一个 crate 的职责分开。",
+      "refs": [
+        "https://doc.rust-lang.org/rustc/what-is-rustc.html"
+      ],
+      "members": [],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "software",
+        "macro-programs",
+        "compiler",
+        "rustc"
+      ]
+    },
+    {
+      "id": "c-language",
+      "name": "C · C language",
+      "label": "C",
+      "aliases": [
+        "C language"
+      ],
+      "summary": "以函数、指针和显式布局操作数据。",
+      "detail": "能直接处理地址不代表所有语言都要暴露相同的内存模型。",
+      "refs": [
+        "https://en.cppreference.com/w/c/language.html"
+      ],
+      "members": [],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "software",
+        "macro-programs",
+        "languages",
+        "c-language"
+      ]
+    },
+    {
+      "id": "cpp",
+      "name": "C++ · C plus plus",
+      "label": "C++",
+      "aliases": [
+        "C plus plus"
+      ],
+      "summary": "以类、模板和资源管理支持多种抽象方式。",
+      "detail": "与 C 共享许多语法。模板与对象生命周期有自己的规则，并非所有 C 程序都能原样编译。",
+      "refs": [
+        "https://www.stroustrup.com/bs_faq.html"
+      ],
+      "members": [],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "software",
+        "macro-programs",
+        "languages",
+        "cpp"
+      ]
+    },
+    {
+      "id": "rust",
+      "name": "Rust · Rust language",
+      "label": "Rust",
+      "aliases": [
+        "Rust language"
+      ],
+      "summary": "通过所有权与借用规则约束资源的使用。",
+      "detail": "借用允许在不转移所有权时访问值。编译器负责检查规则。",
+      "refs": [
+        "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html"
+      ],
+      "members": [],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "software",
+        "macro-programs",
+        "languages",
+        "rust"
+      ]
+    },
+    {
+      "id": "go",
+      "name": "Go · Golang",
+      "label": "Go",
+      "aliases": [
+        "Golang"
+      ],
+      "summary": "用接口组合行为，使用 goroutine 和通道组织并发。",
+      "detail": "并发描述任务如何组织，不保证每个任务都在独立处理器上执行。",
+      "refs": [
+        "https://go.dev/doc/effective_go"
+      ],
+      "members": [],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "software",
+        "macro-programs",
+        "languages",
+        "go"
+      ]
+    },
+    {
+      "id": "kotlin",
+      "name": "Kotlin · Kotlin language",
+      "label": "Kotlin",
+      "aliases": [
+        "Kotlin language"
+      ],
+      "summary": "支持空安全类型、函数与类的静态类型语言。",
+      "detail": "Kotlin/JVM 可以生成类文件。语言本身还有其他目标平台。",
+      "refs": [
+        "https://kotlinlang.org/docs/command-line.html",
+        "https://kotlinlang.org/docs/jvm-get-started.html"
+      ],
+      "members": [],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "software",
+        "macro-programs",
+        "languages",
+        "kotlin"
+      ]
+    },
+    {
+      "id": "csharp",
+      "name": "C# · C sharp",
+      "label": "C#",
+      "aliases": [
+        "C sharp"
+      ],
+      "summary": "面向 .NET 生态，支持类、泛型与异步编程。",
+      "detail": "在托管执行场景中可使用 CLR，语言规则与运行时实现分开。",
+      "refs": [
+        "https://learn.microsoft.com/en-us/dotnet/csharp/tour-of-csharp/overview",
+        "https://learn.microsoft.com/en-us/dotnet/standard/clr"
+      ],
+      "members": [],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "software",
+        "macro-programs",
+        "languages",
+        "csharp"
+      ]
+    },
+    {
+      "id": "python",
+      "name": "Python · Python language",
+      "label": "Python",
+      "aliases": [
+        "Python language"
+      ],
+      "summary": "以缩进表达语句块，动态类型与高级数据结构便于组合程序。",
+      "detail": "CPython 是实现，Django 和 PyTorch 则各自解决专门问题。",
+      "refs": [
+        "https://docs.python.org/3/tutorial/",
+        "https://www.python.org/about/"
+      ],
+      "members": [],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "software",
+        "macro-programs",
+        "languages",
+        "python"
+      ]
+    },
+    {
+      "id": "ruby",
+      "name": "Ruby · Ruby language",
+      "label": "Ruby",
+      "aliases": [
+        "Ruby language"
+      ],
+      "summary": "强调对象、消息和代码块的动态语言。",
+      "detail": "可比较把行为作为块传给迭代方法与显式书写循环。",
+      "refs": [
+        "https://www.ruby-lang.org/en/about/"
+      ],
+      "members": [],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "software",
+        "macro-programs",
+        "languages",
+        "ruby"
+      ]
+    },
+    {
+      "id": "javascript",
+      "name": "JavaScript · ECMAScript",
+      "label": "JavaScript",
+      "aliases": [
+        "ECMAScript"
+      ],
+      "summary": "以函数、对象原型和动态类型组织程序。",
+      "detail": "浏览器和 Node.js 都能执行它。宿主提供的接口要与语言区分。",
+      "refs": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript"
+      ],
+      "members": [],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "software",
+        "macro-programs",
+        "languages",
+        "javascript"
+      ]
+    },
+    {
+      "id": "typescript",
+      "name": "TypeScript · TS",
+      "label": "TypeScript",
+      "aliases": [
+        "TS"
+      ],
+      "summary": "在 JavaScript 上增加静态类型检查。",
+      "detail": "类型标注帮助开发时发现问题，通常在生成 JavaScript 时擦除。",
+      "refs": [
+        "https://www.typescriptlang.org/docs/handbook/typescript-from-scratch.html"
+      ],
+      "members": [],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "software",
+        "macro-programs",
+        "languages",
+        "typescript"
+      ]
+    },
+    {
+      "id": "haskell",
+      "name": "Haskell · Haskell language",
+      "label": "Haskell",
+      "aliases": [
+        "Haskell language"
+      ],
+      "summary": "以纯函数和非严格求值表达计算。",
+      "detail": "通过组合函数表达数据变换，函数式编程也能在其他语言中使用。",
+      "refs": [
+        "https://www.haskell.org/"
+      ],
+      "members": [],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "software",
+        "macro-programs",
+        "languages",
+        "haskell"
+      ]
+    },
+    {
+      "id": "lisp-family",
+      "name": "Lisp 家族 · Lisp family",
+      "label": "Lisp 家族",
+      "aliases": [
+        "Lisp family"
+      ],
+      "summary": "共享符号表达式与代码可作为数据操作的传统。",
+      "detail": "比较不同方言的宏与求值环境。只因支持函数式编程不会使 Haskell 成为 Lisp。",
+      "refs": [
+        "https://www.scheme.org/",
+        "https://clojure.org/about/rationale",
+        "https://lisp-lang.org/"
+      ],
+      "members": [
+        "scheme",
+        "common-lisp",
+        "clojure"
+      ],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "software",
+        "macro-programs",
+        "languages",
+        "lisp-family"
+      ]
+    },
+    {
+      "id": "scheme",
+      "name": "Scheme · Scheme language",
+      "label": "Scheme",
+      "aliases": [
+        "Scheme language"
+      ],
+      "summary": "强调小型核心、词法作用域和过程抽象的 Lisp 方言。",
+      "detail": "可以在小型核心之上构造较复杂的控制与抽象。",
+      "refs": [
+        "https://www.scheme.org/",
+        "https://r7rs.org/"
+      ],
+      "members": [],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "software",
+        "macro-programs",
+        "languages",
+        "lisp-family",
+        "scheme"
+      ]
+    },
+    {
+      "id": "common-lisp",
+      "name": "Common Lisp · CL",
+      "label": "Common Lisp",
+      "aliases": [
+        "CL"
+      ],
+      "summary": "包含宏、条件系统与对象系统的标准化 Lisp 方言。",
+      "detail": "与 Scheme 可对照语言所预置的设施。",
+      "refs": [
+        "https://lisp-lang.org/"
+      ],
+      "members": [],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "software",
+        "macro-programs",
+        "languages",
+        "lisp-family",
+        "common-lisp"
+      ]
+    },
+    {
+      "id": "clojure",
+      "name": "Clojure · Clojure language",
+      "label": "Clojure",
+      "aliases": [
+        "Clojure language"
+      ],
+      "summary": "以不可变数据结构与函数为中心的现代 Lisp 方言。",
+      "detail": "常见实现运行于 JVM，平台共同性没有替代语言谱系。",
+      "refs": [
+        "https://clojure.org/about/rationale"
+      ],
+      "members": [],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "software",
+        "macro-programs",
+        "languages",
+        "lisp-family",
+        "clojure"
+      ]
+    },
+    {
+      "id": "web",
+      "name": "Web 开发 · Web development",
+      "label": "Web 开发",
+      "aliases": [
+        "Web development"
+      ],
+      "summary": "浏览器里展示的界面和服务器处理的请求怎样分工？",
+      "detail": "一侧关注组件和交互，另一侧按请求选择处理逻辑并组织响应。服务端渲染可以跨越两侧。",
+      "refs": [
+        "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Web_frameworks",
+        "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Frameworks_libraries/Introduction"
+      ],
+      "members": [
+        "ui-web",
+        "web-frameworks"
+      ],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "software",
+        "web"
+      ]
+    },
+    {
+      "id": "ui-web",
+      "name": "Web 界面开发 · Web UI",
+      "label": "Web 界面开发",
+      "aliases": [
+        "Web UI"
+      ],
+      "summary": "如何把状态和交互组织成可复用的界面？",
+      "detail": "以组件为共同问题，允许库和框架共存。HTTP 定义消息语义，留在网络中。",
+      "refs": [
+        "https://react.dev/",
+        "https://vuejs.org/guide/introduction.html"
+      ],
+      "members": [
+        "react-ui",
+        "vue"
+      ],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "software",
+        "web",
+        "ui-web"
+      ]
+    },
+    {
+      "id": "react-ui",
+      "name": "React · UI · React",
+      "label": "React · UI",
+      "aliases": [
+        "React"
+      ],
+      "summary": "用组件描述界面的 JavaScript 库。",
+      "detail": "组件可以组合，状态变化触发新的渲染。这里只取 Web 使用场景。",
+      "refs": [
+        "https://react.dev/"
+      ],
+      "members": [],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "software",
+        "web",
+        "ui-web",
+        "react-ui"
+      ]
+    },
+    {
+      "id": "vue",
+      "name": "Vue · Vue.js",
+      "label": "Vue",
+      "aliases": [
+        "Vue.js"
+      ],
+      "summary": "以声明式模板和响应式状态构建界面的框架。",
+      "detail": "把状态绑定到视图，数据改变时更新对应部分。",
+      "refs": [
+        "https://vuejs.org/guide/introduction.html"
+      ],
+      "members": [],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "software",
+        "web",
+        "ui-web",
+        "vue"
+      ]
+    },
+    {
+      "id": "web-frameworks",
+      "name": "服务端 Web 框架 · Server-side web frameworks",
+      "label": "服务端 Web 框架",
+      "aliases": [
+        "Server-side web frameworks"
+      ],
+      "summary": "怎样把 HTTP 请求交给应用逻辑并返回响应？",
+      "detail": "比较内置能力丰富的框架和小核心框架。Spring MVC 在 Spring Framework 内保留本位，可从此处关联进入。",
+      "refs": [
+        "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Web_frameworks",
+        "https://www.djangoproject.com/start/overview/",
+        "https://flask.palletsprojects.com/en/stable/",
+        "https://expressjs.com/",
+        "https://docs.spring.io/spring-framework/reference/web/webmvc.html"
+      ],
+      "members": [
+        "django",
+        "flask",
+        "express"
+      ],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "software",
+        "web",
+        "web-frameworks"
+      ]
+    },
+    {
+      "id": "django",
+      "name": "Django · Django framework",
+      "label": "Django",
+      "aliases": [
+        "Django framework"
+      ],
+      "summary": "用 Python 组织路由、视图、模型与模板的 Web 框架。",
+      "detail": "内置对象关系映射和管理界面。模型层仍可使用独立数据库。",
+      "refs": [
+        "https://www.djangoproject.com/start/overview/"
+      ],
+      "members": [],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "software",
+        "web",
+        "web-frameworks",
+        "django"
+      ]
+    },
+    {
+      "id": "flask",
+      "name": "Flask · Flask framework",
+      "label": "Flask",
+      "aliases": [
+        "Flask framework"
+      ],
+      "summary": "围绕路由与视图函数组织请求的轻量 Python Web 框架。",
+      "detail": "数据库等能力可以按需选择扩展。与 Django 对照默认集成范围。",
+      "refs": [
+        "https://flask.palletsprojects.com/en/stable/"
+      ],
+      "members": [],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "software",
+        "web",
+        "web-frameworks",
+        "flask"
+      ]
+    },
+    {
+      "id": "express",
+      "name": "Express · Express.js",
+      "label": "Express",
+      "aliases": [
+        "Express.js"
+      ],
+      "summary": "以路由和中间件组织 Node.js 上的 Web 应用。",
+      "detail": "请求可经过多个中间件，运行时与请求处理框架各有职责。",
+      "refs": [
+        "https://expressjs.com/",
+        "https://nodejs.org/en/about"
+      ],
+      "members": [],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "software",
+        "web",
+        "web-frameworks",
+        "express"
+      ]
+    },
+    {
+      "id": "application-frameworks",
+      "name": "应用开发框架 · Application frameworks",
+      "label": "应用开发框架",
+      "aliases": [
+        "Application frameworks"
+      ],
+      "summary": "如何让应用组件协作、获得依赖并随应用启动？",
+      "detail": "以三个 JVM 生态的应用框架体系为例。比较组件装配和启动方式，Web 请求仅是其中一种场景。并非所有框架或 Java 包都属于这里。",
+      "refs": [
+        "https://docs.spring.io/spring-framework/reference/overview.html",
+        "https://docs.spring.io/spring-framework/reference/core/beans/introduction.html",
+        "https://quarkus.io/about/",
+        "https://micronaut.io/"
+      ],
+      "members": [
+        "spring",
+        "quarkus",
+        "micronaut"
+      ],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "software",
+        "application-frameworks"
+      ]
+    },
+    {
+      "id": "quarkus",
+      "name": "Quarkus · Quarkus framework",
+      "label": "Quarkus",
+      "aliases": [
+        "Quarkus framework"
+      ],
+      "summary": "面向 Java 应用，把部分框架初始化工作提前到构建期。",
+      "detail": "可在 JVM 上运行，也有原生构建路线。构建期处理不意味着所有工作都能提前完成。",
+      "refs": [
+        "https://quarkus.io/about/"
+      ],
+      "members": [],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "software",
+        "application-frameworks",
+        "quarkus"
+      ]
+    },
+    {
+      "id": "micronaut",
+      "name": "Micronaut · Micronaut framework",
+      "label": "Micronaut",
+      "aliases": [
+        "Micronaut framework"
+      ],
+      "summary": "使用编译期依赖注入来组织应用组件。",
+      "detail": "以 JVM 应用为例，编译时产生依赖装配所需的信息。可从启动过程对比常规运行期处理。",
+      "refs": [
+        "https://micronaut.io/",
+        "https://docs.micronaut.io/latest/guide/"
+      ],
+      "members": [],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "software",
+        "application-frameworks",
+        "micronaut"
+      ]
+    },
+    {
+      "id": "spring",
+      "name": "Spring 技术体系 · Spring projects",
+      "label": "Spring 技术体系",
+      "aliases": [
+        "Spring projects"
+      ],
+      "summary": "一组围绕 Spring 应用编程模型协作的项目。",
+      "detail": "Framework 提供核心机制，Boot 简化启动和配置，Data 提供数据访问抽象。共同品牌不表示所有项目必须同时安装。",
+      "refs": [
+        "https://spring.io/projects",
+        "https://docs.spring.io/spring-framework/reference/overview.html",
+        "https://spring.io/projects/spring-boot",
+        "https://spring.io/projects/spring-data"
+      ],
+      "members": [
+        "spring-framework",
+        "spring-boot",
+        "spring-data"
+      ],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "software",
+        "application-frameworks",
+        "spring"
+      ]
+    },
+    {
+      "id": "spring-framework",
+      "name": "Spring Framework · Spring Framework core",
+      "label": "Spring Framework",
+      "aliases": [
+        "Spring Framework core"
+      ],
+      "summary": "提供依赖注入、事务管理和 Web 编程支持的框架。",
+      "detail": "容器管理对象的创建与协作。Spring MVC 是其 Web 子体系，Spring Boot 独立演进。",
+      "refs": [
+        "https://docs.spring.io/spring-framework/reference/overview.html",
+        "https://docs.spring.io/spring-framework/reference/web/webmvc.html"
+      ],
+      "members": [
+        "spring-mvc",
+        "spring-container"
+      ],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "software",
+        "application-frameworks",
+        "spring",
+        "spring-framework"
+      ]
+    },
+    {
+      "id": "spring-mvc",
+      "name": "Spring MVC · Spring Web MVC",
+      "label": "Spring MVC",
+      "aliases": [
+        "Spring Web MVC"
+      ],
+      "summary": "基于 Servlet API 的 Web 框架，以控制器处理请求。",
+      "detail": "归入 Spring Framework 以保留模块边界。按职责也可与 Django 或 Express 对照。",
+      "refs": [
+        "https://docs.spring.io/spring-framework/reference/web/webmvc.html"
+      ],
+      "members": [],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "software",
+        "application-frameworks",
+        "spring",
+        "spring-framework",
+        "spring-mvc"
+      ]
+    },
+    {
+      "id": "spring-container",
+      "name": "Spring IoC 容器 · Spring IoC container",
+      "label": "Spring IoC 容器",
+      "aliases": [
+        "Spring IoC container"
+      ],
+      "summary": "读取配置、创建并连接应用组件的容器。",
+      "detail": "依赖注入是交付依赖的方式，Servlet 容器则负责另一种运行环境。",
+      "refs": [
+        "https://docs.spring.io/spring-framework/reference/overview.html",
+        "https://docs.spring.io/spring-framework/reference/core/beans/introduction.html"
+      ],
+      "members": [],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "software",
+        "application-frameworks",
+        "spring",
+        "spring-framework",
+        "spring-container"
+      ]
+    },
+    {
+      "id": "spring-boot",
+      "name": "Spring Boot · Spring Boot project",
+      "label": "Spring Boot",
+      "aliases": [
+        "Spring Boot project"
+      ],
+      "summary": "借助约定和自动配置快速启动 Spring 应用。",
+      "detail": "可按依赖配置 Web 支持，也可用于非 Web 程序。",
+      "refs": [
+        "https://spring.io/projects/spring-boot",
+        "https://docs.spring.io/spring-boot/reference/web/servlet.html"
+      ],
+      "members": [],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "software",
+        "application-frameworks",
+        "spring",
+        "spring-boot"
+      ]
+    },
+    {
+      "id": "spring-data",
+      "name": "Spring Data · Spring Data projects",
+      "label": "Spring Data",
+      "aliases": [
+        "Spring Data projects"
+      ],
+      "summary": "为不同数据存储提供一致的访问抽象。",
+      "detail": "比较面向持久化 API 与直接面向键值存储的项目。数据库服务不因此属于 Spring。",
+      "refs": [
+        "https://spring.io/projects/spring-data"
+      ],
+      "members": [
+        "spring-jpa",
+        "spring-redis"
+      ],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "software",
+        "application-frameworks",
+        "spring",
+        "spring-data"
+      ]
+    },
+    {
+      "id": "spring-jpa",
+      "name": "Spring Data JPA · Spring Data JPA project",
+      "label": "Spring Data JPA",
+      "aliases": [
+        "Spring Data JPA project"
+      ],
+      "summary": "在 JPA 之上支持仓储接口和查询方法。",
+      "detail": "它提供访问抽象，不负责实现数据库的存储引擎。",
+      "refs": [
+        "https://spring.io/projects/spring-data-jpa"
+      ],
+      "members": [],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "software",
+        "application-frameworks",
+        "spring",
+        "spring-data",
+        "spring-jpa"
+      ]
+    },
+    {
+      "id": "spring-redis",
+      "name": "Spring Data Redis · Spring Data Redis project",
+      "label": "Spring Data Redis",
+      "aliases": [
+        "Spring Data Redis project"
+      ],
+      "summary": "为 Spring 应用提供访问 Redis 的适配与操作抽象。",
+      "detail": "这里是客户端集成项目，Redis 服务器另有身份。",
+      "refs": [
+        "https://spring.io/projects/spring-data-redis"
+      ],
+      "members": [],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "software",
+        "application-frameworks",
+        "spring",
+        "spring-data",
+        "spring-redis"
+      ]
+    },
+    {
+      "id": "build-tools",
+      "name": "构建工具 · Build tools",
+      "label": "构建工具",
+      "aliases": [
+        "Build tools"
+      ],
+      "summary": "如何组织编译、测试、依赖解析和打包？",
+      "detail": "Maven 按生命周期组织目标，Gradle 用任务和依赖组织执行。二者均能调用具体编译器。",
+      "refs": [
+        "https://docs.gradle.org/current/userguide/java_plugin.html",
+        "https://docs.gradle.org/current/userguide/what_is_gradle.html",
+        "https://maven.apache.org/what-is-maven.html"
+      ],
+      "members": [
+        "maven",
+        "gradle"
+      ],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "software",
+        "build-tools"
+      ]
+    },
+    {
+      "id": "maven",
+      "name": "Maven · Apache Maven",
+      "label": "Maven",
+      "aliases": [
+        "Apache Maven"
+      ],
+      "summary": "用项目对象模型声明依赖与构建规则。",
+      "detail": "生命周期中的目标由插件执行。项目描述文件只在详情解释。",
+      "refs": [
+        "https://maven.apache.org/what-is-maven.html"
+      ],
+      "members": [],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "software",
+        "build-tools",
+        "maven"
+      ]
+    },
+    {
+      "id": "gradle",
+      "name": "Gradle · Gradle Build Tool",
+      "label": "Gradle",
+      "aliases": [
+        "Gradle Build Tool"
+      ],
+      "summary": "用任务及其依赖组织构建。",
+      "detail": "应用 Java 插件后可获得编译、测试与打包任务，Gradle 也支持其他构建。",
+      "refs": [
+        "https://docs.gradle.org/current/userguide/java_plugin.html",
+        "https://docs.gradle.org/current/userguide/what_is_gradle.html"
+      ],
+      "members": [],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "software",
+        "build-tools",
+        "gradle"
+      ]
+    },
+    {
+      "id": "dl-frameworks",
+      "name": "深度学习框架 · Deep learning frameworks",
+      "label": "深度学习框架",
+      "aliases": [
+        "Deep learning frameworks"
+      ],
+      "summary": "如何把模型写成可以求导和执行的程序？",
+      "detail": "框架提供张量、求导和模型构建能力。架构规定信息如何流动，同一架构可以有不同实现。",
+      "refs": [
+        "https://docs.pytorch.org/cppdocs/frontend.html",
+        "https://www.tensorflow.org/guide/keras",
+        "https://www.tensorflow.org/guide/basics"
+      ],
+      "members": [
+        "pytorch",
+        "tensorflow"
+      ],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "dl-frameworks"
+      ]
+    },
+    {
+      "id": "pytorch",
+      "name": "PyTorch · Torch Python",
+      "label": "PyTorch",
+      "aliases": [
+        "Torch Python"
+      ],
+      "summary": "通过张量运算、自动求导和模块组合构造模型。",
+      "detail": "Python 是常用入口，也提供 C++ 前端。框架不归入某一门语言。",
+      "refs": [
+        "https://pytorch.org/get-started/locally/",
+        "https://docs.pytorch.org/cppdocs/frontend.html"
+      ],
+      "members": [],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "dl-frameworks",
+        "pytorch"
+      ]
+    },
+    {
+      "id": "tensorflow",
+      "name": "TensorFlow · TensorFlow framework",
+      "label": "TensorFlow",
+      "aliases": [
+        "TensorFlow framework"
+      ],
+      "summary": "支持张量计算、自动求导和计算图执行。",
+      "detail": "可通过 Keras 高层接口构建模型。接口与底层计算系统需要区分。",
+      "refs": [
+        "https://www.tensorflow.org/guide/basics",
+        "https://www.tensorflow.org/guide/keras"
+      ],
+      "members": [],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "macro-ai",
+        "ml",
+        "dl",
+        "dl-frameworks",
+        "tensorflow"
+      ]
+    },
+    {
+      "id": "document-db",
+      "name": "文档数据库系统 · Document databases",
+      "label": "文档数据库系统",
+      "aliases": [
+        "Document databases"
+      ],
+      "summary": "以可嵌套的文档组织记录。",
+      "detail": "可把同一对象的字段和子对象放入文档。支持 JSON 字段的系统不一定以文档为主体。",
+      "refs": [
+        "https://www.mongodb.com/docs/manual/core/document/"
+      ],
+      "members": [
+        "mongodb"
+      ],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "data-management",
+        "dbms",
+        "document-db"
+      ]
+    },
+    {
+      "id": "mongodb",
+      "name": "MongoDB · MongoDB database",
+      "label": "MongoDB",
+      "aliases": [
+        "MongoDB database"
+      ],
+      "summary": "把记录以 BSON 文档存入集合。",
+      "detail": "嵌套字段和数组可以表达复合对象。",
+      "refs": [
+        "https://www.mongodb.com/docs/manual/core/document/"
+      ],
+      "members": [],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "data-management",
+        "dbms",
+        "document-db",
+        "mongodb"
+      ]
+    },
+    {
+      "id": "graph-db",
+      "name": "图数据库系统 · Graph databases",
+      "label": "图数据库系统",
+      "aliases": [
+        "Graph databases"
+      ],
+      "summary": "把节点和关系作为主要建模与查询对象。",
+      "detail": "图数据结构有独立本位。这里关注持续管理和查询图数据的系统。",
+      "refs": [
+        "https://neo4j.com/docs/getting-started/graph-database/"
+      ],
+      "members": [
+        "neo4j"
+      ],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "data-management",
+        "dbms",
+        "graph-db"
+      ]
+    },
+    {
+      "id": "neo4j",
+      "name": "Neo4j · Neo4j database",
+      "label": "Neo4j",
+      "aliases": [
+        "Neo4j database"
+      ],
+      "summary": "用带属性的节点与关系表达数据。",
+      "detail": "例如沿购买关系找出同购商品的顾客。",
+      "refs": [
+        "https://neo4j.com/docs/getting-started/graph-database/"
+      ],
+      "members": [],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "data-management",
+        "dbms",
+        "graph-db",
+        "neo4j"
+      ]
+    },
+    {
+      "id": "software-architecture",
+      "name": "软件架构 · Software architecture",
+      "label": "软件架构",
+      "aliases": [
+        "Software architecture"
+      ],
+      "summary": "系统怎样划分职责、通信与演化？",
+      "detail": "从服务边界与事件协作两种关注点看架构决策。它们可以组合，不是互斥选项。",
+      "refs": [
+        "https://ieeecs-media.computer.org/media/education/swebok/swebok-v4.pdf",
+        "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/"
+      ],
+      "members": [
+        "microservices",
+        "event-driven-architecture"
+      ],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "software",
+        "macro-software",
+        "software-architecture"
+      ]
+    },
+    {
+      "id": "microservices",
+      "name": "微服务架构 · Microservices architecture",
+      "label": "微服务架构",
+      "aliases": [
+        "Microservices architecture"
+      ],
+      "summary": "把业务能力组织为可独立部署的服务。",
+      "detail": "要处理跨服务通信和数据一致性。单纯多进程并不能说明采用了微服务。",
+      "refs": [
+        "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/microservices"
+      ],
+      "members": [],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "software",
+        "macro-software",
+        "software-architecture",
+        "microservices"
+      ]
+    },
+    {
+      "id": "event-driven-architecture",
+      "name": "事件驱动架构 · Event-driven architecture",
+      "label": "事件驱动架构",
+      "aliases": [
+        "Event-driven architecture"
+      ],
+      "summary": "事件生产者发布已发生的变化，由消费者响应。",
+      "detail": "可以让不同组件独立处理同一事件。采用消息工具本身不能决定整个架构。",
+      "refs": [
+        "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven"
+      ],
+      "members": [],
+      "origin": "03 试放",
+      "path": [
+        "@",
+        "software",
+        "macro-software",
+        "software-architecture",
+        "event-driven-architecture"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "id": "KJ",
+      "a": "kotlin",
+      "b": "jvm",
+      "v": "可编译到",
+      "note": "限定 Kotlin/JVM。由 Kotlin 编译器产生兼容类文件。",
+      "why": "也有其他编译目标。这里省略工具节点。",
+      "refs": [
+        "https://kotlinlang.org/docs/command-line.html",
+        "https://kotlinlang.org/docs/jvm-get-started.html",
+        "https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html"
+      ],
+      "kind": "Association",
+      "origin": "03 候选",
+      "display": "link",
+      "group": "技术实例"
+    },
+    {
+      "id": "JB",
+      "a": "spring-boot",
+      "b": "java-language",
+      "v": "示例控制器使用",
+      "note": "Spring 官方示例选用 Java 编写控制器。",
+      "why": "该选择仅限这个例子。Spring Boot 也可用于其他语言。",
+      "refs": [
+        "https://spring.io/guides/gs/serving-web-content",
+        "https://spring.io/guides/gs/spring-boot"
+      ],
+      "kind": "Association",
+      "origin": "03 候选",
+      "display": "link",
+      "group": "技术实例"
+    },
+    {
+      "id": "BM",
+      "a": "spring-boot",
+      "b": "spring-mvc",
+      "v": "可自动配置",
+      "note": "限 Servlet Web 应用、相关类存在且满足自动配置条件。",
+      "why": "响应式应用或非 Web 应用不必采用这一组合。",
+      "refs": [
+        "https://docs.spring.io/spring-boot/reference/web/servlet.html",
+        "https://docs.spring.io/spring-framework/reference/web/webmvc.html"
+      ],
+      "kind": "Association",
+      "origin": "03 候选",
+      "display": "link",
+      "group": "技术实例"
+    },
+    {
+      "id": "MB",
+      "a": "maven",
+      "b": "spring-boot",
+      "v": "可用于构建",
+      "note": "示例选择 Maven 和相应插件。Gradle 是可选路线。",
+      "why": "描述构建选择，应用运行时不依赖 Maven 处理请求。",
+      "refs": [
+        "https://spring.io/guides/gs/spring-boot",
+        "https://maven.apache.org/what-is-maven.html"
+      ],
+      "kind": "Association",
+      "origin": "03 候选",
+      "display": "link",
+      "group": "技术实例",
+      "suffix": " 项目"
+    },
+    {
+      "id": "PT",
+      "a": "pytorch",
+      "b": "python",
+      "v": "提供接口支持",
+      "note": "Python 包是常见使用方式。",
+      "why": "接口不能决定框架的语义归属。",
+      "refs": [
+        "https://pytorch.org/get-started/locally/",
+        "https://docs.pytorch.org/cppdocs/frontend.html"
+      ],
+      "kind": "Association",
+      "origin": "03 候选",
+      "display": "link",
+      "group": "技术实例"
+    },
+    {
+      "id": "PC",
+      "a": "pytorch",
+      "b": "cpp",
+      "v": "也提供前端支持",
+      "note": "使用 LibTorch 的 C++ 前端。",
+      "why": "并非所有 API 都与 Python 完全一致。",
+      "refs": [
+        "https://docs.pytorch.org/cppdocs/frontend.html"
+      ],
+      "kind": "Association",
+      "origin": "03 候选",
+      "display": "link",
+      "group": "技术实例"
+    },
+    {
+      "id": "WM",
+      "a": "spring-mvc",
+      "b": "web-frameworks",
+      "v": "按职责属于",
+      "note": "作为 Servlet Web 框架处理请求。",
+      "why": "默认路径保留与 Spring Framework 的组成关系。",
+      "refs": [
+        "https://docs.spring.io/spring-framework/reference/web/webmvc.html",
+        "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Web_frameworks"
+      ],
+      "kind": "Association",
+      "origin": "03 候选",
+      "display": "link",
+      "group": "技术实例"
+    },
+    {
+      "id": "DJ",
+      "a": "django",
+      "b": "python",
+      "v": "使用的语言是",
+      "note": "框架用 Python 编写应用逻辑。",
+      "why": "应用也可同时使用其他语言。",
+      "refs": [
+        "https://www.djangoproject.com/start/overview/",
+        "https://docs.python.org/3/tutorial/"
+      ],
+      "kind": "Association",
+      "origin": "03 候选",
+      "display": "link",
+      "group": "技术实例"
+    },
+    {
+      "id": "FL",
+      "a": "flask",
+      "b": "python",
+      "v": "使用的语言是",
+      "note": "框架通过 Python 视图函数处理请求。",
+      "why": "语言相同，默认提供的能力不同。",
+      "refs": [
+        "https://flask.palletsprojects.com/en/stable/",
+        "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Web_frameworks"
+      ],
+      "kind": "Association",
+      "origin": "03 候选",
+      "display": "link",
+      "group": "技术实例"
+    },
+    {
+      "id": "EN",
+      "a": "express",
+      "b": "nodejs",
+      "v": "运行于",
+      "note": "此处按官方 Node.js 使用方式。",
+      "why": "运行环境和处理请求的框架是不同对象。",
+      "refs": [
+        "https://expressjs.com/",
+        "https://nodejs.org/en/about"
+      ],
+      "kind": "Association",
+      "origin": "03 候选",
+      "display": "link",
+      "group": "技术实例"
+    },
+    {
+      "id": "JS",
+      "a": "nodejs",
+      "b": "javascript",
+      "v": "可执行",
+      "note": "以 V8 执行脚本。",
+      "why": "浏览器外也能使用相同语言。",
+      "refs": [
+        "https://nodejs.org/en/learn/getting-started/the-v8-javascript-engine",
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript"
+      ],
+      "kind": "Association",
+      "origin": "03 候选",
+      "display": "link",
+      "group": "技术实例"
+    },
+    {
+      "id": "TS",
+      "a": "typescript",
+      "b": "javascript",
+      "v": "通常转译为",
+      "note": "类型检查与生成代码也可交由不同工具。",
+      "why": "类型标注通常不会原样保留。",
+      "refs": [
+        "https://www.typescriptlang.org/docs/handbook/typescript-from-scratch.html"
+      ],
+      "kind": "Association",
+      "origin": "03 候选",
+      "display": "link",
+      "group": "技术实例"
+    },
+    {
+      "id": "QT",
+      "a": "quic",
+      "b": "udp",
+      "v": "承载于",
+      "note": "QUIC 包装在 UDP 数据报中。",
+      "why": "流的可靠传输由 QUIC 实现。",
+      "refs": [
+        "https://www.rfc-editor.org/rfc/rfc9000.html",
+        "https://www.rfc-editor.org/rfc/rfc768.html"
+      ],
+      "kind": "Association",
+      "origin": "03 候选",
+      "display": "link",
+      "group": "技术实例"
+    },
+    {
+      "id": "RU",
+      "a": "rustc",
+      "b": "rust",
+      "v": "编译的源语言是",
+      "note": "取一个 Rust crate 作为编译单元。",
+      "why": "编译器不等同于构建管理器。",
+      "refs": [
+        "https://doc.rust-lang.org/rustc/what-is-rustc.html"
+      ],
+      "kind": "Association",
+      "origin": "03 候选",
+      "display": "link",
+      "group": "技术实例"
+    }
+  ],
+  "updatedEvidence": [
+    "CU202"
+  ]
+}

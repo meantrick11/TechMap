@@ -11,73 +11,99 @@
       "name": "人工智能",
       "coreQuestion": "如何让机器表现出学习、感知、语言理解与生成等智能能力？",
       "boundary": {
-        "include": ["机器学习、计算机视觉、自然语言处理等能力问题"],
-        "exclude": ["具体应用产品、部署运维、纯工程工具清单"]
+        "include": [
+          "机器学习、计算机视觉、自然语言处理等能力问题"
+        ],
+        "exclude": [
+          "具体应用产品、部署运维、纯工程工具清单"
+        ]
       },
-      "dimension": "智能能力类型",
+      "dimension": "智能能力的主要问题；通用方法与专门任务的边界待审",
       "parentId": null,
       "reviewStatus": "candidate",
-      "rationale": "作为 AI 子区域的父区域；本轮只深入与三条路径相关的子区域。"
+      "rationale": "局部问题的候选集合，一级边界尚待用户评审。",
+      "short": "学习、感知与智能决策"
     },
     {
       "id": "region-machine-learning",
       "name": "机器学习",
       "coreQuestion": "如何让系统从数据中学习规律并做出预测？",
       "boundary": {
-        "include": ["监督、无监督、强化学习等学习问题"],
-        "exclude": ["具体模型实现、工程框架、应用产品"]
+        "include": [
+          "通用网络结构、表示学习、模型适配等模型构建问题"
+        ],
+        "exclude": [
+          "专门任务模型、软件执行框架、应用产品"
+        ]
       },
-      "dimension": "学习问题类型",
+      "dimension": "模型构建子问题：计算结构、信息表示、已有模型适配",
       "parentId": "region-ai",
       "reviewStatus": "candidate",
-      "rationale": "深度学习的上位问题域；本轮只展开深度学习分支。"
+      "rationale": "把可跨语言、视觉等任务复用的模型构建机制暂放在这里；专门任务模型通过关系连接，不重复放入。"
     },
     {
       "id": "region-deep-learning",
-      "name": "深度学习",
-      "coreQuestion": "如何用多层神经网络学习复杂表示？",
+      "name": "神经网络架构",
+      "coreQuestion": "网络怎样组织计算与信息交互？",
       "boundary": {
-        "include": ["神经网络架构、训练机制、表示学习"],
-        "exclude": ["具体框架产品、应用场景、部署"]
+        "include": [
+          "神经网络架构及信息交互机制"
+        ],
+        "exclude": [
+          "具体训练框架、应用任务"
+        ]
       },
-      "dimension": "表示学习问题类型",
+      "dimension": "信息交互机制",
       "parentId": "region-machine-learning",
       "reviewStatus": "candidate",
-      "rationale": "Transformer 的主位置；作为机器学习中更具体的表示学习问题域。"
+      "rationale": "由 Transformer、CNN、RNN 试放形成的中间层候选。"
     },
     {
       "id": "region-nlp",
-      "name": "自然语言处理",
-      "coreQuestion": "如何让机器理解和生成自然语言？",
+      "name": "语言表示与建模",
+      "coreQuestion": "怎样建模语言上下文并获得可用的语言表示？",
       "boundary": {
-        "include": ["语言理解、语言生成、预训练语言模型"],
-        "exclude": ["语音信号处理、通用文本编辑工具"]
+        "include": [
+          "语言理解、语言生成、预训练语言模型"
+        ],
+        "exclude": [
+          "语音信号处理、通用文本编辑工具"
+        ]
       },
-      "dimension": "语言任务类型",
+      "dimension": "语言建模问题",
       "parentId": "region-ai",
       "reviewStatus": "candidate",
-      "rationale": "BERT 与大语言模型的主位置。"
+      "rationale": "BERT 与 LLM 的主位置候选；NLP 使用跨域解释入口。"
     },
     {
       "id": "region-cv",
-      "name": "计算机视觉",
+      "name": "视觉感知",
       "coreQuestion": "如何从图像和视频中获取并理解信息？",
       "boundary": {
-        "include": ["检测、分割、识别等视觉任务"],
-        "exclude": ["图像采集硬件、通用图像编辑"]
+        "include": [
+          "检测、分割、识别等视觉任务"
+        ],
+        "exclude": [
+          "图像采集硬件、通用图像编辑"
+        ]
       },
       "dimension": "视觉任务类型",
       "parentId": "region-ai",
       "reviewStatus": "candidate",
-      "rationale": "目标检测与图像分割的上位问题域。"
+      "rationale": "目标检测与图像分割的上位问题域。",
+      "short": "从图像中识别对象与区域"
     },
     {
       "id": "region-object-detection",
       "name": "目标检测",
       "coreQuestion": "如何在图像中定位并识别目标？",
       "boundary": {
-        "include": ["目标定位、分类、检测模型"],
-        "exclude": ["像素级分割、图像生成"]
+        "include": [
+          "目标定位、分类、检测模型"
+        ],
+        "exclude": [
+          "像素级分割、图像生成"
+        ]
       },
       "dimension": "检测任务类型",
       "parentId": "region-cv",
@@ -89,8 +115,12 @@
       "name": "图像分割",
       "coreQuestion": "如何把图像划分为有意义的区域或像素集合？",
       "boundary": {
-        "include": ["语义、实例、全景分割与提示分割"],
-        "exclude": ["目标检测框、图像分类"]
+        "include": [
+          "语义、实例、全景分割与提示分割"
+        ],
+        "exclude": [
+          "目标检测框、图像分类"
+        ]
       },
       "dimension": "分割任务类型",
       "parentId": "region-cv",
@@ -99,75 +129,188 @@
     },
     {
       "id": "region-data",
-      "name": "数据技术",
+      "name": "数据管理与检索",
       "coreQuestion": "如何存储、检索和处理数据？",
       "boundary": {
-        "include": ["数据库、信息检索、数据处理"],
-        "exclude": ["AI 模型训练、应用业务逻辑"]
+        "include": [
+          "数据库、信息检索、数据处理"
+        ],
+        "exclude": [
+          "AI 模型训练、应用业务逻辑"
+        ]
       },
       "dimension": "数据问题类型",
       "parentId": null,
       "reviewStatus": "candidate",
-      "rationale": "信息检索的主位置；本轮只放检索入口，不展开数据库产品。"
+      "rationale": "信息检索的主位置；本轮只放检索入口，不展开数据库产品。",
+      "short": "存储、组织与找到信息"
     },
     {
       "id": "region-programming",
       "name": "编程语言",
       "coreQuestion": "如何用语言表达计算过程与程序结构？",
       "boundary": {
-        "include": ["编程语言、运行时、编程范式"],
-        "exclude": ["具体应用框架、模型算法"]
+        "include": [
+          "编程语言、运行时、编程范式"
+        ],
+        "exclude": [
+          "具体应用框架、模型算法"
+        ]
       },
       "dimension": "语言问题类型",
       "parentId": null,
       "reviewStatus": "candidate",
-      "rationale": "Python 的主位置；本轮只作跨域入口。"
+      "rationale": "Python 的主位置；本轮只作跨域入口。",
+      "short": "表达计算与程序行为"
     },
     {
       "id": "region-systems",
-      "name": "计算机基础",
+      "name": "计算机系统",
       "coreQuestion": "计算系统如何组织和运行？",
       "boundary": {
-        "include": ["操作系统、计算机组成、底层机制"],
-        "exclude": ["上层应用框架、业务系统"]
+        "include": [
+          "操作系统、计算机组成、底层机制"
+        ],
+        "exclude": [
+          "上层应用框架、业务系统"
+        ]
       },
       "dimension": "系统层次",
       "parentId": null,
       "reviewStatus": "candidate",
-      "rationale": "宏观定位点；本轮不展开。"
+      "rationale": "宏观定位点；本轮不展开。",
+      "short": "程序如何在机器上运行"
     },
     {
       "id": "region-software-engineering",
       "name": "软件工程",
       "coreQuestion": "如何组织、验证和演化软件系统？",
       "boundary": {
-        "include": ["需求、设计、测试、版本与协作"],
-        "exclude": ["具体编程语言语法、AI 模型"]
+        "include": [
+          "需求、设计、测试、版本与协作",
+          "模型计算的软件构建与执行支撑"
+        ],
+        "exclude": [
+          "具体编程语言语法、AI 模型"
+        ]
       },
       "dimension": "软件生命周期问题",
       "parentId": null,
       "reviewStatus": "candidate",
-      "rationale": "宏观定位点；本轮不展开。"
+      "rationale": "本轮只试放软件实现模型计算的支撑区域；其与计算机系统的边界仍待审核。",
+      "short": "构建、验证与演化软件"
     },
     {
       "id": "region-infrastructure",
-      "name": "基础设施",
+      "name": "网络与运行环境",
       "coreQuestion": "如何部署、运行和运维计算系统？",
       "boundary": {
-        "include": ["服务器、网络、容器、部署与运维"],
-        "exclude": ["应用业务逻辑、模型算法"]
+        "include": [
+          "服务器、网络、容器、部署与运维"
+        ],
+        "exclude": [
+          "应用业务逻辑、模型算法"
+        ]
       },
       "dimension": "运行环境问题",
       "parentId": null,
       "reviewStatus": "candidate",
-      "rationale": "宏观定位点；本轮不展开。"
+      "rationale": "宏观定位点；本轮不展开。",
+      "short": "连接系统与支撑运行"
+    },
+    {
+      "id": "region-adaptation",
+      "name": "模型适配",
+      "parentId": "region-machine-learning",
+      "coreQuestion": "怎样让已有模型适应新的任务？",
+      "dimension": "模型适配所更新的内容",
+      "boundary": {
+        "include": [
+          "全量微调、参数高效微调"
+        ],
+        "exclude": [
+          "从零预训练、推理服务运维"
+        ]
+      },
+      "reviewStatus": "candidate",
+      "rationale": "本轮真实技术试放形成的局部聚合候选，等待人工审核。"
+    },
+    {
+      "id": "region-representation",
+      "name": "表示与表征",
+      "parentId": "region-machine-learning",
+      "coreQuestion": "怎样用可计算的表示保留任务需要的信息？",
+      "dimension": "表示目标",
+      "boundary": {
+        "include": [
+          "可复用特征与向量表示"
+        ],
+        "exclude": [
+          "向量索引检索、特定语言模型本身"
+        ]
+      },
+      "reviewStatus": "candidate",
+      "rationale": "本轮真实技术试放形成的局部聚合候选，等待人工审核。"
+    },
+    {
+      "id": "region-model-runtime",
+      "name": "模型计算与执行",
+      "parentId": "region-software-engineering",
+      "coreQuestion": "怎样用软件实现模型计算、自动微分和训练？",
+      "dimension": "计算执行职责",
+      "boundary": {
+        "include": [
+          "张量计算、自动微分、模型训练的软件实现"
+        ],
+        "exclude": [
+          "模型架构本身、部署与运维平台"
+        ]
+      },
+      "reviewStatus": "candidate",
+      "rationale": "本轮真实技术试放形成的局部聚合候选，等待人工审核。"
+    },
+    {
+      "id": "region-retrieval",
+      "name": "信息检索",
+      "parentId": "region-data",
+      "coreQuestion": "怎样从集合中找到满足信息需求的材料？",
+      "dimension": "候选获取与相关性判断",
+      "boundary": {
+        "include": [
+          "候选召回、相关性排序"
+        ],
+        "exclude": [
+          "原始数据持久化、答案生成"
+        ]
+      },
+      "reviewStatus": "candidate",
+      "rationale": "本轮真实技术试放形成的局部聚合候选，等待人工审核。"
+    },
+    {
+      "id": "region-decision",
+      "name": "规划与决策",
+      "parentId": "region-ai",
+      "coreQuestion": "怎样在目标和环境约束下选择行动？",
+      "dimension": "决策问题的观测条件",
+      "boundary": {
+        "include": [
+          "状态、行动、观测与回报的决策建模"
+        ],
+        "exclude": [
+          "工具调用协议与应用工作流编排"
+        ]
+      },
+      "reviewStatus": "candidate",
+      "rationale": "本轮真实技术试放形成的局部聚合候选，等待人工审核。"
     }
   ],
   "entities": [
     {
       "id": "entity-transformer",
       "name": "Transformer",
-      "aliases": ["Transformer 架构"],
+      "aliases": [
+        "Transformer 架构"
+      ],
       "nature": "神经网络架构",
       "definition": "一种基于自注意力机制的序列建模架构，包含编码器与解码器等结构。",
       "anchorRegionId": "region-deep-learning",
@@ -178,7 +321,9 @@
     {
       "id": "entity-bert",
       "name": "BERT",
-      "aliases": ["Bidirectional Encoder Representations from Transformers"],
+      "aliases": [
+        "Bidirectional Encoder Representations from Transformers"
+      ],
       "nature": "预训练语言模型",
       "definition": "基于 Transformer 编码器的预训练语言模型，主要用于自然语言理解任务。",
       "anchorRegionId": "region-nlp",
@@ -188,8 +333,11 @@
     },
     {
       "id": "entity-llm",
-      "name": "大语言模型（LLM）",
-      "aliases": ["LLM", "大语言模型"],
+      "name": "LLM",
+      "aliases": [
+        "LLM",
+        "大语言模型"
+      ],
       "nature": "语言模型",
       "definition": "参数规模较大、以理解和生成自然语言为主要能力的语言模型。",
       "anchorRegionId": "region-nlp",
@@ -203,8 +351,8 @@
       "aliases": [],
       "nature": "深度学习框架",
       "definition": "用于构建和训练神经网络模型的软件框架。",
-      "anchorRegionId": "region-ai",
-      "anchorBasis": "主要解决 AI 模型的构建与训练工程问题；它是框架，不是模型或架构。",
+      "anchorRegionId": "region-model-runtime",
+      "anchorBasis": "实现张量计算、自动微分和模型训练；主位置放在模型计算与执行的候选区域。",
       "reviewStatus": "candidate",
       "rationale": "用于区分框架身份；同时作为外部工程入口。",
       "reviewNote": "候选：作为 AI 区域的直接实体，待评审是否应另设 AI 工程问题域。"
@@ -223,18 +371,24 @@
     {
       "id": "entity-information-retrieval",
       "name": "信息检索",
-      "aliases": ["IR", "information retrieval"],
-      "nature": "领域/方法",
+      "aliases": [
+        "IR",
+        "information retrieval"
+      ],
+      "nature": "问题域概念",
       "definition": "从大规模信息集合中找出与查询相关的内容。",
-      "anchorRegionId": "region-data",
+      "anchorRegionId": "region-retrieval",
       "anchorBasis": "主要解决数据检索问题。",
       "reviewStatus": "candidate",
-      "rationale": "作为 RAG 卡片中的检索入口；向量检索是一种可选实现，本轮不单独建实体。"
+      "rationale": "作为 RAG 卡片中的检索入口；向量检索是一种可选实现，本轮不单独建实体。",
+      "reviewNote": "保留旧数据中的概念身份以供比较；是否仅用区域入口承载，待本轮审核。"
     },
     {
       "id": "entity-yolo",
       "name": "YOLO",
-      "aliases": ["You Only Look Once"],
+      "aliases": [
+        "You Only Look Once"
+      ],
       "nature": "目标检测模型系列",
       "definition": "以单阶段检测为特点的目标检测模型系列，输出目标类别与边界框。",
       "anchorRegionId": "region-object-detection",
@@ -244,14 +398,127 @@
     },
     {
       "id": "entity-sam",
-      "name": "SAM（Segment Anything Model）",
-      "aliases": ["Segment Anything Model", "SAM"],
+      "name": "SAM",
+      "aliases": [
+        "Segment Anything Model",
+        "SAM"
+      ],
       "nature": "图像分割模型",
       "definition": "可根据提示生成图像分割掩码的图像分割模型。",
       "anchorRegionId": "region-image-segmentation",
       "anchorBasis": "主要解决图像区域/像素级分割问题。",
       "reviewStatus": "candidate",
       "rationale": "用于路径 3 的分割对照。"
+    },
+    {
+      "id": "entity-cnn",
+      "name": "CNN",
+      "nature": "神经网络架构",
+      "anchorRegionId": "region-deep-learning",
+      "definition": "利用局部连接和共享卷积核处理网格结构数据中的模式。",
+      "aliases": [],
+      "anchorBasis": "利用局部连接和共享卷积核处理网格结构数据中的模式。",
+      "reviewStatus": "candidate",
+      "rationale": "作为可比较、可独立定位的真实技术候选。"
+    },
+    {
+      "id": "entity-rnn",
+      "name": "RNN",
+      "nature": "神经网络架构",
+      "anchorRegionId": "region-deep-learning",
+      "definition": "通过递归更新状态处理序列中的前后信息。",
+      "aliases": [],
+      "anchorBasis": "通过递归更新状态处理序列中的前后信息。",
+      "reviewStatus": "candidate",
+      "rationale": "作为可比较、可独立定位的真实技术候选。"
+    },
+    {
+      "id": "entity-embedding",
+      "name": "Embedding",
+      "nature": "向量表示概念",
+      "anchorRegionId": "region-representation",
+      "definition": "将对象映射为向量，保留任务需要的相似性或其他结构。",
+      "aliases": [],
+      "anchorBasis": "将对象映射为向量，保留任务需要的相似性或其他结构。",
+      "reviewStatus": "candidate",
+      "rationale": "作为可比较、可独立定位的真实技术候选。"
+    },
+    {
+      "id": "entity-fine-tuning",
+      "name": "Fine-tuning",
+      "nature": "模型训练方法",
+      "anchorRegionId": "region-adaptation",
+      "definition": "从已有模型权重继续训练，使其适应特定任务或领域。",
+      "aliases": [],
+      "anchorBasis": "从已有模型权重继续训练，使其适应特定任务或领域。",
+      "reviewStatus": "candidate",
+      "rationale": "作为可比较、可独立定位的真实技术候选。"
+    },
+    {
+      "id": "entity-lora",
+      "name": "LoRA",
+      "nature": "参数高效适配方法",
+      "anchorRegionId": "region-adaptation",
+      "definition": "冻结原权重，学习低秩更新，以较少训练参数适配模型。",
+      "aliases": [],
+      "anchorBasis": "冻结原权重，学习低秩更新，以较少训练参数适配模型。",
+      "reviewStatus": "candidate",
+      "rationale": "作为可比较、可独立定位的真实技术候选。"
+    },
+    {
+      "id": "entity-gpt",
+      "name": "GPT",
+      "nature": "语言模型家族",
+      "anchorRegionId": "region-nlp",
+      "definition": "通过自回归语言建模预测后续词元；这里表示模型家族。",
+      "aliases": [],
+      "anchorBasis": "通过自回归语言建模预测后续词元；这里表示模型家族。",
+      "reviewStatus": "candidate",
+      "rationale": "作为可比较、可独立定位的真实技术候选。"
+    },
+    {
+      "id": "entity-tensorflow",
+      "name": "TensorFlow",
+      "nature": "机器学习框架",
+      "anchorRegionId": "region-model-runtime",
+      "definition": "用软件实现张量计算、模型训练与执行。",
+      "aliases": [],
+      "anchorBasis": "用软件实现张量计算、模型训练与执行。",
+      "reviewStatus": "candidate",
+      "rationale": "作为可比较、可独立定位的真实技术候选。"
+    },
+    {
+      "id": "entity-vector-search",
+      "name": "向量检索",
+      "nature": "相似性检索方法",
+      "anchorRegionId": "region-retrieval",
+      "definition": "依据向量之间的距离或相似度寻找近邻。",
+      "aliases": [],
+      "anchorBasis": "依据向量之间的距离或相似度寻找近邻。",
+      "reviewStatus": "candidate",
+      "rationale": "作为可比较、可独立定位的真实技术候选。"
+    },
+    {
+      "id": "entity-mdp",
+      "name": "MDP",
+      "nature": "序贯决策模型",
+      "anchorRegionId": "region-decision",
+      "definition": "用状态、动作、转移和回报描述序贯决策问题。",
+      "aliases": [],
+      "anchorBasis": "用状态、动作、转移和回报描述序贯决策问题。",
+      "reviewStatus": "candidate",
+      "rationale": "作为可比较、可独立定位的真实技术候选。"
+    },
+    {
+      "id": "entity-pomdp",
+      "name": "POMDP",
+      "nature": "部分可观测决策模型",
+      "anchorRegionId": "region-decision",
+      "definition": "真实状态不能直接观察时，依据观测与历史作序贯决策。",
+      "aliases": [],
+      "anchorBasis": "真实状态不能直接观察时，依据观测与历史作序贯决策。",
+      "reviewStatus": "candidate",
+      "rationale": "作为可比较、可独立定位的真实技术候选。"
     }
   ],
   "relations": [
@@ -293,13 +560,109 @@
       "explanation": "PyTorch 的常规使用依赖 Python 运行时；这不是学习前置关系。",
       "reviewStatus": "candidate",
       "reviewNote": "候选：依赖范围限定为常规 Python 运行环境。"
+    },
+    {
+      "id": "relation-gpt-transformer",
+      "from": "entity-gpt",
+      "to": "entity-transformer",
+      "predicate": "采用解码器结构",
+      "family": "Association",
+      "direction": "gpt → transformer",
+      "scope": "早期 GPT 的架构设计",
+      "necessity": "可选",
+      "explanation": "语言模型使用架构提供的信息交互机制。",
+      "reviewStatus": "candidate",
+      "reviewNote": "本轮候选联系，等待人工审核。"
+    },
+    {
+      "id": "relation-tensorflow-bert",
+      "from": "entity-tensorflow",
+      "to": "entity-bert",
+      "predicate": "可用于实现",
+      "family": "Association",
+      "direction": "tensorflow → bert",
+      "scope": "BERT 的软件实现方案之一",
+      "necessity": "可选",
+      "explanation": "可以选择不同框架实现同一种模型。",
+      "reviewStatus": "candidate",
+      "reviewNote": "本轮候选联系，等待人工审核。"
+    },
+    {
+      "id": "relation-lora-finetune",
+      "from": "entity-lora",
+      "to": "entity-fine-tuning",
+      "predicate": "可用于参数高效微调",
+      "family": "Association",
+      "direction": "lora → fine-tuning",
+      "scope": "使用 LoRA 进行模型适配时",
+      "necessity": "可选",
+      "explanation": "低秩更新是一种参数高效适配方式。",
+      "reviewStatus": "candidate",
+      "reviewNote": "本轮候选联系，等待人工审核。"
+    },
+    {
+      "id": "relation-vector-embedding",
+      "from": "entity-vector-search",
+      "to": "entity-embedding",
+      "predicate": "以向量表示作为输入",
+      "family": "Association",
+      "direction": "vector-search → embedding",
+      "scope": "使用嵌入进行语义检索时",
+      "necessity": "可选",
+      "explanation": "先表示对象，再按选定的相似度检索；向量检索本身也适用于其他向量。",
+      "reviewStatus": "candidate",
+      "reviewNote": "本轮候选联系，等待人工审核。"
+    },
+    {
+      "id": "relation-vector-ir",
+      "from": "entity-vector-search",
+      "to": "entity-information-retrieval",
+      "predicate": "可用于候选召回",
+      "family": "Association",
+      "direction": "vector-search → information-retrieval",
+      "scope": "向量检索型信息检索系统",
+      "necessity": "可选",
+      "explanation": "向量近邻可成为候选获取的一种方式。",
+      "reviewStatus": "candidate",
+      "reviewNote": "本轮候选联系，等待人工审核。"
+    },
+    {
+      "id": "relation-pomdp-mdp",
+      "from": "entity-pomdp",
+      "to": "entity-mdp",
+      "predicate": "扩展观测设定",
+      "family": "Association",
+      "direction": "pomdp → mdp",
+      "scope": "部分可观测的序贯决策建模",
+      "necessity": "可选",
+      "explanation": "POMDP 对状态观测增加约束，决策要考虑对状态的判断。",
+      "reviewStatus": "candidate",
+      "reviewNote": "本轮候选联系，等待人工审核。"
+    },
+    {
+      "id": "relation-retrieval-context-llm",
+      "from": "entity-information-retrieval",
+      "to": "entity-llm",
+      "predicate": "提供检索材料（RAG）",
+      "family": "Association",
+      "direction": "信息检索 → LLM",
+      "scope": "RAG 文档问答示例：检索结果经整理后作为生成模型的输入上下文；不代表所有检索任务都需要语言模型。",
+      "necessity": "可选",
+      "explanation": "系统将检索到的相关段落和用户问题一起交给生成式语言模型，使回答可以参考外部材料。这里描述特定系统中的协作关系，不改变两个对象的主位置。",
+      "reviewStatus": "candidate",
+      "reviewNote": "本轮推荐的场景限定关系，等待用户审核；原理参考 https://arxiv.org/abs/2005.11401。"
     }
   ],
   "cards": [
     {
       "id": "card-rag",
-      "title": "RAG（检索增强生成）",
-      "searchTerms": ["RAG", "检索增强生成", "retrieval augmented generation", "文档问答"],
+      "title": "RAG",
+      "searchTerms": [
+        "RAG",
+        "检索增强生成",
+        "retrieval augmented generation",
+        "文档问答"
+      ],
       "scenario": "文档问答：用户提问后，系统先从文档中检索相关段落，再把段落作为上下文交给生成模型组织回答。",
       "steps": [
         {
@@ -323,11 +686,111 @@
         {
           "targetId": "entity-llm",
           "label": "生成模型（大语言模型）"
+        },
+        {
+          "targetId": "entity-vector-search",
+          "label": "向量检索：一种可选方式"
+        },
+        {
+          "targetId": "entity-embedding",
+          "label": "理解向量表示"
         }
       ],
       "notes": "RAG 在本轮只作为搜索解释卡片，不建立独立区域或实体。具体向量数据库产品未进入样本；若后续展示，必须注明仅在向量检索型 RAG 下可选。",
       "reviewStatus": "candidate",
-      "reviewNote": "候选：卡片只引用已有对象；地图上不因卡片共同出现而画关系线。"
+      "reviewNote": "候选：卡片只引用已有对象；地图上不因卡片共同出现而画关系线。",
+      "subtitle": "检索增强生成"
+    },
+    {
+      "id": "card-nlp",
+      "title": "NLP",
+      "subtitle": "自然语言处理",
+      "searchTerms": [
+        "NLP",
+        "自然语言处理"
+      ],
+      "scenario": "语言模型、文本理解与语言生成共同构成自然语言处理中的一部分。先从已有模型理解它们的差异。",
+      "steps": [
+        {
+          "title": "从对象理解问题",
+          "body": "BERT 强调上下文语言表示，GPT 展示自回归语言建模；这些只是 NLP 的局部切面，不代表该领域的全部内容。"
+        }
+      ],
+      "entries": [
+        {
+          "targetId": "entity-bert",
+          "label": "BERT：上下文语言表示"
+        },
+        {
+          "targetId": "entity-gpt",
+          "label": "GPT：自回归语言建模"
+        },
+        {
+          "targetId": "entity-llm",
+          "label": "LLM：语言模型类别"
+        }
+      ],
+      "notes": "该概念通过已有内容和关系形成观察视图。",
+      "reviewStatus": "candidate",
+      "reviewNote": "候选解释入口。"
+    },
+    {
+      "id": "card-agent",
+      "title": "Agent",
+      "subtitle": "从观测到行动",
+      "searchTerms": [
+        "Agent",
+        "从观测到行动"
+      ],
+      "scenario": "在这里观察一个智能体的决策问题。MDP 与 POMDP 分别帮助解释状态可观测与部分可观测的情况。具体 LLM 工具调用仍待扩展。",
+      "steps": [
+        {
+          "title": "先理解决策设定",
+          "body": "这里用 MDP 与 POMDP 比较状态是否直接可观测。它们是解释决策问题的模型，并不是所有 Agent 的必备实现。"
+        }
+      ],
+      "entries": [
+        {
+          "targetId": "entity-mdp",
+          "label": "完全可观测的决策问题"
+        },
+        {
+          "targetId": "entity-pomdp",
+          "label": "部分可观测的决策问题"
+        }
+      ],
+      "notes": "该概念通过已有内容和关系形成观察视图。",
+      "reviewStatus": "candidate",
+      "reviewNote": "候选解释入口。"
+    },
+    {
+      "id": "card-vision",
+      "title": "视觉 AI",
+      "subtitle": "检测与分割",
+      "searchTerms": [
+        "视觉 AI",
+        "检测与分割"
+      ],
+      "scenario": "同一幅图像可以回答不同问题：物体在哪里，或哪些像素属于这个物体。",
+      "steps": [
+        {
+          "title": "比较输出",
+          "body": "点击 YOLO 看检测框，点击 SAM 看分割掩码。示意图用于解释任务差别，不是模型推理结果。"
+        }
+      ],
+      "entries": [
+        {
+          "targetId": "entity-yolo",
+          "label": "YOLO：给出类别与检测框"
+        },
+        {
+          "targetId": "entity-sam",
+          "label": "SAM：按提示给出分割掩码"
+        }
+      ],
+      "notes": "该概念通过已有内容和关系形成观察视图。",
+      "reviewStatus": "candidate",
+      "reviewNote": "候选解释入口。"
     }
   ]
 }

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TechMap · AI 认知宇宙</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#e9f1fe;background:#070f1d;font:14px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;--teal:#72ecd2;--line:#243449;--muted:#97acc6;color-scheme:dark}
+button,input,select{color:inherit;font:inherit;border:1px solid #304059;border-radius:9px;background:#121f32;padding:6px 11px;cursor:pointer}input{cursor:text}
+button:hover,select:hover,button:focus-visible{background:#1d344a;border-color:#77cddd}button:disabled{opacity:.4}
+button.on,.cta{background:var(--teal);color:#08252a;font-weight:600;border-color:transparent}button.on:hover,.cta:hover{background:#9cf5e0}
+header,nav,.row,#routes,.tools,footer{display:flex;align-items:center;gap:9px}
+header,nav{padding:0 22px;border-bottom:1px solid var(--line);background:#0c1727}
+header{height:68px}header b{font-size:21px;letter-spacing:-.6px}.brand{padding-left:13px;margin-left:8px;border-left:1px solid #38445a;font-size:13px;color:#bdcde0}
+#routes{margin:auto;gap:5px}#routes button{border:0;font-size:13px;background:transparent;color:#b4c7dc}
+#routes button:hover,#routes .on{background:#173939;color:var(--teal)}
+.search{position:relative}input{width:235px;padding:8px 12px}#results{position:absolute;z-index:10;right:0;top:43px;width:min(410px,92vw);max-height:60vh;overflow:auto;background:#0e2036;box-shadow:0 12px 48px #0009}
+#results button{width:100%;text-align:left;border-radius:0}
+nav{height:52px;font-size:13px;white-space:nowrap;overflow:auto}nav button{font-size:13px;padding:4px 9px}#crumb button{border:none;background:none;color:#b9cde5}#crumb button:hover,#crumb button:last-child{color:var(--teal)}
+#crumb{overflow:auto;scrollbar-width:none}#reset{margin-left:auto}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(326px,26vw,402px);height:calc(100dvh - 120px);min-height:565px}
+section{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 48% 45%,#102741,#091728 55%,#060e1c)}
+#map{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}#map:active{cursor:grabbing}
+.node,.edge{cursor:pointer;outline:none}.node:focus-visible circle,.node:hover circle,.edge:hover path{stroke:white}
+text{user-select:none;pointer-events:none}section .tools{position:absolute;top:16px;right:18px;gap:5px;font-size:12px}.tools button,.tools select{padding:6px 10px;background-color:#0e1d30}.tools .on{background:var(--teal)}
+#scope{position:absolute;left:22px;top:14px;pointer-events:none}h1,h2,h3,p{margin:0}h1{font-size:21px;line-height:1.5}#scope small,.eyebrow{font-size:11px;letter-spacing:1.7px;color:var(--teal)}
+footer{position:absolute;left:18px;right:18px;bottom:14px;color:var(--muted);font-size:12px;flex-wrap:wrap}
+footer button{padding:4px 10px}#scale{margin-left:auto}#legend{position:absolute;bottom:58px;left:22px;display:flex;gap:16px;flex-wrap:wrap;pointer-events:none;font-size:12px}
+aside{border-left:1px solid var(--line);background:#0d192a;overflow:auto;padding:24px;scrollbar-width:thin;scrollbar-color:#324660 #101d30}
+h2{font-size:23px;line-height:1.4;margin:6px 0 8px}h3{font-size:14px;margin:14px 0 6px}
+p{font-size:13px;color:#bdcde1;line-height:1.78;margin:7px 0}.lead{font-size:14px;color:#d7e5f7}
+small{color:var(--muted);font-size:12px}a,summary{color:var(--teal);cursor:pointer}hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+.card{display:block;width:100%;padding:9px 12px;text-align:left;margin:6px 0;background:#111f33;border-color:#263951;font-size:13px}
+.card:hover,.current{border-color:var(--teal)}.card b{color:#ffd397;font-weight:500}.card span{float:right;color:var(--teal)}.row{flex-wrap:wrap}.row button{font-size:13px}.action{margin:14px 0}.action button{flex:1}
+#guide{position:absolute;left:50%;bottom:58px;transform:translateX(-50%);border:1px solid #36576b;border-radius:14px;background:#0c1c2ff5;min-width:58%;padding:10px 14px;box-shadow:0 16px 60px #02091366}
+#guide .row{flex-wrap:nowrap}#guide div div{flex:1}#guide b{font-size:13px}#guide button{white-space:nowrap}#guide small{display:block}
+.diagram{display:block;width:100%;background:#081523;border:1px solid #243e56;border-radius:12px;margin:15px 0 7px}
+.info{background:#13283a;border-radius:10px;padding:10px 13px;margin:12px 0}
+@media(max-width:1150px){.brand{display:none}input{width:185px}header{padding:0 12px}#routes button{padding:6px}#scope{top:10px}.tools select{max-width:100px}}
+@media(max-width:950px){header{height:auto;flex-wrap:wrap;padding:8px 12px}#routes{order:3;width:100%;overflow:auto;white-space:nowrap}.search{margin-left:auto}main{display:block;height:auto}section{height:74vh;min-height:590px}aside{border:0;border-top:1px solid var(--line)}nav{padding:0 10px}#scope{left:12px}section .tools{top:66px;left:12px;right:auto}#legend{gap:7px}#guide{width:94%}footer{gap:5px}.hint{display:none}h1{font-size:18px}}
+</style>
+<header><svg width="32" height="32" viewBox="0 0 32 32" stroke="#7eeddb" fill="none" stroke-width="1.6"><ellipse cx="16" cy="16" rx="15" ry="7" transform="rotate(-36 16 16)"/><ellipse cx="16" cy="16" rx="15" ry="7" transform="rotate(36 16 16)"/><circle cx="16" cy="16" r="3" fill="#7eeddb"/></svg><b>TechMap</b><span class="brand">AI 认知宇宙</span><div id="routes"></div><div class="search"><input type="search" id="query" placeholder="搜索技术与概念　 /" aria-label="搜索技术与概念"><div id="results"></div></div></header>
+<nav><button id="back">← 返回</button><button id="home">AI 全景</button><div id="crumb"></div><button id="reset">复位</button></nav>
+<main><section><svg id="map" xmlns="http://www.w3.org/2000/svg" aria-label="三维技术空间"></svg>
+<div id="scope"></div><div class="tools"><select id="filter" aria-label="观察技术关系"><option value="all">全部联系</option><option value="base">基础与计算</option><option value="part">组成与采用</option><option value="use">技术协作</option><option value="off">关闭连线</option></select><button id="context" class="on">背景</button><button id="dim">3D</button></div>
+<div id="legend"></div><div id="guide" hidden></div><footer><span class="hint">拖动旋转 · Shift 平移 · 滚轮深入 · 双击展开</span><span id="scale"></span><button id="minus">−</button><button id="plus">＋</button><button id="up">上层</button></footer></section><aside id="panel"></aside></main>
+<script>const DATA=/*DATA*/;
+/*JS*/</script></html>

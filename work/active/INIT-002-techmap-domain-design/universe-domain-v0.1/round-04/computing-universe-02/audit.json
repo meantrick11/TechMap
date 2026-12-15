@@ -1,0 +1,672 @@
+{
+  "source": "computing-universe-01",
+  "sha256": "241eb0861e4e07024e34cb0bbbef6c309c2503cc5255f318d6505ad878011223",
+  "moves": [
+    {
+      "id": "priority-queue",
+      "from": [
+        "@",
+        "data-structures",
+        "priority-queue"
+      ],
+      "to": [
+        "@",
+        "data-structures",
+        "adt",
+        "priority-queue"
+      ]
+    },
+    {
+      "id": "instruction-set-architecture",
+      "from": [
+        "@",
+        "macro-hardware",
+        "instruction-set-architecture"
+      ],
+      "to": [
+        "@",
+        "macro-hardware",
+        "computer-architecture",
+        "instruction-set-architecture"
+      ]
+    },
+    {
+      "id": "cpu-pipeline",
+      "from": [
+        "@",
+        "macro-hardware",
+        "cpu-pipeline"
+      ],
+      "to": [
+        "@",
+        "macro-hardware",
+        "computer-architecture",
+        "cpu-pipeline"
+      ]
+    },
+    {
+      "id": "cpu-cache",
+      "from": [
+        "@",
+        "macro-hardware",
+        "cpu-cache"
+      ],
+      "to": [
+        "@",
+        "macro-hardware",
+        "computer-architecture",
+        "cpu-cache"
+      ]
+    }
+  ],
+  "additions": [
+    {
+      "id": "discrete-math",
+      "label": "离散数学",
+      "name": "离散数学 · Discrete mathematics",
+      "aliases": [
+        "Discrete mathematics"
+      ],
+      "summary": "研究可逐个区分的对象及其关系。",
+      "detail": "从命题如何组合到顶点怎样连接。连续函数的变化率留在微分学。",
+      "refs": [
+        "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/"
+      ],
+      "origin": "02 待审",
+      "members": [
+        "graph-theory",
+        "propositional-logic"
+      ],
+      "path": [
+        "@",
+        "macro-math",
+        "discrete-math"
+      ]
+    },
+    {
+      "id": "graph-theory",
+      "label": "图论",
+      "name": "图论 · Graph theory",
+      "aliases": [
+        "Graph theory"
+      ],
+      "summary": "用顶点与边研究连通、路径和结构。",
+      "detail": "同一张图可以用邻接表或矩阵保存。图论关心结构性质，表示方法可在数据结构中找到。",
+      "refs": [
+        "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/"
+      ],
+      "origin": "02 待审",
+      "members": [],
+      "path": [
+        "@",
+        "macro-math",
+        "discrete-math",
+        "graph-theory"
+      ]
+    },
+    {
+      "id": "propositional-logic",
+      "label": "命题逻辑",
+      "name": "命题逻辑 · Propositional logic",
+      "aliases": [
+        "Propositional logic"
+      ],
+      "summary": "研究命题经否定、合取等运算组合后的真假与推理。",
+      "detail": "一个公式何时为真与用何种电路实现它，是两个可分别讨论的问题。",
+      "refs": [
+        "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/"
+      ],
+      "origin": "02 待审",
+      "members": [],
+      "path": [
+        "@",
+        "macro-math",
+        "discrete-math",
+        "propositional-logic"
+      ]
+    },
+    {
+      "id": "statistics",
+      "label": "统计学",
+      "name": "统计学 · Statistics",
+      "aliases": [
+        "Statistics"
+      ],
+      "summary": "从样本估计总体特征，表达结论的不确定性。",
+      "detail": "给定概率模型预测样本与根据样本反推未知参数形成对照。这里先讲推断，未展开方法体系。",
+      "refs": [
+        "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/"
+      ],
+      "origin": "02 待审",
+      "members": [],
+      "path": [
+        "@",
+        "macro-math",
+        "statistics"
+      ]
+    },
+    {
+      "id": "digital-logic",
+      "label": "数字逻辑",
+      "name": "数字逻辑 · Digital logic",
+      "aliases": [
+        "Digital logic"
+      ],
+      "summary": "用离散信号构成可以运算、保存状态的电路。",
+      "detail": "比较输出只看当前输入的电路和需要记住过去的电路。指令含义由体系结构规定。",
+      "refs": [
+        "https://www.nand2tetris.org/course",
+        "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/"
+      ],
+      "origin": "02 待审",
+      "members": [
+        "combinational-circuit",
+        "sequential-circuit"
+      ],
+      "path": [
+        "@",
+        "macro-hardware",
+        "digital-logic"
+      ]
+    },
+    {
+      "id": "combinational-circuit",
+      "label": "组合逻辑电路",
+      "name": "组合逻辑电路 · Combinational circuit",
+      "aliases": [
+        "Combinational circuit"
+      ],
+      "summary": "稳定后的输出只由当前输入决定。",
+      "detail": "例如二进制加法器根据输入位和进位产生和及进位。无需为每一种位宽建立身份。",
+      "refs": [
+        "https://www.nand2tetris.org/course",
+        "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/"
+      ],
+      "origin": "02 待审",
+      "members": [],
+      "path": [
+        "@",
+        "macro-hardware",
+        "digital-logic",
+        "combinational-circuit"
+      ]
+    },
+    {
+      "id": "sequential-circuit",
+      "label": "时序逻辑电路",
+      "name": "时序逻辑电路 · Sequential circuit",
+      "aliases": [
+        "Sequential circuit"
+      ],
+      "summary": "输出或下一状态还取决于已经保存的状态。",
+      "detail": "例如计数器在时钟边沿依据旧值更新。能保存状态是它与纯组合加法器的区别。",
+      "refs": [
+        "https://www.nand2tetris.org/course",
+        "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/"
+      ],
+      "origin": "02 待审",
+      "members": [],
+      "path": [
+        "@",
+        "macro-hardware",
+        "digital-logic",
+        "sequential-circuit"
+      ]
+    },
+    {
+      "id": "computer-architecture",
+      "label": "计算机体系结构",
+      "name": "计算机体系结构 · Computer architecture",
+      "aliases": [
+        "Computer architecture"
+      ],
+      "summary": "研究机器向程序提供的接口以及如何组织硬件执行计算。",
+      "detail": "指令集约定可见行为，流水线和缓存体现实现取舍。同一指令集可以有多种实现。",
+      "refs": [
+        "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/"
+      ],
+      "origin": "02 待审",
+      "members": [
+        "instruction-set-architecture",
+        "cpu-pipeline",
+        "cpu-cache"
+      ],
+      "path": [
+        "@",
+        "macro-hardware",
+        "computer-architecture"
+      ]
+    },
+    {
+      "id": "os-kernels",
+      "label": "操作系统内核",
+      "name": "操作系统内核 · Operating system kernels",
+      "aliases": [
+        "Operating system kernels"
+      ],
+      "summary": "管理处理器、内存和设备并提供系统调用的核心软件。",
+      "detail": "比较内核实现。发行版、桌面和一般应用软件另有边界。",
+      "refs": [
+        "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+        "https://pdos.csail.mit.edu/6.828/2025/xv6.html",
+        "https://docs.kernel.org/mm/index.html"
+      ],
+      "origin": "02 待审",
+      "members": [
+        "linux-kernel",
+        "xv6"
+      ],
+      "path": [
+        "@",
+        "macro-os",
+        "os-kernels"
+      ]
+    },
+    {
+      "id": "linux-kernel",
+      "label": "Linux 内核",
+      "name": "Linux 内核 · Linux kernel",
+      "aliases": [
+        "Linux kernel"
+      ],
+      "summary": "用于多种设备与服务器的通用操作系统内核。",
+      "detail": "可从进程地址空间和内存管理认识内核职责。此处只指内核，不含整个发行版。",
+      "refs": [
+        "https://docs.kernel.org/mm/index.html"
+      ],
+      "origin": "02 待审",
+      "members": [],
+      "path": [
+        "@",
+        "macro-os",
+        "os-kernels",
+        "linux-kernel"
+      ]
+    },
+    {
+      "id": "xv6",
+      "label": "xv6",
+      "name": "xv6 · xv6 teaching kernel",
+      "aliases": [
+        "xv6 teaching kernel"
+      ],
+      "summary": "用于研究操作系统原理的小型教学系统，此处聚焦其内核。",
+      "detail": "MIT 当前教学实现面向 RISC-V。可对照 Linux 理解相同内核职责的不同实现规模。",
+      "refs": [
+        "https://pdos.csail.mit.edu/6.828/2025/xv6.html"
+      ],
+      "origin": "02 待审",
+      "members": [],
+      "path": [
+        "@",
+        "macro-os",
+        "os-kernels",
+        "xv6"
+      ]
+    },
+    {
+      "id": "java-language",
+      "label": "Java 语言",
+      "name": "Java 语言 · Java",
+      "aliases": [
+        "Java"
+      ],
+      "summary": "以类和接口等构造组织程序的静态类型语言。",
+      "detail": "语言规范规定源程序的含义。javac 是翻译工具，JVM 规定执行环境，三者可独立定位。",
+      "refs": [
+        "https://docs.oracle.com/javase/specs/jls/se21/html/index.html",
+        "https://docs.oracle.com/en/java/javase/21/docs/specs/man/javac.html"
+      ],
+      "origin": "02 待审",
+      "members": [],
+      "path": [
+        "@",
+        "macro-programs",
+        "java-language"
+      ]
+    },
+    {
+      "id": "jvm",
+      "label": "Java 虚拟机",
+      "name": "Java 虚拟机 · JVM",
+      "aliases": [
+        "JVM"
+      ],
+      "summary": "规定类文件格式、指令和运行时数据区的抽象机器。",
+      "detail": "JVM 可以执行由其他语言编译得到的兼容类文件。具体实现的垃圾回收策略留在详情。",
+      "refs": [
+        "https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html"
+      ],
+      "origin": "02 待审",
+      "members": [],
+      "path": [
+        "@",
+        "macro-programs",
+        "jvm"
+      ]
+    },
+    {
+      "id": "javac",
+      "label": "javac",
+      "name": "javac · Java compiler tool",
+      "aliases": [
+        "Java compiler tool"
+      ],
+      "summary": "将 Java 源声明编译为类文件的具体编译器。",
+      "detail": "例如把一个类编译为 .class 文件。类文件由虚拟机加载执行，编译器本身不承担这一职责。",
+      "refs": [
+        "https://docs.oracle.com/en/java/javase/21/docs/specs/man/javac.html",
+        "https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html"
+      ],
+      "origin": "02 待审",
+      "members": [],
+      "path": [
+        "@",
+        "macro-programs",
+        "compiler",
+        "javac"
+      ]
+    },
+    {
+      "id": "postgresql",
+      "label": "PostgreSQL",
+      "name": "PostgreSQL · Postgres",
+      "aliases": [
+        "Postgres"
+      ],
+      "summary": "采用客户端与服务器架构的对象关系数据库系统。",
+      "detail": "客户端将请求交给服务器进程。可以通过网络连接，同机也可使用本地套接字。",
+      "refs": [
+        "https://www.postgresql.org/docs/current/tutorial-arch.html"
+      ],
+      "origin": "02 待审",
+      "members": [],
+      "path": [
+        "@",
+        "data-management",
+        "dbms",
+        "relational-databases",
+        "postgresql"
+      ]
+    },
+    {
+      "id": "sqlite",
+      "label": "SQLite",
+      "name": "SQLite · SQLite 3",
+      "aliases": [
+        "SQLite 3"
+      ],
+      "summary": "直接在调用程序的进程内执行的嵌入式 SQL 数据库引擎。",
+      "detail": "应用可直接读写数据库文件，无需单独的数据库服务器进程。嵌入方式不改变其关系表模型。",
+      "refs": [
+        "https://www.sqlite.org/serverless.html"
+      ],
+      "origin": "02 待审",
+      "members": [],
+      "path": [
+        "@",
+        "data-management",
+        "dbms",
+        "relational-databases",
+        "sqlite"
+      ]
+    },
+    {
+      "id": "clang",
+      "label": "Clang",
+      "name": "Clang · Clang compiler",
+      "aliases": [
+        "Clang compiler"
+      ],
+      "summary": "面向 C、C++ 等语言的编译器。",
+      "detail": "比较处理的源语言与目标形式。同样是编译器，不必输出 Java 类文件。",
+      "refs": [
+        "https://clang.llvm.org/docs/UsersManual.html"
+      ],
+      "origin": "02 待审",
+      "members": [],
+      "path": [
+        "@",
+        "macro-programs",
+        "compiler",
+        "clang"
+      ]
+    },
+    {
+      "id": "adt",
+      "label": "抽象数据类型",
+      "name": "抽象数据类型 · Abstract data type",
+      "aliases": [
+        "Abstract data type"
+      ],
+      "summary": "用可执行的操作和结果约束来规定一种数据对象。",
+      "detail": "先比较谁应当先取出，不限定存放方式。数组或链表都可支撑多种契约。",
+      "refs": [
+        "https://xlinux.nist.gov/dads/HTML/abstractDataType.html",
+        "https://opendatastructures.org/versions/edition-0.1f/ods-cpp.pdf#page=19"
+      ],
+      "origin": "02 待审",
+      "members": [
+        "stack",
+        "queue",
+        "priority-queue"
+      ],
+      "path": [
+        "@",
+        "data-structures",
+        "adt"
+      ]
+    },
+    {
+      "id": "stack",
+      "label": "栈",
+      "name": "栈 · Stack",
+      "aliases": [
+        "Stack"
+      ],
+      "summary": "后放入的元素先取出。",
+      "detail": "入栈和出栈只在栈顶进行。这里讨论操作契约，调用栈是使用场景。",
+      "refs": [
+        "https://xlinux.nist.gov/dads/HTML/abstractDataType.html",
+        "https://opendatastructures.org/versions/edition-0.1f/ods-cpp.pdf#page=19"
+      ],
+      "origin": "02 待审",
+      "members": [],
+      "path": [
+        "@",
+        "data-structures",
+        "adt",
+        "stack"
+      ]
+    },
+    {
+      "id": "queue",
+      "label": "队列",
+      "name": "队列 · FIFO queue",
+      "aliases": [
+        "FIFO queue"
+      ],
+      "summary": "先放入的元素先取出。",
+      "detail": "这里限定先进先出。按优先键取出的情形单独比较。",
+      "refs": [
+        "https://xlinux.nist.gov/dads/HTML/abstractDataType.html",
+        "https://opendatastructures.org/versions/edition-0.1f/ods-cpp.pdf#page=19"
+      ],
+      "origin": "02 待审",
+      "members": [],
+      "path": [
+        "@",
+        "data-structures",
+        "adt",
+        "queue"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "id": "CU201",
+      "a": "javac",
+      "b": "java-language",
+      "v": "可编译的源语言是",
+      "note": "以 Java SE 21 工具为例，输入为源文件，输出为类文件。",
+      "why": "区分语言规范与执行翻译的程序。",
+      "refs": [
+        "https://docs.oracle.com/en/java/javase/21/docs/specs/man/javac.html",
+        "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+      ],
+      "kind": "Association",
+      "origin": "02 候选",
+      "display": "link",
+      "group": "基础实例"
+    },
+    {
+      "id": "CU202",
+      "a": "javac",
+      "b": "jvm",
+      "v": "编译输出可供以下机器加载",
+      "note": "类文件版本必须兼容。这里表示产物的目标，不表示编译器负责运行程序。",
+      "why": "区分编译和执行，也不要求所有 JVM 输入都来自 javac。",
+      "refs": [
+        "https://docs.oracle.com/en/java/javase/21/docs/specs/man/javac.html",
+        "https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html"
+      ],
+      "kind": "Association",
+      "origin": "02 候选",
+      "display": "link",
+      "group": "基础实例"
+    },
+    {
+      "id": "CU203",
+      "a": "postgresql",
+      "b": "tcp",
+      "v": "可选用的传输协议包括",
+      "note": "仅当服务器监听 IP 地址并允许相应连接时。同机连接可选 Unix 域套接字。",
+      "why": "远程数据库会话借用传输能力，数据库事务语义仍由数据库处理。",
+      "refs": [
+        "https://www.postgresql.org/docs/current/tutorial-arch.html",
+        "https://www.postgresql.org/docs/current/runtime-config-connection.html",
+        "https://www.rfc-editor.org/rfc/rfc9293.html"
+      ],
+      "kind": "Association",
+      "origin": "02 候选",
+      "display": "link",
+      "group": "基础实例"
+    }
+  ],
+  "positions": {
+    "macro-math": [
+      -1.12,
+      1.02,
+      -0.14,
+      "保留理论侧的共享基础。离散结构靠近计算理论，优化与 AI 的远距联系由具体方法说明。"
+    ],
+    "computation-theory": [
+      -0.56,
+      0.89,
+      -0.06,
+      "靠近数学和算法，以可计算性和资源界限区别具体求解。"
+    ],
+    "algorithms": [
+      -0.99,
+      0.47,
+      0.04,
+      "与数据结构邻近。路径搜索要决定访问顺序，优先队列可支持选择。"
+    ],
+    "data-structures": [
+      -0.48,
+      0.39,
+      0.08,
+      "在算法与数据管理之间。存取结构可以服务多种算法和索引。"
+    ],
+    "macro-hardware": [
+      1.09,
+      1.02,
+      0.12,
+      "机器侧的基础。指令接口连接编译与系统软件，逻辑电路解释机器如何实现。"
+    ],
+    "macro-os": [
+      1.12,
+      0.45,
+      0.11,
+      "靠近机器和网络，内核管理处理器和内存，并可向应用提供通信接口。"
+    ],
+    "macro-programs": [
+      0.18,
+      0.61,
+      -0.09,
+      "在形式理论和机器之间。语言规定表达方式，实现负责翻译和执行。"
+    ],
+    "macro-software": [
+      0.08,
+      0.13,
+      -0.17,
+      "靠近语言实现，保留需求、验证和长期演化的独立视角。"
+    ],
+    "parallel-computing": [
+      0.64,
+      0.37,
+      0.18,
+      "靠近处理器与分布式协作。核间和机间都能拆分工作。"
+    ],
+    "macro-network": [
+      1.36,
+      -0.02,
+      0.03,
+      "贴近系统和分布式协作。传输能送达字节，不能单独保证副本一致。"
+    ],
+    "distributed-computing": [
+      0.84,
+      -0.12,
+      0.12,
+      "在并行与网络之间。并发任务跨机后还要处理失效和副本分歧。"
+    ],
+    "computer-security": [
+      1.19,
+      -0.49,
+      -0.09,
+      "靠近网络、系统和隐私。访问控制可保护服务，但安全也覆盖本地资源。"
+    ],
+    "information-privacy": [
+      0.78,
+      -0.78,
+      -0.13,
+      "邻近安全与交互设计。数据收集本身也可能产生风险。"
+    ],
+    "data-management": [
+      -0.54,
+      -0.1,
+      0.12,
+      "在数据结构与检索之间。数据能保存、能取回和结果相关是不同目标。"
+    ],
+    "ir": [
+      -0.99,
+      -0.45,
+      0.14,
+      "索引连接存储与查找，学习模型可以参与排序。"
+    ],
+    "macro-ai": [
+      -1.26,
+      -0.97,
+      0.03,
+      "靠近检索与图形学。学习可用于排序或生成图像，算法和数学仍有独立位置。"
+    ],
+    "computer-graphics": [
+      -0.55,
+      -1.07,
+      -0.13,
+      "沿图像生成接近可视化和 AI，渲染也可以完全不依赖学习模型。"
+    ],
+    "visualization": [
+      -0.07,
+      -0.71,
+      -0.06,
+      "居于数据与图形表达之间。编码设计要结合人的分析任务。"
+    ],
+    "macro-hci": [
+      0.29,
+      -1.06,
+      0.04,
+      "贴近可视化。人的任务与反馈也可用于非视觉界面。"
+    ]
+  }
+}

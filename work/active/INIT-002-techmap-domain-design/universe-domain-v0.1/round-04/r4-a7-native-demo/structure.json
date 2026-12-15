@@ -1,0 +1,6957 @@
+{
+  "positions": {
+    "ir": [
+      -3,
+      2,
+      -0.55
+    ],
+    "ml": [
+      0,
+      2.45,
+      0.85
+    ],
+    "computer-vision": [
+      3,
+      2,
+      -0.25
+    ],
+    "data-structures": [
+      -3.2,
+      0.05,
+      0.7
+    ],
+    "search": [
+      -0.65,
+      -0.12,
+      -0.7
+    ],
+    "opt": [
+      2.35,
+      0.1,
+      0.55
+    ],
+    "macro-math": [
+      0,
+      -2,
+      0.15
+    ]
+  },
+  "units": {
+    "ir": {
+      "id": "ir",
+      "name": "信息检索",
+      "label": "信息检索",
+      "aliases": [],
+      "summary": "从信息集合中找到并组织与需求相关的内容。当前以文本检索及向量近邻技术为样本。",
+      "sourceIds": [
+        "INDEX",
+        "TFIDF",
+        "BM25",
+        "COS"
+      ],
+      "path": [
+        "ir"
+      ],
+      "previousPath": [
+        "macro-data",
+        "ir"
+      ],
+      "members": [
+        "ir-score",
+        "ir-index",
+        "ir-evaluation"
+      ],
+      "rule": "按检索环节组织，区分查找、相关性评分与结果评价。通用数据库不并入。",
+      "status": "试放待审"
+    },
+    "ml": {
+      "id": "ml",
+      "name": "机器学习",
+      "label": "机器学习",
+      "aliases": [
+        "Machine Learning",
+        "ML"
+      ],
+      "summary": "通过数据学习预测、结构或表示的成熟领域。",
+      "sourceIds": [
+        "MLB"
+      ],
+      "path": [
+        "ml"
+      ],
+      "previousPath": [
+        "macro-ai",
+        "ml"
+      ],
+      "members": [
+        "nn",
+        "ml-frameworks",
+        "cluster-methods"
+      ],
+      "rule": "按学习体系的架构、专用框架与方法族组织。三种角色各自展开，通用数组库不纳入。",
+      "status": "试放待审"
+    },
+    "computer-vision": {
+      "id": "computer-vision",
+      "name": "Computer Vision（计算机视觉）",
+      "label": "计算机视觉",
+      "aliases": [],
+      "summary": "从视觉数据中估计语义或场景结构的技术领域。",
+      "sourceIds": [
+        "VISION"
+      ],
+      "path": [
+        "computer-vision"
+      ],
+      "previousPath": [
+        "macro-ai",
+        "computer-vision"
+      ],
+      "members": [
+        "image-classification",
+        "SU051",
+        "SU052",
+        "instance-segmentation"
+      ],
+      "rule": "以图像任务输出区分整图分类、定位、像素类别与实例掩码。具体实现暂缓。",
+      "status": "试放待审"
+    },
+    "search": {
+      "id": "search",
+      "name": "搜索算法",
+      "label": "搜索算法",
+      "aliases": [],
+      "summary": "在显式或隐式候选空间中选择扩展对象以寻找解或行动。",
+      "sourceIds": [
+        "SEARCH",
+        "ASTAR",
+        "MCTS"
+      ],
+      "path": [
+        "search"
+      ],
+      "previousPath": [
+        "macro-algorithms",
+        "search"
+      ],
+      "members": [
+        "search-uninformed",
+        "search-informed"
+      ],
+      "rule": "只展示状态空间路径搜索，依据是否使用目标启发估计。检索文档另列。",
+      "status": "试放待审"
+    },
+    "opt": {
+      "id": "opt",
+      "name": "数值优化",
+      "label": "数值优化",
+      "aliases": [],
+      "summary": "通过数值迭代寻找目标函数的较优解。本轮只展开部分无约束可微优化方法。",
+      "sourceIds": [
+        "NUM",
+        "OPT"
+      ],
+      "path": [
+        "opt"
+      ],
+      "previousPath": [
+        "macro-math",
+        "opt"
+      ],
+      "members": [
+        "opt-first",
+        "quasi-newton"
+      ],
+      "rule": "以迭代更新的依据比较一阶与拟牛顿方法，不收录框架和具体训练流程。",
+      "status": "试放待审"
+    },
+    "macro-math": {
+      "id": "macro-math",
+      "name": "数学与统计基础",
+      "label": "数学与统计基础",
+      "aliases": [
+        "Mathematical and Statistical Foundations"
+      ],
+      "summary": "计算所需基础的联合入口，数值计算与统计分别保留身份。",
+      "sourceIds": [
+        "CS2023-MACRO",
+        "CS2023-AREAS"
+      ],
+      "path": [
+        "macro-math"
+      ],
+      "previousPath": [
+        "macro-math"
+      ],
+      "members": [
+        "linear-algebra",
+        "probability",
+        "calculus"
+      ],
+      "rule": "共享数学基础导航。只展开向量与矩阵、随机性及微分，统计学暂缺。支撑上层并不表示逐项依赖。",
+      "status": "试放待审"
+    },
+    "nn": {
+      "id": "nn",
+      "name": "神经网络架构",
+      "label": "神经网络架构",
+      "aliases": [
+        "Neural Network Architectures"
+      ],
+      "summary": "组织网络连接、参数共享与信息交互的结构。",
+      "sourceIds": [
+        "MLP",
+        "CNN",
+        "RNN",
+        "TR"
+      ],
+      "path": [
+        "ml",
+        "nn"
+      ],
+      "previousPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn"
+      ],
+      "members": [
+        "SU016",
+        "SU017",
+        "transformer-family",
+        "gnn"
+      ],
+      "rule": "按网络信息传递与连接结构比较，不按视觉或文本用途收录。",
+      "status": "试放待审"
+    },
+    "ml-frameworks": {
+      "id": "ml-frameworks",
+      "name": "机器学习框架",
+      "label": "机器学习框架",
+      "aliases": [],
+      "summary": "提供模型构建、训练及执行能力的机器学习框架。",
+      "sourceIds": [
+        "PTAD",
+        "TFAD"
+      ],
+      "path": [
+        "ml",
+        "ml-frameworks"
+      ],
+      "previousPath": [
+        "macro-ai",
+        "ml",
+        "ml-frameworks"
+      ],
+      "members": [
+        "tensorflow",
+        "pytorch"
+      ],
+      "rule": "按构建和训练学习模型的框架职责比较，不按编程语言聚合。",
+      "status": "试放待审"
+    },
+    "cluster-methods": {
+      "id": "cluster-methods",
+      "name": "聚类方法",
+      "label": "聚类方法",
+      "aliases": [],
+      "summary": "依据数据相似性形成组的代表性算法集合。",
+      "sourceIds": [
+        "SKCLUSTER"
+      ],
+      "path": [
+        "ml",
+        "cluster-methods"
+      ],
+      "previousPath": [
+        "macro-ai",
+        "ml",
+        "cluster-methods"
+      ],
+      "members": [
+        "SU005",
+        "dbscan",
+        "agglomerative",
+        "spectral-clustering"
+      ],
+      "rule": "任务是形成样本簇，不包含单纯降维。",
+      "status": "试放待审"
+    },
+    "tensorflow": {
+      "id": "tensorflow",
+      "name": "TensorFlow",
+      "label": "TensorFlow",
+      "aliases": [],
+      "summary": "提供张量计算与机器学习模型构建、求导及执行能力。",
+      "sourceIds": [
+        "TFAD"
+      ],
+      "path": [
+        "ml",
+        "ml-frameworks",
+        "tensorflow"
+      ],
+      "previousPath": [
+        "macro-ai",
+        "ml",
+        "ml-frameworks",
+        "tensorflow"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "pytorch": {
+      "id": "pytorch",
+      "name": "PyTorch",
+      "label": "PyTorch",
+      "aliases": [
+        "torch"
+      ],
+      "summary": "提供张量运算、自动求导与神经网络训练组件。",
+      "sourceIds": [
+        "PTAD"
+      ],
+      "path": [
+        "ml",
+        "ml-frameworks",
+        "pytorch"
+      ],
+      "previousPath": [
+        "macro-ai",
+        "ml",
+        "ml-frameworks",
+        "pytorch"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "SU016": {
+      "id": "SU016",
+      "name": "Convolutional Neural Network（CNN）",
+      "label": "CNN",
+      "aliases": [
+        "Convolutional Neural Network",
+        "CNN"
+      ],
+      "summary": "网络架构族；至少部分层采用卷积结构处理具有局部结构的数据。",
+      "sourceIds": [
+        "CNN"
+      ],
+      "path": [
+        "ml",
+        "nn",
+        "SU016"
+      ],
+      "previousPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016"
+      ],
+      "members": [
+        "alexnet",
+        "vgg",
+        "resnet",
+        "densenet",
+        "googlenet"
+      ],
+      "rule": "以卷积网络架构谱系为界，排除仅因用于图像的其他架构。",
+      "status": "试放待审"
+    },
+    "SU017": {
+      "id": "SU017",
+      "name": "Recurrent Neural Network（RNN）",
+      "label": "RNN",
+      "aliases": [
+        "Recurrent Neural Network",
+        "RNN"
+      ],
+      "summary": "网络架构族；循环状态与共享参数表达序列依赖。",
+      "sourceIds": [
+        "RNN"
+      ],
+      "path": [
+        "ml",
+        "nn",
+        "SU017"
+      ],
+      "previousPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU017"
+      ],
+      "members": [
+        "SU018",
+        "gru",
+        "bidirectional-rnn"
+      ],
+      "rule": "递归状态网络的结构变体，不将所有序列模型归入。",
+      "status": "试放待审"
+    },
+    "transformer-family": {
+      "id": "transformer-family",
+      "name": "Transformer 架构族",
+      "label": "Transformer 架构族",
+      "aliases": [
+        "Transformer",
+        "Transformer Family"
+      ],
+      "summary": "以注意力与前馈网络等结构组织表示交互的架构家族。",
+      "sourceIds": [
+        "TR",
+        "SLP7"
+      ],
+      "path": [
+        "ml",
+        "nn",
+        "transformer-family"
+      ],
+      "previousPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family"
+      ],
+      "members": [
+        "SU019",
+        "encoder-transformer",
+        "decoder-transformer"
+      ],
+      "rule": "原始架构与编码器或解码器变体。以架构为界，暂不展开下游模型。",
+      "status": "试放待审"
+    },
+    "gnn": {
+      "id": "gnn",
+      "name": "图神经网络方法",
+      "label": "图神经网络方法",
+      "aliases": [],
+      "summary": "根据图结构组织邻居表示聚合的技术家族。",
+      "sourceIds": [
+        "GCN",
+        "GAT"
+      ],
+      "path": [
+        "ml",
+        "nn",
+        "gnn"
+      ],
+      "previousPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "gnn"
+      ],
+      "members": [
+        "gcn",
+        "gat"
+      ],
+      "rule": "图网络的邻域信息聚合架构，不包含图索引。",
+      "status": "试放待审"
+    },
+    "alexnet": {
+      "id": "alexnet",
+      "name": "AlexNet（2012架构）",
+      "label": "AlexNet",
+      "aliases": [],
+      "summary": "用于图像分类的深层卷积网络架构。",
+      "sourceIds": [
+        "ALEXNET"
+      ],
+      "path": [
+        "ml",
+        "nn",
+        "SU016",
+        "alexnet"
+      ],
+      "previousPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "alexnet"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "vgg": {
+      "id": "vgg",
+      "name": "VGG（2014架构家族）",
+      "label": "VGG",
+      "aliases": [],
+      "summary": "以堆叠小卷积核构成深层卷积网络。",
+      "sourceIds": [
+        "VGG"
+      ],
+      "path": [
+        "ml",
+        "nn",
+        "SU016",
+        "vgg"
+      ],
+      "previousPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "vgg"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "resnet": {
+      "id": "resnet",
+      "name": "ResNet",
+      "label": "ResNet",
+      "aliases": [],
+      "summary": "采用残差连接构建深层视觉网络。",
+      "sourceIds": [
+        "RESNET"
+      ],
+      "path": [
+        "ml",
+        "nn",
+        "SU016",
+        "resnet"
+      ],
+      "previousPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "resnet"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "densenet": {
+      "id": "densenet",
+      "name": "DenseNet",
+      "label": "DenseNet",
+      "aliases": [],
+      "summary": "在密集块中串接此前层的特征。",
+      "sourceIds": [
+        "DENSENET"
+      ],
+      "path": [
+        "ml",
+        "nn",
+        "SU016",
+        "densenet"
+      ],
+      "previousPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "densenet"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "googlenet": {
+      "id": "googlenet",
+      "name": "GoogLeNet（Inception-v1）",
+      "label": "GoogLeNet",
+      "aliases": [],
+      "summary": "使用多分支Inception模块构造卷积网络。",
+      "sourceIds": [
+        "INCEPTION"
+      ],
+      "path": [
+        "ml",
+        "nn",
+        "SU016",
+        "googlenet"
+      ],
+      "previousPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "googlenet"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "SU018": {
+      "id": "SU018",
+      "name": "Long Short-Term Memory（LSTM）",
+      "label": "LSTM",
+      "aliases": [
+        "Long Short-Term Memory",
+        "LSTM"
+      ],
+      "summary": "循环网络单元；通过门控调节记忆状态的信息保留与更新。",
+      "sourceIds": [
+        "RNN"
+      ],
+      "path": [
+        "ml",
+        "nn",
+        "SU017",
+        "SU018"
+      ],
+      "previousPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU017",
+        "SU018"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "gru": {
+      "id": "gru",
+      "name": "GRU（门控循环单元）",
+      "label": "GRU",
+      "aliases": [
+        "GRU"
+      ],
+      "summary": "用门控调节循环状态的信息保留和更新。",
+      "sourceIds": [
+        "RNN"
+      ],
+      "path": [
+        "ml",
+        "nn",
+        "SU017",
+        "gru"
+      ],
+      "previousPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU017",
+        "gru"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "bidirectional-rnn": {
+      "id": "bidirectional-rnn",
+      "name": "Bidirectional RNN",
+      "label": "Bidirectional RNN",
+      "aliases": [],
+      "summary": "沿序列双方向处理并结合状态。",
+      "sourceIds": [
+        "RNN"
+      ],
+      "path": [
+        "ml",
+        "nn",
+        "SU017",
+        "bidirectional-rnn"
+      ],
+      "previousPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU017",
+        "bidirectional-rnn"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "SU019": {
+      "id": "SU019",
+      "name": "Transformer（2017 原始架构）",
+      "label": "Transformer 原型",
+      "aliases": [
+        "Original Transformer"
+      ],
+      "summary": "编码器—解码器架构；以注意力和前馈层构建序列转换模型。",
+      "sourceIds": [
+        "TR"
+      ],
+      "path": [
+        "ml",
+        "nn",
+        "transformer-family",
+        "SU019"
+      ],
+      "previousPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family",
+        "SU019"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "encoder-transformer": {
+      "id": "encoder-transformer",
+      "name": "Transformer Encoder-only 架构",
+      "label": "仅编码器",
+      "aliases": [],
+      "summary": "采用Transformer编码器块建模输入表示。",
+      "sourceIds": [
+        "BERT",
+        "SLP7"
+      ],
+      "path": [
+        "ml",
+        "nn",
+        "transformer-family",
+        "encoder-transformer"
+      ],
+      "previousPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family",
+        "encoder-transformer"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "decoder-transformer": {
+      "id": "decoder-transformer",
+      "name": "Transformer Decoder-only 架构",
+      "label": "仅解码器",
+      "aliases": [],
+      "summary": "以因果自注意力块建模自回归序列。",
+      "sourceIds": [
+        "SLP7"
+      ],
+      "path": [
+        "ml",
+        "nn",
+        "transformer-family",
+        "decoder-transformer"
+      ],
+      "previousPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family",
+        "decoder-transformer"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "gcn": {
+      "id": "gcn",
+      "name": "GCN（Kipf-Welling方案）",
+      "label": "GCN",
+      "aliases": [],
+      "summary": "按图邻接结构归一化聚合节点表示。",
+      "sourceIds": [
+        "GCN"
+      ],
+      "path": [
+        "ml",
+        "nn",
+        "gnn",
+        "gcn"
+      ],
+      "previousPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "gnn",
+        "gcn"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "gat": {
+      "id": "gat",
+      "name": "GAT",
+      "label": "GAT",
+      "aliases": [],
+      "summary": "用注意力权重组合邻居特征。",
+      "sourceIds": [
+        "GAT"
+      ],
+      "path": [
+        "ml",
+        "nn",
+        "gnn",
+        "gat"
+      ],
+      "previousPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "gnn",
+        "gat"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "SU005": {
+      "id": "SU005",
+      "name": "k-means",
+      "label": "k-means",
+      "aliases": [],
+      "summary": "聚类算法；交替分配样本与更新质心以降低簇内平方距离。",
+      "sourceIds": [
+        "ML"
+      ],
+      "path": [
+        "ml",
+        "cluster-methods",
+        "SU005"
+      ],
+      "previousPath": [
+        "macro-ai",
+        "ml",
+        "cluster-methods",
+        "SU005"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "dbscan": {
+      "id": "dbscan",
+      "name": "DBSCAN",
+      "label": "DBSCAN",
+      "aliases": [],
+      "summary": "以局部密度可达性形成簇并识别噪声。",
+      "sourceIds": [
+        "SKCLUSTER"
+      ],
+      "path": [
+        "ml",
+        "cluster-methods",
+        "dbscan"
+      ],
+      "previousPath": [
+        "macro-ai",
+        "ml",
+        "cluster-methods",
+        "dbscan"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "agglomerative": {
+      "id": "agglomerative",
+      "name": "Agglomerative Clustering",
+      "label": "凝聚聚类",
+      "aliases": [],
+      "summary": "按连接准则逐步合并样本或簇。",
+      "sourceIds": [
+        "SKCLUSTER"
+      ],
+      "path": [
+        "ml",
+        "cluster-methods",
+        "agglomerative"
+      ],
+      "previousPath": [
+        "macro-ai",
+        "ml",
+        "cluster-methods",
+        "agglomerative"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "spectral-clustering": {
+      "id": "spectral-clustering",
+      "name": "Spectral Clustering",
+      "label": "谱聚类",
+      "aliases": [],
+      "summary": "由相似图的谱表示进行分组。",
+      "sourceIds": [
+        "SKCLUSTER"
+      ],
+      "path": [
+        "ml",
+        "cluster-methods",
+        "spectral-clustering"
+      ],
+      "previousPath": [
+        "macro-ai",
+        "ml",
+        "cluster-methods",
+        "spectral-clustering"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "image-classification": {
+      "id": "image-classification",
+      "name": "Image Classification",
+      "label": "图像分类",
+      "aliases": [],
+      "summary": "判断图像所属类别。",
+      "sourceIds": [
+        "CNN"
+      ],
+      "path": [
+        "computer-vision",
+        "image-classification"
+      ],
+      "previousPath": [
+        "macro-ai",
+        "computer-vision",
+        "image-classification"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "SU051": {
+      "id": "SU051",
+      "name": "Object Detection（目标检测）",
+      "label": "目标检测",
+      "aliases": [
+        "Object Detection"
+      ],
+      "summary": "视觉任务；定位图像中的目标实例并判断其类别。",
+      "sourceIds": [
+        "VISION"
+      ],
+      "path": [
+        "computer-vision",
+        "SU051"
+      ],
+      "previousPath": [
+        "macro-ai",
+        "computer-vision",
+        "SU051"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "SU052": {
+      "id": "SU052",
+      "name": "Semantic Segmentation（语义分割）",
+      "label": "语义分割",
+      "aliases": [
+        "Semantic Segmentation"
+      ],
+      "summary": "视觉任务；为图像中的像素分配语义类别。",
+      "sourceIds": [
+        "VISION"
+      ],
+      "path": [
+        "computer-vision",
+        "SU052"
+      ],
+      "previousPath": [
+        "macro-ai",
+        "computer-vision",
+        "SU052"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "instance-segmentation": {
+      "id": "instance-segmentation",
+      "name": "Instance Segmentation",
+      "label": "实例分割",
+      "aliases": [],
+      "summary": "区分对象实例并预测其像素区域。",
+      "sourceIds": [
+        "VISION"
+      ],
+      "path": [
+        "computer-vision",
+        "instance-segmentation"
+      ],
+      "previousPath": [
+        "macro-ai",
+        "computer-vision",
+        "instance-segmentation"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "ir-score": {
+      "id": "ir-score",
+      "name": "相关性评分",
+      "label": "相关性评分",
+      "aliases": [],
+      "summary": "本轮文本查询与文档的评分方法",
+      "sourceIds": [
+        "BM25",
+        "QL"
+      ],
+      "path": [
+        "ir",
+        "ir-score"
+      ],
+      "previousPath": [
+        "macro-data",
+        "ir",
+        "ir-score"
+      ],
+      "members": [
+        "SU048",
+        "query-likelihood"
+      ],
+      "rule": "按查询与文档的匹配评分比较，排除排序结果评价指标。",
+      "status": "试放待审"
+    },
+    "ir-index": {
+      "id": "ir-index",
+      "name": "检索索引技术",
+      "label": "检索索引技术",
+      "aliases": [],
+      "summary": "文本检索体系中的候选定位与索引结构。",
+      "sourceIds": [
+        "INDEX",
+        "FAISS"
+      ],
+      "path": [
+        "ir",
+        "ir-index"
+      ],
+      "previousPath": [
+        "macro-data",
+        "ir",
+        "ir-index"
+      ],
+      "members": [
+        "SU046",
+        "ir-vector"
+      ],
+      "rule": "按候选访问方式展示倒排与向量检索路线，允许技术交叉，不推导排他类别。",
+      "status": "试放待审"
+    },
+    "ir-evaluation": {
+      "id": "ir-evaluation",
+      "name": "检索评估",
+      "label": "检索评估",
+      "aliases": [],
+      "summary": "评价检出质量与排序质量。",
+      "sourceIds": [
+        "IREVAL"
+      ],
+      "path": [
+        "ir",
+        "ir-evaluation"
+      ],
+      "previousPath": [
+        "macro-data",
+        "ir",
+        "ir-evaluation"
+      ],
+      "members": [
+        "ndcg",
+        "mean-average-precision",
+        "mrr"
+      ],
+      "rule": "评价有序检索结果，区别于单篇文档打分。",
+      "status": "试放待审"
+    },
+    "SU048": {
+      "id": "SU048",
+      "name": "BM25",
+      "label": "BM25",
+      "aliases": [],
+      "summary": "检索评分函数族；结合词项匹配、词频饱和与文档长度校正评分。",
+      "sourceIds": [
+        "BM25"
+      ],
+      "path": [
+        "ir",
+        "ir-score",
+        "SU048"
+      ],
+      "previousPath": [
+        "macro-data",
+        "ir",
+        "ir-score",
+        "SU048"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "query-likelihood": {
+      "id": "query-likelihood",
+      "name": "Query Likelihood（查询似然评分）",
+      "label": "查询似然评分",
+      "aliases": [
+        "Query Likelihood"
+      ],
+      "summary": "根据文档语言模型生成查询的似然为文档评分。",
+      "sourceIds": [
+        "QL"
+      ],
+      "path": [
+        "ir",
+        "ir-score",
+        "query-likelihood"
+      ],
+      "previousPath": [
+        "macro-data",
+        "ir",
+        "ir-score",
+        "query-likelihood"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "SU046": {
+      "id": "SU046",
+      "name": "Inverted Index（倒排索引）",
+      "label": "倒排索引",
+      "aliases": [
+        "Inverted Index"
+      ],
+      "summary": "检索数据结构；把词项映射到出现它的文档/位置记录。",
+      "sourceIds": [
+        "INDEX"
+      ],
+      "path": [
+        "ir",
+        "ir-index",
+        "SU046"
+      ],
+      "previousPath": [
+        "macro-data",
+        "ir",
+        "ir-index",
+        "ir-term",
+        "SU046"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "ir-vector": {
+      "id": "ir-vector",
+      "name": "向量近邻检索技术",
+      "label": "向量近邻检索技术",
+      "aliases": [
+        "Vector Search",
+        "向量检索",
+        "SU059"
+      ],
+      "summary": "查找向量近邻的索引/搜索机制，精确与近似都可进入",
+      "sourceIds": [
+        "FAISS",
+        "HNSW",
+        "LSH"
+      ],
+      "path": [
+        "ir",
+        "ir-index",
+        "ir-vector"
+      ],
+      "previousPath": [
+        "macro-data",
+        "ir",
+        "ir-index",
+        "ir-vector"
+      ],
+      "members": [
+        "SU050",
+        "ivf",
+        "lsh"
+      ],
+      "rule": "按近邻检索中的图、分区和哈希技术组织，排除向量编码模型。",
+      "status": "试放待审"
+    },
+    "SU050": {
+      "id": "SU050",
+      "name": "Hierarchical Navigable Small World（HNSW）",
+      "label": "HNSW",
+      "aliases": [
+        "Hierarchical Navigable Small World",
+        "HNSW"
+      ],
+      "summary": "近邻索引/搜索算法；通过分层邻接图近似寻找近邻。",
+      "sourceIds": [
+        "HNSW"
+      ],
+      "path": [
+        "ir",
+        "ir-index",
+        "ir-vector",
+        "SU050"
+      ],
+      "previousPath": [
+        "macro-data",
+        "ir",
+        "ir-index",
+        "ir-vector",
+        "SU050"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "ivf": {
+      "id": "ivf",
+      "name": "IVF（向量分区倒排检索）",
+      "label": "IVF",
+      "aliases": [
+        "IVF"
+      ],
+      "summary": "将向量分配到粗分区，查询时选择部分分区中的候选。",
+      "sourceIds": [
+        "FAISS"
+      ],
+      "path": [
+        "ir",
+        "ir-index",
+        "ir-vector",
+        "ivf"
+      ],
+      "previousPath": [
+        "macro-data",
+        "ir",
+        "ir-index",
+        "ir-vector",
+        "ivf"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "lsh": {
+      "id": "lsh",
+      "name": "LSH（近邻检索中的局部敏感哈希）",
+      "label": "LSH",
+      "aliases": [
+        "LSH"
+      ],
+      "summary": "用相近对象更易碰撞的哈希构造近邻候选。",
+      "sourceIds": [
+        "LSH"
+      ],
+      "path": [
+        "ir",
+        "ir-index",
+        "ir-vector",
+        "lsh"
+      ],
+      "previousPath": [
+        "macro-data",
+        "ir",
+        "ir-index",
+        "ir-vector",
+        "lsh"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "ndcg": {
+      "id": "ndcg",
+      "name": "nDCG",
+      "label": "nDCG",
+      "aliases": [],
+      "summary": "按位置折损的分级相关性增益相对理想排序归一化。",
+      "sourceIds": [
+        "IREVAL"
+      ],
+      "path": [
+        "ir",
+        "ir-evaluation",
+        "ndcg"
+      ],
+      "previousPath": [
+        "macro-data",
+        "ir",
+        "ir-evaluation",
+        "ndcg"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "mean-average-precision": {
+      "id": "mean-average-precision",
+      "name": "Mean Average Precision（检索mAP）",
+      "label": "mAP",
+      "aliases": [],
+      "summary": "对查询平均精度进行汇总评价。",
+      "sourceIds": [
+        "IREVAL"
+      ],
+      "path": [
+        "ir",
+        "ir-evaluation",
+        "mean-average-precision"
+      ],
+      "previousPath": [
+        "macro-data",
+        "ir",
+        "ir-evaluation",
+        "mean-average-precision"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "mrr": {
+      "id": "mrr",
+      "name": "Mean Reciprocal Rank（MRR）",
+      "label": "MRR",
+      "aliases": [],
+      "summary": "平均首个相关结果排名的倒数。",
+      "sourceIds": [
+        "TRECMRR"
+      ],
+      "path": [
+        "ir",
+        "ir-evaluation",
+        "mrr"
+      ],
+      "previousPath": [
+        "macro-data",
+        "ir",
+        "ir-evaluation",
+        "mrr"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "search-uninformed": {
+      "id": "search-uninformed",
+      "name": "无启发式路径搜索",
+      "label": "无启发式路径搜索",
+      "aliases": [],
+      "summary": "按路径前沿的结构或已付代价扩展，不使用剩余代价启发式。",
+      "sourceIds": [
+        "SEARCH"
+      ],
+      "path": [
+        "search",
+        "search-uninformed"
+      ],
+      "previousPath": [
+        "macro-algorithms",
+        "search",
+        "search-uninformed"
+      ],
+      "members": [
+        "SU029",
+        "SU030",
+        "SU031"
+      ],
+      "rule": "按搜索扩展规则比较，不依赖目标启发估计。",
+      "status": "试放待审"
+    },
+    "search-informed": {
+      "id": "search-informed",
+      "name": "启发式路径搜索",
+      "label": "启发式路径搜索",
+      "aliases": [],
+      "summary": "利用目标相关的启发式估计选择前沿。",
+      "sourceIds": [
+        "ASTAR"
+      ],
+      "path": [
+        "search",
+        "search-informed"
+      ],
+      "previousPath": [
+        "macro-algorithms",
+        "search",
+        "search-informed"
+      ],
+      "members": [
+        "SU032",
+        "greedy-search"
+      ],
+      "rule": "使用目标启发估计，区别于仅按已累计代价扩展。",
+      "status": "试放待审"
+    },
+    "SU029": {
+      "id": "SU029",
+      "name": "Breadth-First Search（BFS，广度优先搜索）",
+      "label": "BFS",
+      "aliases": [
+        "Breadth-First Search",
+        "BFS"
+      ],
+      "summary": "图/状态空间遍历算法；优先扩展深度较浅的节点。",
+      "sourceIds": [
+        "SEARCH"
+      ],
+      "path": [
+        "search",
+        "search-uninformed",
+        "SU029"
+      ],
+      "previousPath": [
+        "macro-algorithms",
+        "search",
+        "search-uninformed",
+        "SU029"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "SU030": {
+      "id": "SU030",
+      "name": "Depth-First Search（DFS，深度优先搜索）",
+      "label": "DFS",
+      "aliases": [
+        "Depth-First Search",
+        "DFS"
+      ],
+      "summary": "图/状态空间遍历算法；优先沿当前分支向深处探索。",
+      "sourceIds": [
+        "SEARCH",
+        "CSP"
+      ],
+      "path": [
+        "search",
+        "search-uninformed",
+        "SU030"
+      ],
+      "previousPath": [
+        "macro-algorithms",
+        "search",
+        "search-uninformed",
+        "SU030"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "SU031": {
+      "id": "SU031",
+      "name": "Uniform-Cost Search（一致代价搜索）",
+      "label": "UCS",
+      "aliases": [
+        "Uniform-Cost Search"
+      ],
+      "summary": "路径搜索算法；优先扩展累计路径代价最小的候选。",
+      "sourceIds": [
+        "SEARCH",
+        "ASTAR"
+      ],
+      "path": [
+        "search",
+        "search-uninformed",
+        "SU031"
+      ],
+      "previousPath": [
+        "macro-algorithms",
+        "search",
+        "search-uninformed",
+        "SU031"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "SU032": {
+      "id": "SU032",
+      "name": "A*",
+      "label": "A*",
+      "aliases": [],
+      "summary": "启发式路径搜索算法；按已付代价与剩余代价估计之和选择扩展。",
+      "sourceIds": [
+        "ASTAR"
+      ],
+      "path": [
+        "search",
+        "search-informed",
+        "SU032"
+      ],
+      "previousPath": [
+        "macro-algorithms",
+        "search",
+        "search-informed",
+        "SU032"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "greedy-search": {
+      "id": "greedy-search",
+      "name": "Greedy Best-First Search（贪心最佳优先搜索）",
+      "label": "贪心最佳优先搜索",
+      "aliases": [
+        "Greedy Best-First Search"
+      ],
+      "summary": "优先扩展启发式估计最有希望的候选。",
+      "sourceIds": [
+        "ASTAR"
+      ],
+      "path": [
+        "search",
+        "search-informed",
+        "greedy-search"
+      ],
+      "previousPath": [
+        "macro-algorithms",
+        "search",
+        "search-informed",
+        "greedy-search"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "opt-first": {
+      "id": "opt-first",
+      "name": "一阶更新方法",
+      "label": "一阶更新方法",
+      "aliases": [],
+      "summary": "利用梯度信息形成参数更新。",
+      "sourceIds": [
+        "OPT",
+        "ADAM"
+      ],
+      "path": [
+        "opt",
+        "opt-first"
+      ],
+      "previousPath": [
+        "macro-math",
+        "opt",
+        "opt-first"
+      ],
+      "members": [
+        "SU010",
+        "SU011",
+        "SU012",
+        "adagrad",
+        "rmsprop"
+      ],
+      "rule": "基于梯度与其统计量更新，区别于近似曲率矩阵。",
+      "status": "试放待审"
+    },
+    "quasi-newton": {
+      "id": "quasi-newton",
+      "name": "拟Newton方法",
+      "label": "拟牛顿方法",
+      "aliases": [],
+      "summary": "用迭代信息近似曲率以形成搜索方向。",
+      "sourceIds": [
+        "SCIOPT"
+      ],
+      "path": [
+        "opt",
+        "quasi-newton"
+      ],
+      "previousPath": [
+        "macro-math",
+        "opt",
+        "quasi-newton"
+      ],
+      "members": [
+        "bfgs",
+        "lbfgs"
+      ],
+      "rule": "以梯度差等信息近似曲率，不含显式计算完整 Hessian 的方法。",
+      "status": "试放待审"
+    },
+    "SU010": {
+      "id": "SU010",
+      "name": "Gradient Descent（梯度下降）",
+      "label": "梯度下降",
+      "aliases": [
+        "Gradient Descent"
+      ],
+      "summary": "优化算法；沿目标函数负梯度更新参数。",
+      "sourceIds": [
+        "OPT"
+      ],
+      "path": [
+        "opt",
+        "opt-first",
+        "SU010"
+      ],
+      "previousPath": [
+        "macro-math",
+        "opt",
+        "opt-first",
+        "SU010"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "SU011": {
+      "id": "SU011",
+      "name": "Stochastic Gradient Descent（SGD）",
+      "label": "SGD",
+      "aliases": [
+        "Stochastic Gradient Descent",
+        "SGD"
+      ],
+      "summary": "随机优化算法；以样本或小批量梯度估计更新参数。",
+      "sourceIds": [
+        "OPT"
+      ],
+      "path": [
+        "opt",
+        "opt-first",
+        "SU011"
+      ],
+      "previousPath": [
+        "macro-math",
+        "opt",
+        "opt-first",
+        "SU011"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "SU012": {
+      "id": "SU012",
+      "name": "Adam",
+      "label": "Adam",
+      "aliases": [],
+      "summary": "优化算法；结合梯度一阶与二阶矩估计调整参数更新。",
+      "sourceIds": [
+        "ADAM"
+      ],
+      "path": [
+        "opt",
+        "opt-first",
+        "SU012"
+      ],
+      "previousPath": [
+        "macro-math",
+        "opt",
+        "opt-first",
+        "SU012"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "adagrad": {
+      "id": "adagrad",
+      "name": "AdaGrad",
+      "label": "AdaGrad",
+      "aliases": [],
+      "summary": "用历史平方梯度调整各参数步长。",
+      "sourceIds": [
+        "OPT"
+      ],
+      "path": [
+        "opt",
+        "opt-first",
+        "adagrad"
+      ],
+      "previousPath": [
+        "macro-math",
+        "opt",
+        "opt-first",
+        "adagrad"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "rmsprop": {
+      "id": "rmsprop",
+      "name": "RMSProp",
+      "label": "RMSProp",
+      "aliases": [],
+      "summary": "以平方梯度的滑动平均缩放更新。",
+      "sourceIds": [
+        "OPT"
+      ],
+      "path": [
+        "opt",
+        "opt-first",
+        "rmsprop"
+      ],
+      "previousPath": [
+        "macro-math",
+        "opt",
+        "opt-first",
+        "rmsprop"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "bfgs": {
+      "id": "bfgs",
+      "name": "BFGS",
+      "label": "BFGS",
+      "aliases": [],
+      "summary": "利用迭代位移和梯度变化更新曲率近似。",
+      "sourceIds": [
+        "SCIOPT"
+      ],
+      "path": [
+        "opt",
+        "quasi-newton",
+        "bfgs"
+      ],
+      "previousPath": [
+        "macro-math",
+        "opt",
+        "quasi-newton",
+        "bfgs"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "lbfgs": {
+      "id": "lbfgs",
+      "name": "L-BFGS",
+      "label": "L-BFGS",
+      "aliases": [],
+      "summary": "用有限历史向量隐式表示BFGS近似。",
+      "sourceIds": [
+        "SCIOPT"
+      ],
+      "path": [
+        "opt",
+        "quasi-newton",
+        "lbfgs"
+      ],
+      "previousPath": [
+        "macro-math",
+        "opt",
+        "quasi-newton",
+        "lbfgs"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "linear-algebra": {
+      "id": "linear-algebra",
+      "name": "Linear Algebra（线性代数）",
+      "label": "线性代数",
+      "aliases": [
+        "Linear Algebra"
+      ],
+      "summary": "研究向量、线性映射与矩阵等对象。",
+      "sourceIds": [
+        "LINALG"
+      ],
+      "path": [
+        "macro-math",
+        "linear-algebra"
+      ],
+      "previousPath": [
+        "macro-math",
+        "linear-algebra"
+      ],
+      "members": [
+        "vector",
+        "matrix",
+        "inner-product",
+        "matrix-product",
+        "matrix-rank",
+        "matrix-decompositions"
+      ],
+      "rule": "以线性对象、运算及分解为界，排除采用矩阵运算的模型。",
+      "status": "试放待审"
+    },
+    "probability": {
+      "id": "probability",
+      "name": "Probability Theory（概率论）",
+      "label": "概率论",
+      "aliases": [
+        "Probability Theory"
+      ],
+      "summary": "形式化随机事件、随机变量与分布的推理。",
+      "sourceIds": [
+        "PROB"
+      ],
+      "path": [
+        "macro-math",
+        "probability"
+      ],
+      "previousPath": [
+        "macro-math",
+        "probability"
+      ],
+      "members": [
+        "random-variable",
+        "conditional-probability",
+        "expectation",
+        "variance",
+        "prob-distributions",
+        "SU040"
+      ],
+      "rule": "概率对象、规律与量度，不把训练方法按使用概率纳入。",
+      "status": "试放待审"
+    },
+    "calculus": {
+      "id": "calculus",
+      "name": "Differential Calculus（微分学）",
+      "label": "微分学",
+      "aliases": [
+        "Differential Calculus"
+      ],
+      "summary": "研究函数局部变化与导数。",
+      "sourceIds": [
+        "NUM"
+      ],
+      "path": [
+        "macro-math",
+        "calculus"
+      ],
+      "previousPath": [
+        "macro-math",
+        "calculus"
+      ],
+      "members": [
+        "partial-derivative",
+        "gradient",
+        "chain-rule",
+        "jacobian",
+        "hessian"
+      ],
+      "rule": "多元微分对象与求导法则，程序自动微分另审。",
+      "status": "试放待审"
+    },
+    "vector": {
+      "id": "vector",
+      "name": "Vector（线性代数对象）",
+      "label": "向量",
+      "aliases": [],
+      "summary": "向量空间中的元素，坐标依基而定。",
+      "sourceIds": [
+        "LINALG"
+      ],
+      "path": [
+        "macro-math",
+        "linear-algebra",
+        "vector"
+      ],
+      "previousPath": [
+        "macro-math",
+        "linear-algebra",
+        "vector"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "matrix": {
+      "id": "matrix",
+      "name": "Matrix（矩阵）",
+      "label": "矩阵",
+      "aliases": [],
+      "summary": "用二维系数表达线性映射或数据。",
+      "sourceIds": [
+        "LINALG"
+      ],
+      "path": [
+        "macro-math",
+        "linear-algebra",
+        "matrix"
+      ],
+      "previousPath": [
+        "macro-math",
+        "linear-algebra",
+        "matrix"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "inner-product": {
+      "id": "inner-product",
+      "name": "Inner Product（内积）",
+      "label": "内积",
+      "aliases": [],
+      "summary": "为向量对给出满足内积公理的标量。",
+      "sourceIds": [
+        "LINALG"
+      ],
+      "path": [
+        "macro-math",
+        "linear-algebra",
+        "inner-product"
+      ],
+      "previousPath": [
+        "macro-math",
+        "linear-algebra",
+        "inner-product"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "matrix-product": {
+      "id": "matrix-product",
+      "name": "Matrix Multiplication（矩阵乘法）",
+      "label": "矩阵乘法",
+      "aliases": [
+        "Matrix Multiplication"
+      ],
+      "summary": "按行列内积组合两个兼容矩阵。",
+      "sourceIds": [
+        "LINALG"
+      ],
+      "path": [
+        "macro-math",
+        "linear-algebra",
+        "matrix-product"
+      ],
+      "previousPath": [
+        "macro-math",
+        "linear-algebra",
+        "matrix-product"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "matrix-rank": {
+      "id": "matrix-rank",
+      "name": "Matrix Rank",
+      "label": "矩阵秩",
+      "aliases": [],
+      "summary": "刻画矩阵独立行列所张成空间的维数。",
+      "sourceIds": [
+        "LINALG"
+      ],
+      "path": [
+        "macro-math",
+        "linear-algebra",
+        "matrix-rank"
+      ],
+      "previousPath": [
+        "macro-math",
+        "linear-algebra",
+        "matrix-rank"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "matrix-decompositions": {
+      "id": "matrix-decompositions",
+      "name": "矩阵分解方法",
+      "label": "矩阵分解方法",
+      "aliases": [],
+      "summary": "将矩阵表达为结构化因子。",
+      "sourceIds": [
+        "LINALG"
+      ],
+      "path": [
+        "macro-math",
+        "linear-algebra",
+        "matrix-decompositions"
+      ],
+      "previousPath": [
+        "macro-math",
+        "linear-algebra",
+        "matrix-decompositions"
+      ],
+      "members": [
+        "svd",
+        "eigendecomposition"
+      ],
+      "rule": "将矩阵表示为结构化因子，区别于一般矩阵乘法。",
+      "status": "试放待审"
+    },
+    "svd": {
+      "id": "svd",
+      "name": "Singular Value Decomposition（SVD）",
+      "label": "SVD",
+      "aliases": [
+        "Singular Value Decomposition"
+      ],
+      "summary": "将矩阵分解为正交方向和非负奇异值。",
+      "sourceIds": [
+        "LINALG"
+      ],
+      "path": [
+        "macro-math",
+        "linear-algebra",
+        "matrix-decompositions",
+        "svd"
+      ],
+      "previousPath": [
+        "macro-math",
+        "linear-algebra",
+        "matrix-decompositions",
+        "svd"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "eigendecomposition": {
+      "id": "eigendecomposition",
+      "name": "Eigenvalue Decomposition",
+      "label": "特征分解",
+      "aliases": [],
+      "summary": "在可对角化条件下用特征向量与特征值分解。",
+      "sourceIds": [
+        "LINALG"
+      ],
+      "path": [
+        "macro-math",
+        "linear-algebra",
+        "matrix-decompositions",
+        "eigendecomposition"
+      ],
+      "previousPath": [
+        "macro-math",
+        "linear-algebra",
+        "matrix-decompositions",
+        "eigendecomposition"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "random-variable": {
+      "id": "random-variable",
+      "name": "Random Variable（随机变量）",
+      "label": "随机变量",
+      "aliases": [
+        "Random Variable"
+      ],
+      "summary": "把随机结果映射到取值空间的可测对象。",
+      "sourceIds": [
+        "PROB"
+      ],
+      "path": [
+        "macro-math",
+        "probability",
+        "random-variable"
+      ],
+      "previousPath": [
+        "macro-math",
+        "probability",
+        "random-variable"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "conditional-probability": {
+      "id": "conditional-probability",
+      "name": "Conditional Probability（条件概率）",
+      "label": "条件概率",
+      "aliases": [
+        "Conditional Probability"
+      ],
+      "summary": "在给定信息下描述事件或变量的概率。",
+      "sourceIds": [
+        "PROB"
+      ],
+      "path": [
+        "macro-math",
+        "probability",
+        "conditional-probability"
+      ],
+      "previousPath": [
+        "macro-math",
+        "probability",
+        "conditional-probability"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "expectation": {
+      "id": "expectation",
+      "name": "Expectation（期望）",
+      "label": "期望",
+      "aliases": [
+        "Expectation"
+      ],
+      "summary": "按概率分布加权汇总函数取值。",
+      "sourceIds": [
+        "PROB"
+      ],
+      "path": [
+        "macro-math",
+        "probability",
+        "expectation"
+      ],
+      "previousPath": [
+        "macro-math",
+        "probability",
+        "expectation"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "variance": {
+      "id": "variance",
+      "name": "Variance（方差）",
+      "label": "方差",
+      "aliases": [],
+      "summary": "度量随机变量偏离均值的平方期望。",
+      "sourceIds": [
+        "PROB"
+      ],
+      "path": [
+        "macro-math",
+        "probability",
+        "variance"
+      ],
+      "previousPath": [
+        "macro-math",
+        "probability",
+        "variance"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "prob-distributions": {
+      "id": "prob-distributions",
+      "name": "概率分布",
+      "label": "概率分布",
+      "aliases": [],
+      "summary": "描述随机对象概率规律的代表分布。",
+      "sourceIds": [
+        "PROB"
+      ],
+      "path": [
+        "macro-math",
+        "probability",
+        "prob-distributions"
+      ],
+      "previousPath": [
+        "macro-math",
+        "probability",
+        "prob-distributions"
+      ],
+      "members": [
+        "gaussian",
+        "bernoulli",
+        "categorical"
+      ],
+      "rule": "按随机变量的概率分布族比较，排除估计程序。",
+      "status": "试放待审"
+    },
+    "SU040": {
+      "id": "SU040",
+      "name": "Bayes' Theorem（贝叶斯定理）",
+      "label": "贝叶斯定理",
+      "aliases": [
+        "Bayes' Theorem"
+      ],
+      "summary": "概率恒等式；以似然、先验和证据概率表达条件概率更新。",
+      "sourceIds": [
+        "BAYES"
+      ],
+      "path": [
+        "macro-math",
+        "probability",
+        "SU040"
+      ],
+      "previousPath": [
+        "macro-math",
+        "probability",
+        "SU040"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "gaussian": {
+      "id": "gaussian",
+      "name": "Gaussian Distribution",
+      "label": "高斯分布",
+      "aliases": [],
+      "summary": "由均值和协方差刻画的正态分布。",
+      "sourceIds": [
+        "PROB"
+      ],
+      "path": [
+        "macro-math",
+        "probability",
+        "prob-distributions",
+        "gaussian"
+      ],
+      "previousPath": [
+        "macro-math",
+        "probability",
+        "prob-distributions",
+        "gaussian"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "bernoulli": {
+      "id": "bernoulli",
+      "name": "Bernoulli Distribution",
+      "label": "伯努利分布",
+      "aliases": [],
+      "summary": "以一个概率描述二值随机结果。",
+      "sourceIds": [
+        "PROB"
+      ],
+      "path": [
+        "macro-math",
+        "probability",
+        "prob-distributions",
+        "bernoulli"
+      ],
+      "previousPath": [
+        "macro-math",
+        "probability",
+        "prob-distributions",
+        "bernoulli"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "categorical": {
+      "id": "categorical",
+      "name": "Categorical Distribution",
+      "label": "类别分布",
+      "aliases": [],
+      "summary": "描述有限类别中单次结果的概率。",
+      "sourceIds": [
+        "PROB"
+      ],
+      "path": [
+        "macro-math",
+        "probability",
+        "prob-distributions",
+        "categorical"
+      ],
+      "previousPath": [
+        "macro-math",
+        "probability",
+        "prob-distributions",
+        "categorical"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "partial-derivative": {
+      "id": "partial-derivative",
+      "name": "Partial Derivative（偏导数）",
+      "label": "偏导数",
+      "aliases": [],
+      "summary": "固定其他坐标时对一个坐标求导。",
+      "sourceIds": [
+        "NUM"
+      ],
+      "path": [
+        "macro-math",
+        "calculus",
+        "partial-derivative"
+      ],
+      "previousPath": [
+        "macro-math",
+        "calculus",
+        "partial-derivative"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "gradient": {
+      "id": "gradient",
+      "name": "Gradient（梯度）",
+      "label": "梯度",
+      "aliases": [
+        "Gradient"
+      ],
+      "summary": "由标量函数对各输入的偏导组成的向量。",
+      "sourceIds": [
+        "NUM"
+      ],
+      "path": [
+        "macro-math",
+        "calculus",
+        "gradient"
+      ],
+      "previousPath": [
+        "macro-math",
+        "calculus",
+        "gradient"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "chain-rule": {
+      "id": "chain-rule",
+      "name": "Chain Rule（链式法则）",
+      "label": "链式法则",
+      "aliases": [
+        "Chain Rule"
+      ],
+      "summary": "将复合函数的导数表达为局部导数的组合。",
+      "sourceIds": [
+        "MLP"
+      ],
+      "path": [
+        "macro-math",
+        "calculus",
+        "chain-rule"
+      ],
+      "previousPath": [
+        "macro-math",
+        "calculus",
+        "chain-rule"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "jacobian": {
+      "id": "jacobian",
+      "name": "Jacobian Matrix",
+      "label": "雅可比矩阵",
+      "aliases": [],
+      "summary": "以各输出对各输入的偏导数组成矩阵。",
+      "sourceIds": [
+        "NUM"
+      ],
+      "path": [
+        "macro-math",
+        "calculus",
+        "jacobian"
+      ],
+      "previousPath": [
+        "macro-math",
+        "calculus",
+        "jacobian"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "hessian": {
+      "id": "hessian",
+      "name": "Hessian（Hessian矩阵）",
+      "label": "海森矩阵",
+      "aliases": [
+        "Hessian"
+      ],
+      "summary": "由标量函数二阶偏导组成的矩阵。",
+      "sourceIds": [
+        "NUM"
+      ],
+      "path": [
+        "macro-math",
+        "calculus",
+        "hessian"
+      ],
+      "previousPath": [
+        "macro-math",
+        "calculus",
+        "hessian"
+      ],
+      "members": [],
+      "rule": null,
+      "status": "试放待审"
+    },
+    "data-structures": {
+      "id": "data-structures",
+      "name": "数据结构",
+      "label": "数据结构",
+      "aliases": [
+        "data structure",
+        "数据结构"
+      ],
+      "path": [
+        "data-structures"
+      ],
+      "members": [
+        "adt",
+        "array",
+        "linked-list",
+        "tree",
+        "heap-family",
+        "hash-table",
+        "graph",
+        "skip-list",
+        "dsu",
+        "buffer-structures",
+        "prefix-sums",
+        "sparse-table",
+        "fenwick-tree",
+        "suffix-array",
+        "wavelet-matrix",
+        "fm-index",
+        "cache-oblivious-btree",
+        "elias-fano",
+        "probabilistic-structures",
+        "t-digest"
+      ],
+      "kind": "体系",
+      "summary": "组织、存取和维护数据的方式。",
+      "rule": null,
+      "previousPath": [
+        "data-structures"
+      ],
+      "sourceIds": [
+        "NIST · data structure",
+        "ODS 目录"
+      ],
+      "origin": "复用 A7",
+      "status": "指定目录演示",
+      "card": null,
+      "topics": []
+    },
+    "adt": {
+      "id": "adt",
+      "name": "抽象数据类型",
+      "label": "抽象数据类型",
+      "aliases": [
+        "abstract data type",
+        "ADT",
+        "抽象数据类型"
+      ],
+      "path": [
+        "data-structures",
+        "adt"
+      ],
+      "members": [
+        "list-adt",
+        "stack",
+        "queue",
+        "deque",
+        "priority-queue",
+        "set-adt",
+        "multiset",
+        "dictionary-adt"
+      ],
+      "kind": "接口体系",
+      "summary": "只规定允许的值、操作和行为，不指定存储布局。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "adt"
+      ],
+      "sourceIds": [
+        "NIST · abstract data type",
+        "ODS 目录",
+        "ods"
+      ],
+      "origin": "复用 A7",
+      "status": "指定目录演示",
+      "topics": [],
+      "card": "先按允许的操作理解接口。一个接口可有多种实现，同一种存储也可以支持多个接口。"
+    },
+    "list-adt": {
+      "id": "list-adt",
+      "name": "列表",
+      "label": "列表",
+      "aliases": [
+        "list",
+        "列表"
+      ],
+      "path": [
+        "data-structures",
+        "adt",
+        "list-adt"
+      ],
+      "members": [],
+      "kind": "接口",
+      "summary": "按顺序保存元素，支持按位置访问和修改。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "adt",
+        "list-adt"
+      ],
+      "sourceIds": [
+        "NIST · list",
+        "ods"
+      ],
+      "origin": "复用 A7",
+      "status": "指定目录演示",
+      "topics": [],
+      "card": "这里的列表表示按位置操作的序列，不预设随机访问代价或指针布局。"
+    },
+    "stack": {
+      "id": "stack",
+      "name": "Stack（栈）",
+      "label": "栈",
+      "aliases": [
+        "stack",
+        "Stack",
+        "栈"
+      ],
+      "path": [
+        "data-structures",
+        "adt",
+        "stack"
+      ],
+      "members": [],
+      "kind": "接口",
+      "summary": "在同一端压入和弹出，最后压入的元素先取出。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "adt",
+        "stack"
+      ],
+      "sourceIds": [
+        "NIST · stack",
+        "treiber"
+      ],
+      "origin": "复用 A7",
+      "status": "指定目录演示",
+      "card": "LIFO，入栈与出栈在栈顶完成。数组或链表均可实现，容量限制由实现决定。Treiber 栈用原子更新栈顶实现并发访问。并发保证不是栈的后进先出定义。",
+      "topics": []
+    },
+    "queue": {
+      "id": "queue",
+      "name": "Queue（队列）",
+      "label": "队列",
+      "aliases": [
+        "queue",
+        "Queue",
+        "队列"
+      ],
+      "path": [
+        "data-structures",
+        "adt",
+        "queue"
+      ],
+      "members": [],
+      "kind": "接口",
+      "summary": "按到达顺序取出，先入先出。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "adt",
+        "queue"
+      ],
+      "sourceIds": [
+        "NIST · queue",
+        "concurrent"
+      ],
+      "origin": "复用 A7",
+      "status": "指定目录演示",
+      "card": "FIFO，队尾入队、队首出队。可用数组或链表实现，容量与访问限制由实现决定。这里专指 FIFO。Michael–Scott 队列是具体并发实现，不能由 FIFO 推出无锁保证。",
+      "topics": []
+    },
+    "deque": {
+      "id": "deque",
+      "name": "双端队列",
+      "label": "双端队列",
+      "aliases": [
+        "deque",
+        "双端队列"
+      ],
+      "path": [
+        "data-structures",
+        "adt",
+        "deque"
+      ],
+      "members": [],
+      "kind": "接口",
+      "summary": "允许在序列两端分别插入与删除。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "adt",
+        "deque"
+      ],
+      "sourceIds": [
+        "NIST · deque",
+        "chase"
+      ],
+      "origin": "复用 A7",
+      "status": "指定目录演示",
+      "card": "Chase–Lev 工作窃取双端队列区分所有者操作的一端与其他线程窃取的一端。",
+      "topics": []
+    },
+    "priority-queue": {
+      "id": "priority-queue",
+      "name": "Priority Queue（优先队列）",
+      "label": "优先队列",
+      "aliases": [
+        "priority queue",
+        "Priority Queue",
+        "优先队列"
+      ],
+      "path": [
+        "data-structures",
+        "adt",
+        "priority-queue"
+      ],
+      "members": [],
+      "kind": "接口",
+      "summary": "按优先级而非入队时间取出元素。实现可以使用堆，也可以使用其他结构。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "adt",
+        "priority-queue"
+      ],
+      "sourceIds": [
+        "NIST · priority queue",
+        "doublepq",
+        "meld"
+      ],
+      "origin": "复用 A7",
+      "status": "指定目录演示",
+      "card": "双端优先队列可取两端极值，可合并优先队列支持合并。双端队列的两端按位置定义。",
+      "topics": []
+    },
+    "set-adt": {
+      "id": "set-adt",
+      "name": "集合",
+      "label": "集合",
+      "aliases": [
+        "set",
+        "集合"
+      ],
+      "path": [
+        "data-structures",
+        "adt",
+        "set-adt"
+      ],
+      "members": [
+        "ordered-set"
+      ],
+      "kind": "接口",
+      "summary": "用成员资格描述不重复的元素，关注加入、移除及查找。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "adt",
+        "set-adt"
+      ],
+      "sourceIds": [
+        "NIST · set"
+      ],
+      "origin": "复用 A7",
+      "status": "指定目录演示",
+      "card": null,
+      "topics": []
+    },
+    "ordered-set": {
+      "id": "ordered-set",
+      "name": "有序集合（Ordered Set）",
+      "label": "有序集合",
+      "aliases": [
+        "Ordered Set",
+        "Sorted Set",
+        "有序集合"
+      ],
+      "kind": "接口",
+      "sourceIds": [
+        "ods"
+      ],
+      "summary": "维护元素之间的次序，支持按序寻找邻近的键。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "adt",
+        "ordered-set"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "adt",
+        "set-adt",
+        "ordered-set"
+      ]
+    },
+    "multiset": {
+      "id": "multiset",
+      "name": "多重集合（Multiset）",
+      "label": "多重集合",
+      "aliases": [
+        "Multiset",
+        "Bag",
+        "多重集合"
+      ],
+      "kind": "接口",
+      "sourceIds": [
+        "bag"
+      ],
+      "summary": "同一个值可出现多次，能区分各值的出现次数。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "adt",
+        "multiset"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "adt",
+        "multiset"
+      ]
+    },
+    "dictionary-adt": {
+      "id": "dictionary-adt",
+      "name": "字典",
+      "label": "字典 / 映射",
+      "aliases": [
+        "dictionary",
+        "Map",
+        "映射",
+        "字典"
+      ],
+      "path": [
+        "data-structures",
+        "adt",
+        "dictionary-adt"
+      ],
+      "members": [],
+      "kind": "接口",
+      "summary": "通过键定位关联值，支持查询、插入与移除。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "adt",
+        "dictionary-adt"
+      ],
+      "sourceIds": [
+        "NIST · dictionary",
+        "ods"
+      ],
+      "origin": "复用 A7",
+      "status": "指定目录演示",
+      "card": "映射按键取值。有序映射另支持键序，多重映射容许同一键关联多个值。",
+      "topics": []
+    },
+    "array": {
+      "id": "array",
+      "name": "数组",
+      "label": "数组",
+      "aliases": [
+        "array",
+        "数组"
+      ],
+      "path": [
+        "data-structures",
+        "array"
+      ],
+      "members": [
+        "dynamic-array",
+        "segmented-array",
+        "bit-vector"
+      ],
+      "kind": "结构",
+      "summary": "通过下标直接定位元素，常见实现利用连续区域与定长槽位。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "sequence-storage",
+        "array"
+      ],
+      "sourceIds": [
+        "NIST · array",
+        "ods2"
+      ],
+      "origin": "复用 A7",
+      "status": "指定目录演示",
+      "card": "按下标访问。容量可固定或变化，布局可连续或分块。一维、多维、交错与有序是不同性质。定长、维数、元素布局和有序性是不同维度。交错数组的各行可不等长，有序数组要求键按序排列。",
+      "topics": [
+        {
+          "id": "sorted-array",
+          "label": "有序数组",
+          "aliases": [
+            "sorted array"
+          ],
+          "sourceIds": [
+            "NIST · sorted array"
+          ]
+        }
+      ]
+    },
+    "dynamic-array": {
+      "id": "dynamic-array",
+      "name": "动态数组",
+      "label": "动态数组",
+      "aliases": [
+        "dynamic array",
+        "动态数组"
+      ],
+      "path": [
+        "data-structures",
+        "array",
+        "dynamic-array"
+      ],
+      "members": [],
+      "kind": "结构",
+      "summary": "维护长度与容量，必要时重新分配存储以容纳增长。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "sequence-storage",
+        "array",
+        "dynamic-array"
+      ],
+      "sourceIds": [
+        "NIST · dynamic array"
+      ],
+      "origin": "复用 A7",
+      "status": "指定目录演示",
+      "card": null,
+      "topics": []
+    },
+    "segmented-array": {
+      "name": "分块数组（Segmented Array）",
+      "aliases": [
+        "Segmented Array",
+        "分块数组"
+      ],
+      "kind": "数组结构",
+      "summary": "将逻辑数组分成多个块，按索引确定块及块内位置。",
+      "sourceIds": [
+        "ods2"
+      ],
+      "id": "segmented-array",
+      "label": "分块数组",
+      "origin": "本版新增",
+      "status": "指定目录演示",
+      "path": [
+        "data-structures",
+        "array",
+        "segmented-array"
+      ],
+      "previousPath": [],
+      "members": [
+        "rootish-array"
+      ],
+      "rule": null,
+      "card": null,
+      "topics": []
+    },
+    "rootish-array": {
+      "id": "rootish-array",
+      "name": "Rootish 数组栈（RootishArrayStack）",
+      "label": "Rootish Array Stack",
+      "aliases": [
+        "RootishArrayStack",
+        "Rootish Array Stack",
+        "Rootish 数组栈"
+      ],
+      "kind": "分块结构",
+      "sourceIds": [
+        "ods2"
+      ],
+      "summary": "第一个块放一个元素，后续块逐次增加一个位置，按索引计算块号。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "sequence-storage",
+        "array",
+        "rootish-array"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "array",
+        "segmented-array",
+        "rootish-array"
+      ]
+    },
+    "bit-vector": {
+      "id": "bit-vector",
+      "name": "位数组",
+      "label": "位数组",
+      "aliases": [
+        "bit vector",
+        "位数组",
+        "Bit Array"
+      ],
+      "path": [
+        "data-structures",
+        "array",
+        "bit-vector"
+      ],
+      "members": [
+        "rank-select-vector",
+        "compressed-bitmap"
+      ],
+      "kind": "结构",
+      "summary": "每个逻辑位置表示一个二值状态，通常把多个状态打包到机器字。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "sequence-storage",
+        "array",
+        "bit-vector"
+      ],
+      "sourceIds": [
+        "NIST · bit vector",
+        "succ",
+        "oroar"
+      ],
+      "origin": "复用 A7",
+      "status": "指定目录演示",
+      "card": "按整数位置置位可以表示集合。额外的秩选索引和分块压缩方案各有独立入口。",
+      "topics": []
+    },
+    "rank-select-vector": {
+      "id": "rank-select-vector",
+      "name": "秩选位向量（Rank/Select Bit Vector）",
+      "label": "秩选位向量",
+      "aliases": [
+        "Rank/Select Bit Vector",
+        "秩选位向量"
+      ],
+      "kind": "位索引",
+      "sourceIds": [
+        "succ",
+        "sdsl"
+      ],
+      "summary": "为位串补充索引，快速回答前缀置位数与第几个置位出现在哪里。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "compact-structures",
+        "rank-select-vector"
+      ],
+      "members": [
+        "rrr-vector"
+      ],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "array",
+        "bit-vector",
+        "rank-select-vector"
+      ]
+    },
+    "rrr-vector": {
+      "id": "rrr-vector",
+      "name": "RRR 位向量（RRR Bit Vector）",
+      "label": "RRR 位向量",
+      "aliases": [
+        "RRR Bit Vector",
+        "RRR 位向量"
+      ],
+      "kind": "压缩位索引",
+      "sourceIds": [
+        "rrr",
+        "sdsl"
+      ],
+      "summary": "按块中一的数量和同类序号编码位串，配合采样支持秩选查询。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "compact-structures",
+        "rrr-vector"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "array",
+        "bit-vector",
+        "rank-select-vector",
+        "rrr-vector"
+      ]
+    },
+    "compressed-bitmap": {
+      "name": "压缩位图（Compressed Bitmap）",
+      "aliases": [
+        "Compressed Bitmap",
+        "压缩位图"
+      ],
+      "kind": "位图结构",
+      "summary": "用压缩表示保存位集合，减少存储并支持查询或集合操作。",
+      "sourceIds": [
+        "oroar",
+        "rrr"
+      ],
+      "id": "compressed-bitmap",
+      "label": "压缩位图",
+      "origin": "本版新增",
+      "status": "指定目录演示",
+      "path": [
+        "data-structures",
+        "array",
+        "bit-vector",
+        "compressed-bitmap"
+      ],
+      "previousPath": [],
+      "members": [
+        "roaring-bitmap"
+      ],
+      "rule": null,
+      "card": null,
+      "topics": []
+    },
+    "roaring-bitmap": {
+      "id": "roaring-bitmap",
+      "name": "Roaring 位图（Roaring Bitmap）",
+      "label": "Roaring Bitmap",
+      "aliases": [
+        "Roaring Bitmap",
+        "Roaring 位图"
+      ],
+      "kind": "压缩位图",
+      "sourceIds": [
+        "oroar"
+      ],
+      "summary": "把整数按高位分块，再按块内分布选择数组、位图或游程容器。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "compact-structures",
+        "roaring-bitmap"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "array",
+        "bit-vector",
+        "compressed-bitmap",
+        "roaring-bitmap"
+      ]
+    },
+    "linked-list": {
+      "id": "linked-list",
+      "name": "链表",
+      "label": "链表",
+      "aliases": [
+        "linked list",
+        "链表",
+        "Linked List"
+      ],
+      "path": [
+        "data-structures",
+        "linked-list"
+      ],
+      "members": [
+        "singly-linked-list",
+        "doubly-linked-list",
+        "circular-list",
+        "unrolled-linked-list"
+      ],
+      "kind": "结构",
+      "summary": "通过节点间的链接表示顺序，访问后继无须相邻内存地址。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "sequence-storage",
+        "linked-list"
+      ],
+      "sourceIds": [
+        "NIST · linked list",
+        "ODS 目录",
+        "ods"
+      ],
+      "origin": "复用 A7",
+      "status": "指定目录演示",
+      "card": "节点靠指针连接。链接方向与循环可以组合，插入、删除时要维护受影响的链接。方向与循环可组合。每个节点保存多个元素是分块设计，调整访问过的节点属于维护策略。",
+      "topics": []
+    },
+    "singly-linked-list": {
+      "id": "singly-linked-list",
+      "name": "单向链表",
+      "label": "单向链表",
+      "aliases": [
+        "Singly Linked List",
+        "单向链表"
+      ],
+      "path": [
+        "data-structures",
+        "linked-list",
+        "singly-linked-list"
+      ],
+      "members": [],
+      "kind": "结构",
+      "summary": "每个节点仅保留到后继的遍历链接。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "sequence-storage",
+        "linked-list",
+        "singly-linked-list"
+      ],
+      "sourceIds": [
+        "NIST · linked list",
+        "ODS §3.1"
+      ],
+      "origin": "复用 A7",
+      "status": "指定目录演示",
+      "card": null,
+      "topics": []
+    },
+    "doubly-linked-list": {
+      "id": "doubly-linked-list",
+      "name": "双向链表",
+      "label": "双向链表",
+      "aliases": [
+        "doubly linked list",
+        "双向链表"
+      ],
+      "path": [
+        "data-structures",
+        "linked-list",
+        "doubly-linked-list"
+      ],
+      "members": [],
+      "kind": "结构",
+      "summary": "同时保存前驱与后继链接，可双向遍历。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "sequence-storage",
+        "linked-list",
+        "doubly-linked-list"
+      ],
+      "sourceIds": [
+        "NIST · doubly linked list"
+      ],
+      "origin": "复用 A7",
+      "status": "指定目录演示",
+      "card": null,
+      "topics": []
+    },
+    "circular-list": {
+      "id": "circular-list",
+      "name": "循环链表",
+      "label": "循环链表",
+      "aliases": [
+        "circular list",
+        "循环链表",
+        "Circular Linked List"
+      ],
+      "path": [
+        "data-structures",
+        "linked-list",
+        "circular-list"
+      ],
+      "members": [],
+      "kind": "结构",
+      "summary": "尾节点的后继回到首节点，循环性可与双向链接共存。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "sequence-storage",
+        "linked-list",
+        "circular-list"
+      ],
+      "sourceIds": [
+        "NIST · circular list"
+      ],
+      "origin": "复用 A7",
+      "status": "指定目录演示",
+      "card": null,
+      "topics": []
+    },
+    "unrolled-linked-list": {
+      "name": "展开链表（Unrolled Linked List）",
+      "aliases": [
+        "Unrolled Linked List",
+        "展开链表"
+      ],
+      "kind": "链表结构",
+      "summary": "每个链表节点容纳一组元素，在块内访问相邻项，在块间沿链接移动。",
+      "sourceIds": [
+        "ODS · SEList"
+      ],
+      "id": "unrolled-linked-list",
+      "label": "展开链表",
+      "origin": "本版新增",
+      "status": "指定目录演示",
+      "path": [
+        "data-structures",
+        "linked-list",
+        "unrolled-linked-list"
+      ],
+      "previousPath": [],
+      "members": [],
+      "rule": null,
+      "card": null,
+      "topics": []
+    },
+    "tree": {
+      "id": "tree",
+      "name": "树",
+      "label": "树",
+      "aliases": [
+        "tree",
+        "树"
+      ],
+      "path": [
+        "data-structures",
+        "tree"
+      ],
+      "members": [
+        "binary-tree",
+        "multiway-search-tree",
+        "trie",
+        "segment-tree",
+        "space-partition",
+        "r-tree",
+        "sequence-trees",
+        "bvh",
+        "ball-tree",
+        "range-tree",
+        "wavelet-tree",
+        "veb-tree",
+        "fusion-tree",
+        "succinct-tree",
+        "link-cut-tree",
+        "euler-tour-tree"
+      ],
+      "kind": "结构族",
+      "summary": "从根出发按父子关系组织节点，每个非根节点只有一个父节点。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "tree-search",
+        "tree"
+      ],
+      "sourceIds": [
+        "NIST · tree",
+        "ods"
+      ],
+      "origin": "复用 A7",
+      "status": "指定目录演示",
+      "card": "从根沿父子关系进入子树。叶无孩子，深度按到根的路径计算，高度按向下最长路径计算。这里采用有根树。根、叶、高度、分支度留在说明中。图论中的无根树需要另外说明观察角度。",
+      "topics": []
+    },
+    "binary-tree": {
+      "id": "binary-tree",
+      "name": "二叉树",
+      "label": "二叉树",
+      "aliases": [
+        "binary tree",
+        "二叉树"
+      ],
+      "path": [
+        "data-structures",
+        "tree",
+        "binary-tree"
+      ],
+      "members": [
+        "binary-search-tree",
+        "threaded-binary-tree"
+      ],
+      "kind": "结构族",
+      "summary": "每个节点至多有左、右两个子节点，左右位置有区别。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "tree-search",
+        "tree",
+        "binary-tree"
+      ],
+      "sourceIds": [
+        "NIST · binary tree"
+      ],
+      "origin": "复用 A7",
+      "status": "指定目录演示",
+      "card": "前序、中序、后序按根的访问时机区分。满二叉树一词有不同用法，需按下列条件辨认。完全二叉树的末层从左填充，其余层填满。严格二叉树的节点有零或两个孩子。完美二叉树还要求所有叶子同深。",
+      "topics": [
+        {
+          "id": "complete-binary-tree",
+          "label": "完全二叉树",
+          "aliases": [
+            "complete binary tree"
+          ],
+          "sourceIds": [
+            "NIST · complete binary tree"
+          ]
+        },
+        {
+          "id": "full-binary-tree",
+          "label": "严格二叉树",
+          "aliases": [
+            "full binary tree"
+          ],
+          "sourceIds": [
+            "NIST · full binary tree"
+          ]
+        },
+        {
+          "id": "perfect-binary-tree",
+          "label": "完美二叉树",
+          "aliases": [
+            "perfect binary tree"
+          ],
+          "sourceIds": [
+            "NIST · perfect binary tree"
+          ]
+        }
+      ]
+    },
+    "binary-search-tree": {
+      "id": "binary-search-tree",
+      "name": "Binary Search Tree（BST）",
+      "label": "二叉搜索树",
+      "aliases": [
+        "binary search tree",
+        "BST",
+        "二叉查找树",
+        "二叉搜索树"
+      ],
+      "path": [
+        "data-structures",
+        "tree",
+        "binary-tree",
+        "binary-search-tree"
+      ],
+      "members": [
+        "balanced-bst",
+        "splay-tree",
+        "treap",
+        "augmented-bst"
+      ],
+      "kind": "结构族",
+      "summary": "左子树的键小于根键，右子树的键大于根键，递归保持该性质。重复键需单独约定。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "tree-search",
+        "tree",
+        "binary-tree",
+        "binary-search-tree"
+      ],
+      "sourceIds": [
+        "NIST · binary search tree"
+      ],
+      "origin": "复用 A7",
+      "status": "指定目录演示",
+      "card": "查找、插入和删除遵守键序。旋转可以调整形状并保持中序次序，平衡约束因树种而异。",
+      "topics": []
+    },
+    "balanced-bst": {
+      "id": "balanced-bst",
+      "name": "平衡二叉搜索树",
+      "label": "平衡二叉搜索树",
+      "aliases": [
+        "balanced binary search tree",
+        "平衡BST",
+        "平衡二叉搜索树"
+      ],
+      "path": [
+        "data-structures",
+        "tree",
+        "binary-tree",
+        "binary-search-tree",
+        "balanced-bst"
+      ],
+      "members": [
+        "avl-tree",
+        "red-black-tree",
+        "wavl-tree",
+        "scapegoat-tree"
+      ],
+      "kind": "结构族",
+      "summary": "在搜索次序之外增加平衡约束，使树高保持在对数级。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "tree-search",
+        "tree",
+        "binary-tree",
+        "binary-search-tree",
+        "balanced-bst"
+      ],
+      "sourceIds": [
+        "NIST · balanced binary search tree"
+      ],
+      "origin": "复用 A7",
+      "status": "指定目录演示",
+      "card": null,
+      "topics": []
+    },
+    "avl-tree": {
+      "id": "avl-tree",
+      "name": "AVL 树",
+      "label": "AVL Tree",
+      "aliases": [
+        "avl tree",
+        "AVL 树"
+      ],
+      "path": [
+        "data-structures",
+        "tree",
+        "binary-tree",
+        "binary-search-tree",
+        "balanced-bst",
+        "avl-tree"
+      ],
+      "members": [],
+      "kind": "结构",
+      "summary": "每个节点左右子树高度差不超过一，通过旋转恢复平衡。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "tree-search",
+        "tree",
+        "binary-tree",
+        "binary-search-tree",
+        "balanced-bst",
+        "avl-tree"
+      ],
+      "sourceIds": [
+        "NIST · avl tree"
+      ],
+      "origin": "复用 A7",
+      "status": "指定目录演示",
+      "card": null,
+      "topics": []
+    },
+    "red-black-tree": {
+      "id": "red-black-tree",
+      "name": "红黑树",
+      "label": "Red-Black Tree",
+      "aliases": [
+        "red-black tree",
+        "RB Tree",
+        "红黑树"
+      ],
+      "path": [
+        "data-structures",
+        "tree",
+        "binary-tree",
+        "binary-search-tree",
+        "balanced-bst",
+        "red-black-tree"
+      ],
+      "members": [],
+      "kind": "结构",
+      "summary": "以节点颜色、红节点邻接限制和黑高约束控制树高。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "tree-search",
+        "tree",
+        "binary-tree",
+        "binary-search-tree",
+        "balanced-bst",
+        "red-black-tree"
+      ],
+      "sourceIds": [
+        "NIST · red-black tree"
+      ],
+      "origin": "复用 A7",
+      "status": "指定目录演示",
+      "card": null,
+      "topics": []
+    },
+    "wavl-tree": {
+      "id": "wavl-tree",
+      "name": "弱 AVL 树（WAVL Tree）",
+      "label": "WAVL Tree",
+      "aliases": [
+        "WAVL Tree",
+        "Weak AVL Tree",
+        "弱 AVL 树"
+      ],
+      "kind": "搜索树",
+      "sourceIds": [
+        "wavl"
+      ],
+      "summary": "用父子秩差为一或二的约束维持对数高度，秩不必等于高度。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "tree-search",
+        "tree",
+        "binary-tree",
+        "binary-search-tree",
+        "balanced-bst",
+        "wavl-tree"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "tree",
+        "binary-tree",
+        "binary-search-tree",
+        "balanced-bst",
+        "wavl-tree"
+      ]
+    },
+    "scapegoat-tree": {
+      "id": "scapegoat-tree",
+      "name": "替罪羊树（Scapegoat Tree）",
+      "label": "Scapegoat Tree",
+      "aliases": [
+        "Scapegoat Tree",
+        "替罪羊树"
+      ],
+      "kind": "搜索树",
+      "sourceIds": [
+        "od8"
+      ],
+      "summary": "当插入深度超界时寻找失衡祖先并局部重建，删除累积后可整体重建。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "tree-search",
+        "tree",
+        "binary-tree",
+        "binary-search-tree",
+        "balanced-bst",
+        "scapegoat-tree"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "tree",
+        "binary-tree",
+        "binary-search-tree",
+        "balanced-bst",
+        "scapegoat-tree"
+      ]
+    },
+    "splay-tree": {
+      "id": "splay-tree",
+      "name": "伸展树",
+      "label": "Splay Tree",
+      "aliases": [
+        "splay tree",
+        "伸展树"
+      ],
+      "path": [
+        "data-structures",
+        "tree",
+        "binary-tree",
+        "binary-search-tree",
+        "splay-tree"
+      ],
+      "members": [],
+      "kind": "结构",
+      "summary": "通过旋转将访问节点提升到根附近，适应访问局部性，单次操作可较慢。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "tree-search",
+        "tree",
+        "binary-tree",
+        "binary-search-tree",
+        "splay-tree"
+      ],
+      "sourceIds": [
+        "NIST · splay tree"
+      ],
+      "origin": "复用 A7",
+      "status": "指定目录演示",
+      "card": null,
+      "topics": []
+    },
+    "treap": {
+      "id": "treap",
+      "name": "树堆",
+      "label": "Treap",
+      "aliases": [
+        "treap",
+        "树堆"
+      ],
+      "path": [
+        "data-structures",
+        "tree",
+        "binary-tree",
+        "binary-search-tree",
+        "treap"
+      ],
+      "members": [],
+      "kind": "结构",
+      "summary": "按键维持二叉搜索次序，同时按优先级维持堆序，默认沿键查找路径定位。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "tree-search",
+        "tree",
+        "binary-tree",
+        "binary-search-tree",
+        "treap"
+      ],
+      "sourceIds": [
+        "NIST · treap",
+        "ods"
+      ],
+      "origin": "复用 A7",
+      "status": "指定目录演示",
+      "card": "按键保持搜索次序，按随机优先级保持堆序。隐式 Treap 则用子树大小确定序列位置。",
+      "topics": []
+    },
+    "augmented-bst": {
+      "id": "augmented-bst",
+      "name": "增广搜索树（Augmented Search Trees）",
+      "label": "增广二叉搜索树",
+      "aliases": [
+        "Augmented Search Trees",
+        "增广搜索树"
+      ],
+      "kind": "搜索树族",
+      "sourceIds": [
+        "bst",
+        "order"
+      ],
+      "summary": "在搜索树节点维护额外的子树摘要以支持新查询。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "tree-search",
+        "tree",
+        "binary-tree",
+        "binary-search-tree",
+        "augmented-bst"
+      ],
+      "members": [
+        "order-statistic-tree",
+        "interval-search-tree"
+      ],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "tree",
+        "binary-tree",
+        "binary-search-tree",
+        "augmented-bst"
+      ]
+    },
+    "order-statistic-tree": {
+      "id": "order-statistic-tree",
+      "name": "顺序统计树（Order-Statistic Tree）",
+      "label": "Order-Statistic Tree",
+      "aliases": [
+        "Order-Statistic Tree",
+        "顺序统计树"
+      ],
+      "kind": "增广树",
+      "sourceIds": [
+        "order"
+      ],
+      "summary": "维护子树大小，支持按秩选取和查询键的排名。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "tree-search",
+        "tree",
+        "binary-tree",
+        "binary-search-tree",
+        "augmented-bst",
+        "order-statistic-tree"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "tree",
+        "binary-tree",
+        "binary-search-tree",
+        "augmented-bst",
+        "order-statistic-tree"
+      ]
+    },
+    "interval-search-tree": {
+      "id": "interval-search-tree",
+      "name": "区间搜索树（Interval Search Tree）",
+      "label": "Interval Search Tree",
+      "aliases": [
+        "Interval Search Tree",
+        "Augmented Interval Tree",
+        "区间搜索树"
+      ],
+      "kind": "增广树",
+      "sourceIds": [
+        "bst"
+      ],
+      "summary": "按区间低端排序，维护子树最大高端，排除不可能重叠的子树。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "tree-search",
+        "tree",
+        "binary-tree",
+        "binary-search-tree",
+        "augmented-bst",
+        "interval-search-tree"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": "这里仅指增广二叉搜索树。按中心划分区间的树另有组织方式，不能仅凭 Interval Tree 一词合并。",
+      "path": [
+        "data-structures",
+        "tree",
+        "binary-tree",
+        "binary-search-tree",
+        "augmented-bst",
+        "interval-search-tree"
+      ]
+    },
+    "threaded-binary-tree": {
+      "id": "threaded-binary-tree",
+      "name": "线索二叉树",
+      "label": "线索二叉树",
+      "aliases": [
+        "threaded binary tree",
+        "线索二叉树"
+      ],
+      "path": [
+        "data-structures",
+        "tree",
+        "binary-tree",
+        "threaded-binary-tree"
+      ],
+      "members": [],
+      "kind": "结构",
+      "summary": "利用空链接记录遍历前驱或后继，帮助沿遍历顺序移动。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "tree-search",
+        "tree",
+        "binary-tree",
+        "threaded-binary-tree"
+      ],
+      "sourceIds": [
+        "NIST · threaded binary tree"
+      ],
+      "origin": "复用 A7",
+      "status": "指定目录演示",
+      "card": null,
+      "topics": []
+    },
+    "multiway-search-tree": {
+      "id": "multiway-search-tree",
+      "name": "多路搜索树",
+      "label": "多路搜索树",
+      "aliases": [
+        "Multiway Search Tree",
+        "多路搜索树"
+      ],
+      "path": [
+        "data-structures",
+        "tree",
+        "multiway-search-tree"
+      ],
+      "members": [
+        "b-tree"
+      ],
+      "kind": "结构族",
+      "summary": "在节点内用有序分隔键划分多个子树的查找区间。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "tree-search",
+        "tree",
+        "multiway-search-tree"
+      ],
+      "sourceIds": [
+        "NIST · b-tree"
+      ],
+      "origin": "复用 A7",
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null
+    },
+    "b-tree": {
+      "id": "b-tree",
+      "name": "B 树",
+      "label": "B-tree 家族",
+      "aliases": [
+        "b-tree",
+        "B 树"
+      ],
+      "path": [
+        "data-structures",
+        "tree",
+        "multiway-search-tree",
+        "b-tree"
+      ],
+      "members": [
+        "b-plus-tree",
+        "b-star-tree",
+        "two-three-tree",
+        "two-three-four-tree",
+        "be-tree"
+      ],
+      "kind": "结构族",
+      "summary": "平衡多路搜索树，用节点容量和占用约束维持等深叶层。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "tree-search",
+        "tree",
+        "multiway-search-tree",
+        "b-tree"
+      ],
+      "sourceIds": [
+        "NIST · b-tree",
+        "mit"
+      ],
+      "origin": "复用 A7",
+      "status": "指定目录演示",
+      "card": "外存索引是典型用途。B+ 树的数据落点和 B* 树的再分配策略可以组合。",
+      "topics": []
+    },
+    "b-plus-tree": {
+      "id": "b-plus-tree",
+      "name": "B+ 树",
+      "label": "B+ Tree",
+      "aliases": [
+        "b+-tree",
+        "B+ tree",
+        "B+树",
+        "B+ 树"
+      ],
+      "path": [
+        "data-structures",
+        "tree",
+        "multiway-search-tree",
+        "b-tree",
+        "b-plus-tree"
+      ],
+      "members": [],
+      "kind": "变体",
+      "summary": "内部节点用于路由，数据条目集中在叶层，常借叶间链接支持区间扫描。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "tree-search",
+        "tree",
+        "multiway-search-tree",
+        "b-tree",
+        "b-plus-tree"
+      ],
+      "sourceIds": [
+        "NIST · b+-tree"
+      ],
+      "origin": "复用 A7",
+      "status": "指定目录演示",
+      "card": null,
+      "topics": []
+    },
+    "b-star-tree": {
+      "id": "b-star-tree",
+      "name": "B* 树",
+      "label": "B* Tree",
+      "aliases": [
+        "b*-tree",
+        "B* 树"
+      ],
+      "path": [
+        "data-structures",
+        "tree",
+        "multiway-search-tree",
+        "b-tree",
+        "b-star-tree"
+      ],
+      "members": [],
+      "kind": "变体",
+      "summary": "在分裂前优先向邻近节点重分配，通常要求更高的节点利用率。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "tree-search",
+        "tree",
+        "multiway-search-tree",
+        "b-tree",
+        "b-star-tree"
+      ],
+      "sourceIds": [
+        "NIST · b*-tree"
+      ],
+      "origin": "复用 A7",
+      "status": "指定目录演示",
+      "card": null,
+      "topics": []
+    },
+    "two-three-tree": {
+      "id": "two-three-tree",
+      "name": "2-3 树",
+      "label": "2-3 Tree",
+      "aliases": [
+        "2-3 tree",
+        "2-3 树"
+      ],
+      "path": [
+        "data-structures",
+        "tree",
+        "multiway-search-tree",
+        "b-tree",
+        "two-three-tree"
+      ],
+      "members": [],
+      "kind": "变体",
+      "summary": "内部节点有两个或三个孩子，叶子保持同深。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "tree-search",
+        "tree",
+        "multiway-search-tree",
+        "b-tree",
+        "two-three-tree"
+      ],
+      "sourceIds": [
+        "NIST · 2-3 tree"
+      ],
+      "origin": "复用 A7",
+      "status": "指定目录演示",
+      "card": null,
+      "topics": []
+    },
+    "two-three-four-tree": {
+      "id": "two-three-four-tree",
+      "name": "2-3-4 树",
+      "label": "2-3-4 Tree",
+      "aliases": [
+        "2-3-4 tree",
+        "2-3-4 树"
+      ],
+      "path": [
+        "data-structures",
+        "tree",
+        "multiway-search-tree",
+        "b-tree",
+        "two-three-four-tree"
+      ],
+      "members": [],
+      "kind": "变体",
+      "summary": "内部节点允许二至四个孩子，沿等深叶层组织有序键。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "tree-search",
+        "tree",
+        "multiway-search-tree",
+        "b-tree",
+        "two-three-four-tree"
+      ],
+      "sourceIds": [
+        "NIST · 2-3-4 tree"
+      ],
+      "origin": "复用 A7",
+      "status": "指定目录演示",
+      "card": null,
+      "topics": []
+    },
+    "be-tree": {
+      "id": "be-tree",
+      "name": "缓冲写入 Bε 树（Bε-tree）",
+      "label": "Bε-tree",
+      "aliases": [
+        "Bε-tree",
+        "B-epsilon Tree",
+        "缓冲写入 Bε 树"
+      ],
+      "kind": "有序索引",
+      "sourceIds": [
+        "be"
+      ],
+      "summary": "在内部节点累积更新消息，批量向子树传递，以查询代价换取更高写入吞吐。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "tree-search",
+        "tree",
+        "multiway-search-tree",
+        "be-tree"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "tree",
+        "multiway-search-tree",
+        "b-tree",
+        "be-tree"
+      ]
+    },
+    "trie": {
+      "id": "trie",
+      "name": "前缀树",
+      "label": "前缀树",
+      "aliases": [
+        "trie",
+        "字典树",
+        "前缀树"
+      ],
+      "path": [
+        "data-structures",
+        "tree",
+        "trie"
+      ],
+      "members": [
+        "compact-trie",
+        "binary-trie",
+        "y-fast-trie",
+        "ternary-search-trie",
+        "hamt"
+      ],
+      "kind": "结构族",
+      "summary": "沿键的字符或位逐步选择分支，让公共前缀共享路径。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "text-index",
+        "trie"
+      ],
+      "sourceIds": [
+        "NIST · trie"
+      ],
+      "origin": "复用 A7",
+      "status": "指定目录演示",
+      "card": "共享前缀可由字符、位或键片段表示。分支布局与路径压缩影响存储，既可用于字符串匹配，也可用于整数查找。",
+      "topics": []
+    },
+    "compact-trie": {
+      "id": "compact-trie",
+      "name": "压缩前缀树",
+      "label": "压缩前缀树",
+      "aliases": [
+        "compact trie",
+        "压缩前缀树"
+      ],
+      "path": [
+        "data-structures",
+        "tree",
+        "trie",
+        "compact-trie"
+      ],
+      "members": [
+        "adaptive-radix-tree",
+        "suffix-tree"
+      ],
+      "kind": "变体",
+      "summary": "把连续单分支路径压缩为一条带多个键片段的边。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "text-index",
+        "trie",
+        "compact-trie"
+      ],
+      "sourceIds": [
+        "NIST · compact trie",
+        "pat"
+      ],
+      "origin": "复用 A7",
+      "status": "指定目录演示",
+      "card": "压缩单分支路径。Radix Tree、PATRICIA 在资料中用法有重叠，按键片段和分支判定位核对，暂不拆成多个星体。",
+      "topics": []
+    },
+    "adaptive-radix-tree": {
+      "id": "adaptive-radix-tree",
+      "name": "自适应基数树（Adaptive Radix Tree）",
+      "label": "Adaptive Radix Tree",
+      "aliases": [
+        "Adaptive Radix Tree",
+        "ART",
+        "自适应基数树"
+      ],
+      "kind": "前缀索引",
+      "sourceIds": [
+        "art"
+      ],
+      "summary": "按实际分支数切换节点表示，并压缩单分支路径。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "text-index",
+        "trie",
+        "adaptive-radix-tree"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "tree",
+        "trie",
+        "compact-trie",
+        "adaptive-radix-tree"
+      ]
+    },
+    "suffix-tree": {
+      "id": "suffix-tree",
+      "name": "后缀树",
+      "label": "后缀树",
+      "aliases": [
+        "suffix tree",
+        "后缀树"
+      ],
+      "path": [
+        "data-structures",
+        "tree",
+        "trie",
+        "compact-trie",
+        "suffix-tree"
+      ],
+      "members": [
+        "compressed-suffix-tree"
+      ],
+      "kind": "专用结构",
+      "summary": "为字符串的后缀建立压缩前缀组织，支持子串查找。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "text-index",
+        "suffix-index",
+        "suffix-tree"
+      ],
+      "sourceIds": [
+        "NIST · suffix tree",
+        "mit"
+      ],
+      "origin": "复用 A7",
+      "status": "指定目录演示",
+      "card": "把后缀 Trie 的单分支路径压缩。广义后缀树可对多份文本建索引。",
+      "topics": []
+    },
+    "compressed-suffix-tree": {
+      "id": "compressed-suffix-tree",
+      "name": "压缩后缀树（Compressed Suffix Tree）",
+      "label": "Compressed Suffix Tree",
+      "aliases": [
+        "Compressed Suffix Tree",
+        "CST",
+        "压缩后缀树"
+      ],
+      "kind": "全文索引",
+      "sourceIds": [
+        "sdsl",
+        "mit"
+      ],
+      "summary": "紧凑编码树拓扑和后缀次序，仍提供后缀树导航。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "text-index",
+        "suffix-index",
+        "compressed-suffix-tree"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "tree",
+        "trie",
+        "compact-trie",
+        "suffix-tree",
+        "compressed-suffix-tree"
+      ]
+    },
+    "binary-trie": {
+      "id": "binary-trie",
+      "name": "二进制前缀树（Binary Trie）",
+      "label": "Binary Trie",
+      "aliases": [
+        "Binary Trie",
+        "二进制前缀树"
+      ],
+      "kind": "整数索引",
+      "sourceIds": [
+        "char"
+      ],
+      "summary": "沿整数各位选择左右分支，叶子按位串次序排列。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "integer-index",
+        "binary-trie"
+      ],
+      "members": [
+        "x-fast-trie"
+      ],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": "这里以整数键为例。X-fast Trie 为各层前缀增加散列索引。",
+      "path": [
+        "data-structures",
+        "tree",
+        "trie",
+        "binary-trie"
+      ]
+    },
+    "x-fast-trie": {
+      "id": "x-fast-trie",
+      "name": "X-fast Trie",
+      "label": "X-fast Trie",
+      "aliases": [
+        "X-fast Trie"
+      ],
+      "kind": "整数索引",
+      "sourceIds": [
+        "char",
+        "mit"
+      ],
+      "summary": "按深度散列已有前缀，通过二分深度寻找最长匹配前缀。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "integer-index",
+        "binary-trie",
+        "x-fast-trie"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "tree",
+        "trie",
+        "binary-trie",
+        "x-fast-trie"
+      ]
+    },
+    "y-fast-trie": {
+      "id": "y-fast-trie",
+      "name": "Y-fast Trie",
+      "label": "Y-fast Trie",
+      "aliases": [
+        "Y-fast Trie"
+      ],
+      "kind": "整数索引",
+      "sourceIds": [
+        "char",
+        "mit"
+      ],
+      "summary": "用 X-fast 索引稀疏代表键，其余键分桶维护有序集合。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "integer-index",
+        "binary-trie",
+        "y-fast-trie"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "tree",
+        "trie",
+        "y-fast-trie"
+      ]
+    },
+    "ternary-search-trie": {
+      "id": "ternary-search-trie",
+      "name": "三向单词查找树（Ternary Search Trie）",
+      "label": "Ternary Search Trie",
+      "aliases": [
+        "Ternary Search Trie",
+        "Ternary Search Tree",
+        "三向单词查找树"
+      ],
+      "kind": "前缀索引",
+      "sourceIds": [
+        "tst"
+      ],
+      "summary": "比较当前字符，小于和大于在同一深度寻找，相等才推进字符位置。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "text-index",
+        "trie",
+        "ternary-search-trie"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "tree",
+        "trie",
+        "ternary-search-trie"
+      ]
+    },
+    "hamt": {
+      "id": "hamt",
+      "name": "散列数组映射树（Hash Array Mapped Trie）",
+      "label": "HAMT",
+      "aliases": [
+        "Hash Array Mapped Trie",
+        "HAMT",
+        "散列数组映射树"
+      ],
+      "kind": "散列索引",
+      "sourceIds": [
+        "hamt"
+      ],
+      "summary": "逐层消费散列值的位段，以位图和紧凑子数组表示稀疏分支。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "hash-structures",
+        "hamt"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "tree",
+        "trie",
+        "hamt"
+      ]
+    },
+    "segment-tree": {
+      "id": "segment-tree",
+      "name": "线段树（Segment Tree）",
+      "label": "线段树",
+      "aliases": [
+        "Segment Tree",
+        "线段树"
+      ],
+      "kind": "序列索引",
+      "sourceIds": [
+        "seg"
+      ],
+      "summary": "递归分割下标区间，在各段保存可合并摘要。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "range-structures",
+        "segment-tree"
+      ],
+      "members": [
+        "persistent-segment-tree",
+        "merge-sort-tree"
+      ],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": "查询分解区间再合并摘要，更新沿受影响节点维护摘要。Lazy Propagation 延迟向下传递更新。懒标记延后传播，隐式建树按需分配节点。两者可独立使用。归并树虽常静态使用，仍保留区间分解。",
+      "path": [
+        "data-structures",
+        "tree",
+        "segment-tree"
+      ]
+    },
+    "persistent-segment-tree": {
+      "id": "persistent-segment-tree",
+      "name": "持久化线段树（Persistent Segment Tree）",
+      "label": "Persistent Segment Tree",
+      "aliases": [
+        "Persistent Segment Tree",
+        "持久化线段树"
+      ],
+      "kind": "版本索引",
+      "sourceIds": [
+        "seg",
+        "mit"
+      ],
+      "summary": "更新时复制变化路径并共享未改子树，按根访问历史版本，可用多版计数求区间第 k 小。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "range-structures",
+        "segment-tree",
+        "persistent-segment-tree"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "tree",
+        "segment-tree",
+        "persistent-segment-tree"
+      ]
+    },
+    "merge-sort-tree": {
+      "id": "merge-sort-tree",
+      "name": "归并树（Merge Sort Tree）",
+      "label": "Merge Sort Tree",
+      "aliases": [
+        "Merge Sort Tree",
+        "归并树"
+      ],
+      "kind": "序列索引",
+      "sourceIds": [
+        "seg"
+      ],
+      "summary": "在线段树节点保存区间的有序元素表，用于按值统计。典型构造为静态。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "range-structures",
+        "segment-tree",
+        "merge-sort-tree"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "tree",
+        "segment-tree",
+        "merge-sort-tree"
+      ]
+    },
+    "space-partition": {
+      "id": "space-partition",
+      "name": "空间划分树（Space Partition Trees）",
+      "label": "空间划分树",
+      "aliases": [
+        "Space Partition Trees",
+        "空间划分树"
+      ],
+      "kind": "空间索引族",
+      "sourceIds": [
+        "space",
+        "sklearn",
+        "bsp"
+      ],
+      "summary": "递归切分对象所在空间，沿相交子区域查找。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "geometry-index",
+        "space-partition"
+      ],
+      "members": [
+        "quadtree",
+        "octree",
+        "kd-tree",
+        "bsp-tree"
+      ],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "tree",
+        "space-partition"
+      ]
+    },
+    "quadtree": {
+      "id": "quadtree",
+      "name": "四叉树（Quadtree）",
+      "label": "四叉树",
+      "aliases": [
+        "Quadtree",
+        "四叉树"
+      ],
+      "kind": "空间索引",
+      "sourceIds": [
+        "space",
+        "quad"
+      ],
+      "summary": "在二维区域内递归划分四个子区，此处以方形区域等分为例。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "geometry-index",
+        "space-partition",
+        "quadtree"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "tree",
+        "space-partition",
+        "quadtree"
+      ]
+    },
+    "octree": {
+      "id": "octree",
+      "name": "八叉树（Octree）",
+      "label": "八叉树",
+      "aliases": [
+        "Octree",
+        "八叉树"
+      ],
+      "kind": "空间索引",
+      "sourceIds": [
+        "space",
+        "oct"
+      ],
+      "summary": "将三维空间递归分为八个子区，可只细分有细节的区域。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "geometry-index",
+        "space-partition",
+        "octree"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "tree",
+        "space-partition",
+        "octree"
+      ]
+    },
+    "kd-tree": {
+      "id": "kd-tree",
+      "name": "KD 树（k-d Tree）",
+      "label": "KD Tree",
+      "aliases": [
+        "k-d Tree",
+        "KD Tree",
+        "KD 树"
+      ],
+      "kind": "空间索引",
+      "sourceIds": [
+        "sklearn",
+        "geometric"
+      ],
+      "summary": "递归选择坐标轴与切分值，把点集分到两侧。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "geometry-index",
+        "space-partition",
+        "kd-tree"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "tree",
+        "space-partition",
+        "kd-tree"
+      ]
+    },
+    "bsp-tree": {
+      "id": "bsp-tree",
+      "name": "BSP 树（Binary Space Partition Tree）",
+      "label": "BSP Tree",
+      "aliases": [
+        "Binary Space Partition Tree",
+        "BSP Tree",
+        "BSP 树"
+      ],
+      "kind": "空间索引",
+      "sourceIds": [
+        "bsp"
+      ],
+      "summary": "用超平面递归二分空间，切分方向不必平行于坐标轴。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "geometry-index",
+        "space-partition",
+        "bsp-tree"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "tree",
+        "space-partition",
+        "bsp-tree"
+      ]
+    },
+    "r-tree": {
+      "id": "r-tree",
+      "name": "R 树（R-tree）",
+      "label": "R-tree 家族",
+      "aliases": [
+        "R-tree",
+        "R 树"
+      ],
+      "kind": "空间索引",
+      "sourceIds": [
+        "spatial"
+      ],
+      "summary": "以多层包围矩形组织空间对象，查询时可进入多个相交分支。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "geometry-index",
+        "bvh",
+        "r-tree"
+      ],
+      "members": [
+        "r-plus-tree",
+        "r-star-tree"
+      ],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "tree",
+        "r-tree"
+      ]
+    },
+    "r-plus-tree": {
+      "id": "r-plus-tree",
+      "name": "R+ 树（R+ Tree）",
+      "label": "R+ Tree",
+      "aliases": [
+        "R+ Tree",
+        "R+ 树"
+      ],
+      "kind": "空间索引",
+      "sourceIds": [
+        "rplus"
+      ],
+      "summary": "限制中间层区域重叠，跨界对象可能在多个区域记录。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "geometry-index",
+        "bvh",
+        "r-tree",
+        "r-plus-tree"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "tree",
+        "r-tree",
+        "r-plus-tree"
+      ]
+    },
+    "r-star-tree": {
+      "id": "r-star-tree",
+      "name": "R* 树（R* Tree）",
+      "label": "R* Tree",
+      "aliases": [
+        "R* Tree",
+        "R-star Tree",
+        "R* 树"
+      ],
+      "kind": "空间索引",
+      "sourceIds": [
+        "spatial"
+      ],
+      "summary": "通过调整插入和分裂策略，控制包围矩形的重叠与覆盖。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "geometry-index",
+        "bvh",
+        "r-tree",
+        "r-star-tree"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "tree",
+        "r-tree",
+        "r-star-tree"
+      ]
+    },
+    "sequence-trees": {
+      "id": "sequence-trees",
+      "name": "树形序列（Tree-based Sequences）",
+      "label": "树形序列结构",
+      "aliases": [
+        "Tree-based Sequences",
+        "树形序列"
+      ],
+      "kind": "结构族",
+      "sourceIds": [
+        "text",
+        "piece",
+        "finger",
+        "seq"
+      ],
+      "summary": "用树维护有序片段，按位置而非比较键寻找元素。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "sequence-storage",
+        "sequence-trees"
+      ],
+      "members": [
+        "text-rope",
+        "piece-tree",
+        "finger-tree",
+        "rrb-tree"
+      ],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "tree",
+        "sequence-trees"
+      ]
+    },
+    "text-rope": {
+      "id": "text-rope",
+      "name": "绳索字符串（Rope）",
+      "label": "Rope",
+      "aliases": [
+        "Rope",
+        "Rope String",
+        "绳索字符串"
+      ],
+      "kind": "文本结构",
+      "sourceIds": [
+        "text"
+      ],
+      "summary": "以叶片保存字符串片段，内部节点表示连接，支持共享片段。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "sequence-storage",
+        "sequence-trees",
+        "text-rope"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": "这里是文本片段的组织结构。模型位置编码 RoPE 仍使用原 ID rope。",
+      "path": [
+        "data-structures",
+        "tree",
+        "sequence-trees",
+        "text-rope"
+      ]
+    },
+    "piece-tree": {
+      "id": "piece-tree",
+      "name": "片段树（Piece Tree）",
+      "label": "Piece Tree",
+      "aliases": [
+        "Piece Tree",
+        "片段树"
+      ],
+      "kind": "文本结构",
+      "sourceIds": [
+        "piece"
+      ],
+      "summary": "以平衡树管理指向文本缓冲区的片段，并维护长度与换行信息。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "sequence-storage",
+        "sequence-trees",
+        "piece-tree"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "tree",
+        "sequence-trees",
+        "piece-tree"
+      ]
+    },
+    "finger-tree": {
+      "id": "finger-tree",
+      "name": "指树（Finger Tree）",
+      "label": "Finger Tree",
+      "aliases": [
+        "Finger Tree",
+        "2-3 Finger Tree",
+        "指树"
+      ],
+      "kind": "序列结构",
+      "sourceIds": [
+        "finger"
+      ],
+      "summary": "两端保留易访问的小块，中间递归分组，可按累积度量分割序列。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "sequence-storage",
+        "sequence-trees",
+        "finger-tree"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "tree",
+        "sequence-trees",
+        "finger-tree"
+      ]
+    },
+    "rrb-tree": {
+      "id": "rrb-tree",
+      "name": "RRB 树（Relaxed Radix Balanced Tree）",
+      "label": "RRB Tree",
+      "aliases": [
+        "Relaxed Radix Balanced Tree",
+        "RRB Tree",
+        "RRB 树"
+      ],
+      "kind": "序列结构",
+      "sourceIds": [
+        "seq"
+      ],
+      "summary": "在宽分支向量树中允许不等长子树，通过大小信息兼顾索引和拼接。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "sequence-storage",
+        "sequence-trees",
+        "rrb-tree"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "tree",
+        "sequence-trees",
+        "rrb-tree"
+      ]
+    },
+    "bvh": {
+      "id": "bvh",
+      "name": "包围体层次结构（Bounding Volume Hierarchy）",
+      "label": "包围体层次结构",
+      "aliases": [
+        "Bounding Volume Hierarchy",
+        "BVH",
+        "包围体层次结构"
+      ],
+      "kind": "空间索引族",
+      "sourceIds": [
+        "geometric",
+        "spatial",
+        "sklearn"
+      ],
+      "summary": "以包围区域概括一组对象，筛除不可能命中的子树。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "geometry-index",
+        "bvh"
+      ],
+      "members": [
+        "aabb-tree"
+      ],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "tree",
+        "bvh"
+      ]
+    },
+    "aabb-tree": {
+      "id": "aabb-tree",
+      "name": "AABB 树（AABB Tree）",
+      "label": "AABB Tree",
+      "aliases": [
+        "AABB Tree",
+        "AABB 树"
+      ],
+      "kind": "空间索引",
+      "sourceIds": [
+        "geometric"
+      ],
+      "summary": "用轴对齐包围盒逐级包住几何图元，缩小相交和距离查询范围。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "geometry-index",
+        "bvh",
+        "aabb-tree"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "tree",
+        "bvh",
+        "aabb-tree"
+      ]
+    },
+    "ball-tree": {
+      "id": "ball-tree",
+      "name": "球树（Ball Tree）",
+      "label": "Ball Tree",
+      "aliases": [
+        "Ball Tree",
+        "球树"
+      ],
+      "kind": "度量索引",
+      "sourceIds": [
+        "sklearn"
+      ],
+      "summary": "按中心与半径包围点集，通过距离下界排除整组候选。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "geometry-index",
+        "bvh",
+        "ball-tree"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "tree",
+        "ball-tree"
+      ]
+    },
+    "range-tree": {
+      "id": "range-tree",
+      "name": "范围树（Range Tree）",
+      "label": "Range Tree",
+      "aliases": [
+        "Range Tree",
+        "范围树"
+      ],
+      "kind": "几何索引",
+      "sourceIds": [
+        "mit",
+        "geometric"
+      ],
+      "summary": "在不同坐标维度嵌套有序索引，用于正交范围内的点查询。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "geometry-index",
+        "range-tree"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "tree",
+        "range-tree"
+      ]
+    },
+    "wavelet-tree": {
+      "id": "wavelet-tree",
+      "name": "小波树（Wavelet Tree）",
+      "label": "Wavelet Tree",
+      "aliases": [
+        "Wavelet Tree",
+        "小波树"
+      ],
+      "kind": "序列索引",
+      "sourceIds": [
+        "sdsl",
+        "wave"
+      ],
+      "summary": "在符号树各节点记录元素向哪侧分流，支持计数和选择。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "range-structures",
+        "wavelet-family",
+        "wavelet-tree"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "tree",
+        "wavelet-tree"
+      ]
+    },
+    "veb-tree": {
+      "id": "veb-tree",
+      "name": "van Emde Boas 树（van Emde Boas Tree）",
+      "label": "van Emde Boas Tree",
+      "aliases": [
+        "van Emde Boas Tree",
+        "vEB Tree",
+        "van Emde Boas 树"
+      ],
+      "kind": "整数索引",
+      "sourceIds": [
+        "mit"
+      ],
+      "summary": "将整数宇宙递归分成簇，并用摘要记录非空簇，支持前驱和后继查询。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "integer-index",
+        "veb-tree"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "tree",
+        "veb-tree"
+      ]
+    },
+    "fusion-tree": {
+      "id": "fusion-tree",
+      "name": "融合树（Fusion Tree）",
+      "label": "Fusion Tree",
+      "aliases": [
+        "Fusion Tree",
+        "融合树"
+      ],
+      "kind": "整数索引",
+      "sourceIds": [
+        "mit"
+      ],
+      "summary": "抽取区分键的关键位，在一个机器字内并行比较多个分隔键。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "integer-index",
+        "fusion-tree"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "tree",
+        "fusion-tree"
+      ]
+    },
+    "succinct-tree": {
+      "id": "succinct-tree",
+      "name": "简洁树（Succinct Trees）",
+      "label": "简洁树",
+      "aliases": [
+        "Succinct Trees",
+        "简洁树"
+      ],
+      "kind": "树编码",
+      "sourceIds": [
+        "mit",
+        "succ",
+        "sdsl"
+      ],
+      "summary": "以接近拓扑信息下界的空间编码树形并支持导航。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "compact-structures",
+        "succinct-tree"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": "平衡括号按进入和离开节点编码，LOUDS 按层记录度数。节省指针并不自动达到简洁表示的空间界。",
+      "path": [
+        "data-structures",
+        "tree",
+        "succinct-tree"
+      ]
+    },
+    "link-cut-tree": {
+      "id": "link-cut-tree",
+      "name": "动态树 LCT（Link-Cut Tree）",
+      "label": "Link-Cut Tree",
+      "aliases": [
+        "Link-Cut Tree",
+        "LCT",
+        "动态树 LCT"
+      ],
+      "kind": "动态森林",
+      "sourceIds": [
+        "mit"
+      ],
+      "summary": "把树分解为可调整的路径，支持连接、切断和路径查询。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "graph-connectivity",
+        "dynamic-forest",
+        "link-cut-tree"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "tree",
+        "link-cut-tree"
+      ]
+    },
+    "euler-tour-tree": {
+      "id": "euler-tour-tree",
+      "name": "欧拉游览树（Euler Tour Tree）",
+      "label": "Euler Tour Tree",
+      "aliases": [
+        "Euler Tour Tree",
+        "ETT",
+        "欧拉游览树"
+      ],
+      "kind": "动态森林",
+      "sourceIds": [
+        "mit"
+      ],
+      "summary": "用可切分和连接的序列保存树的欧拉游览，维护森林连通性。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "graph-connectivity",
+        "dynamic-forest",
+        "euler-tour-tree"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "tree",
+        "euler-tour-tree"
+      ]
+    },
+    "heap-family": {
+      "id": "heap-family",
+      "name": "堆结构",
+      "label": "堆",
+      "aliases": [
+        "heap",
+        "堆"
+      ],
+      "path": [
+        "data-structures",
+        "heap-family"
+      ],
+      "members": [
+        "binary-heap",
+        "d-ary-heap",
+        "weak-heap",
+        "min-max-heap",
+        "binomial-heap",
+        "fibonacci-heap",
+        "leftist-heap",
+        "skew-heap",
+        "pairing-heap",
+        "randomized-meldable-heap",
+        "hollow-heap"
+      ],
+      "kind": "结构族",
+      "summary": "按优先级维持局部堆序，使极值可快速访问。这里涵盖单树和可合并的多树结构。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "heap-family"
+      ],
+      "sourceIds": [
+        "NIST · heap",
+        "ODS 目录",
+        "ods10"
+      ],
+      "origin": "复用 A7",
+      "status": "指定目录演示",
+      "card": "堆序可朝最小或最大方向。数组能隐式存储亲子位置，上浮、下沉维护堆序。堆化与合并的代价取决于结构。最小堆和最大堆改变极值方向。二叉堆是 d 叉堆在 d 为 2 时的常见特例。",
+      "topics": []
+    },
+    "binary-heap": {
+      "id": "binary-heap",
+      "name": "Binary Heap（二叉堆）",
+      "label": "Binary Heap",
+      "aliases": [
+        "binary heap",
+        "Binary Heap",
+        "二叉堆"
+      ],
+      "path": [
+        "data-structures",
+        "heap-family",
+        "binary-heap"
+      ],
+      "members": [],
+      "kind": "结构",
+      "summary": "以完全二叉树组织，父键按最小堆或最大堆规则不大于或不小于子键。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "heap-family",
+        "implicit-heaps",
+        "binary-heap"
+      ],
+      "sourceIds": [
+        "NIST · binary heap"
+      ],
+      "origin": "复用 A7",
+      "status": "指定目录演示",
+      "card": null,
+      "topics": []
+    },
+    "d-ary-heap": {
+      "id": "d-ary-heap",
+      "name": "多叉堆",
+      "label": "D-ary Heap",
+      "aliases": [
+        "k-ary heap",
+        "D-ary Heap",
+        "多叉堆"
+      ],
+      "path": [
+        "data-structures",
+        "heap-family",
+        "d-ary-heap"
+      ],
+      "members": [],
+      "kind": "结构",
+      "summary": "将二叉堆推广到每个节点至多有 d 个孩子的紧凑树形。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "heap-family",
+        "implicit-heaps",
+        "d-ary-heap"
+      ],
+      "sourceIds": [
+        "NIST · k-ary heap"
+      ],
+      "origin": "复用 A7",
+      "status": "指定目录演示",
+      "card": null,
+      "topics": []
+    },
+    "weak-heap": {
+      "id": "weak-heap",
+      "name": "弱堆（Weak Heap）",
+      "label": "Weak Heap",
+      "aliases": [
+        "Weak Heap",
+        "弱堆"
+      ],
+      "kind": "堆结构",
+      "sourceIds": [
+        "weak"
+      ],
+      "summary": "放宽常规堆序，只对指定方向的后代约束极值，用标志位区分方向。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "heap-family",
+        "implicit-heaps",
+        "weak-heap"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "heap-family",
+        "weak-heap"
+      ]
+    },
+    "min-max-heap": {
+      "id": "min-max-heap",
+      "name": "最小最大堆（Min-Max Heap）",
+      "label": "Min-Max Heap",
+      "aliases": [
+        "Min-Max Heap",
+        "最小最大堆"
+      ],
+      "kind": "堆结构",
+      "sourceIds": [
+        "two"
+      ],
+      "summary": "交替维护最小层和最大层，让两端极值都靠近根。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "heap-family",
+        "implicit-heaps",
+        "min-max-heap"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "heap-family",
+        "min-max-heap"
+      ]
+    },
+    "binomial-heap": {
+      "id": "binomial-heap",
+      "name": "二项堆",
+      "label": "Binomial Heap",
+      "aliases": [
+        "binomial heap",
+        "二项堆"
+      ],
+      "path": [
+        "data-structures",
+        "heap-family",
+        "binomial-heap"
+      ],
+      "members": [],
+      "kind": "结构",
+      "summary": "以一组堆序二项树表示，按阶合并相同规模的树。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "heap-family",
+        "meldable-heaps",
+        "binomial-heap"
+      ],
+      "sourceIds": [
+        "NIST · binomial heap"
+      ],
+      "origin": "复用 A7",
+      "status": "指定目录演示",
+      "card": null,
+      "topics": []
+    },
+    "fibonacci-heap": {
+      "id": "fibonacci-heap",
+      "name": "斐波那契堆",
+      "label": "Fibonacci Heap",
+      "aliases": [
+        "fibonacci heap",
+        "斐波那契堆"
+      ],
+      "path": [
+        "data-structures",
+        "heap-family",
+        "fibonacci-heap"
+      ],
+      "members": [],
+      "kind": "结构",
+      "summary": "用堆序树集合延缓合并，通过切断与级联调整支持高效降低键值。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "heap-family",
+        "meldable-heaps",
+        "fibonacci-heap"
+      ],
+      "sourceIds": [
+        "NIST · fibonacci heap"
+      ],
+      "origin": "复用 A7",
+      "status": "指定目录演示",
+      "card": null,
+      "topics": []
+    },
+    "leftist-heap": {
+      "id": "leftist-heap",
+      "name": "左偏堆（Leftist Heap）",
+      "label": "Leftist Heap",
+      "aliases": [
+        "Leftist Heap",
+        "左偏堆"
+      ],
+      "kind": "堆结构",
+      "sourceIds": [
+        "heap",
+        "left"
+      ],
+      "summary": "限制右路径长度，沿较短的一侧递归合并。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "heap-family",
+        "meldable-heaps",
+        "leftist-heap"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "heap-family",
+        "leftist-heap"
+      ]
+    },
+    "skew-heap": {
+      "id": "skew-heap",
+      "name": "斜堆（Skew Heap）",
+      "label": "Skew Heap",
+      "aliases": [
+        "Skew Heap",
+        "斜堆"
+      ],
+      "kind": "堆结构",
+      "sourceIds": [
+        "skew"
+      ],
+      "summary": "合并时交换沿途子树，以自调整代替显式的左偏距离。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "heap-family",
+        "meldable-heaps",
+        "skew-heap"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "heap-family",
+        "skew-heap"
+      ]
+    },
+    "pairing-heap": {
+      "id": "pairing-heap",
+      "name": "配对堆（Pairing Heap）",
+      "label": "Pairing Heap",
+      "aliases": [
+        "Pairing Heap",
+        "配对堆"
+      ],
+      "kind": "堆结构",
+      "sourceIds": [
+        "pair"
+      ],
+      "summary": "通过链接根合并多叉堆，删除极值时对孩子进行配对合并。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "heap-family",
+        "meldable-heaps",
+        "pairing-heap"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "heap-family",
+        "pairing-heap"
+      ]
+    },
+    "randomized-meldable-heap": {
+      "id": "randomized-meldable-heap",
+      "name": "随机可合并堆（Randomized Meldable Heap）",
+      "label": "Randomized Meldable Heap",
+      "aliases": [
+        "Randomized Meldable Heap",
+        "随机可合并堆"
+      ],
+      "kind": "堆结构",
+      "sourceIds": [
+        "meld"
+      ],
+      "summary": "随机选择递归合并的子树，避免显式维护平衡信息。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "heap-family",
+        "meldable-heaps",
+        "randomized-meldable-heap"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "heap-family",
+        "randomized-meldable-heap"
+      ]
+    },
+    "hollow-heap": {
+      "id": "hollow-heap",
+      "name": "空心堆（Hollow Heap）",
+      "label": "Hollow Heap",
+      "aliases": [
+        "Hollow Heap",
+        "空心堆"
+      ],
+      "kind": "堆结构",
+      "sourceIds": [
+        "hollow"
+      ],
+      "summary": "降低键值时可把元素移到新节点，暂时保留无元素的旧节点。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "heap-family",
+        "meldable-heaps",
+        "hollow-heap"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "heap-family",
+        "hollow-heap"
+      ]
+    },
+    "hash-table": {
+      "id": "hash-table",
+      "name": "Hash Table（散列表）",
+      "label": "散列表",
+      "aliases": [
+        "hash table",
+        "哈希表",
+        "散列表"
+      ],
+      "path": [
+        "data-structures",
+        "hash-table"
+      ],
+      "members": [
+        "cuckoo-hashing",
+        "swiss-table",
+        "dynamic-hashing"
+      ],
+      "kind": "结构族",
+      "summary": "将键散列到槽位或桶，结合冲突处理完成查找与更新。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "hash-structures",
+        "hash-table"
+      ],
+      "sourceIds": [
+        "NIST · hash table",
+        "ods",
+        "mit"
+      ],
+      "origin": "复用 A7",
+      "status": "指定目录演示",
+      "card": "散列函数定位桶或槽。装载因子影响冲突和扩容，重新散列可改变位置。链地址法在桶内处理冲突。开放寻址在表内继续选槽，可用线性探测、二次探测或双重散列。完美散列需说明键集条件。",
+      "topics": [
+        {
+          "id": "chaining",
+          "label": "链地址法",
+          "aliases": [
+            "chaining"
+          ],
+          "sourceIds": [
+            "NIST · chaining"
+          ]
+        },
+        {
+          "id": "open-addressing",
+          "label": "开放寻址",
+          "aliases": [
+            "open addressing"
+          ],
+          "sourceIds": [
+            "NIST · open addressing"
+          ]
+        },
+        {
+          "id": "linear-probing",
+          "label": "线性探测",
+          "aliases": [
+            "linear probing"
+          ],
+          "sourceIds": [
+            "NIST · linear probing"
+          ]
+        },
+        {
+          "id": "quadratic-probing",
+          "label": "二次探测",
+          "aliases": [
+            "quadratic probing"
+          ],
+          "sourceIds": [
+            "NIST · quadratic probing"
+          ]
+        },
+        {
+          "id": "double-hashing",
+          "label": "双重散列",
+          "aliases": [
+            "double hashing"
+          ],
+          "sourceIds": [
+            "NIST · double hashing"
+          ]
+        }
+      ]
+    },
+    "cuckoo-hashing": {
+      "id": "cuckoo-hashing",
+      "name": "布谷鸟散列",
+      "label": "Cuckoo Hashing",
+      "aliases": [
+        "cuckoo hashing",
+        "布谷鸟散列"
+      ],
+      "path": [
+        "data-structures",
+        "hash-table",
+        "cuckoo-hashing"
+      ],
+      "members": [],
+      "kind": "散列表设计",
+      "summary": "给每个键限定少数候选槽。发生冲突时迁移已有键，必要时重建表。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "hash-structures",
+        "hash-table",
+        "cuckoo-hashing"
+      ],
+      "sourceIds": [
+        "NIST · cuckoo hashing"
+      ],
+      "origin": "复用 A7",
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null
+    },
+    "swiss-table": {
+      "id": "swiss-table",
+      "name": "Swiss Table（Swiss Tables）",
+      "label": "Swiss Table",
+      "aliases": [
+        "Swiss Tables",
+        "SwissTable",
+        "Swiss Table"
+      ],
+      "kind": "散列表设计",
+      "sourceIds": [
+        "swiss"
+      ],
+      "summary": "以紧凑控制字节记录槽状态与指纹，成组筛选可能匹配的键。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "hash-structures",
+        "hash-table",
+        "swiss-table"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "hash-table",
+        "swiss-table"
+      ]
+    },
+    "dynamic-hashing": {
+      "id": "dynamic-hashing",
+      "name": "动态散列（Dynamic Hashing）",
+      "label": "动态散列",
+      "aliases": [
+        "Dynamic Hashing",
+        "动态散列"
+      ],
+      "kind": "散列表族",
+      "sourceIds": [
+        "hash",
+        "extend",
+        "linear"
+      ],
+      "summary": "通过逐桶分裂让文件或散列表随数据量增长。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "hash-structures",
+        "hash-table",
+        "dynamic-hashing"
+      ],
+      "members": [
+        "extendible-hashing",
+        "linear-hashing"
+      ],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "hash-table",
+        "dynamic-hashing"
+      ]
+    },
+    "extendible-hashing": {
+      "id": "extendible-hashing",
+      "name": "可扩展散列（Extendible Hashing）",
+      "label": "Extendible Hashing",
+      "aliases": [
+        "Extendible Hashing",
+        "可扩展散列"
+      ],
+      "kind": "动态散列",
+      "sourceIds": [
+        "extend",
+        "hash"
+      ],
+      "summary": "以可扩展目录定位共享前缀或后缀的桶，局部分裂时按需加深目录。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "hash-structures",
+        "hash-table",
+        "dynamic-hashing",
+        "extendible-hashing"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "hash-table",
+        "dynamic-hashing",
+        "extendible-hashing"
+      ]
+    },
+    "linear-hashing": {
+      "id": "linear-hashing",
+      "name": "线性散列（Linear Hashing）",
+      "label": "Linear Hashing",
+      "aliases": [
+        "Linear Hashing",
+        "线性散列"
+      ],
+      "kind": "动态散列",
+      "sourceIds": [
+        "linear",
+        "hash"
+      ],
+      "summary": "分轮推进分裂位置，逐步切换桶地址函数，不等于线性探测。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "hash-structures",
+        "hash-table",
+        "dynamic-hashing",
+        "linear-hashing"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "hash-table",
+        "dynamic-hashing",
+        "linear-hashing"
+      ]
+    },
+    "graph": {
+      "id": "graph",
+      "name": "图（Graph）",
+      "label": "图",
+      "aliases": [
+        "Graph",
+        "图"
+      ],
+      "kind": "结构",
+      "path": [
+        "data-structures",
+        "graph"
+      ],
+      "previousPath": [
+        "data-structures",
+        "graph-connectivity",
+        "graph"
+      ],
+      "members": [
+        "graph-representation",
+        "dcel"
+      ],
+      "rule": null,
+      "origin": "复用 A7",
+      "summary": "用顶点表示对象，用边表示对象之间的连接。",
+      "status": "指定目录演示",
+      "sourceIds": [
+        "ODS §12",
+        "ods",
+        "sparse"
+      ],
+      "card": "顶点和边可形成有向或无向、加权或无权、稀疏或稠密的图。DAG 要求有向且无环。",
+      "topics": []
+    },
+    "graph-representation": {
+      "id": "graph-representation",
+      "name": "图的存储表示",
+      "label": "图的存储表示",
+      "aliases": [
+        "Graph Representation"
+      ],
+      "path": [
+        "data-structures",
+        "graph",
+        "graph-representation"
+      ],
+      "members": [
+        "adjacency-matrix",
+        "adjacency-list",
+        "edge-list"
+      ],
+      "kind": "表示体系",
+      "summary": "把顶点与边映射到可访问的存储结构，关注邻居与边的查找。",
+      "rule": null,
+      "previousPath": [],
+      "sourceIds": [
+        "NIST · adjacency-list representation",
+        "NIST · adjacency-matrix representation"
+      ],
+      "origin": "恢复 A7 内部标识",
+      "status": "指定目录演示",
+      "card": null,
+      "topics": []
+    },
+    "adjacency-matrix": {
+      "id": "adjacency-matrix",
+      "name": "邻接矩阵",
+      "label": "邻接矩阵",
+      "aliases": [
+        "adjacency-matrix representation",
+        "邻接矩阵"
+      ],
+      "path": [
+        "data-structures",
+        "graph",
+        "graph-representation",
+        "adjacency-matrix"
+      ],
+      "members": [],
+      "kind": "表示",
+      "summary": "用矩阵行列对应顶点，在相应位置记录边或权重。",
+      "rule": null,
+      "previousPath": [],
+      "sourceIds": [
+        "NIST · adjacency-matrix representation"
+      ],
+      "origin": "恢复 A7 内部标识",
+      "status": "指定目录演示",
+      "card": null,
+      "topics": []
+    },
+    "adjacency-list": {
+      "id": "adjacency-list",
+      "name": "Adjacency List（邻接表）",
+      "label": "邻接表",
+      "aliases": [
+        "adjacency-list representation",
+        "Adjacency List",
+        "邻接表"
+      ],
+      "path": [
+        "data-structures",
+        "graph",
+        "graph-representation",
+        "adjacency-list"
+      ],
+      "members": [],
+      "kind": "表示",
+      "summary": "为各顶点保存其相邻顶点或出边记录。",
+      "rule": null,
+      "previousPath": [],
+      "sourceIds": [
+        "NIST · adjacency-list representation"
+      ],
+      "origin": "恢复 A7 内部标识",
+      "status": "指定目录演示",
+      "card": null,
+      "topics": []
+    },
+    "edge-list": {
+      "name": "边列表（Edge List）",
+      "aliases": [
+        "Edge List",
+        "边列表"
+      ],
+      "kind": "图表示",
+      "summary": "逐边保存端点和可选数据，适合顺序扫描全部边，找某个顶点的邻居可能要扫全表。",
+      "sourceIds": [
+        "a8-edges"
+      ],
+      "id": "edge-list",
+      "label": "边列表",
+      "origin": "沿用已有边列表 ID",
+      "status": "指定目录演示",
+      "path": [
+        "data-structures",
+        "graph",
+        "graph-representation",
+        "edge-list"
+      ],
+      "previousPath": [],
+      "members": [],
+      "rule": null,
+      "card": null,
+      "topics": []
+    },
+    "dcel": {
+      "id": "dcel",
+      "name": "双向连接边表（Doubly Connected Edge List）",
+      "label": "双向连接边表",
+      "aliases": [
+        "Doubly Connected Edge List",
+        "DCEL",
+        "双向连接边表"
+      ],
+      "kind": "拓扑结构",
+      "sourceIds": [
+        "geod"
+      ],
+      "summary": "用成对半边连接顶点、边界和面，支持沿细分边界遍历。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "geometry-index",
+        "dcel"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "graph",
+        "dcel"
+      ]
+    },
+    "skip-list": {
+      "id": "skip-list",
+      "name": "跳表",
+      "label": "跳表",
+      "aliases": [
+        "skip list",
+        "跳表"
+      ],
+      "path": [
+        "data-structures",
+        "skip-list"
+      ],
+      "members": [],
+      "kind": "结构",
+      "summary": "在有序链表之上增加稀疏层级，允许查找时跳过一段元素。",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "tree-search",
+        "skip-list"
+      ],
+      "sourceIds": [
+        "NIST · skip list"
+      ],
+      "origin": "复用 A7",
+      "status": "指定目录演示",
+      "card": null,
+      "topics": []
+    },
+    "dsu": {
+      "id": "dsu",
+      "name": "并查集（Disjoint Set Union）",
+      "label": "并查集",
+      "aliases": [
+        "Disjoint Set Union",
+        "DSU",
+        "Union-Find",
+        "并查集"
+      ],
+      "kind": "分区结构",
+      "sourceIds": [
+        "dsu"
+      ],
+      "summary": "用代表元维护互不相交的集合，支持合并与查找，不直接支持任意拆分。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "graph-connectivity",
+        "dsu"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": "Find 查代表元，Union 合并集合。路径压缩和按秩或大小合并用于控制查找代价。按秩或大小合并、路径压缩是维护策略。支持回滚还要记录更改，不把它等同于任意版本访问。",
+      "path": [
+        "data-structures",
+        "dsu"
+      ]
+    },
+    "buffer-structures": {
+      "name": "缓冲区结构（Buffer Structures）",
+      "aliases": [
+        "Buffer Structures",
+        "缓冲区结构"
+      ],
+      "kind": "结构族",
+      "summary": "组织可复用的存储空间，用于连续读写或局部编辑。",
+      "sourceIds": [
+        "ring",
+        "gap"
+      ],
+      "id": "buffer-structures",
+      "label": "缓冲区结构",
+      "origin": "本版新增",
+      "status": "指定目录演示",
+      "path": [
+        "data-structures",
+        "buffer-structures"
+      ],
+      "previousPath": [],
+      "members": [
+        "ring-buffer",
+        "gap-buffer"
+      ],
+      "rule": null,
+      "card": null,
+      "topics": []
+    },
+    "ring-buffer": {
+      "id": "ring-buffer",
+      "name": "环形缓冲区（Circular Buffer）",
+      "label": "Circular Buffer",
+      "aliases": [
+        "Circular Buffer",
+        "Ring Buffer",
+        "环形缓冲区"
+      ],
+      "kind": "缓冲结构",
+      "sourceIds": [
+        "ring"
+      ],
+      "summary": "读写位置在有限缓冲区内循环前进，复用已经释放的空间。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "sequence-storage",
+        "ring-buffer"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "buffer-structures",
+        "ring-buffer"
+      ]
+    },
+    "gap-buffer": {
+      "id": "gap-buffer",
+      "name": "间隙缓冲区（Gap Buffer）",
+      "label": "Gap Buffer",
+      "aliases": [
+        "Gap Buffer",
+        "间隙缓冲区"
+      ],
+      "kind": "缓冲结构",
+      "sourceIds": [
+        "gap"
+      ],
+      "summary": "把一段空闲空间移到编辑位置，让附近插入与删除主要改变间隙边界。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "sequence-storage",
+        "gap-buffer"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "buffer-structures",
+        "gap-buffer"
+      ]
+    },
+    "prefix-sums": {
+      "id": "prefix-sums",
+      "name": "前缀和数组（Prefix Sum Array）",
+      "label": "前缀和数组",
+      "aliases": [
+        "Prefix Sum Array",
+        "前缀和数组"
+      ],
+      "kind": "序列摘要",
+      "sourceIds": [
+        "st",
+        "seg"
+      ],
+      "summary": "保存各前缀之和，两个边界前缀相减得到区间和。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "range-structures",
+        "static-range",
+        "prefix-sums"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "prefix-sums"
+      ]
+    },
+    "sparse-table": {
+      "id": "sparse-table",
+      "name": "稀疏表（Sparse Table）",
+      "label": "稀疏表",
+      "aliases": [
+        "Sparse Table",
+        "稀疏表"
+      ],
+      "kind": "序列索引",
+      "sourceIds": [
+        "st"
+      ],
+      "summary": "预存长度为二的幂的区间摘要，幂等操作可组合两个重叠区间。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "range-structures",
+        "static-range",
+        "sparse-table"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "sparse-table"
+      ]
+    },
+    "fenwick-tree": {
+      "id": "fenwick-tree",
+      "name": "树状数组（Fenwick Tree）",
+      "label": "树状数组",
+      "aliases": [
+        "Fenwick Tree",
+        "Binary Indexed Tree",
+        "BIT",
+        "树状数组"
+      ],
+      "kind": "序列索引",
+      "sourceIds": [
+        "fen"
+      ],
+      "summary": "按索引二进制低位确定每项覆盖的区间，支持前缀查询和增量更新。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "range-structures",
+        "fenwick-tree"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "fenwick-tree"
+      ]
+    },
+    "suffix-array": {
+      "id": "suffix-array",
+      "name": "后缀数组（Suffix Array）",
+      "label": "后缀数组",
+      "aliases": [
+        "Suffix Array",
+        "后缀数组"
+      ],
+      "kind": "全文索引",
+      "sourceIds": [
+        "sa",
+        "mit"
+      ],
+      "summary": "按后缀字典序排列起始位置，让共享前缀的后缀连续出现。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "text-index",
+        "suffix-index",
+        "suffix-array"
+      ],
+      "members": [
+        "compressed-suffix-array"
+      ],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": "LCP 数组记录相邻后缀间最长公共前缀的长度，可辅助查询。",
+      "path": [
+        "data-structures",
+        "suffix-array"
+      ]
+    },
+    "compressed-suffix-array": {
+      "id": "compressed-suffix-array",
+      "name": "压缩后缀数组（Compressed Suffix Array）",
+      "label": "Compressed Suffix Array",
+      "aliases": [
+        "Compressed Suffix Array",
+        "CSA",
+        "压缩后缀数组"
+      ],
+      "kind": "全文索引",
+      "sourceIds": [
+        "sdsl",
+        "mit"
+      ],
+      "summary": "压缩后缀位置序列，按需恢复指定排名处的位置。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "text-index",
+        "suffix-index",
+        "compressed-suffix-array"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "suffix-array",
+        "compressed-suffix-array"
+      ]
+    },
+    "wavelet-matrix": {
+      "id": "wavelet-matrix",
+      "name": "小波矩阵（Wavelet Matrix）",
+      "label": "Wavelet Matrix",
+      "aliases": [
+        "Wavelet Matrix",
+        "小波矩阵"
+      ],
+      "kind": "序列索引",
+      "sourceIds": [
+        "wave"
+      ],
+      "summary": "逐层整体重排符号并记录位图与零的数量，省去逐节点导航信息。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "range-structures",
+        "wavelet-family",
+        "wavelet-matrix"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "wavelet-matrix"
+      ]
+    },
+    "fm-index": {
+      "id": "fm-index",
+      "name": "FM 索引（FM-index）",
+      "label": "FM-index",
+      "aliases": [
+        "FM-index",
+        "FM 索引"
+      ],
+      "kind": "全文索引",
+      "sourceIds": [
+        "fm",
+        "sdsl"
+      ],
+      "summary": "在文本的 BWT 上按字符计数反向缩小匹配区间，可配合采样定位。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "text-index",
+        "suffix-index",
+        "fm-index"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": "按游程压缩 BWT 是实现选择。并非所有 FM 索引都使用游程编码。",
+      "path": [
+        "data-structures",
+        "fm-index"
+      ]
+    },
+    "cache-oblivious-btree": {
+      "id": "cache-oblivious-btree",
+      "name": "缓存无关 B 树（Cache-Oblivious B-tree）",
+      "label": "Cache-Oblivious B-tree",
+      "aliases": [
+        "Cache-Oblivious B-tree",
+        "缓存无关 B 树"
+      ],
+      "kind": "有序索引",
+      "sourceIds": [
+        "mit"
+      ],
+      "summary": "通过递归布局在不预设传输块大小的条件下组织有序搜索与更新。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "tree-search",
+        "tree",
+        "multiway-search-tree",
+        "cache-oblivious-btree"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "cache-oblivious-btree"
+      ]
+    },
+    "elias-fano": {
+      "id": "elias-fano",
+      "name": "Elias–Fano 表示（Elias-Fano Representation）",
+      "label": "Elias-Fano Representation",
+      "aliases": [
+        "Elias-Fano Representation",
+        "Elias–Fano 表示"
+      ],
+      "kind": "单调序列编码",
+      "sourceIds": [
+        "ef"
+      ],
+      "summary": "拆分单调整数的高低位，用一元形式表达高位并紧凑保存低位。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "compact-structures",
+        "elias-fano"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "elias-fano"
+      ]
+    },
+    "probabilistic-structures": {
+      "name": "概率数据结构（Probabilistic Data Structures）",
+      "aliases": [
+        "Probabilistic Data Structures",
+        "概率数据结构"
+      ],
+      "kind": "技术类别",
+      "summary": "通过散列或随机采样等机制，以有限空间近似回答成员、频率、基数等问题。",
+      "sourceIds": [
+        "sketch",
+        "redis",
+        "kll"
+      ],
+      "id": "probabilistic-structures",
+      "label": "概率数据结构",
+      "origin": "本版新增",
+      "status": "指定目录演示",
+      "path": [
+        "data-structures",
+        "probabilistic-structures"
+      ],
+      "previousPath": [],
+      "members": [
+        "bloom-filter",
+        "cuckoo-filter",
+        "count-min-sketch",
+        "hyperloglog",
+        "theta-sketch",
+        "minhash",
+        "kll-sketch"
+      ],
+      "rule": null,
+      "card": null,
+      "topics": []
+    },
+    "bloom-filter": {
+      "id": "bloom-filter",
+      "name": "布隆过滤器（Bloom Filter）",
+      "label": "Bloom Filter",
+      "aliases": [
+        "Bloom Filter",
+        "布隆过滤器"
+      ],
+      "kind": "过滤器",
+      "sourceIds": [
+        "redis"
+      ],
+      "summary": "将一个键映射到多个位，标准只增版本中任一位未置位即可排除。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "summaries",
+        "membership-filters",
+        "bloom-filter"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "probabilistic-structures",
+        "bloom-filter"
+      ]
+    },
+    "cuckoo-filter": {
+      "id": "cuckoo-filter",
+      "name": "布谷鸟过滤器（Cuckoo Filter）",
+      "label": "Cuckoo Filter",
+      "aliases": [
+        "Cuckoo Filter",
+        "布谷鸟过滤器"
+      ],
+      "kind": "过滤器",
+      "sourceIds": [
+        "redis"
+      ],
+      "summary": "在候选桶中存短指纹而非完整键，支持删除已知存在的条目。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "summaries",
+        "membership-filters",
+        "cuckoo-filter"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "probabilistic-structures",
+        "cuckoo-filter"
+      ]
+    },
+    "count-min-sketch": {
+      "id": "count-min-sketch",
+      "name": "Count-Min 摘要（Count-Min Sketch）",
+      "label": "Count-Min Sketch",
+      "aliases": [
+        "Count-Min Sketch",
+        "CMS",
+        "Count-Min 摘要"
+      ],
+      "kind": "频率摘要",
+      "sourceIds": [
+        "cm",
+        "redis"
+      ],
+      "summary": "更新多行散列计数器，在非负更新下取最小计数估计某项频率。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "summaries",
+        "count-min-sketch"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "probabilistic-structures",
+        "count-min-sketch"
+      ]
+    },
+    "hyperloglog": {
+      "id": "hyperloglog",
+      "name": "HyperLogLog",
+      "label": "HyperLogLog",
+      "aliases": [
+        "HyperLogLog",
+        "HLL"
+      ],
+      "kind": "基数摘要",
+      "sourceIds": [
+        "sketch",
+        "data"
+      ],
+      "summary": "分桶维护哈希位串的极值统计，组合估计去重数量。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "summaries",
+        "distinct-sketches",
+        "hyperloglog"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "probabilistic-structures",
+        "hyperloglog"
+      ]
+    },
+    "theta-sketch": {
+      "id": "theta-sketch",
+      "name": "Theta 摘要（Theta Sketch）",
+      "label": "Theta Sketch",
+      "aliases": [
+        "Theta Sketch",
+        "Theta 摘要"
+      ],
+      "kind": "集合摘要",
+      "sourceIds": [
+        "sketch",
+        "data"
+      ],
+      "summary": "保留阈值以下的不同散列值，支持集合运算后的基数估计。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "summaries",
+        "distinct-sketches",
+        "theta-sketch"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "probabilistic-structures",
+        "theta-sketch"
+      ]
+    },
+    "minhash": {
+      "id": "minhash",
+      "name": "MinHash 签名（MinHash Signature）",
+      "label": "MinHash",
+      "aliases": [
+        "MinHash Signature",
+        "MinHash",
+        "MinHash 签名"
+      ],
+      "kind": "相似度摘要",
+      "sourceIds": [
+        "minhash"
+      ],
+      "summary": "保留多组最小哈希值，通过签名一致比例估计集合的 Jaccard 相似度。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "summaries",
+        "minhash"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "probabilistic-structures",
+        "minhash"
+      ]
+    },
+    "kll-sketch": {
+      "id": "kll-sketch",
+      "name": "KLL 摘要（KLL Sketch）",
+      "label": "KLL Sketch",
+      "aliases": [
+        "KLL Sketch",
+        "KLL 摘要"
+      ],
+      "kind": "分位数摘要",
+      "sourceIds": [
+        "kll"
+      ],
+      "summary": "分层压缩带权样本，以受控的秩误差估计分位数。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "summaries",
+        "quantile-sketches",
+        "kll-sketch"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "probabilistic-structures",
+        "kll-sketch"
+      ]
+    },
+    "t-digest": {
+      "id": "t-digest",
+      "name": "t-digest（T-Digest）",
+      "label": "t-digest",
+      "aliases": [
+        "T-Digest",
+        "t-digest"
+      ],
+      "kind": "分位数摘要",
+      "sourceIds": [
+        "redis"
+      ],
+      "summary": "使用大小受限的带权中心概括分布，尤其关注尾部分位点。",
+      "origin": "复用 A7",
+      "rule": null,
+      "previousPath": [
+        "data-structures",
+        "summaries",
+        "quantile-sketches",
+        "t-digest"
+      ],
+      "members": [],
+      "status": "指定目录演示",
+      "topics": [],
+      "card": null,
+      "path": [
+        "data-structures",
+        "t-digest"
+      ]
+    }
+  },
+  "sources": {
+    "ADAM": "https://arxiv.org/abs/1412.6980",
+    "ASTAR": "https://artint.info/3e/html/ArtInt3e.Ch3.S6.html",
+    "BM25": "https://nlp.stanford.edu/IR-book/html/htmledition/okapi-bm25-a-non-binary-model-1.html",
+    "CNN": "https://www.deeplearningbook.org/contents/convnets.html",
+    "COS": "https://nlp.stanford.edu/IR-book/html/htmledition/queries-as-vectors-1.html",
+    "CSP": "https://artint.info/3e/html/ArtInt3e.Ch4.html",
+    "FAISS": "https://github.com/facebookresearch/faiss/wiki/Faiss-indexes",
+    "HNSW": "https://arxiv.org/abs/1603.09320",
+    "INDEX": "https://nlp.stanford.edu/IR-book/html/htmledition/an-example-information-retrieval-problem-1.html",
+    "LSH": "https://graphics.stanford.edu/courses/cs468-06-fall/Papers/06%20indyk%20motwani%20-%20stoc98.pdf",
+    "MCTS": "https://repository.essex.ac.uk/4117/1/MCTS-Survey.pdf",
+    "MLP": "https://www.deeplearningbook.org/contents/mlp.html",
+    "NUM": "https://www.deeplearningbook.org/contents/numerical.html",
+    "OPT": "https://www.deeplearningbook.org/contents/optimization.html",
+    "QL": "https://nlp.stanford.edu/IR-book/html/htmledition/the-query-likelihood-model-1.html",
+    "RNN": "https://www.deeplearningbook.org/contents/rnn.html",
+    "SEARCH": "https://artint.info/3e/html/ArtInt3e.Ch3.S5.html",
+    "SLP7": "https://web.stanford.edu/~jurafsky/slp3/7.pdf",
+    "TFIDF": "https://nlp.stanford.edu/IR-book/html/htmledition/tf-idf-weighting-1.html",
+    "TR": "https://arxiv.org/html/1706.03762v7",
+    "ML": "https://cs229.stanford.edu/main_notes.pdf",
+    "MLB": "https://www.deeplearningbook.org/contents/ml.html",
+    "BERT": "https://arxiv.org/abs/1810.04805",
+    "BAYES": "https://artint.info/3e/html/ArtInt3e.Ch9.S1.html",
+    "VISION": "https://cs231n.stanford.edu/slides/2021/lecture_15.pdf",
+    "RESNET": "https://arxiv.org/abs/1512.03385",
+    "PTAD": "https://docs.pytorch.org/docs/2.15/notes/autograd.html",
+    "TFAD": "https://www.tensorflow.org/guide/autodiff",
+    "LINALG": "https://www.deeplearningbook.org/contents/linear_algebra.html",
+    "PROB": "https://www.deeplearningbook.org/contents/prob.html",
+    "DSSTACK": "https://algs4.cs.princeton.edu/13stacks/",
+    "DSPQ": "https://algs4.cs.princeton.edu/24pq/",
+    "DSGRAPH": "https://algs4.cs.princeton.edu/41graph/",
+    "IREVAL": "https://nlp.stanford.edu/IR-book/html/htmledition/evaluation-in-information-retrieval-1.html",
+    "GCN": "https://arxiv.org/abs/1609.02907",
+    "GAT": "https://arxiv.org/abs/1710.10903",
+    "SKCLUSTER": "https://scikit-learn.org/stable/modules/clustering.html",
+    "VGG": "https://arxiv.org/abs/1409.1556",
+    "INCEPTION": "https://arxiv.org/abs/1409.4842",
+    "DENSENET": "https://arxiv.org/abs/1608.06993",
+    "ALEXNET": "https://papers.nips.cc/paper/4824-imagenet-classification-with-deep-convolutional-neural-networks",
+    "SCIOPT": "https://docs.scipy.org/doc/scipy/reference/optimize.html",
+    "BST": "https://algs4.cs.princeton.edu/32bst/",
+    "TRECMRR": "https://github.com/usnistgov/trec_eval/blob/master/m_recip_rank.c",
+    "HASH": "https://algs4.cs.princeton.edu/34hash/",
+    "CS2023-MACRO": "https://csed.acm.org/wp-content/uploads/2025/11/CS2023-Report.htm",
+    "CS2023-AREAS": "https://csed.acm.org/knowledge-areas/",
+    "NIST · data structure": "https://xlinux.nist.gov/dads/HTML/dataStructure.html",
+    "NIST · abstract data type": "https://xlinux.nist.gov/dads/HTML/abstractDataType.html",
+    "NIST · list": "https://xlinux.nist.gov/dads/HTML/list.html",
+    "NIST · stack": "https://xlinux.nist.gov/dads/HTML/stack.html",
+    "NIST · queue": "https://xlinux.nist.gov/dads/HTML/queue.html",
+    "NIST · deque": "https://xlinux.nist.gov/dads/HTML/deque.html",
+    "NIST · priority queue": "https://xlinux.nist.gov/dads/HTML/priorityque.html",
+    "NIST · set": "https://xlinux.nist.gov/dads/HTML/set.html",
+    "NIST · dictionary": "https://xlinux.nist.gov/dads/HTML/dictionary.html",
+    "NIST · array": "https://xlinux.nist.gov/dads/HTML/array.html",
+    "NIST · dynamic array": "https://xlinux.nist.gov/dads/HTML/dynamicarray.html",
+    "NIST · sorted array": "https://xlinux.nist.gov/dads/HTML/sortedarray.html",
+    "NIST · bit vector": "https://xlinux.nist.gov/dads/HTML/bitVector.html",
+    "NIST · linked list": "https://xlinux.nist.gov/dads/HTML/linkedList.html",
+    "NIST · doubly linked list": "https://xlinux.nist.gov/dads/HTML/doublyLinkedList.html",
+    "NIST · circular list": "https://xlinux.nist.gov/dads/HTML/circularlist.html",
+    "NIST · skip list": "https://xlinux.nist.gov/dads/HTML/skiplist.html",
+    "NIST · tree": "https://xlinux.nist.gov/dads/HTML/tree.html",
+    "NIST · binary tree": "https://xlinux.nist.gov/dads/HTML/binarytree.html",
+    "NIST · binary search tree": "https://xlinux.nist.gov/dads/HTML/binarySearchTree.html",
+    "NIST · balanced binary search tree": "https://xlinux.nist.gov/dads/HTML/balancedbist.html",
+    "NIST · avl tree": "https://xlinux.nist.gov/dads/HTML/avltree.html",
+    "NIST · red-black tree": "https://xlinux.nist.gov/dads/HTML/redblack.html",
+    "NIST · splay tree": "https://xlinux.nist.gov/dads/HTML/splaytree.html",
+    "NIST · treap": "https://xlinux.nist.gov/dads/HTML/treap.html",
+    "NIST · complete binary tree": "https://xlinux.nist.gov/dads/HTML/completeBinaryTree.html",
+    "NIST · full binary tree": "https://xlinux.nist.gov/dads/HTML/fullBinaryTree.html",
+    "NIST · perfect binary tree": "https://xlinux.nist.gov/dads/HTML/perfectBinaryTree.html",
+    "NIST · threaded binary tree": "https://xlinux.nist.gov/dads/HTML/threadedBinaryTree.html",
+    "NIST · b-tree": "https://xlinux.nist.gov/dads/HTML/btree.html",
+    "NIST · b+-tree": "https://xlinux.nist.gov/dads/HTML/bplustree.html",
+    "NIST · b*-tree": "https://xlinux.nist.gov/dads/HTML/bstartree.html",
+    "NIST · 2-3 tree": "https://xlinux.nist.gov/dads/HTML/two3tree.html",
+    "NIST · 2-3-4 tree": "https://xlinux.nist.gov/dads/HTML/two34tree.html",
+    "NIST · trie": "https://xlinux.nist.gov/dads/HTML/trie.html",
+    "NIST · compact trie": "https://xlinux.nist.gov/dads/HTML/compactTrie.html",
+    "NIST · suffix tree": "https://xlinux.nist.gov/dads/HTML/suffixtree.html",
+    "NIST · heap": "https://xlinux.nist.gov/dads/HTML/heap.html",
+    "NIST · binary heap": "https://xlinux.nist.gov/dads/HTML/binaryheap.html",
+    "NIST · k-ary heap": "https://xlinux.nist.gov/dads/HTML/karyheap.html",
+    "NIST · binomial heap": "https://xlinux.nist.gov/dads/HTML/binomialheap.html",
+    "NIST · fibonacci heap": "https://xlinux.nist.gov/dads/HTML/fibonacciHeap.html",
+    "NIST · hash table": "https://xlinux.nist.gov/dads/HTML/hashtab.html",
+    "NIST · chaining": "https://xlinux.nist.gov/dads/HTML/chaining.html",
+    "NIST · open addressing": "https://xlinux.nist.gov/dads/HTML/openAddressing.html",
+    "NIST · linear probing": "https://xlinux.nist.gov/dads/HTML/linearprobng.html",
+    "NIST · quadratic probing": "https://xlinux.nist.gov/dads/HTML/quadraticprb.html",
+    "NIST · double hashing": "https://xlinux.nist.gov/dads/HTML/doublehashng.html",
+    "NIST · cuckoo hashing": "https://xlinux.nist.gov/dads/HTML/cuckooHashing.html",
+    "NIST · adjacency-list representation": "https://xlinux.nist.gov/dads/HTML/adjacencyListRep.html",
+    "NIST · adjacency-matrix representation": "https://xlinux.nist.gov/dads/HTML/adjacencyMatrixRep.html",
+    "ODS 目录": "https://opendatastructures.org/ods-java/Contents.html",
+    "ODS §3.1": "https://opendatastructures.org/ods-java/3_1_SLList_Singly_Linked_Li.html",
+    "ODS §12": "https://opendatastructures.org/ods-java/12_Graphs.html",
+    "mit": "https://courses.csail.mit.edu/6.851/spring21/lectures/",
+    "ods": "https://opendatastructures.org/ods-java/Contents.html",
+    "dsu": "https://cp-algorithms.com/data_structures/disjoint_set_union.html",
+    "seg": "https://cp-algorithms.com/data_structures/segment_tree.html",
+    "fen": "https://cp-algorithms.com/data_structures/fenwick.html",
+    "st": "https://cp-algorithms.com/data_structures/sparse-table.html",
+    "sa": "https://cp-algorithms.com/string/suffix-array.html",
+    "ac": "https://cp-algorithms.com/string/aho_corasick.html",
+    "sam": "https://cp-algorithms.com/string/suffix-automaton.html",
+    "meld": "https://cp-algorithms.com/data_structures/randomized_heap.html",
+    "swiss": "https://abseil.io/about/design/swisstables",
+    "sparse": "https://docs.scipy.org/doc/scipy/tutorial/sparse.html",
+    "faiss": "https://github.com/facebookresearch/faiss/wiki/Faiss-indexes",
+    "sketch": "https://datasketches.apache.org/docs/Architecture/MajorSketchFamilies.html",
+    "redis": "https://redis.io/docs/latest/develop/data-types/probabilistic/",
+    "merkle": "https://www.rfc-editor.org/rfc/rfc9162.html",
+    "concurrent": "https://www.cs.rochester.edu/research/synchronization/pseudocode/queues.html",
+    "crdt": "https://perso.lip6.fr/Marc.Shapiro/papers/2011/Comprehensive-CRDTs-RR7506-2011-01.pdf",
+    "lsm": "https://github.com/facebook/rocksdb/wiki/RocksDB-Overview",
+    "piece": "https://code.visualstudio.com/blogs/2018/03/23/text-buffer-reimplementation",
+    "ring": "https://www.kernel.org/doc/html/latest/core-api/circular-buffers.html",
+    "spatial": "https://www.boost.org/doc/libs/latest/libs/geometry/doc/html/geometry/spatial_indexes/introduction.html",
+    "geometric": "https://doc.cgal.org/latest/Manual/packages.html",
+    "char": "https://opendatastructures.org/ods-java/13_Data_Structures_Integers.html",
+    "ods2": "https://opendatastructures.org/ods-java/2_Array_Based_Lists.html",
+    "ods10": "https://opendatastructures.org/ods-java/10_Heaps.html",
+    "sdsl": "https://github.com/simongog/sdsl-lite",
+    "oroar": "https://roaringbitmap.org/",
+    "sklearn": "https://scikit-learn.org/stable/modules/neighbors.html",
+    "od8": "https://opendatastructures.org/ods-java/8_Scapegoat_Trees.html",
+    "text": "https://www.cs.tufts.edu/comp/150FP/archive/hans-boehm/ropes.pdf#page=1",
+    "seq": "https://rtheunissen.github.io/bst/docs/references/2012_bagwell_rompf.pdf#page=1",
+    "wave": "https://www.sciencedirect.com/science/article/pii/S0306437914000945",
+    "heap": "https://www.cs.cmu.edu/afs/cs/academic/class/15210-s13/www/recitations/rec15.pdf#page=1",
+    "bst": "https://tildesites.bowdoin.edu/~ltoma/teaching/cs231/fall11/Lectures/10-augmentedTrees/augtrees.pdf#page=5",
+    "space": "https://doc.cgal.org/6.2/Orthtree/index.html",
+    "hash": "https://courses.cs.duke.edu/fall19/compsci516/Lectures/Lecture-9-10-storage-index-notes.pdf#page=11",
+    "auth": "https://ethereum.org/developers/docs/data-structures-and-encoding/patricia-merkle-trie/",
+    "cm": "https://dimacs.rutgers.edu/~graham/pubs/papers/encalgs-cm.pdf#page=1",
+    "data": "https://datasketches.apache.org/docs/pdf/DataSketches_13Mar2025.pdf#page=23",
+    "dht": "https://people.csail.mit.edu/karger/Papers/chord.pdf",
+    "pair": "https://sedgewick.io/wp-content/themes/sedgewick/papers/1986Pairing.pdf#page=2",
+    "succ": "https://www2.wild-inter.net/teaching/advds/06-succinct-data-structures",
+    "fm": "https://pages.di.unipi.it/ferragina/Libraries/fmindexV2/index.html",
+    "hamt": "https://www-old.cs.utah.edu/plt/publications/dls21-tzf.pdf#page=2",
+    "order": "https://tildesites.bowdoin.edu/~ltoma/teaching/cs231/fall11/Lectures/10-augmentedTrees/augtrees.pdf#page=5",
+    "tim": "https://dsf.berkeley.edu/cs286/papers/lsm-acta1996.pdf#page=1",
+    "geod": "https://doc.cgal.org/6.1.2/Arrangement_on_surface_2/classAosDcel.html",
+    "finger": "https://www.cs.ox.ac.uk/ralf.hinze/publications/FingerTrees.pdf",
+    "tens": "https://doi.org/10.1145/3295500.3356216",
+    "minhash": "https://web.stanford.edu/class/cs276/handouts/lecture15-webchar-handout-1-per.pdf#page=52",
+    "treiber": "https://www.cs.yale.edu/homes/hoffmann/papers/lockfree2013TR.pdf#page=8",
+    "art": "https://db.in.tum.de/~leis/papers/ART.pdf#page=1",
+    "gap": "https://www.gnu.org/s/emacs/manual/pdf/elisp.pdf#page=740",
+    "ef": "https://vigna.di.unimi.it/algoweb/EliasFano.pdf#page=6",
+    "be": "https://www.usenix.org/publications/login/oct15/bender",
+    "kll": "https://datasketches.apache.org/docs/KLL/KLLSketch.html",
+    "bk": "https://dsl.cds.iisc.ac.in/~course/TIDS/papers/metric.pdf#page=11",
+    "two": "https://doi.org/10.1145/6617.6621",
+    "weak": "https://xlinux.nist.gov/dads/HTML/weakheap.html",
+    "hollow": "https://arxiv.org/abs/1510.06535",
+    "chase": "https://www.dre.vanderbilt.edu/~schmidt/PDF/work-stealing-dequeue.pdf#page=1",
+    "tst": "https://algs4.cs.princeton.edu/lectures/keynote/52Tries.pdf#page=24",
+    "rrr": "https://simongog.github.io/sdsl/a00248.html",
+    "skew": "https://www.cs.cmu.edu/~sleator/papers/adjusting-heaps.pdf#page=1",
+    "wavl": "https://collaborate.princeton.edu/en/publications/rank-balanced-trees/",
+    "bag": "https://xlinux.nist.gov/dads/HTML/bag.html",
+    "doublepq": "https://xlinux.nist.gov/dads/HTML/doubleendpq.html",
+    "linear": "https://xlinux.nist.gov/dads/HTML/linearHashing.html",
+    "extend": "https://xlinux.nist.gov/dads/HTML/extendibleHashing.html",
+    "pat": "https://xlinux.nist.gov/dads/HTML/patriciatree.html",
+    "quad": "https://xlinux.nist.gov/dads/HTML/quadtree.html",
+    "oct": "https://xlinux.nist.gov/dads/HTML/octree.html",
+    "left": "https://xlinux.nist.gov/dads/HTML/leftisttree.html",
+    "rplus": "https://xlinux.nist.gov/dads/HTML/rplustree.html",
+    "bsp": "https://xlinux.nist.gov/dads/HTML/bsptree.html",
+    "grid": "https://doc.cgal.org/latest/Spatial_searching/index.html",
+    "ell": "https://docs.nvidia.com/cuda/cusparse/",
+    "cry": "https://docs.ipfs.tech/concepts/merkle-dag/",
+    "chmp": "https://www.ponylang.io/media/other-papers/champ-steindorfer-vinju-2015.pdf#page=5",
+    "qu": "https://xlinux.nist.gov/dads/HTML/calendarQueue.html",
+    "radix": "https://www.princeton.edu/~alaink/Orf467F11/AhujaRadixHeap.pdf#page=1",
+    "tgraph": "https://networkx.org/documentation/networkx-3.0/reference/generated/networkx.linalg.graphmatrix.incidence_matrix.html",
+    "authdict": "https://cs.brown.edu/cgc/stms/papers/discex2001.pdf#page=1",
+    "ODS · SEList": "https://opendatastructures.org/versions/edition-0.1e/ods-java.pdf#page=77",
+    "a8-edges": "https://www.boost.org/doc/libs/develop/libs/graph/doc/html/graph/about/graph_theory_review.html"
+  }
+}

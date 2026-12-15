@@ -1,0 +1,18 @@
+{
+  "roots": 25,
+  "points": 554,
+  "turned": 25,
+  "pairs": 17,
+  "errors": [],
+  "views": {
+    "worldtop": [],
+    "worldside": [],
+    "worldfront": [],
+    "softwaretop": [],
+    "softwareside": [],
+    "softwarefront": []
+  },
+  "entities": 550,
+  "browser": "160.0.4443.13",
+  "profiles": 15
+}

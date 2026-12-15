@@ -1,0 +1,34 @@
+gmlp|gMLP|具体架构|MixerGate|门控 MLP 网络把通道分成两部分，让跨位置变换的结果调制另一部分特征。|空间门控单元把位置间的信息混合与逐元素相乘结合。原始纯门控方案无需生成查询和键。|与 Mixer 比较相乘调制，普通逐点门控不要求跨位置交流。|Gated MLP,门控多层感知机
+inception-family|Inception 家族|卷积家族|INCEPTION Inception3 Inception4|以并行变换路径构造卷积模块，组合不同感受野的分支输出，后续设计还改变卷积分解与捷径组织。|比较早期多尺度分支、后续分解卷积和模块外的残差相加。三者都能保留并行路径。|复原模块谱系，普通残差捷径不构成 Inception。|Inception Networks
+inception-v3|Inception-v3|具体架构|Inception3|以分解卷积重组 Inception 分支，在控制计算量的同时扩大有效感受野。|例如将方形卷积分解为沿两个方向的非对称卷积。分支中具体核宽和重复次数留作配置。|比较多尺度模块内部的成本分配，排除仅更改输入分辨率。|Inception V3
+inception-resnet|Inception-ResNet|混合架构|Inception4|将 Inception 多分支变换的结果投影到适合相加的通道数，再与捷径相加。|分支在模块内合并，残差跨模块传递。两种连接发生在不同位置。|保留多分支主干的改变，单纯使用残差的 ResNet 缺少该模块。|Inception ResNet
+resnext|ResNeXt|派生架构|ResNeXt RESNET|把残差变换拆成拓扑相同的并行路径，聚合后与捷径相加。|分支数提供深度和宽度之外的设计维度，可用分组卷积实现。具体分组数不单建身份。|比较同构变换聚合与 Inception 异构分支，按残差块谱系进入。|Aggregated Residual Transformations
+mobilenet-family|MobileNet 家族|卷积家族|MOBILENET Mobile2 Mobile3|沿深度卷积与逐点变换分工发展轻量卷积骨干，在后续设计中调整扩展、投影与通道选择。|从 V1 到 V2 看信息在哪种宽度上传递，从 V2 到 V3 看哪些块增加通道调节。|认定明确的轻量卷积谱系，排除仅部署于移动端的模型。|MobileNets
+mobilenet-v2|MobileNet V2|具体架构|Mobile2|倒残差块在较窄表示之间扩展通道、执行逐通道卷积，再用线性瓶颈投影回低维。|允许捷径时连接的是窄端。末端线性投影减少低维空间经非线性截断造成的信息损失。|与 V1 直接分解卷积对比，排除单纯宽度缩放。|MobileNetV2,倒残差
+mobilenet-v3|MobileNet V3|架构设计|Mobile3|在倒残差骨干中选择性加入通道重标定，并在部分层采用硬化的非线性函数。|针对移动硬件搜索与调整块布局。Large 和 Small 是该设计的两种配置，搜索过程不作为成员。|比较块内通道调节和激活布局，不因版本号或设备型号准入。|MobileNetV3
+tree-lstm|Tree-LSTM|单元变体|TreeLSTM|把链式 LSTM 推广到树结构，父节点按门控规则融合多个子节点的隐藏与细胞状态。|子节点求和型汇总子表示，定元型可区分不同子位置。二者都能分别调节子记忆的保留量。|比较多子状态与 ConvLSTM 的空间状态，排除按遍历顺序读树的普通 LSTM。|树形 LSTM,Tree Structured LSTM
+neural-reservoir|神经储备池网络|循环架构家族|Reservoir ESN LSM|输入驱动循环动力系统产生丰富的瞬时状态，独立读出层将这些状态映射到任务输出。|典型做法固定内部连接，只拟合读出。这里限定神经循环实现，物理介质的储备计算不整体迁入。|区分动态状态生成与读出训练，普通冻结的前馈网络缺少循环动力学。|Reservoir Networks,储备池计算
+echo-state|回声状态网络|储备池架构|ESN Reservoir|以输入驱动的循环储备池映射近期输入历史，典型形式训练线性读出。|回声状态性质要求初始状态的影响逐渐消退。随机初始化本身不保证这一性质。|与脉冲液体比较状态表达，排除仅随机初始化后端到端训练的 RNN。|Echo State Network,ESN
+liquid-state|液体状态机|储备池架构|LSM Reservoir|原始液体状态机让输入扰动循环脉冲网络，从其瞬时活动中读取输入历史的特征。|可用不同读出器解释同一动态状态。无需先让网络收敛到一个稳定记忆再读出。|按动态储备和读出分工归属，排除一般脉冲前馈网络。|Liquid State Machine,LSM
+longformer-encoder-decoder|Longformer 双栈版|具体架构|Longformer|LED 将长序列稀疏注意力用于编码器，并保留自回归解码及对输入表示的交叉读取。|输入一侧限制局部连接并保留全局位置，输出一侧仍可访问编码结果。|与原始双栈比较编码成本，区别于不含生成栈的 Longformer 编码器。|LED,Longformer Encoder-Decoder
+swin|Swin Transformer|层次编码架构|Swin|在局部窗口中执行自注意力，通过相邻块间的窗口移位传递跨窗口信息，并逐级合并图块。|同一阶段交换窗口邻域，阶段之间降低空间分辨率。窗口尺寸只属于配置。|保留层次编码与原始 ViT 的差异，排除仅改变图块尺寸。|Shifted Window Transformer,移位窗口
+longformer-encoder|Longformer 编码器|编码架构|Longformer|限定双向编码方案，将沿序列滑动的局部注意力与少量全局位置组合。|普通位置主要访问窗口邻居，指定全局位置可跨文档交换信息。双栈生成变体另见 LED。|比较序列窗口与 Swin 移窗，排除双栈版和论文的自回归实验。|Longformer Encoder
+transformer-xl|Transformer-XL|自回归架构|TXL|在自回归 Transformer 中复用前段隐藏表示，引入相对位置表示支持跨段读取。|当前段把过去片段的表示作为上下文，段间复用不同于每步只传递一个循环隐藏向量。|区分片段记忆与 LSTM 更新，普通推理缓存不足以定义原架构。|Transformer XL,段级循环
+sparse-transformer|Sparse Transformer|自回归架构|SparseT|限定 Child 等提出的生成架构，通过稀疏分解安排因果注意力连接，使远隔位置经有限层交互。|跨步和固定分块是论文比较的两种模式。这里保留原设计，不把所有稀疏注意力都归为一个模型。|比较固定连接图与 XL 的跨段记忆，排除双向稀疏编码器。|稀疏 Transformer 原型
+ggnn|GGNN|图传播架构|GGNN|门控图神经网络沿图边传递消息，用门控循环更新每个节点的隐藏状态。|一次传播后状态属于各自节点。多次迭代使更远节点产生影响，迭代次数属于配置。|传播邻域由图确定，排除仅在输入序列上使用 GRU。|Gated Graph Neural Network,门控图神经网络
+stgcn-yu|STGCN（Yu 等）|时空图架构|STGCN|以时间卷积与图卷积组成时空块，沿时间建模变化，沿图边交换不同节点的特征。|原方案在两次时间卷积之间进行图卷积。交通预测是原始应用，同名骨架动作识别模型不在此 ID 范围。|对比时间卷积与 GGNN 循环更新，排除没有图拓扑的 TCN。|Spatio-Temporal Graph Convolutional Networks,时空图卷积网络
+mamba-family|Mamba 架构族|选择性状态空间家族|MAMBA Mamba2|以输入相关的选择性状态空间层构造序列骨干，沿 Mamba 到 Mamba-2 的设计谱系组织。|选择性保留和传播跨位置的信息。比较两代的状态更新约束与计算组织。|保留选择性骨干与 S4 固定动力学的差异，不收所有带门控的网络。|Mamba Family
+mamba-2|Mamba-2|具体架构|Mamba2|通过结构化状态空间对偶重新设计选择性状态空间层，利用分块矩阵计算组织序列传播。|块内可按矩阵形式计算，块间传递状态。与注意力有代数联系，不要求使用标准 Transformer 块。|与原始 Mamba 比较核心层和计算路径，排除实现内核升级。|Mamba2
+rbf-network|径向基函数网络|前馈架构|RBF|隐藏单元按输入与中心的距离产生局部响应，典型输出层线性组合这些响应。|高斯响应的中心决定响应区域，宽度控制衰减。它们是模型参数，径向基函数本身还用于数值逼近。|与仿射加激活的 MLP 比较局部响应，排除单独的核函数。|RBF Network,RBFN,Radial Basis Function Network
+hopfield-family|Hopfield 网络|联想记忆家族|Hopfield82 ModernHopfield|把存储模式编码到能量景观中，从部分或带噪线索出发更新状态，检索相应记忆。|经典二值更新与现代连续更新对模式的表示和读取方式不同。吸引子可能对应非目标状态。|保留能量驱动的记忆谱系，排除一般近邻查找和任意注意力层。|Hopfield Networks,霍普菲尔德网络
+hopfield-classic|经典 Hopfield 网络|离散联想记忆|Hopfield82|经典离散形式使用对称连接与二值状态，通过异步更新从线索趋向稳定模式。|无自连接等经典条件下，逐个单元按局部输入更新可使能量不增。最终稳定点不一定是预期记忆。|比较离散吸引子与连续模式读取，排除任意同步 RNN。|Discrete Hopfield Network,二值 Hopfield
+hopfield-modern|现代 Hopfield 网络|连续联想记忆|ModernHopfield|限定 Ramsauer 等的连续状态设计，以查询和存储模式的匹配程度加权读出记忆。|其更新与注意力计算存在对应。一次读出可能侧重少数模式，也可能组合许多模式。|保留连续检索机制，计算等价不令 Transformer 自动成为其成员。|Modern Hopfield Networks
+boltzmann-machine|玻尔兹曼机|随机网络家族|DL20|用无向连接和能量函数定义随机单元联合分布，借助可见与隐藏状态刻画数据。|比较连接约束如何影响条件分布。此处聚焦随机神经网络结构，训练算法和一般无向概率图留在外部。|与稳定记忆检索区分，排除任意使用能量函数的系统。|Boltzmann Machine,BM
+rbm|受限玻尔兹曼机|随机网络架构|DL20|可见层和单个隐藏层构成二部图，只允许跨层连接。|给定另一层后，同层单元条件独立。对比散度是一种学习方法，不是网络的组成层。|比较二部条件结构，排除具有同层连接的一般玻尔兹曼机。|RBM,Restricted Boltzmann Machine
+dbm|深度玻尔兹曼机|随机网络架构|DL20|多个隐藏层和可见层通过相邻层间的无向连接构成联合模型。|中间隐藏层同时受到上下两侧影响。深度信念网络还含有向生成连接，不能仅凭预训练方式归入这里。|保留多层无向推断与 RBM 的差异，排除 DBN。|DBM,Deep Boltzmann Machine
+spiking-nets|脉冲神经网络|事件计算家族|Spiking SEW SpikeFormer|以离散脉冲传递活动，单元随时间积累输入并按发放规则产生事件。|典型单元在膜电位越过阈值后发放并重置。脉冲时间与发放频率可承载不同信息。液体状态机还可从储备池分支找到。|辨认时间动力学，二值量化网络不自动拥有发放过程。|Spiking Neural Networks,SNN
+sew-resnet|SEW-ResNet|脉冲残差架构|SEW|在脉冲残差块中以逐元素操作组合脉冲分支与捷径，针对深层脉冲网络设计恒等传播。|连接处如何合并事件会影响信号能否直接通过。不同逐元素操作留在块内比较。|比较脉冲捷径与普通残差相加，排除仅对 ResNet 权重量化。|Spike-Element-Wise ResNet
+spikformer|Spikformer|脉冲注意力架构|SpikeFormer|采用脉冲形式的查询、键和值构造自注意力，将脉冲信号整合进 Transformer 式块结构。|原方案的脉冲自注意力不使用常规 softmax 归一化。具体时间步数属于配置。|脉冲约束改变交互计算，排除只把事件数据输入普通 Transformer。|Spiking Transformer 原型
+neural-ode|神经常微分方程|连续深度架构|ODE|用神经网络参数化隐藏状态的变化率，通过积分得到另一时刻的表示。|模型指定变化规律，求解器决定在哪些位置计算变化率。数值容差与求解步长不单列为架构。|区分连续深度与固定层堆叠，排除通用微分方程求解器。|Neural ODE,Neural Ordinary Differential Equations
+indexed-skip-list|带跨度跳表|跳表变体|ODS43|给跳表的前向链接附加跨越的底层位置数，使搜索可以累计跨度定位序列下标。|插入和删除时要同步调整受影响的跨度。序列按位置排列即可，不要求元素值递增。|维护跨度才能按秩跳跃，区别于仅比较键的跳表和一般链表。|Indexable Skip List,SkiplistList,可索引跳表
+merkle-tree|Merkle 树|树结构|merkle|叶摘要对应数据，内部节点由有序子摘要计算，根摘要代表整棵树内容。|以证书透明度日志的二叉树为例，叶值与路径上相邻子树的摘要可用于重算根并与可信根比较。具体布局由方案规定。|保留递归摘要与局部证明结构，排除普通散列表及任意共享子图。|Merkle Tree,哈希树,Hash Tree

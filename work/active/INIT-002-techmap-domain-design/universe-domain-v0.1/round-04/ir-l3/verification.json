@@ -1,0 +1,83 @@
+{
+  "counts": {
+    "entities": 580,
+    "relations": 257,
+    "regions": 4,
+    "roots": 25
+  },
+  "questions": 22,
+  "todo": [
+    "q20",
+    "q21",
+    "q22"
+  ],
+  "negative": [
+    "遗失处置",
+    "必要问题降级",
+    "卡片解释被移除",
+    "重复归属",
+    "跨域端点丢失",
+    "空间数据缺失"
+  ],
+  "pages": [
+    "ir",
+    "lexical-models",
+    "probabilistic-relevance",
+    "SU048",
+    "probabilistic-relevance",
+    "SU048",
+    "precision-recall",
+    "lucene",
+    "dpr",
+    "bert-reranker",
+    "dpr",
+    "rag-2020",
+    "@",
+    "spring-mvc",
+    "ir",
+    "ir",
+    "ir-evaluation",
+    "ndcg"
+  ],
+  "errors": [],
+  "edge": "160.0.4443.13",
+  "desktop": [
+    "query-processing",
+    "lexical-models",
+    "ir-index",
+    "neural-ir",
+    "ir-vector",
+    "ir-ranking",
+    "ir-evaluation",
+    "web-retrieval",
+    "multimedia-ir"
+  ],
+  "global": {
+    "roots": 25,
+    "points": 584,
+    "turned": 25,
+    "pairs": 17,
+    "errors": []
+  },
+  "edges": [
+    "IR01",
+    "IR02",
+    "IR03",
+    "IR04",
+    "IR05",
+    "IR06",
+    "IR07"
+  ],
+  "mobile": [
+    "query-processing",
+    "lexical-models",
+    "ir-index",
+    "neural-ir",
+    "ir-vector",
+    "ir-ranking",
+    "ir-evaluation",
+    "web-retrieval",
+    "multimedia-ir"
+  ],
+  "hash": "8ae16cc91f43b5d6994c06dcd4496c1746a8c1b30b0ecf6d4a870be588c39e5b"
+}

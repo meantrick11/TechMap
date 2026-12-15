@@ -1,0 +1,133 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TechMap · 数据结构 · 本位归属</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#07111e;color:#e0ecff;font:14px/1.7 system-ui,"Microsoft YaHei",sans-serif}
+header,nav,footer,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{background:#0c192a;border-bottom:1px solid #203247;padding:14px 24px}
+strong{font-size:18px;letter-spacing:1px}small,footer,.muted{color:#95abc6;font-size:12px}header small{margin-left:auto}
+button,input{color:#d4e5f6;font:inherit;border-radius:7px;padding:5px 11px;background:#122337;border:1px solid #294159}
+button{cursor:pointer}button:hover,button:focus-visible{border-color:#75cfc3;color:#90efdb}
+input[type=search]{width:210px}main{display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr) clamp(288px,26vw,410px);height:calc(100dvh - var(--h,65px))}
+aside{min-height:0;border-left:1px solid #203247;padding:24px;background:#0b1726;overflow:auto;overflow-wrap:anywhere}section{display:flex;flex-direction:column;min-height:0}
+nav,footer{padding:12px 18px}nav{min-height:60px}nav button{font-size:13px;padding:4px 8px}footer{justify-content:space-between}
+svg{flex:1;min-height:0;width:100%;touch-action:none;background:radial-gradient(ellipse at 45% 37%,#11253d 0%,#07111e 73%)}
+text{font-size:14px;fill:#e1efff;text-anchor:middle;paint-order:stroke;stroke:#081423;stroke-width:4;stroke-linejoin:round}
+g{cursor:pointer}g:hover text{fill:#fff}g:hover .halo{opacity:.4}g:focus{outline:none}g:focus .halo{opacity:.35}
+h2{font-size:21px;line-height:1.4;margin:10px 0}p{margin:8px 0 18px}a,.accent{color:#83e2cb}hr{border:0;border-top:1px solid #25364a;margin:20px 0}
+aside button{width:100%;padding:9px 12px;display:flex;align-items:center;justify-content:space-between;text-align:left;margin:6px 0;gap:8px}
+aside button small{white-space:nowrap}aside button.active{border-color:#e8c387}details{margin-top:20px;color:#a3b7ce}summary{cursor:pointer}input[type=range]{width:96px;vertical-align:middle;accent-color:#6bd2be}
+@media(max-width:760px){main{display:block;height:auto}section{height:65dvh}section:has(svg.dense){height:max(78dvh,770px)}aside{height:55dvh}header{padding:9px}header small{display:none}text{font-size:12px}nav,footer{padding:7px}input[type=search]{width:155px}}
+aside .card{border-left:2px solid #78cebd;background:#102336;padding:10px 12px;color:#bcd4e7}details a{display:block;padding:4px 0}aside button small{margin-left:6px}</style>
+<header><strong>TechMap</strong><span class="accent">数据结构 · 本位归属</span><small id="stats"></small><input id="q" type="search" placeholder="查找本版实体" aria-label="查找本版实体"></header>
+<main><section><nav id="trail"></nav><svg id="sky" aria-label="无连线知识空间"></svg>
+<footer><div class="row"><button id="back">返回上层</button><button id="home">全景</button><span>点击深入 · 滚轮缩放</span></div>
+<label>全景视角 <input type="range" min="-30" max="30" value="0" id="yaw"></label></footer></section><aside id="panel"></aside></main>
+<script>
+const data=__DATA__;
+const $=id=>document.getElementById(id),sky=$('sky'),panel=$('panel'),U=data.units,roots=Object.keys(data.positions);
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const name=i=>U[i].label,kids=i=>i?U[i].members:roots;
+const colors=['#72daca','#93bafd','#e7bd80'],band=i=>Math.abs(data.positions[U[i].path[0]][1])<1?1:data.positions[U[i].path[0]][1]>0?0:2;
+let current=null,selected=null,z=1,wheel=0,last=0,anchor=null;
+function button(i,label=name(i)){
+ return '<button data-go="'+i+'"'+(i===selected?' class="active"':'')+'>'+esc(label)+'<small>'+(kids(i).length?kids(i).length+' 项 ›':U[i].kind||'定位')+'</small></button>'
+}
+function enter(i){
+ const prev=current;
+ const origin=Array.from(sky.children).find(e=>e.dataset.unit===i)?.getBoundingClientRect();
+ current=i&&kids(i).length?i:i?U[i].path.at(-2):null;selected=i;z=1;wheel=0;anchor=null;
+ $('q').value='';$('yaw').disabled=!!current;paint();describe();panel.scrollTop=0;
+ if(prev!==current&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const rect=sky.getBoundingClientRect(),out=!!prev&&U[prev].path.includes(current)||!current;
+  const at=origin?[origin.x+origin.width/2-rect.x,origin.y+origin.height/2-rect.y]:[rect.width/2,rect.height/2];
+  for(const g of sky.children){
+   const point=g.transform.baseVal.getItem(0).matrix;
+   const x=out?point.e*1.2-rect.width*.1:at[0],y=out?point.f*1.2-rect.height*.1:at[1];
+   g.animate([{transform:'translate('+x+'px,'+y+'px) scale('+(out?1.1:.25)+')',opacity:.1},
+              {transform:'translate('+point.e+'px,'+point.f+'px)',opacity:1}],{duration:290,easing:'ease-out'});
+  }
+ }
+}
+function up(){enter(current?U[current].path.at(-2)||null:null)}
+function describe(){
+ if(!selected){
+ panel.innerHTML='<small class="accent">A7　/　本位归属演示</small><h2>从整体进入局部</h2><p>先看技术聚在哪里，再展开一颗星体，比较它的直接成员。</p>'+
+ ['专门技术体系','通用方法与结构','共享数学基础'].map((s,k)=>'<hr><b style="color:'+colors[k]+'">'+s+'</b>'+roots.filter(i=>band(i)===k).map(i=>button(i)).join('')).join('')+
+ '<p class="muted">上下只提示相对支撑范围。水平邻近和前后距离仅用于取景。高度不表示重要性、学习顺序或确定依赖。</p>';return
+ }
+ const u=U[selected],p=u.path.at(-2);
+ const refs=[...new Set([...u.sourceIds,...(u.topics||[]).flatMap(t=>t.sourceIds)])];
+ panel.innerHTML='<small class="accent">'+esc(u.path.map(name).join(' › '))+'</small><h2>'+esc(u.name.includes(u.label)||u.name.includes('（'+u.label+'）')?u.name:u.label+' · '+u.name)+'</h2><p>'+esc(u.summary)+'</p>'+
+ (u.card?'<p class="card">'+esc(u.card)+'</p>':'')+
+ (u.rule?'<b>聚合依据</b><p>'+esc(u.rule)+'</p>':'')+
+ (p?'<b>直接上级</b>'+button(p)+(U[p].rule?'<p class="muted">'+esc(U[p].rule)+'</p>':''):'')+
+ '<hr><b>'+(u.members.length?'内部成员':'同一上级的成员')+'</b>'+kids(current).map(i=>button(i)).join('')+
+ '<details><summary>身份与资料依据</summary>'+esc(u.id)+' · 指定目录演示<p>'+refs.map(s=>'<a target="_blank" rel="noreferrer" href="'+data.sources[s]+'">'+esc(s)+'</a>').join(' · ')+'</p></details>'
+}
+function el(tag,attrs,parent=sky){
+ const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);parent.append(e);return e
+}
+function paint(){
+ const ids=kids(current);
+ sky.classList?.toggle('dense',ids.length>=15);
+ const w=sky.clientWidth,h=sky.clientHeight,angle=Number($('yaw').value)*Math.PI/180;
+ sky.replaceChildren();$('trail').innerHTML='<button id="top">宇宙</button>'+(current?U[current].path.map(i=>' › <button data-go="'+i+'">'+esc(name(i))+'</button>').join(''):'<small>上方专门体系　·　中部通用方法　·　下方共享基础</small>');
+ $('top').onclick=()=>enter(null);$('back').disabled=!current;
+ ids.forEach((i,k)=>{
+  const n=ids.length,a=2*Math.PI*k/n-Math.PI/2+(n===2?Math.PI/2:n===4?Math.PI/4:0);
+  let x,y,d=0;
+  if(!current){
+   const [X,Y,Z]=data.positions[i];d=Z*Math.cos(angle)-X*Math.sin(angle);
+   x=(X*Math.cos(angle)+Z*Math.sin(angle))*.113;y=-Y*.157+d*.021;
+  }else if(n>=7||w<560&&n>=4){
+   const cols=Math.min(n>=15?5:4,Math.max(2,Math.floor(w/165)));
+   const rows=Math.ceil(n/cols),row=Math.floor(k/cols),count=Math.min(cols,n-row*cols);
+   x=(k%cols-(count-1)/2)*.965/cols;
+   y=(row-(rows-1)/2)*.94/rows;
+   if(w>800&&h>440){x+=.013*Math.sin(k*2.72);y+=.022*Math.cos(k*2.23)}
+  }else{
+   x=n===1?0:Math.cos(a)*.30;y=n===1?0:Math.sin(a)*.305;
+  }
+  const scale=n>=7?Math.min(1.03,z):z;
+  const px=w*(.5+x*scale),py=h*((n>=7?.5-15/h:.46)+y*scale),isGroup=kids(i).length>0;
+  const color=i===selected?'#fff1bc':colors[band(i)],r=(isGroup?10+Math.min(4,kids(i).length*.65):5)*(1+d*.06)*z;
+  const g=el('g',{'data-unit':i,transform:'translate('+px+' '+py+')',tabindex:0,role:'button','aria-label':name(i)});
+  el('circle',{r:Math.max(21,r*2.2),opacity:.12,fill:color,class:'halo'},g);
+  el('circle',{r,fill:color},g);
+  el('circle',{r:r*.31,cx:-r*.25,cy:-r*.3,fill:'#fff',opacity:.6},g);
+  const text=el('text',{y:r+21},g);text.textContent=name(i);
+  if(n>=7){
+   const width=w/Math.min(n>=15?5:4,Math.max(2,Math.floor(w/165)))-16;
+   const length=text.getComputedTextLength?.()||0;
+   if(length>width){text.setAttribute('textLength',width);text.setAttribute('lengthAdjust','spacingAndGlyphs')}
+  }
+  if((isGroup||U[i].kind)&&!(n>=7&&(w<600||h<435)))el('text',{y:r+39,style:'font-size:11px;fill:#a5bcd6'},g).textContent=isGroup?kids(i).length+' 个成员':U[i].kind;
+  el('title',{},g).textContent=U[i].name;
+  g.onclick=()=>enter(i);g.onkeydown=e=>{if(e.key==='Enter')enter(i)};
+ })
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)enter(b.dataset.go)});
+$('home').onclick=()=>{$('yaw').value=0;enter(null)};$('back').onclick=up;$('yaw').oninput=paint;
+$('q').oninput=e=>{
+ const q=e.target.value.trim().toLowerCase();if(!q)return describe();
+ const matches=u=>[u.id,u.name,u.label,...u.aliases].some(s=>s?.toLowerCase().includes(q));
+ const hits=Object.values(U).filter(matches);
+ const notes=Object.values(U).flatMap(u=>(u.topics||[]).filter(matches).map(t=>button(u.id,t.label+' · 见'+u.label+'卡片')));
+ panel.innerHTML='<b>星体 '+hits.length+' · 卡片资料 '+notes.length+'</b>'+hits.map(u=>button(u.id,u.name)).join('')+notes.join('')+(hits.length||notes.length?'':'<p>本版仅收录筛选样本。未命中不表示被否决。</p>');panel.scrollTop=0
+};
+sky.onwheel=e=>{
+ e.preventDefault();const now=Date.now();if(now-last<350)return;
+ const id=e.target.closest('g')?.dataset.unit;
+ if(id)anchor={id,x:e.clientX,y:e.clientY};
+ if(anchor&&Math.hypot(anchor.x-e.clientX,anchor.y-e.clientY)>55)anchor=null;
+ if(wheel*e.deltaY<0)wheel=0;
+ wheel+=Math.sign(e.deltaY)*Math.min(Math.abs(e.deltaY),110);
+ z=Math.min(1.13,Math.max(.79,1-wheel/1150));
+ if(wheel>=195&&current){last=now;up();return}
+ if(wheel<=-195&&anchor){last=now;enter(anchor.id);return}
+ wheel=Math.max(-210,Math.min(210,wheel));paint()
+};
+function resize(){document.documentElement.style.setProperty('--h',document.querySelector('header').offsetHeight+'px');paint()}
+const branch=Object.values(U).filter(u=>u.path[0]==='data-structures');
+$('stats').textContent='数据结构 '+branch.length+' 个单元　/　全景 '+Object.keys(U).length+' 个单元　/　无连线';
+window.onresize=resize;resize();enter('data-structures');
+</script></html>

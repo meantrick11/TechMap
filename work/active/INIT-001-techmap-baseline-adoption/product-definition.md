@@ -1,5 +1,8 @@
 # TechMap — Product Definition
 
+> 适用范围：本文保留 INIT-001 的产品定义与调研证据。当前产品定义以 [产品定位](../../../docs/product/positioning.md)、[产品愿景](../../../docs/product/vision.md)和[能力地图](../../../docs/product/capabilities.md)为准。D022 已更新建设范围、递归组织、多重分类和建设策略；本文的 AI 为主、固定入口层级及先构建沙盒等历史表述不再作为当前建设要求。
+
+
 **文档信息**
 
 | 项目 | 内容 |

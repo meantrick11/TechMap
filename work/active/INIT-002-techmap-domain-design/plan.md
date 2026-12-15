@@ -1,5 +1,7 @@
 # Universe 交互验证原型 01 — Implementation Plan
 
+> 本文仅记录 2026-12-07 原型 01 的历史实施。后续执行以[工作项](index.md)为准。
+
 **文档信息**
 
 | 项目 | 内容 |
@@ -8,7 +10,7 @@
 | 有效实施依据 | [原型实现任务单](prototype-01-brief.md)、[产品定位](../../../docs/product/positioning.md)、[组织规则](../../../docs/domain/organization-system.md)、[观察规则](../../../docs/domain/observation-system.md)、[验证计划](../../../docs/discovery/validation-plan.md) |
 | 结构化契约 | 原型级 `prototypes/universe-01/data/knowledge.json`、`layout.json`；不进入正式产品契约 |
 | Code Baseline | 分支 `feature/INIT-002-universe-prototype-01`，基线 `develop` `ef45121` |
-| Plan Version / Status | v0.1 / Paused after T3.1 aggregation demo（T1–T3.1 DONE，T4–T6 BLOCKED） |
+| Plan Version / Status | v0.2 / 交互实现与工程走查完成，等待用户体验评审 |
 | Owner / Last Updated | 用户 / Agent，2026-12-07 |
 | Task Contracts | 任务内联在本计划，不拆 `tasks/` 文件 |
 
@@ -106,9 +108,9 @@
 | T2 | 候选样本、稳定布局、校验脚本、审核页 | `data/knowledge.json`、`data/layout.json`、`scripts/validate-data.mjs`、`review.html` | T1 | DONE | B01 | 否 | inline |
 | T3 | 3D 场景 demo：固定布局、相机、语义尺度、连线、拾取、详情 | `js/scene.js`、`js/main.js`、`index.html`、`vendor/three/` | T1、T2、DEC-003 | DONE（仅 demo） | B02 | 否 | inline |
 | T3.1 | 补层级聚合：宇宙→区域→实体、面包屑、跨层关系汇总 | `js/aggregation.js`、`js/scene.js`、`js/main.js`、`scripts/test-aggregation.mjs` | T3、DEC-006 | DONE（仅 demo） | B02 | 否 | inline |
-| T4 | 交互外壳：搜索、卡片、筛选、显隐、跳转/返回、模式切换 | `js/main.js`、`js/data.js` | T3、用户授权 | BLOCKED（T4 未授权） | B02 | 否 | inline |
-| T5 | 三条路径内容与验收：高亮、示意图、边界 | `data/knowledge.json`、`assets/vision-demo.svg` | T2、T4 | BLOCKED | B03 | 否 | inline |
-| T6 | 浏览器实际走查、README、证据、状态更新 | `README.md`、`evidence/prototype-01-walkthrough.md` | T3–T5 | BLOCKED | B03 | 否 | inline |
+| T4 | 交互外壳：搜索、卡片、筛选、显隐、跳转/返回、模式切换 | `js/main.js`、`js/data.js` | T3、用户授权 | DONE（候选预览） | B02 | 否 | inline |
+| T5 | 三条路径内容与验收：高亮、示意图、边界 | `data/knowledge.json`、`js/main.js` 中的 Canvas 示意 | T2、T4 | DONE（工程自验） | B03 | 否 | inline |
+| T6 | 浏览器实际走查、README、证据、状态更新 | `README.md`、`evidence/prototype-01-interaction.md` | T3–T5 | DONE（工程走查） | B03 | 否 | inline |
 
 **就绪判断：** READY 表示依赖和启动条件已满足；BLOCKED 表示存在明确阻塞；待确认表示尚未核实。任务执行状态（TODO / READY / IN PROGRESS / DONE / BLOCKED）以本表为准。
 
@@ -139,7 +141,7 @@ flowchart TD
 
 **当前阻塞任务与恢复条件**
 
-- T4–T6：等待用户审核 T2 样本，并明确授权 T4 交互外壳；T4 未授权前不实现搜索、卡片、筛选和跨域返回。
+- 用户 2026-12-07 已授权直接替换原 demo。T4–T6 的候选预览实现与工程走查完成；待用户评审界面与样本，真实用户测试仍未开始。
 
 **共享基础或契约（须先确定）**
 
@@ -150,7 +152,7 @@ flowchart TD
 **集成顺序**
 
 1. T1 → T2：数据与审核页可用。
-2. 用户审核样本 → 标记已审核。
+2. 候选预览中完成交互；用户审核样本后才标记已审核并开放用户测试。
 3. T3 → T4：场景与交互。
 4. T5 → T6：三路径验收与浏览器走查。
 
@@ -225,10 +227,10 @@ flowchart TD
 
 ### 7.1 评审结论
 
-- 评审方式：用户确认 T1–T2，随后确认 Three.js + 固定布局并授权 T3、T3.1 demo。
-- 结论：T1–T3.1 DONE；T4–T6 未授权，暂停等待样本审核与 T4 交互外壳授权。
+- 评审方式：沿用既有原则和原型计划；用户进一步授权直接修改 Qoder 实现，交互版提交体验评审。
+- 当前状态：T1–T6 的原型实现与工程走查完成；待用户体验评审，不宣称内容审核或用户认知验证通过。
 - 评审人 / 日期：用户，2026-12-07。
-- 保留事项：样本审核（DEC-002）、T4 授权、聚合契约回流（I-003）。
+- 保留事项：样本审核（DEC-002）、聚合契约回流（I-003）、真实用户验证。
 
 ### 7.2 执行入口
 
@@ -240,4 +242,8 @@ flowchart TD
 - 工作项状态：`index.md`
 - 原型目录：`prototypes/universe-01/`
 
-**下一阶段：** 用户审核 T2 样本，并决定是否授权 T4 搜索/卡片/筛选/跨域返回；T3.1 聚合 demo 作为当前可视化基线。
+**下一阶段：** 用户查看交互版并评审聚合、关系、卡片体验；样本获批后再安排目标用户验证。
+
+## 本轮授权与实现说明
+
+2026-12-07，用户明确要求直接替换 Qoder 对应实现，纳入宏观视图、聚合和关系。该指令解除此前 T4–T6 的实施暂停，但不等于批准候选知识。当前样本、交互与已知边界以 [原型 README](../../../prototypes/universe-01/README.md) 为准，工程证据见 [交互走查](evidence/prototype-01-interaction.md)。历史 T3/T3.1 记录保留为当时状态。

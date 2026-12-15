@@ -1,0 +1,89 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TechMap · Computing Universe · 技术全景 05</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#060d19;color:#ecf4ff;--ink:#9ab0c9;--line:#25374b;--mint:#78efd3;font:14px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;color-scheme:dark}
+button,input,select{font:inherit;border:1px solid var(--line);background:#112034;color:inherit;padding:6px 11px;border-radius:8px;cursor:pointer}
+button:hover,button:focus-visible,select:hover{border-color:#64c6c8;background:#193447}button.on,.action,.action:hover,.action:focus-visible{background:var(--mint);color:#052030;font-weight:600}button:disabled{opacity:.36}
+header,nav,.row,footer,#routes{display:flex;align-items:center;gap:8px}
+header,nav{padding:0 21px;border-bottom:1px solid var(--line);background:#0b1626}
+header{height:66px}header strong{font-size:22px;letter-spacing:-.8px}.version{padding-left:14px;margin-left:8px;border-left:1px solid #3b5067;font-size:12px;color:var(--ink)}
+#routes{margin:auto;gap:5px}#routes button,nav button{padding:6px 10px;font-size:13px;background:none;border-color:transparent;color:#b8cae1}
+#routes button.on,nav button:hover,#routes button:hover{color:var(--mint);background:#163337}
+.search{position:relative}input{width:232px;cursor:text;padding:8px 12px}#results{position:absolute;top:43px;right:0;z-index:8;max-height:55vh;overflow:auto;width:min(400px,92vw);background:#101e33;box-shadow:0 15px 45px #000b}
+#results button{width:100%;text-align:left;border-radius:0}
+nav{height:50px;white-space:nowrap;overflow:auto}#trail{overflow:auto;scrollbar-width:none}#trail button:last-child{color:var(--mint)}nav #home,nav #back{border-color:#2c4159}
+#reset{margin-left:auto}main{display:grid;grid-template-columns:minmax(0,1fr) clamp(324px,25vw,394px);height:calc(100dvh - 116px);min-height:510px}
+section{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 47% 46%,#102238 0%,#081422 54%,#040a14 100%)}canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab;position:absolute;inset:0}
+#tools{position:absolute;top:16px;right:18px;font-size:12px}#scope{position:absolute;top:17px;left:22px;pointer-events:none}#scope b{display:block;font-size:20px}small{color:var(--ink);font-size:12px}
+footer{position:absolute;bottom:13px;left:20px;right:18px;font-size:12px;color:var(--ink)}footer button{font-size:15px;padding:3px 11px}
+#readout{margin-left:auto;font-variant-numeric:tabular-nums}
+#routebar{position:absolute;left:50%;bottom:60px;transform:translateX(-50%);width:max-content;max-width:95%;box-shadow:0 8px 30px #0006;background:#0c1b2cf2;border-radius:12px;border:1px solid #345365;padding:9px 12px;font-size:13px}
+#routebar button{white-space:nowrap}#routebar .row{gap:12px}#routebar b{color:#ffda9b}
+aside{overflow:auto;scrollbar-width:thin;scrollbar-color:#314b63 #0d192a;border-left:1px solid var(--line);padding:22px;background:#0b1727}
+h2{margin:6px 0 9px;font-size:22px;line-height:1.4}h3{font-size:14px;margin:14px 0 6px}p{color:#b8cbe1;line-height:1.8;font-size:13px;margin:8px 0}.lead{font-size:14px;color:#d9e6f7}hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+.tag,a,summary{color:var(--mint)}.tag{font-size:11px;letter-spacing:1.2px}summary{cursor:pointer}
+.card{display:block;text-align:left;margin:6px 0;width:100%;padding:9px 11px;border-radius:9px;font-size:13px}.card b{color:#fbd293;font-weight:500}.card i{float:right;font-style:normal;color:var(--mint)}.chosen{border-color:#e9bb79}
+.note{background:#142941;padding:12px 13px;border-radius:10px;margin:10px 0}
+.diagram{display:block;width:100%;background:#081523;border:1px solid #243e56;border-radius:12px;margin:15px 0 7px}
+#tip{position:absolute;pointer-events:none;background:#08182bf5;padding:6px 10px;max-width:260px;border:1px solid #406474;border-radius:8px;font-size:12px}
+@media(max-width:1140px){.version{display:none}#routes{gap:1px}#routes button{padding:5px 7px}input{width:180px}header{padding:0 12px}}
+@media(max-width:910px){main{display:block;height:auto}section{height:73dvh;min-height:540px}header{flex-wrap:wrap;height:auto;padding:9px 12px}#routes{order:3;overflow:auto;width:100%;white-space:nowrap}.search{margin-left:auto}nav{padding:0 7px}aside{border-top:1px solid var(--line)}.hint{display:none}#tools{top:68px;left:14px;right:auto}#scope{left:14px;top:8px}#routebar .row{gap:4px}#routebar{font-size:11px}button{padding:5px 7px}}
+
+nav #modes{margin-left:auto;background:#071321;padding:2px;border-radius:10px;gap:2px}
+#modes .on{background:#1e4148;color:#93ffe8}nav #reset{margin-left:5px}
+#legend{position:absolute;left:21px;top:81px;pointer-events:none;font-size:12px;color:#a5bdd1;display:flex;gap:14px;flex-wrap:wrap}
+#legend span{font-weight:600}#legend:empty{display:none}
+.card{line-height:1.65}.card b{color:var(--tone,#ffc974)}.card .num{color:var(--tone);margin-right:7px;font:600 12px monospace}
+.action:disabled{opacity:.6}
+#routebar{max-width:97%;padding:10px 13px}
+.flowline{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px}
+.conduit{flex:1;position:relative;min-width:40px;text-align:center;color:#73f6dc;border-bottom:1px solid #63e5c8;padding:0 4px 3px}
+.conduit:after{position:absolute;content:"";width:6px;height:6px;border-radius:50%;background:#ddfff9;box-shadow:0 0 9px #55f9de;bottom:-3px;left:0;animation:carry 2.4s linear infinite}
+.paused .conduit:after{animation-play-state:paused}
+@keyframes carry{to{left:99%}}
+.stage{padding:14px;background:#102a35;border:1px solid #255353;border-radius:11px;margin:12px 0}
+.stage button{font-size:12px;padding:4px 8px}
+.stage p{color:#d0e8ec}
+#panel .row{flex-wrap:wrap}
+#panel .on{border-color:var(--mint)}
+#tools select:disabled{display:none}
+#routes button{white-space:nowrap}
+@media(max-width:1100px){.version{display:none}#routes button{padding:5px}}
+@media(max-width:910px){#legend{top:110px;left:12px;gap:6px;font-size:10px}#routebar{font-size:11px}#routebar .row{flex-wrap:wrap;justify-content:center}nav{overflow:auto}#trail{display:none}nav button{padding:5px 6px}#routes{overflow:auto}}
+
+#layouts{border:1px solid #283e55;border-radius:10px;padding:3px;gap:2px;margin-left:auto}
+#layouts button{border:0;font-size:12px;padding:5px 9px;white-space:nowrap}#layouts button:not(.on){color:#bfd1eb;background:transparent}
+#routes{margin:0 auto;gap:1px}
+#scope b{font-size:18px}
+section{background:radial-gradient(ellipse at 45% 50%,#122944,#081522 60%,#050c16)}
+#panel h2{font-size:21px;letter-spacing:.3px}
+#panel .lead{line-height:1.75}
+.switch{display:flex;gap:5px;margin-bottom:18px}.switch button{flex:1;font-size:13px}
+.pair{display:block;border:1px solid #294056;background:#0e2034;border-radius:11px;padding:12px 14px;text-align:left;width:100%;margin:9px 0}
+.pair strong{font-size:14px}.pair small{display:block;margin-top:4px;color:#a8bdd5}
+.pair span{float:right;color:#7debd9}.pair:hover{border-color:#63e7cb}
+.sibling{display:grid;grid-template-columns:1fr 1fr;gap:6px}.sibling button{font-size:12px;text-align:left;padding:7px}
+a{text-decoration:none}a:hover{text-decoration:underline}
+.dot{display:inline-block;background:var(--c);width:7px;height:7px;border-radius:50%;margin-right:6px}
+#trail{white-space:nowrap}
+@media(max-width:1260px){.version{display:none}header{gap:5px;padding:0 10px}#routes button{font-size:12px;padding:6px}#query{width:165px}}
+@media(max-width:1010px){header strong{font-size:16px}#layouts button{padding:5px 6px}#query{width:138px}}
+@media(max-width:910px){#routes{order:3;justify-content:center}header{flex-wrap:wrap}.search{order:2}}
+@media(max-width:550px){#layouts{order:4;margin:auto}header strong{font-size:18px}.hint{display:none}#tools{top:44px}#legend{top:86px}}
+.twig{margin:6px 0 6px 3px;padding-left:9px;border-left:1px solid #28445a}.twig summary{padding:3px 0;color:#d9edff;font-size:13px}.leaf{display:block;background:none;border-color:transparent;font-size:12px;text-align:left;padding:3px 4px;color:#adc9e3}.twig .twig{margin-left:6px}
+#routes{min-width:0;overflow:auto;justify-content:flex-start} .pair small,.card small{line-height:1.6}
+.atlas{width:100%;border:0;border-bottom:1px solid #20374c;background:transparent;text-align:left;border-radius:0;padding:9px 5px;display:block}
+.atlas b{font-size:14px;color:#e7f3ff}.atlas small{display:block;margin-left:13px;color:#a2b8d0;font-size:12px;line-height:1.6}
+.atlas:hover,.atlas:focus-visible{background:#162e46}.path button{padding:2px 5px;color:#97c8dc;font-size:12px;background:none;border:0}
+#panel details:not(.twig){margin-top:16px}#panel summary{cursor:pointer}
+#trail{flex:1;min-width:0}nav button{flex-shrink:0}#modes{flex-shrink:0}
+@media(max-width:550px){header #routes{display:none}#query{width:138px}nav{gap:3px}nav button{font-size:12px}#tools{top:60px}#legend{top:104px}}
+</style>
+<header><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#7eeddb" stroke-width="1.6"><ellipse cx="16" cy="16" rx="15" ry="7" transform="rotate(-36 16 16)"/><ellipse cx="16" cy="16" rx="15" ry="7" transform="rotate(36 16 16)"/><circle cx="16" cy="16" r="3" fill="#7eeddb"/></svg><strong>TechMap</strong><span class="version">Computing Universe　/　05</span><div class="row" id="layouts"><button id="wide">舒展</button><button id="tight" class="on">紧凑</button><button id="angle">转向观察</button></div><div id="routes"></div><div class="search"><input id="query" type="search" aria-label="搜索" placeholder="搜索领域或技术　 /"><div id="results"></div></div></header>
+<nav><button id="back">← 返回</button><button id="home">全域</button><div id="trail"></div><div id="modes" class="row"><button data-mode="off">无连线</button><button data-mode="facts">技术关系</button><button data-mode="flow">运行过程</button></div><button id="reset">复位</button></nav>
+<main><section><canvas id="sky" aria-label="技术宇宙，拖动旋转，滚轮缩放" tabindex="0"></canvas><div id="scope"></div>
+<div class="row" id="tools"><select id="filter" aria-label="关系选择"><option value="all">全部联系</option><option value="base">基础与计算</option><option value="part">组成与采用</option><option value="use">采用与协作</option></select><button id="labels" class="on">名称</button><button id="flat" title="切换投影">3D</button></div><div id="tip" hidden></div>
+<div id="legend"></div><div id="routebar" hidden></div>
+<footer><span class="hint">单击了解 · 滚轮靠近 · 拖动旋转 · Shift 平移 · 双击聚焦</span><span id="readout"></span><button id="minus">−</button><button id="plus">＋</button><button id="up">上层</button></footer></section><aside id="panel"></aside></main>
+<script>/*CORE*/</script><script>const DATA=/*DATA*/;
+/*APP*/</script></html>

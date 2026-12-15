@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-11",
+  "checks": [
+    {
+      "name": "237有效+3撤回记录呈现",
+      "passed": true
+    },
+    {
+      "name": "R028撤回可单独检索",
+      "passed": true
+    },
+    {
+      "name": "20条修正筛选",
+      "passed": true
+    },
+    {
+      "name": "基础方向修正保留原始陈述",
+      "passed": true
+    },
+    {
+      "name": "102条新增筛选",
+      "passed": true
+    },
+    {
+      "name": "语义类别组合筛选",
+      "passed": true
+    },
+    {
+      "name": "RAG具体路线与可选路径范围",
+      "passed": true
+    },
+    {
+      "name": "递归审核页搜索稳定SU064并打开RAG详情",
+      "passed": true
+    }
+  ]
+}

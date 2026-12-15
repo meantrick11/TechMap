@@ -1,0 +1,48 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "name": "远景为真实整体星体",
+      "passed": true
+    },
+    {
+      "name": "展开机器学习后以内部替换整体普通星体",
+      "passed": true
+    },
+    {
+      "name": "所有分支递归替换，不针对机器学习写特例",
+      "passed": true
+    },
+    {
+      "name": "反向收拢恢复整体且清除其内部展开",
+      "passed": true
+    },
+    {
+      "name": "混合尺度与持续观察目标",
+      "passed": true
+    },
+    {
+      "name": "真实整体端点保留上下文而非分摊给全部成员",
+      "passed": true
+    },
+    {
+      "name": "投影、整体上下文和内部隐藏事实完整可追溯且不制造新边",
+      "passed": true
+    },
+    {
+      "name": "局部连续缩放触发递归表达变化，滞回区间保持状态",
+      "passed": true
+    },
+    {
+      "name": "主题/关系观察在缩放中保留同一事实集合",
+      "passed": true
+    },
+    {
+      "name": "观察过程未修改底层领域数据或历史快照",
+      "passed": true
+    }
+  ],
+  "baselineReproduction": "旧Round03 frontier展开ml仍含ml，原断言失败；新逻辑移除该普通星体",
+  "units": 211,
+  "relations": 237
+}

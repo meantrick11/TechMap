@@ -1,0 +1,74 @@
+{
+  "domain": "Universe 10 · 上层命名与认知分区",
+  "depth": "五个样板，09 全部有成员的知识整体初筛",
+  "goal": "从入口能区分相邻对象的作用，标题不增加多余步骤",
+  "contrast": "换用另一个检索器以后，查准率和查全率的定义会不会改变？",
+  "sources": {
+    "ds": "https://opendatastructures.org/ods-java/Contents.html",
+    "adt": "https://opendatastructures.org/ods-java/1_2_Interfaces.html",
+    "ir": "https://www.elastic.co/docs/solutions/search/ranking",
+    "eval": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.precision_recall_fscore_support.html",
+    "os": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+    "lang": "https://llvm.org/",
+    "db": "https://15445.courses.cs.cmu.edu/fall2024/schedule.html",
+    "txn": "https://www.postgresql.org/docs/current/transaction-iso.html"
+  },
+  "findings": [
+    {
+      "id": "ds",
+      "topic": "结构家族",
+      "source": "ds",
+      "question": "数组到树是否直达",
+      "required": true
+    },
+    {
+      "id": "adt",
+      "topic": "操作与实现",
+      "source": "adt",
+      "question": "栈换用链表后行为改变吗",
+      "required": true
+    },
+    {
+      "id": "ir",
+      "topic": "检索",
+      "source": "ir",
+      "question": "打分、索引与重排分别做什么",
+      "required": true
+    },
+    {
+      "id": "eval",
+      "topic": "检索评价",
+      "source": "eval",
+      "question": "返回更多文档一定提高查准率吗",
+      "required": true
+    },
+    {
+      "id": "os",
+      "topic": "系统",
+      "source": "os",
+      "question": "机制与实例能否区分",
+      "required": true
+    },
+    {
+      "id": "lang",
+      "topic": "语言实现",
+      "source": "lang",
+      "question": "编译器与 LLVM 是什么关系",
+      "required": true
+    },
+    {
+      "id": "db",
+      "topic": "数据库",
+      "source": "db",
+      "question": "系统、内部机制与存储引擎怎样区分",
+      "required": true
+    },
+    {
+      "id": "txn",
+      "topic": "事务",
+      "source": "txn",
+      "question": "隔离和故障恢复是否相同",
+      "required": true
+    }
+  ]
+}

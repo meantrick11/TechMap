@@ -103,97 +103,68 @@ export function buildAggregationIndex(knowledge) {
   };
 }
 
-export function getFocusState(index, focusRegionId) {
-  const validFocus =
-    focusRegionId && index.regionById.has(focusRegionId)
-      ? focusRegionId
-      : null;
-  const visibleRegionIds = new Set(
-    index.topLevelRegions.map((region) => region.id),
-  );
-  let visibleEntities = [];
-
-  if (validFocus) {
-    visibleRegionIds.add(validFocus);
-    for (const child of index.childrenByRegion.get(validFocus) ?? []) {
-      visibleRegionIds.add(child.id);
+// 局部视图只展开直接内容，按真实关系补充外部入口；卡片共现不生成关系。
+export function getExplorationState(index, view) {
+  const regionIds = new Set();
+  const entityIds = new Set();
+  let primaryIds;
+  if (view.type === "overview") {
+    index.topLevelRegions.forEach(item => regionIds.add(item.id));
+  } else if (view.type === "region") {
+    (index.childrenByRegion.get(view.id) ?? []).forEach(item => regionIds.add(item.id));
+    (index.entitiesByRegion.get(view.id) ?? []).forEach(item => entityIds.add(item.id));
+  } else if (view.type === "entity") {
+    const entity = index.entityById.get(view.id);
+    if (entity) {
+      (index.entitiesByRegion.get(entity.anchorRegionId) ?? []).forEach(item => entityIds.add(item.id));
+      for (const relation of index.relations) {
+        if (relation.from === view.id) entityIds.add(relation.to);
+        if (relation.to === view.id) entityIds.add(relation.from);
+      }
     }
-    visibleEntities = (
-      index.entitiesByRegion.get(validFocus) ?? []
-    ).filter((entity) => entity.reviewStatus !== "rejected");
+  } else if (view.type === "card") {
+    for (const id of view.targets ?? []) {
+      if (index.entityById.has(id)) entityIds.add(id);
+      if (index.regionById.has(id)) regionIds.add(id);
+    }
   }
-
-  const visibleRegions = index.regions.filter((region) =>
-    visibleRegionIds.has(region.id),
-  );
-  const visibleEntityIds = new Set(visibleEntities.map((entity) => entity.id));
+  primaryIds = new Set([...regionIds, ...entityIds]);
   const groups = new Map();
-
-  function endpointNode(entity) {
-    if (visibleEntityIds.has(entity.id)) {
-      return { kind: "entity", id: entity.id };
+  const ancestors = new Set(index.ancestorIds(view.id));
+  function outsideRegion(entityId) {
+    let region = index.regionById.get(index.entityById.get(entityId)?.anchorRegionId);
+    // 在当前分支的兄弟区域停下；不要用包含自己的祖先来代表外部对象。
+    while (region?.parentId && !ancestors.has(region.parentId)) {
+      region = index.regionById.get(region.parentId);
     }
-    const regionId = index.nearestVisibleRegion(
-      entity.anchorRegionId,
-      visibleRegionIds,
-    );
-    return regionId ? { kind: "region", id: regionId } : null;
+    return region ? { kind: "region", id: region.id } : null;
   }
-
+  function resolve(id) {
+    if (entityIds.has(id)) return { kind: "entity", id };
+    const entity = index.entityById.get(id);
+    if (!entity) return null;
+    const nearest = index.nearestVisibleRegion(entity.anchorRegionId, regionIds);
+    return nearest ? { kind: "region", id: nearest } : null;
+  }
   for (const relation of index.relations) {
-    if (relation.reviewStatus === "rejected") continue;
-    const fromEntity = index.entityById.get(relation.from);
-    const toEntity = index.entityById.get(relation.to);
-    if (!fromEntity || !toEntity) continue;
-
-    const fromNode = endpointNode(fromEntity);
-    const toNode = endpointNode(toEntity);
-    if (!fromNode || !toNode) continue;
-    if (fromNode.kind === toNode.kind && fromNode.id === toNode.id) continue;
-
-    const key = [
-      fromNode.kind,
-      fromNode.id,
-      toNode.kind,
-      toNode.id,
-      relation.family,
-      relation.predicate,
-    ].join("|");
-    if (!groups.has(key)) {
-      groups.set(key, {
-        id: `summary:${key}`,
-        from: fromNode,
-        to: toNode,
-        family: relation.family,
-        predicate: relation.predicate,
-        relations: [],
-      });
+    let from = resolve(relation.from), to = resolve(relation.to);
+    if (view.type === "region") {
+      if (from && !to) to = outsideRegion(relation.to);
+      if (to && !from) from = outsideRegion(relation.from);
+      if (from?.id === view.id || to?.id === view.id) continue;
     }
+    if (!from?.id || !to?.id || from.id === to.id) continue;
+    if (!primaryIds.has(from.id) && !primaryIds.has(to.id)) continue;
+    if (view.type === "entity" && relation.from !== view.id && relation.to !== view.id) continue;
+    if (from.kind === "region") regionIds.add(from.id);
+    if (to.kind === "region") regionIds.add(to.id);
+    const key = [from.id,to.id,relation.family,relation.predicate].join("|");
+    if (!groups.has(key)) groups.set(key,{ id:key,from,to,family:relation.family,predicate:relation.predicate,relations:[] });
     groups.get(key).relations.push(relation);
   }
-
-  const edges = [...groups.values()].map((edge) => {
-    const entityToEntity =
-      edge.from.kind === "entity" && edge.to.kind === "entity";
-    if (entityToEntity && edge.relations.length === 1) {
-      return {
-        ...edge,
-        id: `relation:${edge.relations[0].id}`,
-        kind: "relation",
-      };
-    }
-    return { ...edge, kind: "summary" };
-  });
-
   return {
-    focusRegionId: validFocus,
-    focusRegion: validFocus ? index.regionById.get(validFocus) : null,
-    isUniverse: validFocus === null,
-    visibleRegions,
-    visibleRegionIds,
-    visibleEntities,
-    visibleEntityIds,
-    edges,
-    breadcrumb: index.breadcrumb(validFocus),
+    regions: index.regions.filter(item => regionIds.has(item.id)),
+    entities: index.entities.filter(item => entityIds.has(item.id)),
+    edges: [...groups.values()].map(edge => ({ ...edge, kind: edge.from.kind === "entity" && edge.to.kind === "entity" ? "relation" : "summary" }))
   };
 }

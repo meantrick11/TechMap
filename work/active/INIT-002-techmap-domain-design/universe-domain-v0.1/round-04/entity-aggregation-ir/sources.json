@@ -1,0 +1,15 @@
+{
+  "Course": "https://web.stanford.edu/class/cs276/",
+  "Survey": "https://arxiv.org/abs/2508.17694",
+  "PRFramework": "https://www.ccs.neu.edu/home/vip/teach/IRcourse/IR_surveys/robertson_foundations.pdf",
+  "BMW": "https://pages.di.unipi.it/rossano/assets/pdf/papers/SIGIR17A.pdf",
+  "DPR": "https://aclanthology.org/2020.emnlp-main.550/",
+  "ANCE": "https://arxiv.org/abs/2007.00808",
+  "Impact": "https://arxiv.org/abs/2104.12016",
+  "ColV2": "https://arxiv.org/abs/2112.01488",
+  "Mono": "https://arxiv.org/abs/2003.06713",
+  "LTR": "https://www.microsoft.com/en-us/research/publication/from-ranknet-to-lambdarank-to-lambdamart-an-overview/",
+  "Fusion": "https://arxiv.org/abs/2210.11934",
+  "RRF": "https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion",
+  "TREC": "https://trec.nist.gov/data/reljudge_eng.html"
+}

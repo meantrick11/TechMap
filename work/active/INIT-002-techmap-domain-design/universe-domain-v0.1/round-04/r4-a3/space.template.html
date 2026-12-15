@@ -1,0 +1,135 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TechMap · R4-A3 空间审核</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#07111d;color:#e4eef8;font:14px/1.6 system-ui,"Microsoft YaHei",sans-serif}header,nav,footer{display:flex;align-items:center;gap:9px;padding:12px 18px;flex-wrap:wrap}header{background:#101e2f;border-bottom:1px solid #23354b}strong{letter-spacing:1px}b,h2{color:#dfeffd}h2{font-size:21px;margin:10px 0}p{margin:7px 0 14px}small,.quiet,footer{font-size:12px;color:#9daec5}button,input,select{font:inherit;border:1px solid #314860;background:#13273b;color:#d6e7fb;border-radius:6px;padding:5px 10px;max-width:100%}button{cursor:pointer}button:hover,button.active{border-color:#60d9c8;color:#8cf1df}input{min-width:100px;width:215px}main{display:grid;grid-template-columns:minmax(0,1fr) clamp(310px,28vw,420px);height:calc(100dvh - var(--head,63px))}section{display:flex;min-height:0;flex-direction:column}aside{border-left:1px solid #24384f;padding:18px;overflow:auto;background:#0d1929;overflow-wrap:anywhere}svg{flex:1;width:100%;min-height:0;touch-action:none;cursor:grab;background:radial-gradient(ellipse at 48% 49%,#122b40,transparent 70%)}g{cursor:pointer}text{fill:#d8e9fa;font-size:13px;text-anchor:middle;paint-order:stroke;stroke:#0a1726;stroke-width:4;stroke-linejoin:round}g:hover text{fill:#72efd4}line{stroke:#65cabe;opacity:.55}nav button,footer button{font-size:12px}footer{border-top:1px solid #23354b}a,.accent{color:#77dfcc}aside button{margin:2px;font-size:13px;text-align:left}aside .row{display:block;width:100%;padding:9px 12px;margin:5px 0}hr{border:0;border-top:1px solid #253a51;margin:18px 0}summary{cursor:pointer;color:#82e3d3;margin:12px 0}.tag{font-size:12px;padding:4px 8px;border-radius:4px;color:#f1c58c;background:#382f28}#count{margin-left:auto}.trail{color:#9fc7ed;font-size:13px}#info{border-left:2px solid #4cc7bc;padding-left:12px}label{display:flex;align-items:center;gap:4px}input[type=checkbox]{min-width:0;width:auto;accent-color:#63d3bd} @media(max-width:760px){main{display:block;height:auto}section{height:65dvh}aside{height:60vh}header{gap:5px;padding:8px}#count{display:none}}
+</style>
+<header><strong>TechMap</strong><span class="accent">R4-A3</span><input id="q" placeholder="搜索名称、别名或 ID" aria-label="搜索"><select id="filter"><option>全部单元</option><option>宏观入口</option><option>调整</option><option>新增候选</option><option>暂缓定位</option><option>可展开</option></select><button id="list">审核清单</button>
+<select id="target"><option value="all">全部关系</option><option value="foundation">基础支撑</option><option value="rag">RAG 主题</option></select><label><input type="checkbox" id="lines">连线</label><small id="count"></small></header>
+<main><section><nav id="nav"></nav><svg id="map" aria-label="知识空间"></svg><footer><button id="home">全景</button><button id="back">上一级</button><button id="plus">＋</button><button id="minus">−</button><span>滚轮缩放 · 拖动平移 · 点击深入</span><span id="status"></span></footer></section><aside id="side"></aside></main>
+<script>
+__BASE__
+__CORE__
+const data=__DATA__;
+const $=id=>document.getElementById(id),svg=$('map'),side=$('side'),ns='http://www.w3.org/2000/svg';
+const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const facts=new Map(data.relations.map(f=>[f.id,f]));
+const m=createObservation(data), unit=i=>m.units.get(i), name=i=>unit(i).name;
+const go=(i,s=name(i))=>'<button data-id="'+i+'">'+esc(s)+'</button>';
+const pathName=(ids,old=false)=>esc(ids.map(i=>old?data.oldNames[i]:name(i)).join(' › ')||'未定位');
+const points=new Map(),radius=new Map();
+// 临时相对位置按基础、计算系统和应用方法布置，单独给出入口间距。
+const coords={math:[-305,-210],algorithms:[-80,-235],hardware:[-390,90],programs:[-155,0],os:[-235,216],network:[-15,255],parallel:[25,94],data:[108,-120],software:[227,160],ai:[350,-52],graphics:[326,-243],hci:[438,185],security:[-398,-68]};
+function place(i,x,y,r){
+ points.set(i,{x,y});radius.set(i,r);
+ const kids=m.children.get(i),n=kids.length;
+ kids.forEach((j,k)=>{
+  const rings=n>8,inner=rings&&k<4, count=rings?(inner?4:n-4):n;
+  const angle=2*Math.PI*(k-(rings&&!inner?4:0))/count-Math.PI/2+(inner?.78:0);
+  const dist=r*(n===1?0:inner?.33:rings?.83:.68);
+  place(j,x+Math.cos(angle)*dist,y+Math.sin(angle)*dist,r*(n===1?.46:Math.min(.31,1.4/Math.max(3,count),rings?.19:.31)));
+ });
+}
+for(const i of data.roots)place(i,...coords[i.slice(6)],98);
+let cam,expanded=new Set(),focus=null,drag,view;
+const wh=()=>[svg.clientWidth,svg.clientHeight];
+function fit(){
+ const [w,h]=wh();cam={x:20,y:10,k:Math.min(w/1080,h/680)};expanded.clear();focus=null;overview();draw();
+}
+function jump(i){
+ if(data.deferred.includes(i)){detail(i);return}
+ focus=i;expanded=new Set(m.path(i).slice(0,-1));
+ const group=m.children.get(i).length?i:m.parent.get(i);
+ if(group)expanded.add(group);
+ const [w,h]=wh();cam={...points.get(group||i),k:Math.min(w*.41,h*.41)/radius.get(group||i)};
+ detail(i);draw();
+}
+function zoom(f,x=0,y=0){
+ const prev=cam.k;cam.k=Math.max(.08,Math.min(1e9,cam.k*f));
+ cam.x+=x/prev-x/cam.k;cam.y+=y/prev-y/cam.k;
+ const size=Math.min(...wh());
+ for(const i of [...expanded])if(radius.get(i)*cam.k<size*.25)expanded=m.collapse(expanded,i);
+ for(let pass=0;pass<data.units.length;pass++){
+  const next=m.frontier(expanded).find(i=>m.children.get(i).length&&radius.get(i)*cam.k>size*.39&&Math.hypot(points.get(i).x-cam.x,points.get(i).y-cam.y)<radius.get(i)*1.1);
+  if(!next)break;expanded.add(next)
+ }
+ draw()
+}
+function elem(tag,attrs,root=svg){
+ const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);root.append(e);return e;
+}
+function draw(){
+ const [w,h]=wh();svg.replaceChildren();
+ view=m.observe(expanded,$('target').value);
+ const pos=i=>{const p=points.get(i);return [w/2+(p.x-cam.x)*cam.k,h/2+(p.y-cam.y)*cam.k]};
+ const on=view.visible.filter(i=>{const [x,y]=pos(i);return x>-20&&y>-20&&x<w+20&&y<h+20});
+ const active=view.groups.filter(g=>g.sourceRole==='star'&&g.targetRole==='star'&&on.includes(g.source)&&on.includes(g.target));
+ if($('lines').checked)for(const g of active){
+  const [x1,y1]=pos(g.source),[x2,y2]=pos(g.target);
+  const e=elem('line',{x1,y1,x2,y2,'data-relations':g.relationIds.join(' ')});
+  elem('title',{},e).textContent=g.relationIds.map(id=>factText(facts.get(id))).join('\n');
+ }
+ for(const i of on){
+  const [x,y]=pos(i),kids=m.children.get(i),root=data.roots.includes(i),hot=view.highlight.includes(i);
+  const g=elem('g',{'data-unit':i,transform:'translate('+x+' '+y+')'});
+  const r=root?10:kids.length?8:4.5,color=i===focus?'#ffcc87':hot?'#73e6d3':'#93aecd';
+  if(!hot&&$('target').value!=='all'&&i!==focus)g.setAttribute('opacity','.47');
+  elem('circle',{r,stroke:color,'stroke-width':2,fill:root&&!kids.length?'#0a1726':color},g);
+  elem('circle',{r:16,fill:'transparent'},g);
+  let label=name(i).split('（')[0];
+  if(on.length>8&&!root&&label.length>14)label=label.slice(0,13)+'…';
+  if(label.length>23)label=label.slice(0,21)+'…';
+  const txt=elem('text',{y:r+17,style:on.length>8&&!root?'font-size:11px':''},g);txt.textContent=label;
+  if(kids.length||root){const hint=elem('text',{y:r+34,style:'font-size:11px;fill:#92adc1'},g);hint.textContent=kids.length?kids.length+' 个直接成员':'入口待建'}
+  elem('title',{},g).textContent=name(i)+' · '+unit(i).disposition;
+  g.onclick=()=>jump(i)
+ }
+ const branch=[...expanded].filter(i=>Math.hypot(points.get(i).x-cam.x,points.get(i).y-cam.y)<radius.get(i)*1.25).sort((a,b)=>m.path(b).length-m.path(a).length)[0];
+ $('nav').innerHTML='<button id="top">宇宙</button>'+(branch?m.path(branch).map(i=>' › '+go(i)).join(''):'<small>实心含成员 · 空心待建 · 位置仅供审核</small>');
+ $('top').onclick=fit;
+ $('status').textContent=on.length+' 个星体 · '+($('lines').checked?active.length:0)+' 组可见连线';
+ $('back').onclick=()=>{const p=branch&&m.parent.get(branch);p?jump(p):fit()};
+ const panel=$('projected');if(panel)panel.innerHTML=projection();
+}
+const factText=f=>name(f.source)+' → '+f.predicate+' → '+name(f.target);
+function projection(){
+ if(!view)return '';
+ const relevant=view.groups.filter(g=>g.sourceRole==='context'||g.targetRole==='context'||g.relationIds.length>1);
+ return '<details><summary>汇总与整体端点 · '+relevant.length+' 组</summary>'+relevant.map(g=>'<p>'+go(g.source)+' → '+go(g.target)+'<br><small>'+g.relationIds.map(i=>esc(i+' '+factText(facts.get(i)))).join('<br>')+'</small></p>').join('')+'</details>'
+}
+function overview(){
+ side.innerHTML='<span class="tag">待审核 · 未冻结</span><h2>宏观空间</h2><p>13 个入口中，4 个已展开建设。空入口保留领域边界，暂不填入占位技术。</p><div id="info">原有 347 个身份保持可追溯。新增框架和训练两个候选，15 个暂不定位。</div><hr><b>优先检查</b><p>'+['tensorflow','distributed-training','SU058','pgm','SU064','macro-programs'].map(i=>go(i)).join('')+'</p><button data-filter="暂缓定位">查看暂缓定位</button><button data-filter="调整">查看调整路径</button><hr><b>宏观入口</b><p>'+data.roots.map(i=>go(i)).join('')+'</p><div id="projected"></div>'
+}
+function detail(i){
+ const u=unit(i),rows=data.relations.filter(f=>f.source===i||f.target===i);
+ side.innerHTML='<span class="tag">'+u.disposition+'</span>　<small>'+i+' · '+esc(u.role)+'</small><h2>'+esc(u.name)+'</h2><p>'+esc(u.summary)+'</p><div id="info"><b>候选位置</b><p class="trail">'+pathName(u.proposedPath)+'</p><small>原位置　'+(u.oldPath.length?pathName(u.oldPath,true):'新增候选')+'</small></div><p>'+esc(u.basis)+'</p>'+
+ (u.boundary?'<b>聚合边界</b><p>'+esc(u.boundary)+'</p>':'')+
+ (u.memberIds.length?'<b>直接成员 · '+u.memberIds.length+'</b><p>'+u.memberIds.map(j=>go(j)).join('')+'</p>':'')+
+ (u.proposedPath.length>1?'<b>上级收录边界</b><p>'+esc(u.counterexample)+'</p>':'')+
+ (u.alternativeMacroIds.length?'<p>备选视角　'+u.alternativeMacroIds.map(j=>go(j)).join('')+'</p>':'')+
+ (u.ancestorChecks.length?'<details><summary>逐层检查默认路径</summary>'+u.ancestorChecks.map(j=>'<p>'+go(j)+' '+esc(unit(j).boundary)+'</p>').join('')+'</details>':'')+
+ '<details><summary>身份范围及依据</summary>'+esc(u.scope)+'<p>'+u.sourceIds.map(s=>'<a target="_blank" rel="noreferrer" href="'+data.sources[s].url+'">'+esc(s)+'</a>').join(' · ')+'</p></details>'+
+ '<hr><b>直接事实 · '+rows.length+'</b><small>　不随连线开关改变</small>'+rows.map(f=>'<p>'+go(f.source)+' '+esc(f.predicate)+' '+go(f.target)+'<br><small>'+esc(f.id+' · '+f.scope+' · '+f.sourceIds.join('/'))+'</small></p>').join('')+
+ '<div id="projected">'+projection()+'</div><button id="again">返回审核清单</button>';
+ $('again').onclick=list;side.scrollTop=0;
+}
+function list(){
+ const q=$('q').value.trim(),f=$('filter').value;
+ const rows=(q?m.search(q):data.units).filter(u=>f==='全部单元'||(f==='宏观入口'&&data.roots.includes(u.id))||(f==='可展开'&&u.memberIds.length)||f===u.disposition);
+ side.innerHTML='<b>审核清单 · '+rows.length+'</b><p class="quiet">暂缓对象只显示资料，画布保持原位。</p>'+rows.map(u=>'<button class="row" data-id="'+u.id+'">'+esc(u.name)+'<br><small>'+u.disposition+' · '+pathName(u.proposedPath)+'</small></button>').join('');
+ side.scrollTop=0;
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.id)jump(b.dataset.id);
+ if(b.dataset.filter){$('q').value='';$('filter').value=b.dataset.filter;list()}
+});
+$('q').oninput=()=>{$('filter').selectedIndex=0;list()};$('filter').onchange=list;$('list').onclick=list;
+$('home').onclick=()=>{fit();side.scrollTop=0};$('target').onchange=draw;$('lines').onchange=draw;
+$('plus').onclick=()=>zoom(1.35);$('minus').onclick=()=>zoom(1/1.35);
+svg.onwheel=e=>{e.preventDefault();const b=svg.getBoundingClientRect();zoom(Math.exp(-e.deltaY*.002),e.clientX-b.x-b.width/2,e.clientY-b.y-b.height/2)};
+svg.onpointerdown=e=>{if(e.target.closest('g'))return;svg.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,cam.x,cam.y]};
+svg.onpointermove=e=>{if(!drag)return;cam.x=drag[2]-(e.clientX-drag[0])/cam.k;cam.y=drag[3]-(e.clientY-drag[1])/cam.k;draw()};
+svg.onpointerup=svg.onpointercancel=()=>drag=null;
+function resize(){document.documentElement.style.setProperty('--head',document.querySelector('header').offsetHeight+'px');if(cam)draw()}
+$('count').textContent=data.stats.已定位+' 已定位 · '+data.deferred.length+' 暂缓';
+window.onresize=resize;resize();fit();
+</script></html>

@@ -1,0 +1,16 @@
+<style>
+#look{max-width:140px;display:block;background:#102339;color:#98efdf;border:1px solid #335367;padding:6px;border-radius:8px}
+#reader12{color:#e6f2ff;background:#091627;border:1px solid #344d68;border-radius:20px;width:min(950px,95vw);max-height:90dvh;padding:0;box-shadow:0 15px 90px #0009;margin:auto}
+#reader12::backdrop{background:#010812ac;backdrop-filter:blur(6px)}
+#reader12 .cap{position:sticky;top:0;display:flex;align-items:center;gap:9px;background:#102035;padding:14px 20px;z-index:1}
+#reader12 .cap span{margin-right:auto;color:#8aedd6}
+#paper12{padding:24px 30px}#paper12 p{max-width:720px;font-size:14px;color:#bbcee3;line-height:1.8}
+#paper12 h2{font-size:24px}#paper12 h3{font-size:14px;color:var(--accent,#92e9d9)}
+#paper12 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:12px;margin-bottom:20px}
+#paper12 .grid button{white-space:normal;text-align:left;height:auto;background:#112339;border:1px solid #25415e;padding:16px;color:#f0f6ff}
+#paper12 .grid button:hover{border-color:var(--accent,#92e9d9)}
+#paper12 small{display:block;color:#aec4de;margin-top:7px;font-size:13px;line-height:1.7}
+#paper12 .try{color:#94efda;background:#102639;padding:17px;border-radius:10px;margin:15px 0;line-height:2}
+@media(max-width:680px){#tools{gap:4px;max-width:100%;flex-wrap:wrap}#look,#read12{font-size:11px;padding:4px}#paper12{padding:14px}#reader12 .cap{padding:10px}}
+</style>
+<dialog id="reader12"><div class="cap"><span>局部阅读</span><button id="readBack12">← 上层</button><button id="readFly12">地图定位</button><button id="readClose12">关闭 ×</button></div><div id="paper12"></div></dialog>

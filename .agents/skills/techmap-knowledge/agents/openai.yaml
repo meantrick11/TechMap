@@ -1,0 +1,4 @@
+interface:
+  display_name: "TechMap Knowledge"
+  short_description: "Research and audit TechMap Universe content"
+  default_prompt: "Use $techmap-knowledge to research a domain and verify its coverage in TechMap."

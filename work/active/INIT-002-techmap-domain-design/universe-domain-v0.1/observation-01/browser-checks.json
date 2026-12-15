@@ -1,0 +1,68 @@
+{
+  "checks": [
+    {
+      "name": "远景机器学习为真实星体",
+      "passed": true
+    },
+    {
+      "name": "靠近ml后父级退出、dl显现",
+      "passed": true
+    },
+    {
+      "name": "靠近dl后父级退出、nn显现",
+      "passed": true
+    },
+    {
+      "name": "靠近nn后父级退出、transformer-family显现",
+      "passed": true
+    },
+    {
+      "name": "靠近transformer-family后父级退出、SU019显现",
+      "passed": true
+    },
+    {
+      "name": "反向缩放恢复Transformer家族",
+      "passed": true
+    },
+    {
+      "name": "同一缩放逻辑适用于ir",
+      "passed": true
+    },
+    {
+      "name": "同一缩放逻辑适用于linear-algebra",
+      "passed": true
+    },
+    {
+      "name": "同屏混合尺度：架构局部与收拢线性代数，无上级普通星体",
+      "passed": true
+    },
+    {
+      "name": "缩放后基础目标持续且关系可追溯",
+      "passed": true
+    },
+    {
+      "name": "真实整体R128只保留一个上下文端点，不分摊成员",
+      "passed": true
+    },
+    {
+      "name": "实际滚轮拉远恢复机器学习整体",
+      "passed": true
+    },
+    {
+      "name": "实际滚轮靠近递归展开而非父子叠加",
+      "passed": true
+    },
+    {
+      "name": "实际滚轮往返仍保持关系目标",
+      "passed": true
+    },
+    {
+      "name": "切换主题不强制重置尺度",
+      "passed": true
+    },
+    {
+      "name": "主题下仍可缩放",
+      "passed": true
+    }
+  ]
+}

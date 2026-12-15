@@ -1,0 +1,414 @@
+{
+  "hash": "5433f9aad6a3820f5a46981d9274cbe9935880844935688feeb63c4aff1ce0a2",
+  "counts": {
+    "entities": 550,
+    "relations": 250,
+    "regions": 4,
+    "roots": 25
+  },
+  "records": [
+    {
+      "id": "macro-math",
+      "name": "数学基础",
+      "entities": 30,
+      "relations": 36,
+      "cross": 24,
+      "question": "怎样描述结构、变化与不确定性？",
+      "boundary": "离散数学研究结构，概率论描述不确定性，算法可以同时用到两者。",
+      "expression": "方法举例",
+      "gap": "补离散结构与算法的具体支撑例，避免把数学缩成 AI 先修课。"
+    },
+    {
+      "id": "foundations",
+      "name": "计算基础",
+      "entities": 41,
+      "relations": 11,
+      "cross": 4,
+      "question": "问题能否求解，怎样求解，用什么组织数据？",
+      "boundary": "计算理论讨论可行性和代价，算法描述步骤，数据结构组织操作的对象。",
+      "expression": "结构与操作对照",
+      "gap": "树的家族可追踪，缺少同一操作在不同结构上的比较。"
+    },
+    {
+      "id": "macro-hardware",
+      "name": "计算机硬件",
+      "entities": 13,
+      "relations": 2,
+      "cross": 2,
+      "question": "谁执行指令，谁暂存数据？",
+      "boundary": "处理器执行指令，主存保存运行中的代码与数据，体系结构描述机器提供的能力。",
+      "expression": "部件与数据通路",
+      "gap": "目前主要看处理和主存，输入输出与外设仍需复核。"
+    },
+    {
+      "id": "macro-os",
+      "name": "操作系统",
+      "entities": 12,
+      "relations": 2,
+      "cross": 2,
+      "question": "多个程序如何共享一台机器？",
+      "boundary": "进程给程序提供运行环境，调度决定谁使用处理器，内存管理组织地址空间。",
+      "expression": "运行过程",
+      "gap": "已有虚拟内存例，缺少从进程到调度的一次完整观察。"
+    },
+    {
+      "id": "container-tools",
+      "name": "容器运行与管理",
+      "entities": 4,
+      "relations": 0,
+      "cross": 0,
+      "question": "运行一个容器和管理一组容器有何区别？",
+      "boundary": "本机运行关注单个容器的生命周期，集群编排还要决定在哪台机器运行。",
+      "expression": "职责比较",
+      "gap": "工具并排易被误读为等价替代，补运行与编排边界。"
+    },
+    {
+      "id": "distributed-computing",
+      "name": "分布式计算",
+      "entities": 3,
+      "relations": 0,
+      "cross": 0,
+      "question": "多台机器怎样协作并应对局部失效？",
+      "boundary": "能发起远程调用，不代表多台机器已经就一项决定达成一致。",
+      "expression": "协作场景",
+      "gap": "RPC 与 Raft 仅作例子，缺通信失效、复制和一致性背景。"
+    },
+    {
+      "id": "virtualization",
+      "name": "机器虚拟化",
+      "entities": 3,
+      "relations": 0,
+      "cross": 0,
+      "question": "为什么一台主机能运行多个操作系统？",
+      "boundary": "虚拟机提供虚拟硬件，容器通常共享宿主内核。",
+      "expression": "隔离边界图",
+      "gap": "现有 KVM、Hyper-V 两例，需补宿主、来宾与虚拟资源的区分。"
+    },
+    {
+      "id": "parallel-computing",
+      "name": "并行计算",
+      "entities": 3,
+      "relations": 0,
+      "cross": 0,
+      "question": "一项工作怎样同时推进？",
+      "boundary": "数据并行把同一操作分给多份数据，任务并行让不同任务同时进行。",
+      "expression": "任务分解",
+      "gap": "说明并行可以发生在单机，补同步代价样例。"
+    },
+    {
+      "id": "macro-programs",
+      "name": "编程语言与实现",
+      "entities": 37,
+      "relations": 83,
+      "cross": 66,
+      "question": "写下的程序如何被机器执行？",
+      "boundary": "语言定义表达方式，编译器转换程序，运行环境负责执行所需的支持。",
+      "expression": "编译与运行",
+      "gap": "Java 已有局部路径，待补构建产物和进程边界。"
+    },
+    {
+      "id": "paradigms",
+      "name": "编程范式",
+      "entities": 4,
+      "relations": 0,
+      "cross": 0,
+      "question": "同一问题可以怎样组织程序？",
+      "boundary": "对象、函数和逻辑规则提供不同的组织方式，一门语言可以支持多种方式。",
+      "expression": "同题对比",
+      "gap": "补一个跨范式同题样例，避免给语言贴唯一标签。"
+    },
+    {
+      "id": "web",
+      "name": "Web 开发",
+      "entities": 13,
+      "relations": 7,
+      "cross": 5,
+      "question": "浏览器和服务端如何对接？",
+      "boundary": "前端组织界面，接口约定双方交换什么，全栈框架可以协调两端。",
+      "expression": "请求场景",
+      "gap": "Web 同时覆盖多端，需验证与客户端、应用框架的交叉入口。"
+    },
+    {
+      "id": "app-ui",
+      "name": "客户端界面开发",
+      "entities": 9,
+      "relations": 8,
+      "cross": 8,
+      "question": "不同终端如何呈现和响应操作？",
+      "boundary": "界面技术有的面向特定平台，有的支持多个目标。终端范围与实现语言是两个问题。",
+      "expression": "平台对照",
+      "gap": "现有八个技术样本，缺界面状态、事件与呈现背景。"
+    },
+    {
+      "id": "app-frameworks",
+      "name": "应用框架",
+      "entities": 20,
+      "relations": 20,
+      "cross": 18,
+      "question": "谁启动应用，谁接收请求？",
+      "boundary": "Spring Boot 可完成应用配置和启动，Spring MVC 负责将 Web 请求交给控制器。",
+      "expression": "职责与家族",
+      "gap": "保留按功能定位，复核装配与启动能否跨生态概括。"
+    },
+    {
+      "id": "data-access",
+      "name": "数据访问",
+      "entities": 18,
+      "relations": 11,
+      "cross": 11,
+      "question": "应用对象怎样与数据库记录对应？",
+      "boundary": "访问接口约定如何调用，映射工具转换数据，数据库引擎负责存取。",
+      "expression": "跨域追踪",
+      "gap": "Spring Data 与映射、接口存在交叉，复核直接成员可比性。"
+    },
+    {
+      "id": "dev-tools",
+      "name": "开发工具",
+      "entities": 39,
+      "relations": 27,
+      "cross": 18,
+      "question": "代码如何变成可交付的产物？",
+      "boundary": "编辑器改代码，包管理工具获取依赖，构建工具组织转换与打包。",
+      "expression": "工具协作",
+      "gap": "已有 pip 路径，缺构建任务、产物与运行过程的衔接。"
+    },
+    {
+      "id": "macro-software",
+      "name": "软件工程",
+      "entities": 24,
+      "relations": 8,
+      "cross": 8,
+      "question": "团队如何判断做对了需求？",
+      "boundary": "需求说明目标，设计组织实现，测试检验行为。自动化框架只承载部分测试工作。",
+      "expression": "工程过程",
+      "gap": "优先补测试方法及质量，维护与发布暂未形成独立覆盖。"
+    },
+    {
+      "id": "macro-network",
+      "name": "计算机网络",
+      "entities": 9,
+      "relations": 2,
+      "cross": 1,
+      "question": "知道服务名后，消息如何到达另一台机器？",
+      "boundary": "DNS 可以帮助找到地址，路由器转发分组，协议约定通信规则。",
+      "expression": "通信过程",
+      "gap": "协议、服务与设备并列，需补端到端视角并检验同层混读。"
+    },
+    {
+      "id": "data-management",
+      "name": "数据管理",
+      "entities": 20,
+      "relations": 4,
+      "cross": 3,
+      "question": "数据由谁保存、查询和处理？",
+      "boundary": "应用发出请求，数据库管理系统组织查询，存储引擎承担具体存取。",
+      "expression": "查询路径",
+      "gap": "已有索引链，模型、事务和恢复尚缺系统解释。"
+    },
+    {
+      "id": "ir",
+      "name": "信息检索",
+      "entities": 11,
+      "relations": 19,
+      "cross": 12,
+      "question": "怎样从大量内容里找出相关结果？",
+      "boundary": "索引缩小查找范围，排序决定先看哪些结果。检索和可靠保存数据是不同问题。",
+      "expression": "召回与排序",
+      "gap": "比较稀疏和稠密路线，复核方法、索引和阶段的混排。"
+    },
+    {
+      "id": "macro-ai",
+      "name": "人工智能",
+      "entities": 222,
+      "relations": 117,
+      "cross": 34,
+      "question": "学习、推理和规划分别解决什么问题？",
+      "boundary": "学习从样本中获得模型，推理使用已有知识，规划选择行动。具体系统可以组合多种方法。",
+      "expression": "方法与任务对照",
+      "gap": "方法、应用任务与主题混列。先复核入口，暂缓继续扩模型清单。"
+    },
+    {
+      "id": "computer-graphics",
+      "name": "计算机图形学",
+      "entities": 3,
+      "relations": 0,
+      "cross": 0,
+      "question": "如何从场景得到图像？",
+      "boundary": "图形学处理几何、光照和成像。图像也可以成为表达数据的载体。",
+      "expression": "渲染过程",
+      "gap": "两个渲染样例不足以概括几何与图像生成。"
+    },
+    {
+      "id": "visualization",
+      "name": "数据可视化",
+      "entities": 3,
+      "relations": 0,
+      "cross": 0,
+      "question": "怎样让数据差异可见？",
+      "boundary": "位置、颜色和形状可以编码数据，选择图形取决于希望读者做哪种比较。",
+      "expression": "同数据异图",
+      "gap": "现有图例需补编码与读图任务。"
+    },
+    {
+      "id": "macro-hci",
+      "name": "人机交互",
+      "entities": 3,
+      "relations": 0,
+      "cross": 0,
+      "question": "人能否顺利完成操作？",
+      "boundary": "原型让交互可以试用，可用性测试观察用户实际遇到的困难。",
+      "expression": "任务观察",
+      "gap": "补反馈与可访问性，区分可用性测试和程序行为验证。"
+    },
+    {
+      "id": "computer-security",
+      "name": "计算机安全",
+      "entities": 3,
+      "relations": 0,
+      "cross": 0,
+      "question": "谁可以对什么资源做什么？",
+      "boundary": "身份验证确认身份，访问控制决定允许的操作。",
+      "expression": "角色与权限对比",
+      "gap": "当前仅覆盖身份与访问，不能代表安全全域。"
+    },
+    {
+      "id": "information-privacy",
+      "name": "信息隐私",
+      "entities": 3,
+      "relations": 0,
+      "cross": 0,
+      "question": "数据可以访问，就应该收集吗？",
+      "boundary": "最小化原则限制收集范围，差分隐私关注统计输出带来的个体信息风险。",
+      "expression": "原则与方法对照",
+      "gap": "原则与具体方法不在同一抽象层，需补收集、使用与共享边界。"
+    }
+  ],
+  "regions": {
+    "~systems": [
+      "程序如何共享资源，多台机器怎样协作？",
+      "系统与计算并列资源、隔离和协作方向，不建立共同父类。"
+    ],
+    "~dev": [
+      "软件怎样写成、验证并交付？",
+      "工程方法、应用技术和工具交叉。先按问题导航，保留八个原有独立入口。"
+    ],
+    "~visual": [
+      "生成图像、呈现数据和设计交互有什么区别？",
+      "三种目标可共用视觉技术，但各自有独立的评估依据。"
+    ],
+    "~trust": [
+      "能否访问与是否应该使用有什么区别？",
+      "系统保护与信息使用责任可以交叉，不互相包含。"
+    ]
+  },
+  "paths": [
+    [
+      "程序怎样跑起来？",
+      "编程语言 → 运行环境 → 操作系统 → 处理器",
+      [
+        "languages",
+        "runtime",
+        "macro-os",
+        "processors"
+      ]
+    ],
+    [
+      "从查找到存取",
+      "检索找相关结果，数据库组织记录，树结构可以帮助定位。",
+      [
+        "ir",
+        "data-management",
+        "tree"
+      ]
+    ],
+    [
+      "一台还是多台机器？",
+      "并行关注同时工作，网络负责通信，分布式还要处理协作。",
+      [
+        "parallel-computing",
+        "macro-network",
+        "distributed-computing"
+      ]
+    ],
+    [
+      "生成、表达与使用",
+      "图形生成图像，可视化表达数据，交互关注人的任务。",
+      [
+        "computer-graphics",
+        "visualization",
+        "macro-hci"
+      ]
+    ],
+    [
+      "能访问，就能使用吗？",
+      "分清操作权限与收集、使用个人信息的边界。",
+      [
+        "computer-security",
+        "information-privacy"
+      ]
+    ]
+  ],
+  "software": [
+    [
+      "如何表达程序？",
+      [
+        "paradigms",
+        "languages",
+        "compiler",
+        "runtime"
+      ]
+    ],
+    [
+      "如何设计系统？",
+      [
+        "requirements-engineering",
+        "design",
+        "software-architecture"
+      ]
+    ],
+    [
+      "怎样构建界面与服务？",
+      [
+        "app-ui",
+        "web",
+        "app-frameworks"
+      ]
+    ],
+    [
+      "应用如何交换和读写数据？",
+      [
+        "api-design",
+        "data-access"
+      ]
+    ],
+    [
+      "用什么编辑与调试？",
+      [
+        "editors",
+        "ide",
+        "debuggers"
+      ]
+    ],
+    [
+      "如何管理依赖与构建？",
+      [
+        "packages",
+        "build-tools"
+      ]
+    ],
+    [
+      "如何验证软件？",
+      [
+        "software-testing",
+        "test-frameworks"
+      ]
+    ],
+    [
+      "如何协同变更与集成？",
+      [
+        "version-control",
+        "ci"
+      ]
+    ]
+  ]
+}

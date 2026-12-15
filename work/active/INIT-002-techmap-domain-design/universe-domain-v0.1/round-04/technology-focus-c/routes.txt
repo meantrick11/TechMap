@@ -1,0 +1,29 @@
+schema-normalization third-normal-form bcnf fourth-normal-form|在规范化卡片保留决定因素和多值依赖的区别。若任务变为比较分解条件，A/B 的独立路径更合适。
+storage-engines db-storage buffer-management db-access|比较引擎时需解释页、缓冲和定位的职责，保留跨引擎共性，不将整个存储领域当成一个引擎。
+columnar-formats record-layout column-store row-store|说明列局部性与行局部性，行式作为对照，文件标准与布局不是同一身份。
+? lsm-tree|数据库存储与数据结构家族的本位仍待审。RocksDB 中提及合并不代表该结构专属 RocksDB。
+postgresql pg-gin mvcc|通过产品示例解释复合值索引和可见性，原图网络 GIN 与索引来源分开，MVCC 不专属某产品。
+@ learned-index|学习型索引身份先留 A，模型例子可查神经网络的 SU015；模型不能替代访问方法。
+dbms db-query-processing query-optimization transaction-management distributed-db|用共同职责解释系统选择。优化本身有独立价值，若专门比较优化器需要恢复独立路径。
+- query-rewrite cost-optimization cardinality-estimation query-execution join-algorithms nested-loop-join hash-join merge-join|原理组需要共同的执行语境，不迁入某款 SQL 引擎。保留 A 的计划与算子比较。
+- serializability concurrency-control two-phase-locking optimistic-cc snapshot-isolation|并发协议与正确性语义适合独立复核，产品举例不能替换整套理论。保留 A 的局部结构。
+innodb db-recovery|以存储引擎的崩溃恢复能力说明恢复目标，不将一般恢复体系改属 InnoDB。
+- wal aries|日志次序和恢复算法仍应分别比较。未假定当前各个引擎都使用同一算法。
+distributed-processing data-partitioning|分区是在多个执行者之间分摊工作的重要解释，单机或持久分片定位不限于此。
+spanner distributed-transactions|读跨地域系统时说明多参与方的一致提交，不独占该问题。
+- data-replication two-phase-commit|复制与提交计划需按副本和故障假设比较，保留历史原理路径。
+data-integration schema-matching schema-mapping etl elt|解释字段协调和装载顺序。ETL 与 ELT 是可跨平台使用的模式，不按它们给产品互斥分类。
+? entity-resolution probabilistic-linkage|记录身份可以成为集成或主数据技术主体，不能凭用途挂给某个连接器。保留原父子待审。
+trino data-virtualization|跨源查询体现虚拟访问，虚拟化可由不同技术实现。
+debezium cdc|解释增量捕获责任。Flink CDC 也有这项能力，不新建第二份 CDC。
+dimensional-modeling star-schema scd|在分析建模方法中读拓扑和历史两种设计选择，保留原比较资料。
+? olap data-cube|分析计算和多维模型的范围跨数据库与仓库，专设 OLAP 技术路线尚需比较实际系统，暂不裁定。
+distributed-processing stream-processing|流是不同引擎能够承载的计算形态，保留独立原意，不把所有流处理限于分布式。
+flink stream-windowing watermark|解释流式计算的范围与进展信号。其他执行引擎可引用相同机制。
+data-management data-governance data-lifecycle mdm|保留决策责任、使用周期与核心对象协调的领域背景。主数据技术代表不足，不能当作已经建成。
+- data-stewardship reference-data|责任实践及参考代码维护仍有价值，待形成可辨别的方法或技术对象再审。
+? data-security row-level-security|访问控制、隐私保护与数据安全的边界未解决。不为填满技术树迁入治理或单个产品。
+data-catalog metadata-management dcat data-provenance data-lineage|用目录说明元数据范围、交换词汇、来源责任和流转路径。目录不包含整个元数据领域。
+- prov-dm|保留原模型和来源，待同类溯源模型的独立比较；不等同血缘产品。
+data-validation data-quality data-profiling dq-measurement|说明剖析、指标与检查的区别，验证仅是质量体系的一个技术切面。
+- data-cleansing|修复与验证是不同任务，暂不将清洗归给验证工具。

@@ -1,26 +1,181 @@
 {
-  "layoutVersion": "0.1.0",
-  "note": "手工固定的原型布局；不做运行时力导向重排。筛选、卡片和跳转不得改变这些坐标。",
+  "layoutVersion": "prototype-01",
+  "note": "候选手工布局；筛选与解释视图保持坐标。",
   "positions": {
-    "region-ai": { "x": -180, "y": 20, "z": -80 },
-    "region-machine-learning": { "x": -340, "y": 20, "z": -200 },
-    "region-deep-learning": { "x": -460, "y": 60, "z": -140 },
-    "region-nlp": { "x": -60, "y": 100, "z": 0 },
-    "region-cv": { "x": -280, "y": -100, "z": -300 },
-    "region-object-detection": { "x": -120, "y": -180, "z": -400 },
-    "region-image-segmentation": { "x": -420, "y": -180, "z": -360 },
-    "region-data": { "x": 80, "y": -60, "z": -160 },
-    "region-programming": { "x": 320, "y": -40, "z": 160 },
-    "region-systems": { "x": -320, "y": 100, "z": 220 },
-    "region-software-engineering": { "x": 140, "y": 240, "z": 340 },
-    "region-infrastructure": { "x": -100, "y": -220, "z": -420 },
-    "entity-transformer": { "x": -520, "y": 80, "z": -60 },
-    "entity-bert": { "x": -20, "y": 160, "z": 60 },
-    "entity-llm": { "x": -100, "y": 60, "z": -20 },
-    "entity-pytorch": { "x": -240, "y": 0, "z": -100 },
-    "entity-python": { "x": 340, "y": -60, "z": 190 },
-    "entity-information-retrieval": { "x": 100, "y": -20, "z": -140 },
-    "entity-yolo": { "x": -80, "y": -260, "z": -450 },
-    "entity-sam": { "x": -460, "y": -260, "z": -410 }
+    "region-ai": {
+      "x": 0,
+      "y": 90,
+      "z": 0
+    },
+    "region-data": {
+      "x": 330,
+      "y": -65,
+      "z": 0
+    },
+    "region-programming": {
+      "x": -320,
+      "y": -90,
+      "z": 0
+    },
+    "region-systems": {
+      "x": -350,
+      "y": 160,
+      "z": 0
+    },
+    "region-software-engineering": {
+      "x": 330,
+      "y": 180,
+      "z": 0
+    },
+    "region-infrastructure": {
+      "x": 0,
+      "y": -230,
+      "z": 0
+    },
+    "region-machine-learning": {
+      "x": -115,
+      "y": 170,
+      "z": 10
+    },
+    "region-nlp": {
+      "x": 140,
+      "y": 140,
+      "z": 0
+    },
+    "region-cv": {
+      "x": -110,
+      "y": -45,
+      "z": 0
+    },
+    "region-decision": {
+      "x": 155,
+      "y": -55,
+      "z": 0
+    },
+    "region-deep-learning": {
+      "x": -190,
+      "y": 210,
+      "z": 10
+    },
+    "region-adaptation": {
+      "x": 0,
+      "y": 260,
+      "z": 0
+    },
+    "region-representation": {
+      "x": -90,
+      "y": 80,
+      "z": 0
+    },
+    "region-object-detection": {
+      "x": -200,
+      "y": -70,
+      "z": 0
+    },
+    "region-image-segmentation": {
+      "x": -15,
+      "y": -65,
+      "z": 0
+    },
+    "region-model-runtime": {
+      "x": 390,
+      "y": 210,
+      "z": 0
+    },
+    "region-retrieval": {
+      "x": 380,
+      "y": -75,
+      "z": 0
+    },
+    "entity-transformer": {
+      "x": -220,
+      "y": 225,
+      "z": 10
+    },
+    "entity-cnn": {
+      "x": -90,
+      "y": 290,
+      "z": 0
+    },
+    "entity-rnn": {
+      "x": -320,
+      "y": 320,
+      "z": 0
+    },
+    "entity-bert": {
+      "x": 95,
+      "y": 200,
+      "z": 0
+    },
+    "entity-llm": {
+      "x": 220,
+      "y": 80,
+      "z": 0
+    },
+    "entity-gpt": {
+      "x": 190,
+      "y": 410,
+      "z": 0
+    },
+    "entity-pytorch": {
+      "x": 380,
+      "y": 320,
+      "z": 0
+    },
+    "entity-tensorflow": {
+      "x": 490,
+      "y": 200,
+      "z": 0
+    },
+    "entity-python": {
+      "x": -330,
+      "y": -125,
+      "z": 0
+    },
+    "entity-information-retrieval": {
+      "x": 410,
+      "y": -5,
+      "z": 0
+    },
+    "entity-vector-search": {
+      "x": 500,
+      "y": -155,
+      "z": 0
+    },
+    "entity-yolo": {
+      "x": -220,
+      "y": -130,
+      "z": 0
+    },
+    "entity-sam": {
+      "x": -30,
+      "y": -130,
+      "z": 0
+    },
+    "entity-embedding": {
+      "x": -80,
+      "y": 30,
+      "z": 0
+    },
+    "entity-fine-tuning": {
+      "x": 0,
+      "y": 350,
+      "z": 0
+    },
+    "entity-lora": {
+      "x": 140,
+      "y": 345,
+      "z": 0
+    },
+    "entity-mdp": {
+      "x": 100,
+      "y": -40,
+      "z": 0
+    },
+    "entity-pomdp": {
+      "x": 230,
+      "y": -100,
+      "z": 0
+    }
   }
 }

@@ -1,0 +1,7654 @@
+{
+  "status": "proposal",
+  "source": "../../r4-a2/structure.json",
+  "sha256": "51a9d6bb0e4736b3600e34754ae2a4ef2c0cd720158d4706836f9603d8368eca",
+  "navigation": [
+    {
+      "id": "ir",
+      "name": "信息检索",
+      "oldPath": [
+        "macro-data",
+        "ir"
+      ],
+      "proposedPath": [
+        "macro-data",
+        "ir"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "INDEX",
+        "TFIDF",
+        "BM25",
+        "COS"
+      ]
+    },
+    {
+      "id": "nn",
+      "name": "神经网络架构",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "MLP",
+        "CNN",
+        "RNN",
+        "TR"
+      ]
+    },
+    {
+      "id": "opt",
+      "name": "数值优化",
+      "oldPath": [
+        "macro-math",
+        "opt"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "opt"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "NUM",
+        "OPT"
+      ]
+    },
+    {
+      "id": "search",
+      "name": "搜索算法",
+      "oldPath": [
+        "macro-algorithms",
+        "search"
+      ],
+      "proposedPath": [
+        "macro-algorithms",
+        "search"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "SEARCH",
+        "ASTAR",
+        "MCTS"
+      ]
+    },
+    {
+      "id": "pgm",
+      "name": "概率图模型",
+      "oldPath": [
+        "macro-math",
+        "probability",
+        "pgm"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "probability",
+        "pgm"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "PGM",
+        "BN",
+        "VE"
+      ]
+    },
+    {
+      "id": "ir-vector",
+      "name": "向量近邻检索技术",
+      "oldPath": [
+        "macro-data",
+        "ir",
+        "ir-index",
+        "ir-vector"
+      ],
+      "proposedPath": [
+        "macro-data",
+        "ir",
+        "ir-index",
+        "ir-vector"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "FAISS",
+        "HNSW",
+        "LSH"
+      ]
+    },
+    {
+      "id": "ir-term",
+      "name": "词项索引技术",
+      "oldPath": [
+        "macro-data",
+        "ir",
+        "ir-index",
+        "ir-term"
+      ],
+      "proposedPath": [
+        "macro-data",
+        "ir",
+        "ir-index",
+        "ir-term"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "INDEX",
+        "POSITION"
+      ]
+    },
+    {
+      "id": "ir-representation",
+      "name": "文本表示",
+      "oldPath": [
+        "macro-data",
+        "ir",
+        "ir-representation"
+      ],
+      "proposedPath": [
+        "macro-data",
+        "ir",
+        "ir-representation"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "TFIDF"
+      ]
+    },
+    {
+      "id": "ir-score",
+      "name": "相关性评分",
+      "oldPath": [
+        "macro-data",
+        "ir",
+        "ir-score"
+      ],
+      "proposedPath": [
+        "macro-data",
+        "ir",
+        "ir-score"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "BM25",
+        "QL"
+      ]
+    },
+    {
+      "id": "SU050",
+      "name": "Hierarchical Navigable Small World（HNSW）",
+      "oldPath": [
+        "macro-data",
+        "ir",
+        "ir-index",
+        "ir-vector",
+        "SU050"
+      ],
+      "proposedPath": [
+        "macro-data",
+        "ir",
+        "ir-index",
+        "ir-vector",
+        "SU050"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "HNSW"
+      ]
+    },
+    {
+      "id": "flat",
+      "name": "Flat（原向量穷举近邻搜索）",
+      "oldPath": [
+        "macro-data",
+        "ir",
+        "ir-index",
+        "ir-vector",
+        "flat"
+      ],
+      "proposedPath": [
+        "macro-data",
+        "ir",
+        "ir-index",
+        "ir-vector",
+        "flat"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "FAISS"
+      ]
+    },
+    {
+      "id": "ivf",
+      "name": "IVF（向量分区倒排检索）",
+      "oldPath": [
+        "macro-data",
+        "ir",
+        "ir-index",
+        "ir-vector",
+        "ivf"
+      ],
+      "proposedPath": [
+        "macro-data",
+        "ir",
+        "ir-index",
+        "ir-vector",
+        "ivf"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "FAISS"
+      ]
+    },
+    {
+      "id": "lsh",
+      "name": "LSH（近邻检索中的局部敏感哈希）",
+      "oldPath": [
+        "macro-data",
+        "ir",
+        "ir-index",
+        "ir-vector",
+        "lsh"
+      ],
+      "proposedPath": [
+        "macro-data",
+        "ir",
+        "ir-index",
+        "ir-vector",
+        "lsh"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "LSH"
+      ]
+    },
+    {
+      "id": "SU046",
+      "name": "Inverted Index（倒排索引）",
+      "oldPath": [
+        "macro-data",
+        "ir",
+        "ir-index",
+        "ir-term",
+        "SU046"
+      ],
+      "proposedPath": [
+        "macro-data",
+        "ir",
+        "ir-index",
+        "ir-term",
+        "SU046"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "INDEX"
+      ]
+    },
+    {
+      "id": "positional-index",
+      "name": "位置倒排索引",
+      "oldPath": [
+        "macro-data",
+        "ir",
+        "ir-index",
+        "ir-term",
+        "SU046",
+        "positional-index"
+      ],
+      "proposedPath": [
+        "macro-data",
+        "ir",
+        "ir-index",
+        "ir-term",
+        "SU046",
+        "positional-index"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "POSITION"
+      ]
+    },
+    {
+      "id": "bag-of-words",
+      "name": "Bag of Words（词袋表示）",
+      "oldPath": [
+        "macro-data",
+        "ir",
+        "ir-representation",
+        "bag-of-words"
+      ],
+      "proposedPath": [
+        "macro-data",
+        "ir",
+        "ir-representation",
+        "bag-of-words"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "TFIDF"
+      ]
+    },
+    {
+      "id": "SU047",
+      "name": "TF-IDF",
+      "oldPath": [
+        "macro-data",
+        "ir",
+        "ir-representation",
+        "SU047"
+      ],
+      "proposedPath": [
+        "macro-data",
+        "ir",
+        "ir-representation",
+        "SU047"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "TFIDF"
+      ]
+    },
+    {
+      "id": "SU048",
+      "name": "BM25",
+      "oldPath": [
+        "macro-data",
+        "ir",
+        "ir-score",
+        "SU048"
+      ],
+      "proposedPath": [
+        "macro-data",
+        "ir",
+        "ir-score",
+        "SU048"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "BM25"
+      ]
+    },
+    {
+      "id": "query-likelihood",
+      "name": "Query Likelihood（查询似然评分）",
+      "oldPath": [
+        "macro-data",
+        "ir",
+        "ir-score",
+        "query-likelihood"
+      ],
+      "proposedPath": [
+        "macro-data",
+        "ir",
+        "ir-score",
+        "query-likelihood"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "QL"
+      ]
+    },
+    {
+      "id": "SU015",
+      "name": "Multilayer Perceptron（MLP）",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU015"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU015"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "MLP"
+      ]
+    },
+    {
+      "id": "SU016",
+      "name": "Convolutional Neural Network（CNN）",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "CNN"
+      ]
+    },
+    {
+      "id": "SU017",
+      "name": "Recurrent Neural Network（RNN）",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU017"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU017"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "RNN"
+      ]
+    },
+    {
+      "id": "SU019",
+      "name": "Transformer（2017 原始架构）",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family",
+        "SU019"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family",
+        "SU019"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "TR"
+      ]
+    },
+    {
+      "id": "SU018",
+      "name": "Long Short-Term Memory（LSTM）",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU017",
+        "SU018"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU017",
+        "SU018"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "RNN"
+      ]
+    },
+    {
+      "id": "SU020",
+      "name": "Scaled Dot-Product Attention",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU054",
+        "SU020"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU054",
+        "SU020"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "TR"
+      ]
+    },
+    {
+      "id": "SU022",
+      "name": "Multi-Head Attention（多头注意力）",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU054",
+        "SU022"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU054",
+        "SU022"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "TR"
+      ]
+    },
+    {
+      "id": "SU023",
+      "name": "Positional Encoding（Transformer 位置编码）",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU023"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU023"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "TR",
+        "SLP7"
+      ]
+    },
+    {
+      "id": "SU053",
+      "name": "Layer Normalization（层归一化）",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "normalization",
+        "SU053"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "normalization",
+        "SU053"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "LN"
+      ]
+    },
+    {
+      "id": "gru",
+      "name": "GRU（门控循环单元）",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU017",
+        "gru"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU017",
+        "gru"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "RNN"
+      ]
+    },
+    {
+      "id": "opt-first",
+      "name": "一阶更新方法",
+      "oldPath": [
+        "macro-math",
+        "opt",
+        "opt-first"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "opt",
+        "opt-first"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "OPT",
+        "ADAM"
+      ]
+    },
+    {
+      "id": "opt-second",
+      "name": "二阶更新方法",
+      "oldPath": [
+        "macro-math",
+        "opt",
+        "opt-second"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "opt",
+        "opt-second"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "NUM"
+      ]
+    },
+    {
+      "id": "SU010",
+      "name": "Gradient Descent（梯度下降）",
+      "oldPath": [
+        "macro-math",
+        "opt",
+        "opt-first",
+        "SU010"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "opt",
+        "opt-first",
+        "SU010"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "OPT"
+      ]
+    },
+    {
+      "id": "SU011",
+      "name": "Stochastic Gradient Descent（SGD）",
+      "oldPath": [
+        "macro-math",
+        "opt",
+        "opt-first",
+        "SU011"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "opt",
+        "opt-first",
+        "SU011"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "OPT"
+      ]
+    },
+    {
+      "id": "SU012",
+      "name": "Adam",
+      "oldPath": [
+        "macro-math",
+        "opt",
+        "opt-first",
+        "SU012"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "opt",
+        "opt-first",
+        "SU012"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "ADAM"
+      ]
+    },
+    {
+      "id": "newton",
+      "name": "Newton法（无约束优化）",
+      "oldPath": [
+        "macro-math",
+        "opt",
+        "opt-second",
+        "newton"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "opt",
+        "opt-second",
+        "newton"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "NUM"
+      ]
+    },
+    {
+      "id": "search-uninformed",
+      "name": "无启发式路径搜索",
+      "oldPath": [
+        "macro-algorithms",
+        "search",
+        "search-uninformed"
+      ],
+      "proposedPath": [
+        "macro-algorithms",
+        "search",
+        "search-uninformed"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "SEARCH"
+      ]
+    },
+    {
+      "id": "search-informed",
+      "name": "启发式路径搜索",
+      "oldPath": [
+        "macro-algorithms",
+        "search",
+        "search-informed"
+      ],
+      "proposedPath": [
+        "macro-algorithms",
+        "search",
+        "search-informed"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "ASTAR"
+      ]
+    },
+    {
+      "id": "SU029",
+      "name": "Breadth-First Search（BFS，广度优先搜索）",
+      "oldPath": [
+        "macro-algorithms",
+        "search",
+        "search-uninformed",
+        "SU029"
+      ],
+      "proposedPath": [
+        "macro-algorithms",
+        "search",
+        "search-uninformed",
+        "SU029"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "SEARCH"
+      ]
+    },
+    {
+      "id": "SU030",
+      "name": "Depth-First Search（DFS，深度优先搜索）",
+      "oldPath": [
+        "macro-algorithms",
+        "search",
+        "search-uninformed",
+        "SU030"
+      ],
+      "proposedPath": [
+        "macro-algorithms",
+        "search",
+        "search-uninformed",
+        "SU030"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "SEARCH",
+        "CSP"
+      ]
+    },
+    {
+      "id": "SU031",
+      "name": "Uniform-Cost Search（一致代价搜索）",
+      "oldPath": [
+        "macro-algorithms",
+        "search",
+        "search-uninformed",
+        "SU031"
+      ],
+      "proposedPath": [
+        "macro-algorithms",
+        "search",
+        "search-uninformed",
+        "SU031"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "SEARCH",
+        "ASTAR"
+      ]
+    },
+    {
+      "id": "SU032",
+      "name": "A*",
+      "oldPath": [
+        "macro-algorithms",
+        "search",
+        "search-informed",
+        "SU032"
+      ],
+      "proposedPath": [
+        "macro-algorithms",
+        "search",
+        "search-informed",
+        "SU032"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "ASTAR"
+      ]
+    },
+    {
+      "id": "greedy-search",
+      "name": "Greedy Best-First Search（贪心最佳优先搜索）",
+      "oldPath": [
+        "macro-algorithms",
+        "search",
+        "search-informed",
+        "greedy-search"
+      ],
+      "proposedPath": [
+        "macro-algorithms",
+        "search",
+        "search-informed",
+        "greedy-search"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "ASTAR"
+      ]
+    },
+    {
+      "id": "SU034",
+      "name": "Monte Carlo Tree Search（MCTS）",
+      "oldPath": [
+        "macro-algorithms",
+        "search",
+        "SU034"
+      ],
+      "proposedPath": [
+        "macro-algorithms",
+        "search",
+        "SU034"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "MCTS"
+      ]
+    },
+    {
+      "id": "pgm-models",
+      "name": "模型与分解表示",
+      "oldPath": [
+        "macro-math",
+        "probability",
+        "pgm",
+        "pgm-models"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "probability",
+        "pgm",
+        "pgm-models"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "PGM",
+        "BN"
+      ]
+    },
+    {
+      "id": "pgm-inference",
+      "name": "概率推断算法",
+      "oldPath": [
+        "macro-math",
+        "probability",
+        "pgm",
+        "pgm-inference"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "probability",
+        "pgm",
+        "pgm-inference"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "VE"
+      ]
+    },
+    {
+      "id": "SU041",
+      "name": "Bayesian Network（贝叶斯网络）",
+      "oldPath": [
+        "macro-math",
+        "probability",
+        "pgm",
+        "pgm-models",
+        "SU041"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "probability",
+        "pgm",
+        "pgm-models",
+        "SU041"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "BN"
+      ]
+    },
+    {
+      "id": "SU042",
+      "name": "Hidden Markov Model（HMM）",
+      "oldPath": [
+        "macro-math",
+        "probability",
+        "pgm",
+        "pgm-models",
+        "SU041",
+        "SU042"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "probability",
+        "pgm",
+        "pgm-models",
+        "SU041",
+        "SU042"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "HMM"
+      ]
+    },
+    {
+      "id": "SU043",
+      "name": "Variable Elimination（概率推断的变量消元）",
+      "oldPath": [
+        "macro-math",
+        "probability",
+        "pgm",
+        "pgm-inference",
+        "SU043"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "probability",
+        "pgm",
+        "pgm-inference",
+        "SU043"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "VE"
+      ]
+    },
+    {
+      "id": "mrf",
+      "name": "Markov Random Field（马尔可夫随机场）",
+      "oldPath": [
+        "macro-math",
+        "probability",
+        "pgm",
+        "pgm-models",
+        "mrf"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "probability",
+        "pgm",
+        "pgm-models",
+        "mrf"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "PGM"
+      ]
+    },
+    {
+      "id": "factor-graph",
+      "name": "Factor Graph（因子图）",
+      "oldPath": [
+        "macro-math",
+        "probability",
+        "pgm",
+        "pgm-models",
+        "factor-graph"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "probability",
+        "pgm",
+        "pgm-models",
+        "factor-graph"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "PGM"
+      ]
+    },
+    {
+      "id": "SU049",
+      "name": "Cosine Similarity（余弦相似度）",
+      "oldPath": [
+        "macro-math",
+        "linear-algebra",
+        "SU049"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "linear-algebra",
+        "SU049"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "COS"
+      ]
+    },
+    {
+      "id": "SU013",
+      "name": "Backpropagation（反向传播）",
+      "oldPath": [
+        "macro-math",
+        "calculus",
+        "autodiff",
+        "SU013"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "calculus",
+        "autodiff",
+        "SU013"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "MLP"
+      ]
+    },
+    {
+      "id": "SU001",
+      "name": "Linear Regression（线性回归）",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "SU001"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "SU001"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "ML"
+      ]
+    },
+    {
+      "id": "SU002",
+      "name": "Logistic Regression（二元逻辑回归）",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "SU002"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "SU002"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "ML"
+      ]
+    },
+    {
+      "id": "SU003",
+      "name": "Decision Tree（预测决策树）",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "SU003"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "SU003"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "TREE"
+      ]
+    },
+    {
+      "id": "SU004",
+      "name": "Support Vector Machine（SVM）",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "SU004"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "SU004"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "ML"
+      ]
+    },
+    {
+      "id": "SU005",
+      "name": "k-means",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "unsupervised",
+        "cluster-methods",
+        "SU005"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "unsupervised",
+        "cluster-methods",
+        "SU005"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "ML"
+      ]
+    },
+    {
+      "id": "SU006",
+      "name": "Principal Component Analysis（PCA）",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "unsupervised",
+        "SU006"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "unsupervised",
+        "SU006"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "ML"
+      ]
+    },
+    {
+      "id": "SU007",
+      "name": "Empirical Risk Minimization（经验风险最小化）",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "objectives",
+        "SU007"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "objectives",
+        "SU007"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "MLB"
+      ]
+    },
+    {
+      "id": "SU008",
+      "name": "L2 Regularization（参数平方范数正则化）",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "regularization",
+        "SU008"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "regularization",
+        "SU008"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "REG"
+      ]
+    },
+    {
+      "id": "SU009",
+      "name": "Cross-entropy Loss（分类交叉熵损失）",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "objectives",
+        "SU009"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "objectives",
+        "SU009"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "MLP"
+      ]
+    },
+    {
+      "id": "SU014",
+      "name": "Computational Graph（可微计算图）",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU014"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU014"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "MLP"
+      ]
+    },
+    {
+      "id": "SU021",
+      "name": "Self-Attention（自注意力）",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU054",
+        "SU021"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU054",
+        "SU021"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "TR"
+      ]
+    },
+    {
+      "id": "SU024",
+      "name": "Byte Pair Encoding（子词 BPE）",
+      "oldPath": [
+        "macro-ai",
+        "SU066",
+        "tokenization",
+        "SU024"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "SU066",
+        "tokenization",
+        "SU024"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "BPE"
+      ]
+    },
+    {
+      "id": "SU025",
+      "name": "Masked Language Modeling（掩码语言建模）",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "objectives",
+        "SU025"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "objectives",
+        "SU025"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "BERT"
+      ]
+    },
+    {
+      "id": "SU026",
+      "name": "Causal Language Modeling（自回归语言建模）",
+      "oldPath": [
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "SU026"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "SU026"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "SLP7"
+      ]
+    },
+    {
+      "id": "SU027",
+      "name": "Skip-gram（word2vec 的 Skip-gram）",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "representation",
+        "SU027"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "representation",
+        "SU027"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "SKIP"
+      ]
+    },
+    {
+      "id": "SU028",
+      "name": "Autoencoder（自编码器）",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "representation",
+        "SU028"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "representation",
+        "SU028"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "AE"
+      ]
+    },
+    {
+      "id": "SU033",
+      "name": "Constraint Satisfaction Problem（CSP）",
+      "oldPath": [
+        "macro-algorithms",
+        "search",
+        "SU033"
+      ],
+      "proposedPath": [
+        "macro-algorithms",
+        "search",
+        "SU033"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "CSP"
+      ]
+    },
+    {
+      "id": "SU035",
+      "name": "Markov Decision Process（MDP）",
+      "oldPath": [
+        "macro-ai",
+        "decision-system",
+        "decision-models",
+        "SU035"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "decision-system",
+        "decision-models",
+        "SU035"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "MDP"
+      ]
+    },
+    {
+      "id": "SU036",
+      "name": "Partially Observable MDP（POMDP）",
+      "oldPath": [
+        "macro-ai",
+        "decision-system",
+        "decision-models",
+        "SU036"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "decision-system",
+        "decision-models",
+        "SU036"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "POMDP"
+      ]
+    },
+    {
+      "id": "SU037",
+      "name": "Bellman Optimality Equation（贝尔曼最优性方程）",
+      "oldPath": [
+        "macro-ai",
+        "decision-system",
+        "SU037"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "decision-system",
+        "SU037"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "MDP",
+        "QLEARN"
+      ]
+    },
+    {
+      "id": "SU038",
+      "name": "Value Iteration（价值迭代）",
+      "oldPath": [
+        "macro-ai",
+        "decision-system",
+        "SU038"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "decision-system",
+        "SU038"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "MDP"
+      ]
+    },
+    {
+      "id": "SU039",
+      "name": "Q-learning",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "rl",
+        "value-methods",
+        "SU039"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "rl",
+        "value-methods",
+        "SU039"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "QLEARN"
+      ]
+    },
+    {
+      "id": "SU040",
+      "name": "Bayes' Theorem（贝叶斯定理）",
+      "oldPath": [
+        "macro-math",
+        "probability",
+        "SU040"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "probability",
+        "SU040"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "BAYES"
+      ]
+    },
+    {
+      "id": "SU044",
+      "name": "First-Order Logic（一阶逻辑）",
+      "oldPath": [
+        "macro-ai",
+        "knowledge",
+        "SU044"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "knowledge",
+        "SU044"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "FOL"
+      ]
+    },
+    {
+      "id": "SU045",
+      "name": "命题定子句前向推理",
+      "oldPath": [
+        "macro-ai",
+        "knowledge",
+        "SU045"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "knowledge",
+        "SU045"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "HORN"
+      ]
+    },
+    {
+      "id": "SU051",
+      "name": "Object Detection（目标检测）",
+      "oldPath": [
+        "macro-ai",
+        "computer-vision",
+        "vision",
+        "SU051"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "computer-vision",
+        "vision",
+        "SU051"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "VISION"
+      ]
+    },
+    {
+      "id": "SU052",
+      "name": "Semantic Segmentation（语义分割）",
+      "oldPath": [
+        "macro-ai",
+        "computer-vision",
+        "vision",
+        "SU052"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "computer-vision",
+        "vision",
+        "SU052"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "VISION"
+      ]
+    },
+    {
+      "id": "SU054",
+      "name": "Attention（注意力）",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU054"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU054"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "TR"
+      ]
+    },
+    {
+      "id": "SU055",
+      "name": "Encoder（神经模型中的编码器）",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU055"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU055"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "AE",
+        "RNN",
+        "TR"
+      ]
+    },
+    {
+      "id": "SU056",
+      "name": "Decoder（神经模型中的解码器）",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU056"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU056"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "AE",
+        "RNN",
+        "TR"
+      ]
+    },
+    {
+      "id": "SU057",
+      "name": "Embedding（嵌入表示）",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "representation",
+        "SU057"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "representation",
+        "SU057"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "EMB",
+        "SKIP"
+      ]
+    },
+    {
+      "id": "SU058",
+      "name": "Knowledge Graph（知识图谱）",
+      "oldPath": [
+        "macro-data",
+        "SU058"
+      ],
+      "proposedPath": [
+        "macro-data",
+        "SU058"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "KG"
+      ]
+    },
+    {
+      "id": "SU060",
+      "name": "Ranking（排序/排名）",
+      "oldPath": [
+        "SU060"
+      ],
+      "proposedPath": [],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "BM25",
+        "COS"
+      ]
+    },
+    {
+      "id": "SU061",
+      "name": "Fine-tuning（预训练模型微调）",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "SU061"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "SU061"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "BERT",
+        "RLHF"
+      ]
+    },
+    {
+      "id": "SU062",
+      "name": "Diffusion Model（扩散模型）",
+      "oldPath": [
+        "macro-ai",
+        "generation",
+        "SU062"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "generation",
+        "SU062"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "DDPM"
+      ]
+    },
+    {
+      "id": "SU063",
+      "name": "RLHF（从人类反馈中强化学习）",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "rl",
+        "SU063"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "rl",
+        "SU063"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "RLHF",
+        "PREF"
+      ]
+    },
+    {
+      "id": "bert",
+      "name": "BERT",
+      "oldPath": [
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "bert"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "bert"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "BERT"
+      ]
+    },
+    {
+      "id": "lora",
+      "name": "LoRA",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "SU061",
+        "lora"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "SU061",
+        "lora"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "LORA"
+      ]
+    },
+    {
+      "id": "resnet",
+      "name": "ResNet",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "resnet"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "resnet"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "RESNET"
+      ]
+    },
+    {
+      "id": "residual",
+      "name": "Residual Connection（残差连接）",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "residual"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "residual"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "RESNET"
+      ]
+    },
+    {
+      "id": "vae",
+      "name": "Variational Autoencoder（VAE）",
+      "oldPath": [
+        "macro-ai",
+        "generation",
+        "vae"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "generation",
+        "vae"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "VAE"
+      ]
+    },
+    {
+      "id": "gan",
+      "name": "Generative Adversarial Network（GAN）",
+      "oldPath": [
+        "macro-ai",
+        "generation",
+        "gan"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "generation",
+        "gan"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "GAN"
+      ]
+    },
+    {
+      "id": "ddpm",
+      "name": "Denoising Diffusion Probabilistic Model（DDPM）",
+      "oldPath": [
+        "macro-ai",
+        "generation",
+        "SU062",
+        "ddpm"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "generation",
+        "SU062",
+        "ddpm"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "DDPM"
+      ]
+    },
+    {
+      "id": "yolo-v1",
+      "name": "YOLO（2015原始模型）",
+      "oldPath": [
+        "macro-ai",
+        "computer-vision",
+        "vision",
+        "SU051",
+        "yolo-v1"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "computer-vision",
+        "vision",
+        "SU051",
+        "yolo-v1"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "YOLO"
+      ]
+    },
+    {
+      "id": "ppo",
+      "name": "PPO",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "rl",
+        "policy-methods",
+        "ppo"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "rl",
+        "policy-methods",
+        "ppo"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "PPO"
+      ]
+    },
+    {
+      "id": "dqn",
+      "name": "DQN（2013 Atari方案）",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "rl",
+        "value-methods",
+        "dqn"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "rl",
+        "value-methods",
+        "dqn"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "DQN"
+      ]
+    },
+    {
+      "id": "random-forest",
+      "name": "Random Forest（随机森林）",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "ensemble",
+        "random-forest"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "ensemble",
+        "random-forest"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "SKENS"
+      ]
+    },
+    {
+      "id": "gradient-boosting",
+      "name": "Gradient Boosting（梯度提升）",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "ensemble",
+        "gradient-boosting"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "ensemble",
+        "gradient-boosting"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "SKENS"
+      ]
+    },
+    {
+      "id": "bagging",
+      "name": "Bagging",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "ensemble",
+        "bagging"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "ensemble",
+        "bagging"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "SKENS"
+      ]
+    },
+    {
+      "id": "convolution",
+      "name": "Convolution（神经网络卷积算子）",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "convolution"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "convolution"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "CNN"
+      ]
+    },
+    {
+      "id": "pooling",
+      "name": "Pooling（池化）",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "pooling"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "pooling"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "CNN"
+      ]
+    },
+    {
+      "id": "relu",
+      "name": "ReLU",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "activation",
+        "relu"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "activation",
+        "relu"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "MLP"
+      ]
+    },
+    {
+      "id": "softmax",
+      "name": "Softmax",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "activation",
+        "softmax"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "activation",
+        "softmax"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "NUM"
+      ]
+    },
+    {
+      "id": "dropout",
+      "name": "Dropout",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "regularization",
+        "dropout"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "regularization",
+        "dropout"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "REG"
+      ]
+    },
+    {
+      "id": "early-stopping",
+      "name": "Early Stopping（早停）",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "regularization",
+        "early-stopping"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "regularization",
+        "early-stopping"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "REG"
+      ]
+    },
+    {
+      "id": "autodiff",
+      "name": "Automatic Differentiation（自动微分）",
+      "oldPath": [
+        "macro-math",
+        "calculus",
+        "autodiff"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "calculus",
+        "autodiff"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "TFAD"
+      ]
+    },
+    {
+      "id": "reverse-ad",
+      "name": "Reverse-mode Automatic Differentiation",
+      "oldPath": [
+        "macro-math",
+        "calculus",
+        "autodiff",
+        "reverse-ad"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "calculus",
+        "autodiff",
+        "reverse-ad"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "PTAD"
+      ]
+    },
+    {
+      "id": "pytorch",
+      "name": "PyTorch",
+      "oldPath": [
+        "macro-programs",
+        "engineering",
+        "pytorch"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "ml-frameworks",
+        "pytorch"
+      ],
+      "review": "待用户审核",
+      "basis": "以张量、求导与模型训练组件构成学习框架",
+      "counterexample": "使用编译后端不等于通用编译器。",
+      "sourceIds": [
+        "PTAD"
+      ]
+    },
+    {
+      "id": "tensorflow",
+      "name": "TensorFlow",
+      "oldPath": [
+        "macro-programs",
+        "engineering",
+        "tensorflow"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "ml-frameworks",
+        "tensorflow"
+      ],
+      "review": "待用户审核",
+      "basis": "按框架职责比较模型构建、训练和执行；保留平台范围",
+      "counterexample": "提供 Python 接口不等于语言实现。接口说明待端点与来源齐备再连线。",
+      "sourceIds": [
+        "TFAD"
+      ]
+    },
+    {
+      "id": "jax",
+      "name": "JAX",
+      "oldPath": [
+        "macro-programs",
+        "engineering",
+        "jax"
+      ],
+      "proposedPath": [],
+      "review": "待用户审核",
+      "basis": "保留独立身份，比较数值计算与数组程序变换",
+      "counterexample": "自动微分不足以判作完整训练框架，也不凭编译能力进入语言实现。",
+      "sourceIds": [
+        "JAX"
+      ]
+    },
+    {
+      "id": "numpy",
+      "name": "NumPy",
+      "oldPath": [
+        "macro-programs",
+        "engineering",
+        "numpy"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "numerical-computation",
+        "numpy"
+      ],
+      "review": "待用户审核",
+      "basis": "多维数组及数值运算的实现工具，暂沿共享数值计算体系定位",
+      "counterexample": "不是数值算法本身。服务模型训练不意味着是学习框架。",
+      "sourceIds": [
+        "NUMPY"
+      ]
+    },
+    {
+      "id": "hf-transformers",
+      "name": "Hugging Face Transformers",
+      "oldPath": [
+        "macro-programs",
+        "engineering",
+        "hf-transformers"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "hf-transformers"
+      ],
+      "review": "待用户审核",
+      "basis": "以预训练模型加载、使用与适配工具角色直接挂靠，暂不造单成员类别",
+      "counterexample": "模型库区别于 Transformer 架构及通用训练框架。",
+      "sourceIds": [
+        "HFTR"
+      ]
+    },
+    {
+      "id": "onnx",
+      "name": "ONNX",
+      "oldPath": [
+        "macro-programs",
+        "engineering",
+        "onnx"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "onnx"
+      ],
+      "review": "待用户审核",
+      "basis": "模型表示与交换规范，暂按学习模型的技术体系角色定位",
+      "counterexample": "不执行模型，不归入运行时。",
+      "sourceIds": [
+        "ONNX"
+      ]
+    },
+    {
+      "id": "linear-algebra",
+      "name": "Linear Algebra（线性代数）",
+      "oldPath": [
+        "macro-math",
+        "linear-algebra"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "linear-algebra"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "LINALG"
+      ]
+    },
+    {
+      "id": "probability",
+      "name": "Probability Theory（概率论）",
+      "oldPath": [
+        "macro-math",
+        "probability"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "probability"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "PROB"
+      ]
+    },
+    {
+      "id": "calculus",
+      "name": "Differential Calculus（微分学）",
+      "oldPath": [
+        "macro-math",
+        "calculus"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "calculus"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "NUM"
+      ]
+    },
+    {
+      "id": "numerical-computation",
+      "name": "Numerical Computation（数值计算）",
+      "oldPath": [
+        "macro-math",
+        "numerical-computation"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "numerical-computation"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "NUM"
+      ]
+    },
+    {
+      "id": "matrix-product",
+      "name": "Matrix Multiplication（矩阵乘法）",
+      "oldPath": [
+        "macro-math",
+        "linear-algebra",
+        "matrix-product"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "linear-algebra",
+        "matrix-product"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "LINALG"
+      ]
+    },
+    {
+      "id": "svd",
+      "name": "Singular Value Decomposition（SVD）",
+      "oldPath": [
+        "macro-math",
+        "linear-algebra",
+        "matrix-decompositions",
+        "svd"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "linear-algebra",
+        "matrix-decompositions",
+        "svd"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "LINALG"
+      ]
+    },
+    {
+      "id": "norm",
+      "name": "Vector Norm（向量范数）",
+      "oldPath": [
+        "macro-math",
+        "linear-algebra",
+        "norm"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "linear-algebra",
+        "norm"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "LINALG"
+      ]
+    },
+    {
+      "id": "gradient",
+      "name": "Gradient（梯度）",
+      "oldPath": [
+        "macro-math",
+        "calculus",
+        "gradient"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "calculus",
+        "gradient"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "NUM"
+      ]
+    },
+    {
+      "id": "hessian",
+      "name": "Hessian（Hessian矩阵）",
+      "oldPath": [
+        "macro-math",
+        "calculus",
+        "hessian"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "calculus",
+        "hessian"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "NUM"
+      ]
+    },
+    {
+      "id": "chain-rule",
+      "name": "Chain Rule（链式法则）",
+      "oldPath": [
+        "macro-math",
+        "calculus",
+        "chain-rule"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "calculus",
+        "chain-rule"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "MLP"
+      ]
+    },
+    {
+      "id": "random-variable",
+      "name": "Random Variable（随机变量）",
+      "oldPath": [
+        "macro-math",
+        "probability",
+        "random-variable"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "probability",
+        "random-variable"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "PROB"
+      ]
+    },
+    {
+      "id": "expectation",
+      "name": "Expectation（期望）",
+      "oldPath": [
+        "macro-math",
+        "probability",
+        "expectation"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "probability",
+        "expectation"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "PROB"
+      ]
+    },
+    {
+      "id": "conditional-probability",
+      "name": "Conditional Probability（条件概率）",
+      "oldPath": [
+        "macro-math",
+        "probability",
+        "conditional-probability"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "probability",
+        "conditional-probability"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "PROB"
+      ]
+    },
+    {
+      "id": "kl",
+      "name": "Kullback-Leibler Divergence（KL散度）",
+      "oldPath": [
+        "macro-math",
+        "probability",
+        "kl"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "probability",
+        "kl"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "PROB"
+      ]
+    },
+    {
+      "id": "entropy",
+      "name": "Entropy（信息熵）",
+      "oldPath": [
+        "macro-math",
+        "probability",
+        "entropy"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "probability",
+        "entropy"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "PROB"
+      ]
+    },
+    {
+      "id": "maximum-likelihood",
+      "name": "Maximum Likelihood Estimation（MLE）",
+      "oldPath": [
+        "macro-math",
+        "probability",
+        "statistics",
+        "maximum-likelihood"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "probability",
+        "statistics",
+        "maximum-likelihood"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "MLB"
+      ]
+    },
+    {
+      "id": "cross-validation",
+      "name": "Cross-validation（交叉验证）",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "regularization",
+        "cross-validation"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "regularization",
+        "cross-validation"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "CV"
+      ]
+    },
+    {
+      "id": "predictive-models",
+      "name": "传统预测模型（局部候选）",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "predictive-models"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "predictive-models"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "ML",
+        "SKENS"
+      ]
+    },
+    {
+      "id": "decision-models",
+      "name": "序贯决策模型",
+      "oldPath": [
+        "macro-ai",
+        "decision-system",
+        "decision-models"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "decision-system",
+        "decision-models"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "MDP",
+        "POMDP"
+      ]
+    },
+    {
+      "id": "stack",
+      "name": "Stack（栈）",
+      "oldPath": [
+        "macro-algorithms",
+        "data-structures",
+        "stack"
+      ],
+      "proposedPath": [
+        "macro-algorithms",
+        "data-structures",
+        "stack"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "DSSTACK"
+      ]
+    },
+    {
+      "id": "queue",
+      "name": "Queue（队列）",
+      "oldPath": [
+        "macro-algorithms",
+        "data-structures",
+        "queue"
+      ],
+      "proposedPath": [
+        "macro-algorithms",
+        "data-structures",
+        "queue"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "DSSTACK"
+      ]
+    },
+    {
+      "id": "priority-queue",
+      "name": "Priority Queue（优先队列）",
+      "oldPath": [
+        "macro-algorithms",
+        "data-structures",
+        "priority-queue"
+      ],
+      "proposedPath": [
+        "macro-algorithms",
+        "data-structures",
+        "priority-queue"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "DSPQ"
+      ]
+    },
+    {
+      "id": "binary-heap",
+      "name": "Binary Heap（二叉堆）",
+      "oldPath": [
+        "macro-algorithms",
+        "data-structures",
+        "priority-queue",
+        "binary-heap"
+      ],
+      "proposedPath": [
+        "macro-algorithms",
+        "data-structures",
+        "priority-queue",
+        "binary-heap"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "DSPQ"
+      ]
+    },
+    {
+      "id": "adjacency-list",
+      "name": "Adjacency List（邻接表）",
+      "oldPath": [
+        "macro-algorithms",
+        "data-structures",
+        "adjacency-list"
+      ],
+      "proposedPath": [
+        "macro-algorithms",
+        "data-structures",
+        "adjacency-list"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "DSGRAPH"
+      ]
+    },
+    {
+      "id": "transformer-family",
+      "name": "Transformer 架构族",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "TR",
+        "SLP7"
+      ]
+    },
+    {
+      "id": "encoder-transformer",
+      "name": "Transformer Encoder-only 架构",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family",
+        "encoder-transformer"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family",
+        "encoder-transformer"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "BERT",
+        "SLP7"
+      ]
+    },
+    {
+      "id": "decoder-transformer",
+      "name": "Transformer Decoder-only 架构",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family",
+        "decoder-transformer"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family",
+        "decoder-transformer"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "SLP7"
+      ]
+    },
+    {
+      "id": "gelu",
+      "name": "GELU",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "activation",
+        "gelu"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "activation",
+        "gelu"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "GELU"
+      ]
+    },
+    {
+      "id": "batch-norm",
+      "name": "Batch Normalization",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "normalization",
+        "batch-norm"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "normalization",
+        "batch-norm"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "BNORM"
+      ]
+    },
+    {
+      "id": "ar-generation",
+      "name": "自回归生成模型",
+      "oldPath": [
+        "macro-ai",
+        "generation",
+        "ar-generation"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "generation",
+        "ar-generation"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "GEN",
+        "SLP7"
+      ]
+    },
+    {
+      "id": "latent-diffusion",
+      "name": "Latent Diffusion（2022方案）",
+      "oldPath": [
+        "macro-ai",
+        "generation",
+        "SU062",
+        "latent-diffusion"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "generation",
+        "SU062",
+        "latent-diffusion"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "LDM"
+      ]
+    },
+    {
+      "id": "dpr",
+      "name": "DPR（Dense Passage Retrieval）",
+      "oldPath": [
+        "macro-data",
+        "ir",
+        "dense-retrieval",
+        "dpr"
+      ],
+      "proposedPath": [
+        "macro-data",
+        "ir",
+        "dense-retrieval",
+        "dpr"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "DPR"
+      ]
+    },
+    {
+      "id": "sbert",
+      "name": "Sentence-BERT",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "representation",
+        "sbert"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "representation",
+        "sbert"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "SBERT"
+      ]
+    },
+    {
+      "id": "bert-reranker",
+      "name": "BERT Passage Reranker（2019方案）",
+      "oldPath": [
+        "macro-data",
+        "ir",
+        "reranking",
+        "bert-reranker"
+      ],
+      "proposedPath": [
+        "macro-data",
+        "ir",
+        "reranking",
+        "bert-reranker"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "RERANK"
+      ]
+    },
+    {
+      "id": "precision-recall",
+      "name": "Precision / Recall（检索）",
+      "oldPath": [
+        "macro-data",
+        "ir",
+        "ir-evaluation",
+        "precision-recall"
+      ],
+      "proposedPath": [
+        "macro-data",
+        "ir",
+        "ir-evaluation",
+        "precision-recall"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "IREVAL"
+      ]
+    },
+    {
+      "id": "ndcg",
+      "name": "nDCG",
+      "oldPath": [
+        "macro-data",
+        "ir",
+        "ir-evaluation",
+        "ndcg"
+      ],
+      "proposedPath": [
+        "macro-data",
+        "ir",
+        "ir-evaluation",
+        "ndcg"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "IREVAL"
+      ]
+    },
+    {
+      "id": "policy-gradient",
+      "name": "Policy Gradient（策略梯度）",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "rl",
+        "policy-methods",
+        "policy-gradient"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "rl",
+        "policy-methods",
+        "policy-gradient"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "VPG"
+      ]
+    },
+    {
+      "id": "a3c",
+      "name": "A3C",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "rl",
+        "policy-methods",
+        "actor-critic",
+        "a3c"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "rl",
+        "policy-methods",
+        "actor-critic",
+        "a3c"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "A3C"
+      ]
+    },
+    {
+      "id": "actor-critic",
+      "name": "Actor-Critic 方法",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "rl",
+        "policy-methods",
+        "actor-critic"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "rl",
+        "policy-methods",
+        "actor-critic"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "A3C",
+        "RLKINDS"
+      ]
+    },
+    {
+      "id": "floating-point",
+      "name": "Floating-point Arithmetic（浮点运算）",
+      "oldPath": [
+        "macro-math",
+        "numerical-computation",
+        "floating-point"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "numerical-computation",
+        "floating-point"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "NUM"
+      ]
+    },
+    {
+      "id": "ml",
+      "name": "机器学习",
+      "oldPath": [
+        "macro-ai",
+        "ml"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "MLB"
+      ]
+    },
+    {
+      "id": "dl",
+      "name": "深度学习",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "MLB",
+        "MLP"
+      ]
+    },
+    {
+      "id": "ensemble",
+      "name": "集成学习",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "ensemble"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "ensemble"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "SKENS"
+      ]
+    },
+    {
+      "id": "unsupervised",
+      "name": "聚类与降维",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "unsupervised"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "unsupervised"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "ML"
+      ]
+    },
+    {
+      "id": "mechanisms",
+      "name": "神经网络计算机制",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "MLP",
+        "CNN",
+        "TR"
+      ]
+    },
+    {
+      "id": "activation",
+      "name": "激活函数",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "activation"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "activation"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "MLP",
+        "GELU"
+      ]
+    },
+    {
+      "id": "normalization",
+      "name": "归一化机制",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "normalization"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "normalization"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "LN",
+        "BNORM"
+      ]
+    },
+    {
+      "id": "representation",
+      "name": "表示学习",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "representation"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "representation"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "REP",
+        "AE",
+        "SKIP",
+        "SBERT"
+      ]
+    },
+    {
+      "id": "objectives",
+      "name": "损失函数与学习目标",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "objectives"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "objectives"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "MLB",
+        "MLP",
+        "BERT"
+      ]
+    },
+    {
+      "id": "regularization",
+      "name": "训练与正则化",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "regularization"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "regularization"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "REG",
+        "CV"
+      ]
+    },
+    {
+      "id": "language-modeling",
+      "name": "语言建模",
+      "oldPath": [
+        "macro-ai",
+        "SU066",
+        "language-modeling"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "SU066",
+        "language-modeling"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "SLP7",
+        "BERT",
+        "BPE"
+      ]
+    },
+    {
+      "id": "generation",
+      "name": "生成模型",
+      "oldPath": [
+        "macro-ai",
+        "generation"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "generation"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "GEN",
+        "VAE",
+        "GAN",
+        "DDPM"
+      ]
+    },
+    {
+      "id": "ir-index",
+      "name": "检索索引技术",
+      "oldPath": [
+        "macro-data",
+        "ir",
+        "ir-index"
+      ],
+      "proposedPath": [
+        "macro-data",
+        "ir",
+        "ir-index"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "INDEX",
+        "FAISS"
+      ]
+    },
+    {
+      "id": "dense-retrieval",
+      "name": "稠密检索",
+      "oldPath": [
+        "macro-data",
+        "ir",
+        "dense-retrieval"
+      ],
+      "proposedPath": [
+        "macro-data",
+        "ir",
+        "dense-retrieval"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "DPR"
+      ]
+    },
+    {
+      "id": "reranking",
+      "name": "排序与重排",
+      "oldPath": [
+        "macro-data",
+        "ir",
+        "reranking"
+      ],
+      "proposedPath": [
+        "macro-data",
+        "ir",
+        "reranking"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "RERANK"
+      ]
+    },
+    {
+      "id": "ir-evaluation",
+      "name": "检索评估",
+      "oldPath": [
+        "macro-data",
+        "ir",
+        "ir-evaluation"
+      ],
+      "proposedPath": [
+        "macro-data",
+        "ir",
+        "ir-evaluation"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "IREVAL"
+      ]
+    },
+    {
+      "id": "decision-system",
+      "name": "规划与决策",
+      "oldPath": [
+        "macro-ai",
+        "decision-system"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "decision-system"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "MDP",
+        "POMDP"
+      ]
+    },
+    {
+      "id": "rl",
+      "name": "强化学习",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "rl"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "rl"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "RLKINDS",
+        "PREF"
+      ]
+    },
+    {
+      "id": "value-methods",
+      "name": "价值型方法",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "rl",
+        "value-methods"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "rl",
+        "value-methods"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "QLEARN",
+        "DQN"
+      ]
+    },
+    {
+      "id": "policy-methods",
+      "name": "策略优化方法",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "rl",
+        "policy-methods"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "rl",
+        "policy-methods"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "VPG",
+        "PPO",
+        "RLKINDS"
+      ]
+    },
+    {
+      "id": "statistics",
+      "name": "统计估计",
+      "oldPath": [
+        "macro-math",
+        "probability",
+        "statistics"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "probability",
+        "statistics"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "MLB"
+      ]
+    },
+    {
+      "id": "data-structures",
+      "name": "数据结构",
+      "oldPath": [
+        "macro-algorithms",
+        "data-structures"
+      ],
+      "proposedPath": [
+        "macro-algorithms",
+        "data-structures"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "DSSTACK",
+        "DSPQ",
+        "DSGRAPH"
+      ]
+    },
+    {
+      "id": "engineering",
+      "name": "模型计算与工具体系",
+      "oldPath": [
+        "macro-programs",
+        "engineering"
+      ],
+      "proposedPath": [],
+      "review": "待用户审核",
+      "basis": "撤出默认导航，保留历史身份及协作观察候选",
+      "counterexample": "共同参与模型计算不足以让 NumPy 与模型交换格式获得共同技术身份。",
+      "sourceIds": [
+        "PTAD",
+        "TFAD",
+        "JAX",
+        "NUMPY",
+        "HFTR",
+        "ONNX"
+      ]
+    },
+    {
+      "id": "vision",
+      "name": "视觉感知任务",
+      "oldPath": [
+        "macro-ai",
+        "computer-vision",
+        "vision"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "computer-vision",
+        "vision"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "VISION"
+      ]
+    },
+    {
+      "id": "knowledge",
+      "name": "知识表示与规则推理",
+      "oldPath": [
+        "macro-ai",
+        "knowledge"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "knowledge"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "FOL",
+        "HORN",
+        "KG"
+      ]
+    },
+    {
+      "id": "bart",
+      "name": "BART（2019原始模型）",
+      "oldPath": [
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "bart"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "bart"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "BART"
+      ]
+    },
+    {
+      "id": "rag-2020",
+      "name": "RAG（2020原论文模型）",
+      "oldPath": [
+        "macro-ai",
+        "SU064",
+        "rag-methods",
+        "rag-2020"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "SU064",
+        "rag-methods",
+        "rag-2020"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "RAG"
+      ]
+    },
+    {
+      "id": "retriever-role",
+      "name": "Retriever（检索器角色）",
+      "oldPath": [
+        "macro-ai",
+        "SU064",
+        "rag-roles",
+        "retriever-role"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "SU064",
+        "rag-roles",
+        "retriever-role"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "RAG",
+        "RAGSURVEY"
+      ]
+    },
+    {
+      "id": "generator-role",
+      "name": "Generator（检索增强中的生成器）",
+      "oldPath": [
+        "macro-ai",
+        "SU064",
+        "rag-roles",
+        "generator-role"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "SU064",
+        "rag-roles",
+        "generator-role"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "RAG",
+        "RAGSURVEY"
+      ]
+    },
+    {
+      "id": "knowledge-source",
+      "name": "External Knowledge Source（外部知识源）",
+      "oldPath": [
+        "macro-ai",
+        "SU064",
+        "rag-roles",
+        "knowledge-source"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "SU064",
+        "rag-roles",
+        "knowledge-source"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "RAGSURVEY"
+      ]
+    },
+    {
+      "id": "context-assembly",
+      "name": "Context Assembly（检索上下文组织）",
+      "oldPath": [
+        "macro-ai",
+        "SU064",
+        "rag-roles",
+        "context-assembly"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "SU064",
+        "rag-roles",
+        "context-assembly"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "RAGSURVEY",
+        "LONGCONTEXT"
+      ]
+    },
+    {
+      "id": "document-chunking",
+      "name": "Document Chunking（文档分块）",
+      "oldPath": [
+        "macro-data",
+        "ir",
+        "ir-index",
+        "document-chunking"
+      ],
+      "proposedPath": [
+        "macro-data",
+        "ir",
+        "ir-index",
+        "document-chunking"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "RAGSURVEY"
+      ]
+    },
+    {
+      "id": "self-rag",
+      "name": "Self-RAG",
+      "oldPath": [
+        "macro-ai",
+        "SU064",
+        "rag-methods",
+        "self-rag"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "SU064",
+        "rag-methods",
+        "self-rag"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "SELFRAG"
+      ]
+    },
+    {
+      "id": "fid",
+      "name": "Fusion-in-Decoder（FiD）",
+      "oldPath": [
+        "macro-ai",
+        "SU064",
+        "rag-methods",
+        "fid"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "SU064",
+        "rag-methods",
+        "fid"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "FID"
+      ]
+    },
+    {
+      "id": "t5",
+      "name": "T5",
+      "oldPath": [
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "t5"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "t5"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "T5"
+      ]
+    },
+    {
+      "id": "roberta",
+      "name": "RoBERTa",
+      "oldPath": [
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "roberta"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "roberta"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "ROBERTA"
+      ]
+    },
+    {
+      "id": "vit",
+      "name": "ViT（原始Vision Transformer）",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family",
+        "vit"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "transformer-family",
+        "vit"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "VIT"
+      ]
+    },
+    {
+      "id": "gcn",
+      "name": "GCN（Kipf-Welling方案）",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "gnn",
+        "gcn"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "gnn",
+        "gcn"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "GCN"
+      ]
+    },
+    {
+      "id": "gat",
+      "name": "GAT",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "gnn",
+        "gat"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "gnn",
+        "gat"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "GAT"
+      ]
+    },
+    {
+      "id": "ddim",
+      "name": "DDIM",
+      "oldPath": [
+        "macro-ai",
+        "generation",
+        "SU062",
+        "ddim"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "generation",
+        "SU062",
+        "ddim"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "DDIM"
+      ]
+    },
+    {
+      "id": "sam",
+      "name": "SAM（2023原始模型）",
+      "oldPath": [
+        "macro-ai",
+        "computer-vision",
+        "vision",
+        "sam"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "computer-vision",
+        "vision",
+        "sam"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "SAM"
+      ]
+    },
+    {
+      "id": "clip",
+      "name": "CLIP",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "representation",
+        "clip"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "representation",
+        "clip"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "CLIP"
+      ]
+    },
+    {
+      "id": "dpo",
+      "name": "DPO",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "SU061",
+        "dpo"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "SU061",
+        "dpo"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "DPO"
+      ]
+    },
+    {
+      "id": "qlora",
+      "name": "QLoRA",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "SU061",
+        "qlora"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "SU061",
+        "qlora"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "QLORA"
+      ]
+    },
+    {
+      "id": "flash-attention",
+      "name": "FlashAttention（原始方案）",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU054",
+        "flash-attention"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU054",
+        "flash-attention"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "FLASH"
+      ]
+    },
+    {
+      "id": "onnx-runtime",
+      "name": "ONNX Runtime",
+      "oldPath": [
+        "macro-programs",
+        "engineering",
+        "onnx-runtime"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "onnx-runtime"
+      ],
+      "review": "待用户审核",
+      "basis": "模型计算图执行引擎，暂按专用工具定位",
+      "counterexample": "执行引擎和推理过程不是同一身份，不作为 ONNX 的组成。",
+      "sourceIds": [
+        "ORT"
+      ]
+    },
+    {
+      "id": "training-loop",
+      "name": "参数训练循环",
+      "oldPath": [
+        "macro-programs",
+        "engineering",
+        "training-execution",
+        "training-loop"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "training-execution",
+        "training-loop"
+      ],
+      "review": "待用户审核",
+      "basis": "保留参数更新过程，与推理对照",
+      "counterexample": "前向计算本身不代表训练。",
+      "sourceIds": [
+        "MLP",
+        "OPT",
+        "PTAD"
+      ]
+    },
+    {
+      "id": "inference-execution",
+      "name": "模型推理执行",
+      "oldPath": [
+        "macro-programs",
+        "engineering",
+        "training-execution",
+        "inference-execution"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "training-execution",
+        "inference-execution"
+      ],
+      "review": "待用户审核",
+      "basis": "沿用给定参数进行预测或生成的原身份",
+      "counterexample": "不再增设同义的模型推理父级，也不含规则推理。",
+      "sourceIds": [
+        "ORT",
+        "PTAD"
+      ]
+    },
+    {
+      "id": "react",
+      "name": "ReAct",
+      "oldPath": [
+        "macro-ai",
+        "SU065",
+        "llm-agent-methods",
+        "react"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "SU065",
+        "llm-agent-methods",
+        "react"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "REACT"
+      ]
+    },
+    {
+      "id": "low-rank-update",
+      "name": "Low-rank Weight Update（低秩权重更新）",
+      "oldPath": [
+        "macro-math",
+        "linear-algebra",
+        "low-rank-update"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "linear-algebra",
+        "low-rank-update"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "LORA"
+      ]
+    },
+    {
+      "id": "tensor",
+      "name": "Tensor（计算框架中的多维数组）",
+      "oldPath": [
+        "macro-math",
+        "numerical-computation",
+        "tensor"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "numerical-computation",
+        "tensor"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "LINALG",
+        "NUMPY"
+      ]
+    },
+    {
+      "id": "SU064",
+      "name": "Retrieval-Augmented Generation（RAG）",
+      "oldPath": [
+        "macro-ai",
+        "SU064"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "SU064"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "RAG",
+        "RAGSURVEY"
+      ]
+    },
+    {
+      "id": "rag-roles",
+      "name": "RAG的技术角色",
+      "oldPath": [
+        "macro-ai",
+        "SU064",
+        "rag-roles"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "SU064",
+        "rag-roles"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "RAG",
+        "RAGSURVEY"
+      ]
+    },
+    {
+      "id": "rag-methods",
+      "name": "检索增强的具体方法",
+      "oldPath": [
+        "macro-ai",
+        "SU064",
+        "rag-methods"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "SU064",
+        "rag-methods"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "RAG",
+        "FID",
+        "SELFRAG"
+      ]
+    },
+    {
+      "id": "gnn",
+      "name": "图神经网络方法",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "gnn"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "gnn"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "GCN",
+        "GAT"
+      ]
+    },
+    {
+      "id": "training-execution",
+      "name": "训练与推理执行",
+      "oldPath": [
+        "macro-programs",
+        "engineering",
+        "training-execution"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "training-execution"
+      ],
+      "review": "待用户审核",
+      "basis": "限定为模型训练和推理两类过程，可比较参数是否更新",
+      "counterexample": "排除框架及优化目录；不声称穷尽机器学习过程。",
+      "sourceIds": [
+        "MLP",
+        "OPT",
+        "ORT"
+      ]
+    },
+    {
+      "id": "cluster-methods",
+      "name": "聚类方法",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "unsupervised",
+        "cluster-methods"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "unsupervised",
+        "cluster-methods"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "SKCLUSTER"
+      ]
+    },
+    {
+      "id": "density-estimation",
+      "name": "概率密度估计",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "density-estimation"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "density-estimation"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "SKMIX"
+      ]
+    },
+    {
+      "id": "naive-bayes",
+      "name": "Naive Bayes（朴素贝叶斯）",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "naive-bayes"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "naive-bayes"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "SKNB"
+      ]
+    },
+    {
+      "id": "gaussian-nb",
+      "name": "Gaussian Naive Bayes",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "naive-bayes",
+        "gaussian-nb"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "naive-bayes",
+        "gaussian-nb"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "SKNB"
+      ]
+    },
+    {
+      "id": "multinomial-nb",
+      "name": "Multinomial Naive Bayes",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "naive-bayes",
+        "multinomial-nb"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "naive-bayes",
+        "multinomial-nb"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "SKNB"
+      ]
+    },
+    {
+      "id": "gp-regression",
+      "name": "Gaussian Process Regression",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "gp-regression"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "predictive-models",
+        "gp-regression"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "SKGP"
+      ]
+    },
+    {
+      "id": "gmm",
+      "name": "Gaussian Mixture Model（GMM）",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "density-estimation",
+        "gmm"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "density-estimation",
+        "gmm"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "SKMIX"
+      ]
+    },
+    {
+      "id": "em",
+      "name": "Expectation-Maximization（EM）",
+      "oldPath": [
+        "macro-math",
+        "probability",
+        "statistics",
+        "em"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "probability",
+        "statistics",
+        "em"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "SKMIX"
+      ]
+    },
+    {
+      "id": "dbscan",
+      "name": "DBSCAN",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "unsupervised",
+        "cluster-methods",
+        "dbscan"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "unsupervised",
+        "cluster-methods",
+        "dbscan"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "SKCLUSTER"
+      ]
+    },
+    {
+      "id": "agglomerative",
+      "name": "Agglomerative Clustering",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "unsupervised",
+        "cluster-methods",
+        "agglomerative"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "unsupervised",
+        "cluster-methods",
+        "agglomerative"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "SKCLUSTER"
+      ]
+    },
+    {
+      "id": "spectral-clustering",
+      "name": "Spectral Clustering",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "unsupervised",
+        "cluster-methods",
+        "spectral-clustering"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "unsupervised",
+        "cluster-methods",
+        "spectral-clustering"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "SKCLUSTER"
+      ]
+    },
+    {
+      "id": "nmf",
+      "name": "Non-negative Matrix Factorization（NMF）",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "representation",
+        "nmf"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "representation",
+        "nmf"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "SKDECOMP"
+      ]
+    },
+    {
+      "id": "alexnet",
+      "name": "AlexNet（2012架构）",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "alexnet"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "alexnet"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "ALEXNET"
+      ]
+    },
+    {
+      "id": "vgg",
+      "name": "VGG（2014架构家族）",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "vgg"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "vgg"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "VGG"
+      ]
+    },
+    {
+      "id": "googlenet",
+      "name": "GoogLeNet（Inception-v1）",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "googlenet"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "googlenet"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "INCEPTION"
+      ]
+    },
+    {
+      "id": "densenet",
+      "name": "DenseNet",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "densenet"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "densenet"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "DENSENET"
+      ]
+    },
+    {
+      "id": "mobilenet-v1",
+      "name": "MobileNet（2017原始架构）",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "mobilenet-v1"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "mobilenet-v1"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "MOBILENET"
+      ]
+    },
+    {
+      "id": "unet",
+      "name": "U-Net（2015原始架构）",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "unet"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU016",
+        "unet"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "UNET"
+      ]
+    },
+    {
+      "id": "mask-rcnn",
+      "name": "Mask R-CNN",
+      "oldPath": [
+        "macro-ai",
+        "computer-vision",
+        "vision",
+        "instance-segmentation",
+        "mask-rcnn"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "computer-vision",
+        "vision",
+        "instance-segmentation",
+        "mask-rcnn"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "MASKRCNN"
+      ]
+    },
+    {
+      "id": "bidirectional-rnn",
+      "name": "Bidirectional RNN",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU017",
+        "bidirectional-rnn"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "nn",
+        "SU017",
+        "bidirectional-rnn"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "RNN"
+      ]
+    },
+    {
+      "id": "seq2seq",
+      "name": "Sequence-to-Sequence（编码器解码器方法）",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "representation",
+        "seq2seq"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "representation",
+        "seq2seq"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "RNN"
+      ]
+    },
+    {
+      "id": "rope",
+      "name": "Rotary Position Embedding（RoPE）",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "rope"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "rope"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "ROPE"
+      ]
+    },
+    {
+      "id": "rmsnorm",
+      "name": "RMSNorm",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "normalization",
+        "rmsnorm"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "normalization",
+        "rmsnorm"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "RMSNORM"
+      ]
+    },
+    {
+      "id": "cross-attention",
+      "name": "Cross-Attention",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU054",
+        "cross-attention"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU054",
+        "cross-attention"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "TR"
+      ]
+    },
+    {
+      "id": "causal-mask",
+      "name": "Causal Attention Mask",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU054",
+        "causal-mask"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "SU054",
+        "causal-mask"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "TR"
+      ]
+    },
+    {
+      "id": "positionwise-ffn",
+      "name": "Position-wise Feed-forward Network",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "positionwise-ffn"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "mechanisms",
+        "positionwise-ffn"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "TR"
+      ]
+    },
+    {
+      "id": "contrastive-learning",
+      "name": "Contrastive Representation Learning",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "representation",
+        "contrastive-learning"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "representation",
+        "contrastive-learning"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "CLIP"
+      ]
+    },
+    {
+      "id": "SU066",
+      "name": "Natural Language Processing（NLP）",
+      "oldPath": [
+        "macro-ai",
+        "SU066"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "SU066"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "SLP"
+      ]
+    },
+    {
+      "id": "tokenization",
+      "name": "文本分词与子词编码",
+      "oldPath": [
+        "macro-ai",
+        "SU066",
+        "tokenization"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "SU066",
+        "tokenization"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "SLP"
+      ]
+    },
+    {
+      "id": "wordpiece",
+      "name": "WordPiece（BERT分词语境）",
+      "oldPath": [
+        "macro-ai",
+        "SU066",
+        "tokenization",
+        "wordpiece"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "SU066",
+        "tokenization",
+        "wordpiece"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "BERT"
+      ]
+    },
+    {
+      "id": "sentencepiece",
+      "name": "SentencePiece",
+      "oldPath": [
+        "macro-ai",
+        "SU066",
+        "tokenization",
+        "sentencepiece"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "SU066",
+        "tokenization",
+        "sentencepiece"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "SPM"
+      ]
+    },
+    {
+      "id": "language-tasks",
+      "name": "语言分析与转换任务",
+      "oldPath": [
+        "macro-ai",
+        "SU066",
+        "language-tasks"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "SU066",
+        "language-tasks"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "SLP"
+      ]
+    },
+    {
+      "id": "pos-tagging",
+      "name": "Part-of-Speech Tagging",
+      "oldPath": [
+        "macro-ai",
+        "SU066",
+        "language-tasks",
+        "pos-tagging"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "SU066",
+        "language-tasks",
+        "pos-tagging"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "SLP"
+      ]
+    },
+    {
+      "id": "named-entity-recognition",
+      "name": "Named Entity Recognition（NER）",
+      "oldPath": [
+        "macro-ai",
+        "SU066",
+        "language-tasks",
+        "named-entity-recognition"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "SU066",
+        "language-tasks",
+        "named-entity-recognition"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "SLP"
+      ]
+    },
+    {
+      "id": "dependency-parsing",
+      "name": "Dependency Parsing",
+      "oldPath": [
+        "macro-ai",
+        "SU066",
+        "language-tasks",
+        "dependency-parsing"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "SU066",
+        "language-tasks",
+        "dependency-parsing"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "SLP"
+      ]
+    },
+    {
+      "id": "machine-translation",
+      "name": "Machine Translation",
+      "oldPath": [
+        "macro-ai",
+        "SU066",
+        "language-tasks",
+        "machine-translation"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "SU066",
+        "language-tasks",
+        "machine-translation"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "SLP"
+      ]
+    },
+    {
+      "id": "text-summarization",
+      "name": "Text Summarization",
+      "oldPath": [
+        "macro-ai",
+        "SU066",
+        "language-tasks",
+        "text-summarization"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "SU066",
+        "language-tasks",
+        "text-summarization"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "SLP"
+      ]
+    },
+    {
+      "id": "decoding-methods",
+      "name": "序列解码方法",
+      "oldPath": [
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "decoding-methods"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "decoding-methods"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "SLP7"
+      ]
+    },
+    {
+      "id": "greedy-decoding",
+      "name": "Greedy Decoding",
+      "oldPath": [
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "decoding-methods",
+        "greedy-decoding"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "decoding-methods",
+        "greedy-decoding"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "SLP7"
+      ]
+    },
+    {
+      "id": "beam-search",
+      "name": "Beam Search（序列解码）",
+      "oldPath": [
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "decoding-methods",
+        "beam-search"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "decoding-methods",
+        "beam-search"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "SLP7"
+      ]
+    },
+    {
+      "id": "ngram-lm",
+      "name": "N-gram Language Model",
+      "oldPath": [
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "ngram-lm"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "SU066",
+        "language-modeling",
+        "ngram-lm"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "SLP"
+      ]
+    },
+    {
+      "id": "speech-processing",
+      "name": "语音处理",
+      "oldPath": [
+        "macro-ai",
+        "speech-processing"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "speech-processing"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "SLP"
+      ]
+    },
+    {
+      "id": "asr",
+      "name": "Automatic Speech Recognition（ASR）",
+      "oldPath": [
+        "macro-ai",
+        "speech-processing",
+        "asr"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "speech-processing",
+        "asr"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "SLP"
+      ]
+    },
+    {
+      "id": "tts",
+      "name": "Text-to-Speech（TTS）",
+      "oldPath": [
+        "macro-ai",
+        "speech-processing",
+        "tts"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "speech-processing",
+        "tts"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "TACOTRON"
+      ]
+    },
+    {
+      "id": "computer-vision",
+      "name": "Computer Vision（计算机视觉）",
+      "oldPath": [
+        "macro-ai",
+        "computer-vision"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "computer-vision"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "VISION"
+      ]
+    },
+    {
+      "id": "image-classification",
+      "name": "Image Classification",
+      "oldPath": [
+        "macro-ai",
+        "computer-vision",
+        "vision",
+        "image-classification"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "computer-vision",
+        "vision",
+        "image-classification"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "CNN"
+      ]
+    },
+    {
+      "id": "instance-segmentation",
+      "name": "Instance Segmentation",
+      "oldPath": [
+        "macro-ai",
+        "computer-vision",
+        "vision",
+        "instance-segmentation"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "computer-vision",
+        "vision",
+        "instance-segmentation"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "VISION"
+      ]
+    },
+    {
+      "id": "normalizing-flows",
+      "name": "Normalizing Flow模型",
+      "oldPath": [
+        "macro-ai",
+        "generation",
+        "normalizing-flows"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "generation",
+        "normalizing-flows"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "REALNVP"
+      ]
+    },
+    {
+      "id": "real-nvp",
+      "name": "Real NVP",
+      "oldPath": [
+        "macro-ai",
+        "generation",
+        "normalizing-flows",
+        "real-nvp"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "generation",
+        "normalizing-flows",
+        "real-nvp"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "REALNVP"
+      ]
+    },
+    {
+      "id": "score-modeling",
+      "name": "得分函数生成建模",
+      "oldPath": [
+        "macro-ai",
+        "generation",
+        "score-modeling"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "generation",
+        "score-modeling"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "SCORESDE"
+      ]
+    },
+    {
+      "id": "score-sde",
+      "name": "Score-SDE（2020框架）",
+      "oldPath": [
+        "macro-ai",
+        "generation",
+        "score-modeling",
+        "score-sde"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "generation",
+        "score-modeling",
+        "score-sde"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "SCORESDE"
+      ]
+    },
+    {
+      "id": "sarsa",
+      "name": "SARSA",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "rl",
+        "value-methods",
+        "sarsa"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "rl",
+        "value-methods",
+        "sarsa"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "RLSB"
+      ]
+    },
+    {
+      "id": "td-learning",
+      "name": "Temporal-Difference Learning",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "rl",
+        "value-methods",
+        "td-learning"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "rl",
+        "value-methods",
+        "td-learning"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "RLSB"
+      ]
+    },
+    {
+      "id": "sac",
+      "name": "Soft Actor-Critic（SAC）",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "rl",
+        "policy-methods",
+        "actor-critic",
+        "sac"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "rl",
+        "policy-methods",
+        "actor-critic",
+        "sac"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "SAC"
+      ]
+    },
+    {
+      "id": "td3",
+      "name": "Twin Delayed DDPG（TD3）",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "rl",
+        "policy-methods",
+        "actor-critic",
+        "td3"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "rl",
+        "policy-methods",
+        "actor-critic",
+        "td3"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "TD3"
+      ]
+    },
+    {
+      "id": "classical-planning",
+      "name": "经典确定性规划",
+      "oldPath": [
+        "macro-ai",
+        "decision-system",
+        "classical-planning"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "decision-system",
+        "classical-planning"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "PLAN"
+      ]
+    },
+    {
+      "id": "strips-style",
+      "name": "STRIPS式动作表示",
+      "oldPath": [
+        "macro-ai",
+        "decision-system",
+        "classical-planning",
+        "strips-style"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "decision-system",
+        "classical-planning",
+        "strips-style"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "PLAN"
+      ]
+    },
+    {
+      "id": "forward-planning",
+      "name": "Forward State-space Planning",
+      "oldPath": [
+        "macro-ai",
+        "decision-system",
+        "classical-planning",
+        "forward-planning"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "decision-system",
+        "classical-planning",
+        "forward-planning"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "PLAN"
+      ]
+    },
+    {
+      "id": "regression-planning",
+      "name": "Regression Planning",
+      "oldPath": [
+        "macro-ai",
+        "decision-system",
+        "classical-planning",
+        "regression-planning"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "decision-system",
+        "classical-planning",
+        "regression-planning"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "PLAN"
+      ]
+    },
+    {
+      "id": "constraint-solving",
+      "name": "约束求解方法",
+      "oldPath": [
+        "macro-algorithms",
+        "search",
+        "constraint-solving"
+      ],
+      "proposedPath": [
+        "macro-algorithms",
+        "search",
+        "constraint-solving"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "CSP"
+      ]
+    },
+    {
+      "id": "backtracking",
+      "name": "Backtracking（约束赋值）",
+      "oldPath": [
+        "macro-algorithms",
+        "search",
+        "constraint-solving",
+        "backtracking"
+      ],
+      "proposedPath": [
+        "macro-algorithms",
+        "search",
+        "constraint-solving",
+        "backtracking"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "CSP"
+      ]
+    },
+    {
+      "id": "arc-consistency",
+      "name": "Arc Consistency",
+      "oldPath": [
+        "macro-algorithms",
+        "search",
+        "constraint-solving",
+        "arc-consistency"
+      ],
+      "proposedPath": [
+        "macro-algorithms",
+        "search",
+        "constraint-solving",
+        "arc-consistency"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "CSP"
+      ]
+    },
+    {
+      "id": "semantic-web",
+      "name": "语义Web表示技术",
+      "oldPath": [
+        "macro-data",
+        "semantic-web"
+      ],
+      "proposedPath": [
+        "macro-data",
+        "semantic-web"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "RDF",
+        "OWL"
+      ]
+    },
+    {
+      "id": "rdf",
+      "name": "RDF 1.1数据模型",
+      "oldPath": [
+        "macro-data",
+        "semantic-web",
+        "rdf"
+      ],
+      "proposedPath": [
+        "macro-data",
+        "semantic-web",
+        "rdf"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "RDF"
+      ]
+    },
+    {
+      "id": "owl2",
+      "name": "OWL 2",
+      "oldPath": [
+        "macro-data",
+        "semantic-web",
+        "owl2"
+      ],
+      "proposedPath": [
+        "macro-data",
+        "semantic-web",
+        "owl2"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "OWL"
+      ]
+    },
+    {
+      "id": "query-processing",
+      "name": "查询处理与反馈",
+      "oldPath": [
+        "macro-data",
+        "ir",
+        "query-processing"
+      ],
+      "proposedPath": [
+        "macro-data",
+        "ir",
+        "query-processing"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "IRBOOK"
+      ]
+    },
+    {
+      "id": "query-expansion",
+      "name": "Query Expansion",
+      "oldPath": [
+        "macro-data",
+        "ir",
+        "query-processing",
+        "query-expansion"
+      ],
+      "proposedPath": [
+        "macro-data",
+        "ir",
+        "query-processing",
+        "query-expansion"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "IRBOOK"
+      ]
+    },
+    {
+      "id": "relevance-feedback",
+      "name": "Relevance Feedback",
+      "oldPath": [
+        "macro-data",
+        "ir",
+        "query-processing",
+        "relevance-feedback"
+      ],
+      "proposedPath": [
+        "macro-data",
+        "ir",
+        "query-processing",
+        "relevance-feedback"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "IRBOOK"
+      ]
+    },
+    {
+      "id": "rocchio",
+      "name": "Rocchio Relevance Feedback",
+      "oldPath": [
+        "macro-data",
+        "ir",
+        "query-processing",
+        "rocchio"
+      ],
+      "proposedPath": [
+        "macro-data",
+        "ir",
+        "query-processing",
+        "rocchio"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "IRBOOK"
+      ]
+    },
+    {
+      "id": "learned-sparse",
+      "name": "学习式稀疏检索",
+      "oldPath": [
+        "macro-data",
+        "ir",
+        "learned-sparse"
+      ],
+      "proposedPath": [
+        "macro-data",
+        "ir",
+        "learned-sparse"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "SPLADE"
+      ]
+    },
+    {
+      "id": "splade",
+      "name": "SPLADE（2021原始方案）",
+      "oldPath": [
+        "macro-data",
+        "ir",
+        "learned-sparse",
+        "splade"
+      ],
+      "proposedPath": [
+        "macro-data",
+        "ir",
+        "learned-sparse",
+        "splade"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "SPLADE"
+      ]
+    },
+    {
+      "id": "late-interaction",
+      "name": "后期交互检索",
+      "oldPath": [
+        "macro-data",
+        "ir",
+        "late-interaction"
+      ],
+      "proposedPath": [
+        "macro-data",
+        "ir",
+        "late-interaction"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "COLBERT"
+      ]
+    },
+    {
+      "id": "colbert",
+      "name": "ColBERT（2020原始方案）",
+      "oldPath": [
+        "macro-data",
+        "ir",
+        "late-interaction",
+        "colbert"
+      ],
+      "proposedPath": [
+        "macro-data",
+        "ir",
+        "late-interaction",
+        "colbert"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "COLBERT"
+      ]
+    },
+    {
+      "id": "product-quantization",
+      "name": "Product Quantization（PQ）",
+      "oldPath": [
+        "macro-data",
+        "ir",
+        "ir-index",
+        "ir-vector",
+        "product-quantization"
+      ],
+      "proposedPath": [
+        "macro-data",
+        "ir",
+        "ir-index",
+        "ir-vector",
+        "product-quantization"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "FAISS"
+      ]
+    },
+    {
+      "id": "faiss",
+      "name": "Faiss",
+      "oldPath": [
+        "macro-data",
+        "ir",
+        "faiss"
+      ],
+      "proposedPath": [
+        "macro-data",
+        "ir",
+        "faiss"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "FAISS"
+      ]
+    },
+    {
+      "id": "mean-average-precision",
+      "name": "Mean Average Precision（检索mAP）",
+      "oldPath": [
+        "macro-data",
+        "ir",
+        "ir-evaluation",
+        "mean-average-precision"
+      ],
+      "proposedPath": [
+        "macro-data",
+        "ir",
+        "ir-evaluation",
+        "mean-average-precision"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "IREVAL"
+      ]
+    },
+    {
+      "id": "mrr",
+      "name": "Mean Reciprocal Rank（MRR）",
+      "oldPath": [
+        "macro-data",
+        "ir",
+        "ir-evaluation",
+        "mrr"
+      ],
+      "proposedPath": [
+        "macro-data",
+        "ir",
+        "ir-evaluation",
+        "mrr"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "TRECMRR"
+      ]
+    },
+    {
+      "id": "matrix-decompositions",
+      "name": "矩阵分解方法",
+      "oldPath": [
+        "macro-math",
+        "linear-algebra",
+        "matrix-decompositions"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "linear-algebra",
+        "matrix-decompositions"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "LINALG"
+      ]
+    },
+    {
+      "id": "eigendecomposition",
+      "name": "Eigenvalue Decomposition",
+      "oldPath": [
+        "macro-math",
+        "linear-algebra",
+        "matrix-decompositions",
+        "eigendecomposition"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "linear-algebra",
+        "matrix-decompositions",
+        "eigendecomposition"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "LINALG"
+      ]
+    },
+    {
+      "id": "vector",
+      "name": "Vector（线性代数对象）",
+      "oldPath": [
+        "macro-math",
+        "linear-algebra",
+        "vector"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "linear-algebra",
+        "vector"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "LINALG"
+      ]
+    },
+    {
+      "id": "matrix",
+      "name": "Matrix（矩阵）",
+      "oldPath": [
+        "macro-math",
+        "linear-algebra",
+        "matrix"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "linear-algebra",
+        "matrix"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "LINALG"
+      ]
+    },
+    {
+      "id": "inner-product",
+      "name": "Inner Product（内积）",
+      "oldPath": [
+        "macro-math",
+        "linear-algebra",
+        "inner-product"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "linear-algebra",
+        "inner-product"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "LINALG"
+      ]
+    },
+    {
+      "id": "matrix-rank",
+      "name": "Matrix Rank",
+      "oldPath": [
+        "macro-math",
+        "linear-algebra",
+        "matrix-rank"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "linear-algebra",
+        "matrix-rank"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "LINALG"
+      ]
+    },
+    {
+      "id": "linear-system",
+      "name": "Linear System of Equations",
+      "oldPath": [
+        "macro-math",
+        "linear-algebra",
+        "linear-system"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "linear-algebra",
+        "linear-system"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "LINALG"
+      ]
+    },
+    {
+      "id": "prob-distributions",
+      "name": "概率分布",
+      "oldPath": [
+        "macro-math",
+        "probability",
+        "prob-distributions"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "probability",
+        "prob-distributions"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "PROB"
+      ]
+    },
+    {
+      "id": "gaussian",
+      "name": "Gaussian Distribution",
+      "oldPath": [
+        "macro-math",
+        "probability",
+        "prob-distributions",
+        "gaussian"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "probability",
+        "prob-distributions",
+        "gaussian"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "PROB"
+      ]
+    },
+    {
+      "id": "bernoulli",
+      "name": "Bernoulli Distribution",
+      "oldPath": [
+        "macro-math",
+        "probability",
+        "prob-distributions",
+        "bernoulli"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "probability",
+        "prob-distributions",
+        "bernoulli"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "PROB"
+      ]
+    },
+    {
+      "id": "categorical",
+      "name": "Categorical Distribution",
+      "oldPath": [
+        "macro-math",
+        "probability",
+        "prob-distributions",
+        "categorical"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "probability",
+        "prob-distributions",
+        "categorical"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "PROB"
+      ]
+    },
+    {
+      "id": "variance",
+      "name": "Variance（方差）",
+      "oldPath": [
+        "macro-math",
+        "probability",
+        "variance"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "probability",
+        "variance"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "PROB"
+      ]
+    },
+    {
+      "id": "covariance",
+      "name": "Covariance（协方差）",
+      "oldPath": [
+        "macro-math",
+        "probability",
+        "covariance"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "probability",
+        "covariance"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "PROB"
+      ]
+    },
+    {
+      "id": "map-estimation",
+      "name": "Maximum A Posteriori（MAP）",
+      "oldPath": [
+        "macro-math",
+        "probability",
+        "statistics",
+        "map-estimation"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "probability",
+        "statistics",
+        "map-estimation"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "MLB"
+      ]
+    },
+    {
+      "id": "partial-derivative",
+      "name": "Partial Derivative（偏导数）",
+      "oldPath": [
+        "macro-math",
+        "calculus",
+        "partial-derivative"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "calculus",
+        "partial-derivative"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "NUM"
+      ]
+    },
+    {
+      "id": "jacobian",
+      "name": "Jacobian Matrix",
+      "oldPath": [
+        "macro-math",
+        "calculus",
+        "jacobian"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "calculus",
+        "jacobian"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "NUM"
+      ]
+    },
+    {
+      "id": "forward-ad",
+      "name": "Forward-mode Automatic Differentiation",
+      "oldPath": [
+        "macro-math",
+        "calculus",
+        "autodiff",
+        "forward-ad"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "calculus",
+        "autodiff",
+        "forward-ad"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "PTAD",
+        "JAX"
+      ]
+    },
+    {
+      "id": "conditioning",
+      "name": "Conditioning（数值条件性）",
+      "oldPath": [
+        "macro-math",
+        "numerical-computation",
+        "conditioning"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "numerical-computation",
+        "conditioning"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "NUM"
+      ]
+    },
+    {
+      "id": "logsumexp",
+      "name": "Log-Sum-Exp（稳定计算）",
+      "oldPath": [
+        "macro-math",
+        "numerical-computation",
+        "logsumexp"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "numerical-computation",
+        "logsumexp"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "NUM"
+      ]
+    },
+    {
+      "id": "overflow-underflow",
+      "name": "浮点溢出与下溢",
+      "oldPath": [
+        "macro-math",
+        "numerical-computation",
+        "floating-point",
+        "overflow-underflow"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "numerical-computation",
+        "floating-point",
+        "overflow-underflow"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "NUM"
+      ]
+    },
+    {
+      "id": "momentum",
+      "name": "Momentum（梯度动量法）",
+      "oldPath": [
+        "macro-math",
+        "opt",
+        "opt-first",
+        "momentum"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "opt",
+        "opt-first",
+        "momentum"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "OPT"
+      ]
+    },
+    {
+      "id": "adagrad",
+      "name": "AdaGrad",
+      "oldPath": [
+        "macro-math",
+        "opt",
+        "opt-first",
+        "adagrad"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "opt",
+        "opt-first",
+        "adagrad"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "OPT"
+      ]
+    },
+    {
+      "id": "rmsprop",
+      "name": "RMSProp",
+      "oldPath": [
+        "macro-math",
+        "opt",
+        "opt-first",
+        "rmsprop"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "opt",
+        "opt-first",
+        "rmsprop"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "OPT"
+      ]
+    },
+    {
+      "id": "quasi-newton",
+      "name": "拟Newton方法",
+      "oldPath": [
+        "macro-math",
+        "opt",
+        "quasi-newton"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "opt",
+        "quasi-newton"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "SCIOPT"
+      ]
+    },
+    {
+      "id": "bfgs",
+      "name": "BFGS",
+      "oldPath": [
+        "macro-math",
+        "opt",
+        "quasi-newton",
+        "bfgs"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "opt",
+        "quasi-newton",
+        "bfgs"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "SCIOPT"
+      ]
+    },
+    {
+      "id": "lbfgs",
+      "name": "L-BFGS",
+      "oldPath": [
+        "macro-math",
+        "opt",
+        "quasi-newton",
+        "lbfgs"
+      ],
+      "proposedPath": [
+        "macro-math",
+        "opt",
+        "quasi-newton",
+        "lbfgs"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "SCIOPT"
+      ]
+    },
+    {
+      "id": "binary-search-tree",
+      "name": "Binary Search Tree（BST）",
+      "oldPath": [
+        "macro-algorithms",
+        "data-structures",
+        "binary-search-tree"
+      ],
+      "proposedPath": [
+        "macro-algorithms",
+        "data-structures",
+        "binary-search-tree"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "BST"
+      ]
+    },
+    {
+      "id": "hash-table",
+      "name": "Hash Table（散列表）",
+      "oldPath": [
+        "macro-algorithms",
+        "data-structures",
+        "hash-table"
+      ],
+      "proposedPath": [
+        "macro-algorithms",
+        "data-structures",
+        "hash-table"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "HASH"
+      ]
+    },
+    {
+      "id": "execution-optimizations",
+      "name": "模型执行优化方法",
+      "oldPath": [
+        "macro-programs",
+        "engineering",
+        "training-execution",
+        "execution-optimizations"
+      ],
+      "proposedPath": [],
+      "review": "待用户审核",
+      "basis": "训练精度与程序编译暂作比较视角，撤出默认导航",
+      "counterexample": "共同改善效率不能证明成员属于同一处理环节。",
+      "sourceIds": [
+        "PTCOMP",
+        "PTAMP",
+        "CACHE"
+      ]
+    },
+    {
+      "id": "mixed-precision",
+      "name": "Mixed Precision Training",
+      "oldPath": [
+        "macro-programs",
+        "engineering",
+        "training-execution",
+        "execution-optimizations",
+        "mixed-precision"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "training-execution",
+        "training-loop",
+        "mixed-precision"
+      ],
+      "review": "待用户审核",
+      "basis": "按训练计算的精度策略定位，保留数值计算联系",
+      "counterexample": "可选策略，不能推断所有训练均依赖混合精度。",
+      "sourceIds": [
+        "PTAMP"
+      ]
+    },
+    {
+      "id": "torch-compile",
+      "name": "torch.compile",
+      "oldPath": [
+        "macro-programs",
+        "engineering",
+        "training-execution",
+        "execution-optimizations",
+        "torch-compile"
+      ],
+      "proposedPath": [],
+      "review": "待用户审核",
+      "basis": "暂作 PyTorch 内部能力候选，保留原 ID 等待独立准入复核",
+      "counterexample": "单个 API 不直接代表模型编译体系。",
+      "sourceIds": [
+        "PTCOMP"
+      ]
+    },
+    {
+      "id": "kv-cache",
+      "name": "Key-Value Cache（自回归注意力）",
+      "oldPath": [
+        "macro-programs",
+        "engineering",
+        "training-execution",
+        "inference-execution",
+        "kv-cache"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "training-execution",
+        "inference-execution",
+        "kv-cache"
+      ],
+      "review": "待用户审核",
+      "basis": "保留自回归注意力推理中的可选复用机制",
+      "counterexample": "不是所有推理必有，不涵盖一般键值缓存。",
+      "sourceIds": [
+        "CACHE"
+      ]
+    },
+    {
+      "id": "distributed-training",
+      "name": "分布式训练",
+      "oldPath": [
+        "macro-parallel",
+        "distributed-training"
+      ],
+      "proposedPath": [
+        "macro-parallel",
+        "distributed-training"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "PTDIST"
+      ]
+    },
+    {
+      "id": "data-parallel",
+      "name": "Data Parallel Training",
+      "oldPath": [
+        "macro-parallel",
+        "distributed-training",
+        "data-parallel"
+      ],
+      "proposedPath": [
+        "macro-parallel",
+        "distributed-training",
+        "data-parallel"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "PTDIST"
+      ]
+    },
+    {
+      "id": "pytorch-ddp",
+      "name": "PyTorch DistributedDataParallel",
+      "oldPath": [
+        "macro-parallel",
+        "distributed-training",
+        "pytorch-ddp"
+      ],
+      "proposedPath": [
+        "macro-parallel",
+        "distributed-training",
+        "pytorch-ddp"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "PTDIST"
+      ]
+    },
+    {
+      "id": "knowledge-distillation",
+      "name": "Knowledge Distillation",
+      "oldPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "regularization",
+        "knowledge-distillation"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "dl",
+        "regularization",
+        "knowledge-distillation"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "DISTILL"
+      ]
+    },
+    {
+      "id": "SU065",
+      "name": "Agent（AI中的行动主体）",
+      "oldPath": [
+        "macro-ai",
+        "SU065"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "SU065"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "AGENT",
+        "AGARCH"
+      ]
+    },
+    {
+      "id": "agent-control",
+      "name": "Agent控制架构",
+      "oldPath": [
+        "macro-ai",
+        "SU065",
+        "agent-control"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "SU065",
+        "agent-control"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "AGARCH"
+      ]
+    },
+    {
+      "id": "reactive-agent",
+      "name": "Reactive Agent（反应式控制）",
+      "oldPath": [
+        "macro-ai",
+        "SU065",
+        "agent-control",
+        "reactive-agent"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "SU065",
+        "agent-control",
+        "reactive-agent"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "AGARCH"
+      ]
+    },
+    {
+      "id": "llm-agent-methods",
+      "name": "语言模型驱动的Agent方法",
+      "oldPath": [
+        "macro-ai",
+        "SU065",
+        "llm-agent-methods"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "SU065",
+        "llm-agent-methods"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "REACT",
+        "TOOLCALL"
+      ]
+    },
+    {
+      "id": "tool-calling",
+      "name": "Tool Calling（结构化工具请求）",
+      "oldPath": [
+        "macro-ai",
+        "SU065",
+        "llm-agent-methods",
+        "tool-calling"
+      ],
+      "proposedPath": [
+        "macro-ai",
+        "SU065",
+        "llm-agent-methods",
+        "tool-calling"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "TOOLCALL"
+      ]
+    },
+    {
+      "id": "data-management",
+      "name": "数据管理技术",
+      "oldPath": [
+        "macro-data",
+        "data-management"
+      ],
+      "proposedPath": [
+        "macro-data",
+        "data-management"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "POSTGRES",
+        "QDRANT"
+      ]
+    },
+    {
+      "id": "relational-databases",
+      "name": "关系数据库系统",
+      "oldPath": [
+        "macro-data",
+        "data-management",
+        "relational-databases"
+      ],
+      "proposedPath": [
+        "macro-data",
+        "data-management",
+        "relational-databases"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "POSTGRES"
+      ]
+    },
+    {
+      "id": "postgresql",
+      "name": "PostgreSQL",
+      "oldPath": [
+        "macro-data",
+        "data-management",
+        "relational-databases",
+        "postgresql"
+      ],
+      "proposedPath": [
+        "macro-data",
+        "data-management",
+        "relational-databases",
+        "postgresql"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "POSTGRES"
+      ]
+    },
+    {
+      "id": "vector-databases",
+      "name": "向量数据库系统",
+      "oldPath": [
+        "macro-data",
+        "data-management",
+        "vector-databases"
+      ],
+      "proposedPath": [
+        "macro-data",
+        "data-management",
+        "vector-databases"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "QDRANT"
+      ]
+    },
+    {
+      "id": "qdrant",
+      "name": "Qdrant",
+      "oldPath": [
+        "macro-data",
+        "data-management",
+        "vector-databases",
+        "qdrant"
+      ],
+      "proposedPath": [
+        "macro-data",
+        "data-management",
+        "vector-databases",
+        "qdrant"
+      ],
+      "review": "沿用未复核",
+      "basis": null,
+      "counterexample": null,
+      "sourceIds": [
+        "QDRANT"
+      ]
+    },
+    {
+      "id": "macro-math",
+      "name": "数学与统计基础",
+      "oldPath": [
+        "macro-math"
+      ],
+      "proposedPath": [
+        "macro-math"
+      ],
+      "review": "待用户审核",
+      "basis": "共享基础入口。数值方法及其工具可进入，调用矩阵运算的框架不直接纳入。复核数值计算是否应独立。",
+      "counterexample": null,
+      "sourceIds": [
+        "CS2023-MACRO",
+        "CS2023-AREAS"
+      ]
+    },
+    {
+      "id": "macro-algorithms",
+      "name": "计算理论、算法与数据结构",
+      "oldPath": [
+        "macro-algorithms"
+      ],
+      "proposedPath": [
+        "macro-algorithms"
+      ],
+      "review": "待用户审核",
+      "basis": "暂保留组合导航。以抽象求解、复杂度和数据组织为主，不吸收所有使用算法的系统。",
+      "counterexample": null,
+      "sourceIds": [
+        "CS2023-MACRO",
+        "CS2023-AREAS"
+      ]
+    },
+    {
+      "id": "macro-hardware",
+      "name": "硬件与计算机体系结构",
+      "oldPath": [
+        "macro-hardware"
+      ],
+      "proposedPath": [
+        "macro-hardware"
+      ],
+      "review": "待用户审核",
+      "basis": "以物理计算组织为界，使用 GPU 的训练过程不属于处理器架构。",
+      "counterexample": null,
+      "sourceIds": [
+        "CS2023-MACRO",
+        "CS2023-AREAS"
+      ]
+    },
+    {
+      "id": "macro-programs",
+      "name": "编程语言与语言实现",
+      "oldPath": [
+        "macro-programs"
+      ],
+      "proposedPath": [
+        "macro-programs"
+      ],
+      "review": "待用户审核",
+      "basis": "收窄至语言定义、编译解释及语言运行时。以编译器为正例，排除仅执行领域模型的框架。待建代表成员，允许空入口。",
+      "counterexample": null,
+      "sourceIds": [
+        "CS2023-MACRO",
+        "CS2023-AREAS"
+      ]
+    },
+    {
+      "id": "macro-os",
+      "name": "操作系统与计算平台",
+      "oldPath": [
+        "macro-os"
+      ],
+      "proposedPath": [
+        "macro-os"
+      ],
+      "review": "待用户审核",
+      "basis": "按系统资源管理和隔离审查。语言运行时不能仅因管理内存而纳入，平台一词待收窄。",
+      "counterexample": null,
+      "sourceIds": [
+        "CS2023-MACRO",
+        "CS2023-AREAS"
+      ]
+    },
+    {
+      "id": "macro-network",
+      "name": "网络与通信",
+      "oldPath": [
+        "macro-network"
+      ],
+      "proposedPath": [
+        "macro-network"
+      ],
+      "review": "待用户审核",
+      "basis": "协议通信与互联。跨机协调训练不因传输数据成为通信协议。",
+      "counterexample": null,
+      "sourceIds": [
+        "CS2023-MACRO",
+        "CS2023-AREAS"
+      ]
+    },
+    {
+      "id": "macro-parallel",
+      "name": "并行与分布式计算",
+      "oldPath": [
+        "macro-parallel"
+      ],
+      "proposedPath": [
+        "macro-parallel"
+      ],
+      "review": "待用户审核",
+      "basis": "协同计算与状态协调。分布式训练的专用机制与通用并行原语需拆开复核，暂留原路径。",
+      "counterexample": null,
+      "sourceIds": [
+        "CS2023-MACRO",
+        "CS2023-AREAS"
+      ]
+    },
+    {
+      "id": "macro-data",
+      "name": "数据管理与信息检索",
+      "oldPath": [
+        "macro-data"
+      ],
+      "proposedPath": [
+        "macro-data"
+      ],
+      "review": "待用户审核",
+      "basis": "数据管理与信息检索暂作组合导航。检索不从属于数据库。知识图谱与语义网需比较知识表示视角。",
+      "counterexample": null,
+      "sourceIds": [
+        "CS2023-MACRO",
+        "CS2023-AREAS"
+      ]
+    },
+    {
+      "id": "macro-software",
+      "name": "软件工程与应用构建",
+      "oldPath": [
+        "macro-software"
+      ],
+      "proposedPath": [
+        "macro-software"
+      ],
+      "review": "待用户审核",
+      "basis": "软件构建、演进与质量。不能因为可安装或用于开发就接收全部工具库。",
+      "counterexample": null,
+      "sourceIds": [
+        "CS2023-MACRO",
+        "CS2023-AREAS"
+      ]
+    },
+    {
+      "id": "macro-ai",
+      "name": "人工智能",
+      "oldPath": [
+        "macro-ai"
+      ],
+      "proposedPath": [
+        "macro-ai"
+      ],
+      "review": "待用户审核",
+      "basis": "学习、推理等技术体系与专用方法。排除通用数组库。RAG、Agent 的永久聚合资格仍待审。",
+      "counterexample": null,
+      "sourceIds": [
+        "CS2023-MACRO",
+        "CS2023-AREAS"
+      ]
+    },
+    {
+      "id": "macro-graphics",
+      "name": "图形学与可视化",
+      "oldPath": [
+        "macro-graphics"
+      ],
+      "proposedPath": [
+        "macro-graphics"
+      ],
+      "review": "待用户审核",
+      "basis": "图形生成与可视表达。目标检测以理解图像为主，不靠输入图像判归属。",
+      "counterexample": null,
+      "sourceIds": [
+        "CS2023-MACRO",
+        "CS2023-AREAS"
+      ]
+    },
+    {
+      "id": "macro-hci",
+      "name": "人机交互",
+      "oldPath": [
+        "macro-hci"
+      ],
+      "proposedPath": [
+        "macro-hci"
+      ],
+      "review": "待用户审核",
+      "basis": "人与系统交互的设计与评价。拥有用户界面不足以归入。",
+      "counterexample": null,
+      "sourceIds": [
+        "CS2023-MACRO",
+        "CS2023-AREAS"
+      ]
+    },
+    {
+      "id": "macro-security",
+      "name": "安全与隐私",
+      "oldPath": [
+        "macro-security"
+      ],
+      "proposedPath": [
+        "macro-security"
+      ],
+      "review": "待用户审核",
+      "basis": "保护与隐私机制。使用身份验证的普通应用不整体纳入。",
+      "counterexample": null,
+      "sourceIds": [
+        "CS2023-MACRO",
+        "CS2023-AREAS"
+      ]
+    },
+    {
+      "id": "ml-frameworks",
+      "name": "机器学习框架",
+      "oldPath": [],
+      "proposedPath": [
+        "macro-ai",
+        "ml",
+        "ml-frameworks"
+      ],
+      "review": "待用户审核",
+      "basis": "新增类别候选，比较提供模型构建、求导及训练执行能力的通用学习框架",
+      "counterexample": "纯数组库和只负责执行的运行时不凭某一能力纳入。",
+      "sourceIds": [
+        "PTAD",
+        "TFAD"
+      ]
+    }
+  ],
+  "deferred": [
+    "SU060",
+    "engineering",
+    "execution-optimizations",
+    "jax",
+    "torch-compile"
+  ],
+  "macroChecks": {
+    "macro-math": "共享基础入口。数值方法及其工具可进入，调用矩阵运算的框架不直接纳入。复核数值计算是否应独立。",
+    "macro-algorithms": "暂保留组合导航。以抽象求解、复杂度和数据组织为主，不吸收所有使用算法的系统。",
+    "macro-hardware": "以物理计算组织为界，使用 GPU 的训练过程不属于处理器架构。",
+    "macro-programs": "收窄至语言定义、编译解释及语言运行时。以编译器为正例，排除仅执行领域模型的框架。待建代表成员，允许空入口。",
+    "macro-os": "按系统资源管理和隔离审查。语言运行时不能仅因管理内存而纳入，平台一词待收窄。",
+    "macro-network": "协议通信与互联。跨机协调训练不因传输数据成为通信协议。",
+    "macro-parallel": "协同计算与状态协调。分布式训练的专用机制与通用并行原语需拆开复核，暂留原路径。",
+    "macro-data": "数据管理与信息检索暂作组合导航。检索不从属于数据库。知识图谱与语义网需比较知识表示视角。",
+    "macro-software": "软件构建、演进与质量。不能因为可安装或用于开发就接收全部工具库。",
+    "macro-ai": "学习、推理等技术体系与专用方法。排除通用数组库。RAG、Agent 的永久聚合资格仍待审。",
+    "macro-graphics": "图形生成与可视表达。目标检测以理解图像为主，不靠输入图像判归属。",
+    "macro-hci": "人与系统交互的设计与评价。拥有用户界面不足以归入。",
+    "macro-security": "保护与隐私机制。使用身份验证的普通应用不整体纳入。"
+  },
+  "frameworkEvidence": [
+    "https://www.tensorflow.org/",
+    "https://pytorch.org/"
+  ]
+}

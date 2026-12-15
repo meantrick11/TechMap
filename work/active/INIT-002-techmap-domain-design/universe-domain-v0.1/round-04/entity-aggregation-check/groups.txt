@@ -1,0 +1,20 @@
+nn SU015 SU016 SU017 transformer-family gnn neural-ssm rbf-network hopfield-family boltzmann-machine spiking-nets neural-ode
+SU015 mlp-mixer gmlp
+SU016 alexnet vgg inception-family resnet densenet mobilenet-family unet tcn-bai
+inception-family googlenet inception-v3 inception-resnet
+resnet resnext
+mobilenet-family mobilenet-v1 mobilenet-v2 mobilenet-v3
+SU017 SU018 gru bidirectional-rnn neural-reservoir
+SU018 convlstm tree-lstm
+neural-reservoir echo-state liquid-state
+transformer-family encoder-decoder-transformer encoder-transformer decoder-transformer
+encoder-decoder-transformer SU019 longformer-encoder-decoder
+encoder-transformer vit swin longformer-encoder
+decoder-transformer transformer-xl sparse-transformer
+gnn gcn gat graphsage gin ggnn stgcn-yu
+neural-ssm s4 mamba-family
+s4 s4d
+mamba-family mamba mamba-2
+hopfield-family hopfield-classic hopfield-modern
+boltzmann-machine rbm dbm
+spiking-nets sew-resnet spikformer

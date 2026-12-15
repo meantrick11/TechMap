@@ -1,0 +1,64 @@
+{
+  "domain": "计算机全景与局部导航 · 09",
+  "depth": "全景及次级入口，局部示例",
+  "goal": "识别主要技术背景，能区分运行机制、具体实现和多机协作",
+  "contrast": "一个跨机训练任务能否同时是并行和分布式？",
+  "sources": {
+    "cs": "https://csed.acm.org/knowledge-areas/",
+    "os": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+    "net": "https://gaia.cs.umass.edu/kurose_ross/lectures.php",
+    "mit": "https://pdos.csail.mit.edu/6.828/2025/xv6.html",
+    "hw": "https://docs.cloud.google.com/tpu/docs/intro-to-tpu"
+  },
+  "findings": [
+    {
+      "id": "map",
+      "topic": "系统边界",
+      "source": "cs",
+      "question": "并行与分布式各自解决什么？",
+      "required": true
+    },
+    {
+      "id": "os",
+      "topic": "执行与访问",
+      "source": "os",
+      "question": "程序如何请求操作系统读文件？",
+      "required": true
+    },
+    {
+      "id": "xv6",
+      "topic": "系统实现",
+      "source": "mit",
+      "question": "内核与完整教学系统有何区别？",
+      "required": true
+    },
+    {
+      "id": "net",
+      "topic": "网络职责",
+      "source": "net",
+      "question": "路由器和交换机转发什么？",
+      "required": true
+    },
+    {
+      "id": "hw",
+      "topic": "计算设备",
+      "source": "hw",
+      "question": "TPU 为什么放在专用加速器？",
+      "required": true
+    },
+    {
+      "id": "ir",
+      "topic": "数据与检索",
+      "source": "cs",
+      "question": "保存数据和找到相关内容有何不同？",
+      "required": true
+    },
+    {
+      "id": "more",
+      "topic": "专用平台",
+      "source": "cs",
+      "question": "嵌入式是否值得独立区域？",
+      "required": false
+    }
+  ]
+}

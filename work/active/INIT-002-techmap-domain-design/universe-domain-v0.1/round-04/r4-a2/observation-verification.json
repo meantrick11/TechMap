@@ -1,0 +1,38 @@
+{
+  "checks": [
+    {
+      "check": "macro_frontier_13_plus_one_unplaced",
+      "pass": true
+    },
+    {
+      "check": "empty_macros_have_no_placeholder_children",
+      "pass": true
+    },
+    {
+      "check": "generic_recursive_replacement_two_independent_branches",
+      "pass": true
+    },
+    {
+      "check": "all_relation_projections_trace_exactly_once_to_original_facts",
+      "pass": true
+    },
+    {
+      "check": "whole_endpoint_stays_context_not_child_fanout",
+      "pass": true
+    },
+    {
+      "check": "collapse_restores_whole",
+      "pass": true
+    },
+    {
+      "check": "topic_target_persists_through_projection",
+      "pass": true
+    },
+    {
+      "check": "observation_does_not_mutate_domain",
+      "pass": true
+    }
+  ],
+  "count": 8,
+  "status": "pass"
+}

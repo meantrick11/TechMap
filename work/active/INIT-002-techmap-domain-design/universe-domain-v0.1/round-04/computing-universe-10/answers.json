@@ -1,0 +1,116 @@
+[
+  {
+    "id": "ds",
+    "status": "covered",
+    "reason": "结构入口同屏，树的变体继续在家族内展开。",
+    "evidence": [
+      {
+        "type": "group",
+        "id": "data-structures",
+        "children": [
+          "array",
+          "linked-list",
+          "tree"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "adt",
+    "status": "covered",
+    "reason": "栈的行为与实现可分开检查。",
+    "evidence": [
+      {
+        "type": "card",
+        "id": "data-structures",
+        "quote": "都能实现"
+      }
+    ]
+  },
+  {
+    "id": "ir",
+    "status": "covered",
+    "reason": "候选定位、打分与重排按职责说明。",
+    "evidence": [
+      {
+        "type": "group",
+        "id": "ir",
+        "children": [
+          "SU046",
+          "SU048",
+          "reranking"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "eval",
+    "status": "covered",
+    "reason": "用增加无关文档检验两个分母。",
+    "evidence": [
+      {
+        "type": "card",
+        "id": "ir-evaluation",
+        "quote": "降低查准率"
+      }
+    ]
+  },
+  {
+    "id": "os",
+    "status": "covered",
+    "reason": "独立的实例区与执行机制分开。",
+    "evidence": [
+      {
+        "type": "group",
+        "id": "macro-os",
+        "children": [
+          "os-kernels",
+          "xv6",
+          "cpu-scheduling"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lang",
+    "status": "covered",
+    "reason": "编译器与编译基础设施分别定位。",
+    "evidence": [
+      {
+        "type": "card",
+        "id": "macro-programs",
+        "quote": "可复用的组件"
+      }
+    ]
+  },
+  {
+    "id": "db",
+    "status": "covered",
+    "reason": "系统与存储引擎是独立入口。",
+    "evidence": [
+      {
+        "type": "group",
+        "id": "data-management",
+        "children": [
+          "dbms",
+          "storage-engines"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "txn",
+    "status": "covered",
+    "reason": "区分并发可见性与重启恢复。",
+    "evidence": [
+      {
+        "type": "group",
+        "id": "dbms",
+        "children": [
+          "transaction-isolation",
+          "crash-recovery"
+        ]
+      }
+    ]
+  }
+]

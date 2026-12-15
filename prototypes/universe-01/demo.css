@@ -1,450 +1,633 @@
-:root {
-  color-scheme: dark;
-  --bg: #05070f;
-  --panel: rgba(8, 12, 24, 0.86);
-  --border: rgba(120, 150, 220, 0.24);
-  --text: #e8eeff;
-  --muted: #91a3c7;
-  --accent: #7fa4ff;
-  --candidate-bg: rgba(255, 196, 82, 0.16);
-  --candidate-text: #ffd27a;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html,
-body {
-  height: 100%;
-}
-
-body {
-  margin: 0;
-  overflow: hidden;
-  background: var(--bg);
-  color: var(--text);
-  font-family:
-    system-ui,
-    -apple-system,
-    "Segoe UI",
-    "Microsoft YaHei",
-    sans-serif;
-  line-height: 1.55;
-}
-
-#scene-container {
-  position: fixed;
-  inset: 0;
-}
-
-#scene-container canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.demo-header,
-.inspector,
-.legend,
-.reset-button {
-  backdrop-filter: blur(14px);
-}
-
-.demo-header {
-  position: fixed;
-  top: 24px;
-  left: 24px;
-  z-index: 10;
-  width: min(560px, calc(100vw - 48px));
-  padding: 20px 22px;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
-}
-
-.header-top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.eyebrow {
-  margin: 0 0 4px;
-  color: var(--accent);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-h1 {
-  margin: 0;
-  font-size: 28px;
-  line-height: 1.2;
-}
-
-.lede {
-  margin: 10px 0 0;
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.hint-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-  align-items: center;
-  margin-top: 12px;
-  color: #a8bce2;
-  font-size: 12px;
-}
-
-.breadcrumb {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  margin-top: 12px;
-  padding: 8px 10px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 8px;
-  font-size: 12px;
-}
-
-.crumb-button {
-  padding: 0;
-  background: transparent;
-  border: 0;
-  color: var(--accent);
-  font: inherit;
-  cursor: pointer;
-}
-
-.crumb-button:hover {
-  text-decoration: underline;
-}
-
-.crumb-current {
-  color: #e8eeff;
-  font-weight: 600;
-}
-
-.crumb-sep {
-  color: #5f7298;
-}
-
-.hint-row a {
-  color: var(--accent);
-  text-decoration: none;
-}
-
-.hint-row a:hover {
-  text-decoration: underline;
-}
-
-.badge {
-  display: inline-block;
-  padding: 3px 9px;
-  border-radius: 999px;
-  font-size: 11px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.badge-candidate {
-  background: var(--candidate-bg);
-  color: var(--candidate-text);
-}
-
-.badge-approved {
-  background: rgba(82, 220, 140, 0.16);
-  color: #7dffb0;
-}
-
-.inspector {
-  position: fixed;
-  top: 24px;
-  right: 24px;
-  z-index: 10;
-  width: 370px;
-  max-height: calc(100vh - 48px);
-  overflow: auto;
-  padding: 20px;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
-}
-
-.inspector-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.inspector h2 {
-  margin: 0;
-  font-size: 22px;
-  line-height: 1.25;
-}
-
-.muted {
-  color: var(--muted);
-}
-
-.small {
-  font-size: 12px;
-}
-
-.mini-stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 14px 0;
-}
-
-.mini-stats span {
-  padding: 5px 10px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 999px;
-  color: #b9c8e8;
-  font-size: 12px;
-}
-
-.kv {
-  display: grid;
-  grid-template-columns: 86px 1fr;
-  gap: 10px;
-  padding: 8px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-}
-
-.kv-label {
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.kv-value {
-  font-size: 13px;
-  overflow-wrap: anywhere;
-}
-
-.detail-block {
-  margin-top: 16px;
-}
-
-.detail-block h3 {
-  margin: 0 0 8px;
-  color: var(--accent);
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.detail-list {
-  margin: 0;
-  padding-left: 18px;
-  color: #c7d4ee;
-  font-size: 13px;
-}
-
-.detail-list li {
-  margin-bottom: 6px;
-}
-
-.relation-item {
-  margin-bottom: 10px;
-  padding: 10px 12px;
-  background: rgba(255, 255, 255, 0.045);
-  border-left: 2px solid #4cc9f0;
-  border-radius: 8px;
-}
-
-.relation-item p {
-  margin: 0;
-}
-
-.relation-direction {
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.relation-meta {
-  margin-top: 3px !important;
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.relation-explanation {
-  margin-top: 6px !important;
-  color: #c7d4ee;
-  font-size: 12px;
-}
-
-.legend {
-  position: fixed;
-  bottom: 24px;
-  left: 24px;
-  z-index: 10;
-  width: 360px;
-  padding: 14px 16px;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  color: #b9c8e8;
-  font-size: 12px;
-}
-
-.legend-title {
-  margin: 0 0 8px;
-  color: var(--accent);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.legend-row {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  margin-bottom: 5px;
-}
-
-.swatch {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--swatch, #8fa7ff);
-  box-shadow: 0 0 8px var(--swatch, #8fa7ff);
-}
-
-.swatch.dashed {
-  width: 18px;
-  height: 0;
-  border-top: 2px dashed #6b7a99;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-}
-
-.swatch.line {
-  width: 18px;
-  height: 0;
-  border-top: 2px dotted #4cc9f0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-}
-
-.cluster-dot {
-  display: inline-block;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(124, 157, 255, 0.95), rgba(124, 157, 255, 0.05));
-  box-shadow: 0 0 12px rgba(124, 157, 255, 0.65);
-}
-
-.legend-note {
-  margin: 8px 0 0;
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.reset-button {
-  position: fixed;
-  right: 24px;
-  bottom: 24px;
-  z-index: 10;
-  padding: 10px 16px;
-  background: #2457c5;
-  border: 1px solid #5f8cff;
-  border-radius: 9px;
-  color: #fff;
-  font: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.reset-button:hover {
-  background: #2f67df;
-}
-
-.loading {
-  position: fixed;
-  inset: 0;
-  z-index: 20;
-  display: grid;
-  place-items: center;
-  background: var(--bg);
-  color: var(--muted);
-}
-
-.error {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  z-index: 30;
-  width: min(560px, calc(100vw - 32px));
-  padding: 24px;
-  transform: translate(-50%, -50%);
-  background: #2a1015;
-  border: 1px solid #7a2b38;
-  border-radius: 14px;
-}
-
-.error h1 {
-  font-size: 22px;
-}
-
-[hidden] {
-  display: none !important;
-}
-
-code {
-  padding: 1px 5px;
-  background: rgba(255, 255, 255, 0.08);
-  border-radius: 4px;
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-  font-size: 12px;
-}
-
-@media (max-width: 980px) {
-  .demo-header {
-    top: 12px;
-    left: 12px;
-    width: calc(100vw - 24px);
-    padding: 16px;
-  }
-
-  .inspector {
-    top: auto;
-    right: 12px;
-    bottom: 12px;
-    left: 12px;
-    width: auto;
-    max-height: 42vh;
-  }
-
-  .legend {
-    display: none;
-  }
-
-  .reset-button {
-    bottom: calc(42vh + 20px);
-    right: 12px;
-  }
-
-  h1 {
-    font-size: 22px;
-  }
-}
+:root{
+  color-scheme:dark;
+  --bg:#090f18;
+  --line:#223044;
+  --text:#e0e8f1;
+  --muted:#8593a6;
+  --accent:#89ddc7;
+  font-family:Inter,"Microsoft YaHei",system-ui,sans-serif}
+  *{
+    box-sizing:border-box}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--text);
+      font-size:13px}
+      button,input,select{
+        font:inherit}
+        button{
+          cursor:pointer;
+          color:inherit;
+          border:0;
+          background:none}
+          a{
+            color:inherit;
+            text-decoration:none}
+            button:focus-visible,a:focus-visible{
+              outline:2px solid var(--accent);
+              outline-offset:3px}
+              button:disabled{
+                opacity:.3;
+                cursor:default}
+                [hidden]{
+                  display:none!important}
+                  hr{
+                    border:0;
+                    border-top:1px solid var(--line);
+                    margin:23px 8px}
+                    .topbar{
+                      height:78px;
+                      display:flex;
+                      align-items:center;
+                      justify-content:space-between;
+                      padding:0 25px;
+                      border-bottom:1px solid var(--line);
+                      gap:25px;
+                      background:#0b111c}
+                      .brand{
+                        display:flex;
+                        align-items:center;
+                        gap:12px;
+                        font-size:21px;
+                        letter-spacing:-.7px;
+                        font-weight:650;
+                        min-width:180px}
+                        .brand small{
+                          display:block;
+                          color:var(--muted);
+                          font-size:10px;
+                          letter-spacing:2px;
+                          margin-top:4px;
+                          font-weight:400}
+                          .brand b{
+                            border:1px solid #4a807a;
+                            width:38px;
+                            height:38px;
+                            display:grid;
+                            place-items:center;
+                            border-radius:50%;
+                            color:var(--accent);
+                            font-size:24px;
+                            font-weight:400}
+                            .search-wrap{
+                              position:relative;
+                              width:440px;
+                              max-width:42vw;
+                              display:flex;
+                              align-items:center;
+                              border:1px solid #2b394b;
+                              border-radius:9px;
+                              background:#111a28;
+                              height:42px}
+                              .search-wrap>span{
+                                font-size:25px;
+                                margin:0 13px;
+                                color:#a7b5c7}
+                                .search-wrap input{
+                                  background:none;
+                                  border:0;
+                                  outline:0;
+                                  color:var(--text);
+                                  width:100%;
+                                  font-size:12px}
+                                  .search-wrap input::placeholder{
+                                    color:#748397}
+                                    kbd{
+                                      border:1px solid #354255;
+                                      padding:1px 6px;
+                                      border-radius:4px;
+                                      margin:0 12px;
+                                      color:#8394aa}
+                                      .top-actions{
+                                        font-size:11px;
+                                        color:#9ba9b9;
+                                        white-space:nowrap}
+                                        .top-actions a{
+                                          margin-left:17px;
+                                          color:#bdc9d8}
+                                          .workspace{
+                                            height:calc(100dvh - 123px);
+                                            display:grid;
+                                            grid-template-columns:208px minmax(0,1fr) 320px}
+                                            .sidebar{
+                                              background:#0c131e;
+                                              border-right:1px solid var(--line);
+                                              padding:28px 16px;
+                                              display:flex;
+                                              flex-direction:column;
+                                              overflow:auto}
+                                              .nav-heading{
+                                                color:#99a7b9;
+                                                font-size:11px;
+                                                display:flex;
+                                                justify-content:space-between;
+                                                padding:0 8px 15px;
+                                                letter-spacing:1px}
+                                                .nav-heading small{
+                                                  font-size:9px;
+                                                  color:#4b5d74;
+                                                  letter-spacing:1.3px}
+                                                  .nav-item{
+                                                    width:100%;
+                                                    padding:13px 12px;
+                                                    display:flex;
+                                                    gap:10px;
+                                                    align-items:center;
+                                                    text-align:left;
+                                                    border-radius:6px;
+                                                    color:#a1afc2;
+                                                    margin:2px 0}
+                                                    .nav-item.active{
+                                                      background:#16302f;
+                                                      color:#a7e8d9}
+                                                      .nav-item:hover{
+                                                        background:#182431}
+                                                        .dot{
+                                                          width:7px;
+                                                          height:7px;
+                                                          border:1px solid var(--color);
+                                                          border-radius:50%;
+                                                          flex-shrink:0}
+                                                          .active .dot{
+                                                            background:var(--color)}
+                                                            .chevron{
+                                                              margin-left:auto;
+                                                              color:#536478}
+                                                              .concept-item{
+                                                                display:flex;
+                                                                justify-content:space-between;
+                                                                width:100%;
+                                                                padding:11px 12px;
+                                                                text-align:left;
+                                                                color:#a5b1c1;
+                                                                border-radius:6px}
+                                                                .concept-item small{
+                                                                  font-size:10px;
+                                                                  color:#7a8fa5}
+                                                                  .concept-item:hover{
+                                                                    background:#162333;
+                                                                    color:#eee}
+                                                                    .sidebar-bottom{
+                                                                      margin-top:auto;
+                                                                      padding:32px 8px 0;
+                                                                      color:#73869d;
+                                                                      font-size:11px;
+                                                                      line-height:1.8}
+                                                                      .sidebar-bottom small{
+                                                                        display:block;
+                                                                        color:#637890;
+                                                                        font-size:10px}
+                                                                        .map-area{
+                                                                          position:relative;
+                                                                          overflow:hidden;
+                                                                          background:radial-gradient(ellipse at 48% 48%,#14232d 0%,#0a111b 63%,#090f18 100%)}
+                                                                          .map-heading{
+                                                                            position:absolute;
+                                                                            top:25px;
+                                                                            left:28px;
+                                                                            right:20px;
+                                                                            z-index:2;
+                                                                            pointer-events:none}
+                                                                            .map-heading button{
+                                                                              pointer-events:auto}
+                                                                              #breadcrumb{
+                                                                                color:#72869d;
+                                                                                display:flex;
+                                                                                align-items:center;
+                                                                                gap:7px;
+                                                                                font-size:11px;
+                                                                                height:22px}
+                                                                                #breadcrumb button{
+                                                                                  color:#8e9eb1;
+                                                                                  padding:0}
+                                                                                  #breadcrumb button:hover{
+                                                                                    color:var(--accent)}
+                                                                                    h1{
+                                                                                      font-size:25px;
+                                                                                      font-weight:500;
+                                                                                      letter-spacing:-.7px;
+                                                                                      margin:12px 0 8px}
+                                                                                      #view-subtitle{
+                                                                                        color:#8497ab;
+                                                                                        font-size:12px;
+                                                                                        line-height:1.8;
+                                                                                        margin:0;
+                                                                                        max-width:480px}
+                                                                                        #scene-container{
+                                                                                          position:absolute;
+                                                                                          inset:125px 8px 52px}
+                                                                                          #scene-container canvas{
+                                                                                            display:block;
+                                                                                            position:absolute;
+                                                                                            inset:0;
+                                                                                            outline:0}
+                                                                                            .node-layer{
+                                                                                              position:absolute;
+                                                                                              inset:0;
+                                                                                              pointer-events:none;
+                                                                                              overflow:hidden}
+                                                                                              .map-node{
+                                                                                                position:absolute;
+                                                                                                transform:translate(-50%,-50%);
+                                                                                                pointer-events:auto;
+                                                                                                display:flex;
+                                                                                                align-items:center;
+                                                                                                flex-direction:column;
+                                                                                                gap:5px;
+                                                                                                white-space:nowrap;
+                                                                                                padding:10px;
+                                                                                                border-radius:9px;
+                                                                                                text-shadow:0 2px 5px #000}
+                                                                                                .map-node:hover{
+                                                                                                  background:#182738ad}
+                                                                                                  .map-node.region .node-symbol{
+                                                                                                    height:43px;
+                                                                                                    width:43px;
+                                                                                                    border-radius:100%;
+                                                                                                    background:radial-gradient(circle at 35% 30%,var(--color),#111d2a 63%);
+                                                                                                    box-shadow:0 0 0 1px color-mix(in srgb,var(--color) 30%,transparent),0 0 25px color-mix(in srgb,var(--color) 18%,transparent);
+                                                                                                    margin-bottom:7px;
+                                                                                                    position:relative}
+                                                                                                    .map-node.region .node-symbol:after{
+                                                                                                      content:"";
+                                                                                                      position:absolute;
+                                                                                                      inset:-9px;
+                                                                                                      border:1px solid color-mix(in srgb,var(--color) 24%,transparent);
+                                                                                                      border-radius:50%;
+                                                                                                      transform:rotate(-24deg) scaleX(1.45)}
+                                                                                                      .map-node.region.featured .node-symbol{
+                                                                                                        width:66px;
+                                                                                                        height:66px}
+                                                                                                        .node-name{
+                                                                                                          font-size:14px;
+                                                                                                          font-weight:500;
+                                                                                                          color:#d8e4f1}
+                                                                                                          .featured .node-name{
+                                                                                                            font-size:19px;
+                                                                                                            color:#adf1df}
+                                                                                                            .node-sub{
+                                                                                                              font-size:10px;
+                                                                                                              max-width:145px;
+                                                                                                              color:#93a7be;
+                                                                                                              white-space:normal;
+                                                                                                              line-height:1.6;
+                                                                                                              text-align:center}
+                                                                                                              .map-node.entity .node-symbol{
+                                                                                                                width:12px;
+                                                                                                                height:12px;
+                                                                                                                border:2px solid var(--color);
+                                                                                                                background:#142b31;
+                                                                                                                border-radius:50%;
+                                                                                                                box-shadow:0 0 13px var(--color);
+                                                                                                                margin-bottom:8px}
+                                                                                                                .map-node.entity .node-name{
+                                                                                                                  font-size:13px}
+                                                                                                                  .map-node.selected{
+                                                                                                                    background:#183431bd;
+                                                                                                                    outline:1px solid #5a9c8870}
+                                                                                                                    .edge-label{
+                                                                                                                      position:absolute;
+                                                                                                                      transform:translate(-50%,-50%);
+                                                                                                                      pointer-events:auto;
+                                                                                                                      color:#9ec8c5;
+                                                                                                                      background:#101e29ed;
+                                                                                                                      border:1px solid #315052;
+                                                                                                                      border-radius:20px;
+                                                                                                                      padding:5px 9px;
+                                                                                                                      font-size:10px;
+                                                                                                                      white-space:nowrap}
+                                                                                                                      .edge-label:hover{
+                                                                                                                        color:white;
+                                                                                                                        border-color:#79c6b2}
+                                                                                                                        .map-controls{
+                                                                                                                          position:absolute;
+                                                                                                                          left:24px;
+                                                                                                                          bottom:27px;
+                                                                                                                          display:flex;
+                                                                                                                          background:#101b29;
+                                                                                                                          border:1px solid #28394d;
+                                                                                                                          border-radius:7px;
+                                                                                                                          padding:3px;
+                                                                                                                          z-index:3}
+                                                                                                                          .map-controls button{
+                                                                                                                            width:31px;
+                                                                                                                            height:30px;
+                                                                                                                            font-size:19px;
+                                                                                                                            color:#9aadc5;
+                                                                                                                            border-radius:4px}
+                                                                                                                            .map-controls button:hover{
+                                                                                                                              background:#26384c;
+                                                                                                                              color:#fff}
+                                                                                                                              .map-footer{
+                                                                                                                                position:absolute;
+                                                                                                                                bottom:8px;
+                                                                                                                                left:24px;
+                                                                                                                                right:20px;
+                                                                                                                                display:flex;
+                                                                                                                                justify-content:space-between;
+                                                                                                                                color:#71859e;
+                                                                                                                                font-size:9px;
+                                                                                                                                gap:15px}
+                                                                                                                                .inspector{
+                                                                                                                                  border-left:1px solid var(--line);
+                                                                                                                                  background:#0d1521;
+                                                                                                                                  padding:27px 24px;
+                                                                                                                                  overflow-y:auto;
+                                                                                                                                  scrollbar-width:thin;
+                                                                                                                                  scrollbar-color:#304054 transparent}
+                                                                                                                                  .section-kicker{
+                                                                                                                                    font-size:10px;
+                                                                                                                                    color:var(--accent);
+                                                                                                                                    letter-spacing:2px;
+                                                                                                                                    margin:0 0 12px}
+                                                                                                                                    .inspector h2{
+                                                                                                                                      font-size:25px;
+                                                                                                                                      font-weight:500;
+                                                                                                                                      letter-spacing:-.7px;
+                                                                                                                                      margin:0 0 12px}
+                                                                                                                                      .inspector h3{
+                                                                                                                                        font-size:12px;
+                                                                                                                                        font-weight:500;
+                                                                                                                                        color:#c6d3e1;
+                                                                                                                                        margin:25px 0 12px}
+                                                                                                                                        .body-copy{
+                                                                                                                                          color:#9eafc3;
+                                                                                                                                          font-size:12px;
+                                                                                                                                          line-height:1.95;
+                                                                                                                                          margin:12px 0}
+                                                                                                                                          .section-rule{
+                                                                                                                                            height:1px;
+                                                                                                                                            background:var(--line);
+                                                                                                                                            margin:23px 0}
+                                                                                                                                            .pill{
+                                                                                                                                              display:inline-block;
+                                                                                                                                              border:1px solid #2d4652;
+                                                                                                                                              color:#8fb4bc;
+                                                                                                                                              padding:4px 8px;
+                                                                                                                                              border-radius:4px;
+                                                                                                                                              font-size:10px}
+                                                                                                                                              .intro-orbit{
+                                                                                                                                                height:115px;
+                                                                                                                                                display:grid;
+                                                                                                                                                place-items:center;
+                                                                                                                                                margin:5px 0 15px;
+                                                                                                                                                background:radial-gradient(ellipse,#1d4c4940,transparent 70%);
+                                                                                                                                                font-size:70px;
+                                                                                                                                                color:#75b7a6}
+                                                                                                                                                .start-button{
+                                                                                                                                                  display:flex;
+                                                                                                                                                  justify-content:space-between;
+                                                                                                                                                  align-items:center;
+                                                                                                                                                  width:100%;
+                                                                                                                                                  padding:13px 15px;
+                                                                                                                                                  border-radius:7px;
+                                                                                                                                                  margin:17px 0;
+                                                                                                                                                  background:#9ce3cf;
+                                                                                                                                                  color:#122b28;
+                                                                                                                                                  font-size:12px;
+                                                                                                                                                  font-weight:600}
+                                                                                                                                                  .start-button:hover{
+                                                                                                                                                    background:#c1f2e5}
+                                                                                                                                                    .entry-button{
+                                                                                                                                                      width:100%;
+                                                                                                                                                      text-align:left;
+                                                                                                                                                      border:1px solid #26374a;
+                                                                                                                                                      border-radius:7px;
+                                                                                                                                                      padding:12px;
+                                                                                                                                                      margin:7px 0;
+                                                                                                                                                      display:flex;
+                                                                                                                                                      justify-content:space-between;
+                                                                                                                                                      align-items:center;
+                                                                                                                                                      background:#111e2b;
+                                                                                                                                                      color:#c9d7e6;
+                                                                                                                                                      gap:12px}
+                                                                                                                                                      .entry-button small{
+                                                                                                                                                        display:block;
+                                                                                                                                                        color:#8da0b6;
+                                                                                                                                                        font-size:10px;
+                                                                                                                                                        margin-top:5px;
+                                                                                                                                                        line-height:1.7}
+                                                                                                                                                        .entry-button:hover{
+                                                                                                                                                          background:#1a2d3c;
+                                                                                                                                                          border-color:#4d8078}
+                                                                                                                                                          .relation-item{
+                                                                                                                                                            border-left:2px solid #69bda8;
+                                                                                                                                                            padding:8px 0 8px 11px;
+                                                                                                                                                            margin:14px 0}
+                                                                                                                                                            .relation-item button{
+                                                                                                                                                              padding:0;
+                                                                                                                                                              text-align:left;
+                                                                                                                                                              line-height:1.7;
+                                                                                                                                                              font-size:12px;
+                                                                                                                                                              color:#c6e1dc}
+                                                                                                                                                              .relation-item small{
+                                                                                                                                                                display:block;
+                                                                                                                                                                color:#8ea1b7;
+                                                                                                                                                                line-height:1.8;
+                                                                                                                                                                font-size:10px;
+                                                                                                                                                                margin-top:5px}
+                                                                                                                                                                .note{
+                                                                                                                                                                  font-size:10px;
+                                                                                                                                                                  color:#8ea2b9;
+                                                                                                                                                                  line-height:1.9;
+                                                                                                                                                                  background:#121f2b;
+                                                                                                                                                                  border-radius:6px;
+                                                                                                                                                                  padding:12px;
+                                                                                                                                                                  margin-top:20px}
+                                                                                                                                                                  .step{
+                                                                                                                                                                    display:grid;
+                                                                                                                                                                    grid-template-columns:24px 1fr;
+                                                                                                                                                                    gap:11px;
+                                                                                                                                                                    margin:18px 0}
+                                                                                                                                                                    .step-number{
+                                                                                                                                                                      width:23px;
+                                                                                                                                                                      height:23px;
+                                                                                                                                                                      border:1px solid #41675f;
+                                                                                                                                                                      border-radius:50%;
+                                                                                                                                                                      display:grid;
+                                                                                                                                                                      place-items:center;
+                                                                                                                                                                      color:#94caba;
+                                                                                                                                                                      font-size:10px}
+                                                                                                                                                                      .step h4{
+                                                                                                                                                                        font-size:12px;
+                                                                                                                                                                        font-weight:500;
+                                                                                                                                                                        margin:1px 0 6px}
+                                                                                                                                                                        .step p{
+                                                                                                                                                                          font-size:11px;
+                                                                                                                                                                          line-height:1.9;
+                                                                                                                                                                          color:#91a7bf;
+                                                                                                                                                                          margin:0}
+                                                                                                                                                                          .link-button{
+                                                                                                                                                                            color:#90d7c4;
+                                                                                                                                                                            margin-top:8px;
+                                                                                                                                                                            padding:0;
+                                                                                                                                                                            font-size:11px}
+                                                                                                                                                                            .bottom-bar{
+                                                                                                                                                                              height:45px;
+                                                                                                                                                                              display:flex;
+                                                                                                                                                                              align-items:center;
+                                                                                                                                                                              justify-content:space-between;
+                                                                                                                                                                              padding:0 22px;
+                                                                                                                                                                              border-top:1px solid var(--line);
+                                                                                                                                                                              color:#8495ab;
+                                                                                                                                                                              font-size:11px;
+                                                                                                                                                                              background:#0b131f}
+                                                                                                                                                                              .relation-controls{
+                                                                                                                                                                                display:flex;
+                                                                                                                                                                                gap:20px;
+                                                                                                                                                                                align-items:center}
+                                                                                                                                                                                input[type=checkbox]{
+                                                                                                                                                                                  accent-color:var(--accent);
+                                                                                                                                                                                  vertical-align:middle;
+                                                                                                                                                                                  margin-right:6px}
+                                                                                                                                                                                  select{
+                                                                                                                                                                                    background:#111e2b;
+                                                                                                                                                                                    border:1px solid #2b3c50;
+                                                                                                                                                                                    border-radius:4px;
+                                                                                                                                                                                    padding:5px 7px;
+                                                                                                                                                                                    color:#a5b7ca;
+                                                                                                                                                                                    font-size:11px}
+                                                                                                                                                                                    #search-results{
+                                                                                                                                                                                      position:absolute;
+                                                                                                                                                                                      z-index:20;
+                                                                                                                                                                                      top:49px;
+                                                                                                                                                                                      left:0;
+                                                                                                                                                                                      right:0;
+                                                                                                                                                                                      background:#142130;
+                                                                                                                                                                                      border:1px solid #34485e;
+                                                                                                                                                                                      box-shadow:0 20px 40px #0009;
+                                                                                                                                                                                      border-radius:8px;
+                                                                                                                                                                                      max-height:370px;
+                                                                                                                                                                                      overflow:auto;
+                                                                                                                                                                                      padding:7px}
+                                                                                                                                                                                      .search-result{
+                                                                                                                                                                                        width:100%;
+                                                                                                                                                                                        display:flex;
+                                                                                                                                                                                        align-items:center;
+                                                                                                                                                                                        justify-content:space-between;
+                                                                                                                                                                                        padding:12px;
+                                                                                                                                                                                        border-radius:4px;
+                                                                                                                                                                                        text-align:left}
+                                                                                                                                                                                        .search-result:hover,.search-result:focus{
+                                                                                                                                                                                          background:#25423f;
+                                                                                                                                                                                          color:#b9f3de}
+                                                                                                                                                                                          .search-result small{
+                                                                                                                                                                                            font-size:10px;
+                                                                                                                                                                                            color:#849bb1;
+                                                                                                                                                                                            margin-left:10px}
+                                                                                                                                                                                            .search-empty{
+                                                                                                                                                                                              padding:15px;
+                                                                                                                                                                                              color:#9bafc4}
+                                                                                                                                                                                              .sample-image{
+                                                                                                                                                                                                width:100%;
+                                                                                                                                                                                                height:132px;
+                                                                                                                                                                                                background:#152638;
+                                                                                                                                                                                                border:1px solid #2c4355;
+                                                                                                                                                                                                border-radius:7px;
+                                                                                                                                                                                                margin:10px 0}
+                                                                                                                                                                                                .caption{
+                                                                                                                                                                                                  font-size:10px;
+                                                                                                                                                                                                  color:#89a2b6}
+                                                                                                                                                                                                  #error{
+                                                                                                                                                                                                    position:fixed;
+                                                                                                                                                                                                    z-index:100;
+                                                                                                                                                                                                    bottom:55px;
+                                                                                                                                                                                                    left:20px;
+                                                                                                                                                                                                    right:20px;
+                                                                                                                                                                                                    background:#512c2c;
+                                                                                                                                                                                                    padding:18px;
+                                                                                                                                                                                                    border-radius:7px}
+                                                                                                                                                                                                    #empty-state{
+                                                                                                                                                                                                      position:absolute;
+                                                                                                                                                                                                      inset:43% 20px auto;
+                                                                                                                                                                                                      text-align:center;
+                                                                                                                                                                                                      color:#9cb1c5;
+                                                                                                                                                                                                      line-height:2}
+                                                                                                                                                                                                      .map-node.region .node-name{
+                                                                                                                                                                                                        max-width:140px;
+                                                                                                                                                                                                        white-space:normal;
+                                                                                                                                                                                                        line-height:1.6;
+                                                                                                                                                                                                        text-align:center}
+                                                                                                                                                                                                        @media(min-width:1600px){
+                                                                                                                                                                                                          .workspace{
+                                                                                                                                                                                                            grid-template-columns:235px minmax(0,1fr) 360px}
+                                                                                                                                                                                                            .inspector{
+                                                                                                                                                                                                              padding:32px}
+                                                                                                                                                                                                              .sidebar{
+                                                                                                                                                                                                                padding:30px 22px}
+                                                                                                                                                                                                              }
+                                                                                                                                                                                                              @media(max-width:1100px){
+                                                                                                                                                                                                                .workspace{
+                                                                                                                                                                                                                  grid-template-columns:165px minmax(0,1fr) 280px}
+                                                                                                                                                                                                                  .topbar{
+                                                                                                                                                                                                                    padding:0 16px;
+                                                                                                                                                                                                                    gap:16px}
+                                                                                                                                                                                                                    .top-actions a{
+                                                                                                                                                                                                                      display:none}
+                                                                                                                                                                                                                      .top-actions{
+                                                                                                                                                                                                                        font-size:10px}
+                                                                                                                                                                                                                        .sidebar{
+                                                                                                                                                                                                                          padding:24px 8px}
+                                                                                                                                                                                                                          .inspector{
+                                                                                                                                                                                                                            padding:22px 18px}
+                                                                                                                                                                                                                            .nav-item{
+                                                                                                                                                                                                                              padding:12px 9px}
+                                                                                                                                                                                                                              .map-heading{
+                                                                                                                                                                                                                                left:20px}
+                                                                                                                                                                                                                                h1{
+                                                                                                                                                                                                                                  font-size:22px}
+                                                                                                                                                                                                                                }
+                                                                                                                                                                                                                                @media(max-width:760px){
+                                                                                                                                                                                                                                  .topbar{
+                                                                                                                                                                                                                                    height:68px}
+                                                                                                                                                                                                                                    .brand{
+                                                                                                                                                                                                                                      min-width:auto;
+                                                                                                                                                                                                                                      font-size:16px}
+                                                                                                                                                                                                                                      .brand small,.brand b,.top-actions{
+                                                                                                                                                                                                                                        display:none}
+                                                                                                                                                                                                                                        .search-wrap{
+                                                                                                                                                                                                                                          max-width:none;
+                                                                                                                                                                                                                                          width:70%;
+                                                                                                                                                                                                                                          height:38px}
+                                                                                                                                                                                                                                          .workspace{
+                                                                                                                                                                                                                                            height:calc(100dvh - 113px);
+                                                                                                                                                                                                                                            grid-template-columns:1fr;
+                                                                                                                                                                                                                                            grid-template-rows:minmax(360px,55%) 1fr;
+                                                                                                                                                                                                                                            overflow:auto}
+                                                                                                                                                                                                                                            .sidebar{
+                                                                                                                                                                                                                                              display:none}
+                                                                                                                                                                                                                                              .inspector{
+                                                                                                                                                                                                                                                border-left:0;
+                                                                                                                                                                                                                                                border-top:1px solid var(--line);
+                                                                                                                                                                                                                                                padding:20px}
+                                                                                                                                                                                                                                                .map-area{
+                                                                                                                                                                                                                                                  min-height:360px}
+                                                                                                                                                                                                                                                  .map-heading{
+                                                                                                                                                                                                                                                    top:12px}
+                                                                                                                                                                                                                                                    #scene-container{
+                                                                                                                                                                                                                                                      inset:100px 0 45px}
+                                                                                                                                                                                                                                                      h1{
+                                                                                                                                                                                                                                                        font-size:20px;
+                                                                                                                                                                                                                                                        margin:5px 0}
+                                                                                                                                                                                                                                                        #view-subtitle{
+                                                                                                                                                                                                                                                          font-size:11px}
+                                                                                                                                                                                                                                                          .bottom-bar{
+                                                                                                                                                                                                                                                            padding:0 10px}
+                                                                                                                                                                                                                                                            .bottom-bar>div:first-child{
+                                                                                                                                                                                                                                                              display:none}
+                                                                                                                                                                                                                                                              .map-node.region .node-symbol{
+                                                                                                                                                                                                                                                                width:28px;
+                                                                                                                                                                                                                                                                height:28px}
+                                                                                                                                                                                                                                                                .map-node.region.featured .node-symbol{
+                                                                                                                                                                                                                                                                  width:40px;
+                                                                                                                                                                                                                                                                  height:40px}
+                                                                                                                                                                                                                                                                  .node-name,.map-node.entity .node-name{
+                                                                                                                                                                                                                                                                    font-size:11px}
+                                                                                                                                                                                                                                                                    .featured .node-name{
+                                                                                                                                                                                                                                                                      font-size:14px}
+                                                                                                                                                                                                                                                                      .node-sub{
+                                                                                                                                                                                                                                                                        font-size:9px;
+                                                                                                                                                                                                                                                                        max-width:95px}
+                                                                                                                                                                                                                                                                        .map-footer span:last-child{
+                                                                                                                                                                                                                                                                          display:none}
+                                                                                                                                                                                                                                                                        }

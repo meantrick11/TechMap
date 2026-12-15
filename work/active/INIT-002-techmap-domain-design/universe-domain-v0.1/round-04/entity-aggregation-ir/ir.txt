@@ -1,0 +1,64 @@
+ir - 信息检索 Information_Retrieval,IR 领域 IIR Course|从信息集合中找出满足需求的材料，并研究怎样判断结果是否有用。|以“火星 生命”为例，含两个词、讨论生命迹象、排在首位是三件事。可分别从布尔检索、神经检索和检索评估进入。|以需求、材料和相关性划界，排除状态空间寻路。
+query-processing ir 查询处理与反馈 Query_Processing 体系 IIR3 IIR9|研究怎样从输入线索得到更合适的检索表达，并利用结果修正它。|纠正错词、补入近义词、根据选中的文档改变权重，可以单独使用。查询求值另看如何执行既定表达。|对照改变表达的依据，排除执行时跳过文档。
+query-correction query-processing 查询纠错 Spelling_Correction 方法体系 IIR3|推断拼写或输入有误时用户原本打算查询的形式。|可用字符片段找候选，再按编辑距离或上下文选择。真实存在的词也可能用错，专名则可能被误改。|恢复意图与增加同义词有不同的错误代价。
+query-expansion query-processing 查询扩展 Query_Expansion 方法体系 IIR9|引入相关词或概念，缓解查询与文档用词不一致。|可用词库把“轿车”扩成“轿车 汽车”，也可从反馈文档取词。多义词会引入无关结果。|扩展无需已有结果，不能全部放进反馈。
+relevance-feedback query-processing 相关反馈 Relevance_Feedback,相关性反馈 机制 IIR9|根据对检出材料的相关判断调整后续检索。|显式反馈可由人标出相关和不相关项。伪反馈替代判断来源，Rocchio 规定向量如何移动，两者可组合。|保留判断信号的来源和使用方式，排除纯词典扩展。
+rocchio relevance-feedback Rocchio_相关反馈 Rocchio 算法 IIR9|将查询向量推向相关文档的质心，远离不相关文档的质心。|原查询与两个质心各有权重。负例缺失时可省去负项，单一质心可能掩盖多个不同意图。|独立更新机制，不等同任何增加查询词的操作。
+pseudo-feedback relevance-feedback 伪相关反馈 PRF,Pseudo_Relevance_Feedback,盲反馈 方法 IIR9|暂把初检前列结果当作相关样本，自动估计查询修改方向。|若第一批“苹果”多为手机，水果意图会被进一步淹没。取多少篇留作配置。|无人工标注的假设改变失败模式，区别于真实标注。
+ir-representation ir 文本表示 Text_Representation 体系 IIR6|在检索中选择文本的表示单元与权重，使查询和材料可比较。|此处展开词项表示。分词、大小写归一和词干处理改变词表，神经表示的学习路线见神经检索。|区分表达和评分，未承接整个表示学习领域。
+bag-of-words ir-representation 词袋表示 Bag_of_Words,BoW 表示 IIR6|按词项出现情况表示文本，舍弃排列顺序。|“狗咬人”和“人咬狗”可有一样的词袋。计数或二值化都不能恢复原顺序。|决定保留什么信息，独立于如何加权。
+SU047 ir-representation TF-IDF Term_Frequency–Inverse_Document_Frequency,词频逆文档频率 加权方法族 TFIDF IIR6|结合局部词频与全库逆文档频率，为词项赋权。|常见 IDF 为 log(N/df)，其中 df 数含词文档。对数词频、平滑和归一化会改变数值。|可换用不同相似度，不能直接等同余弦评分。
+boolean-retrieval ir 布尔检索 Boolean_Retrieval 检索模型 IIR1|把词项条件组成逻辑表达式，按满足与否选择文档。|AND 对应交集，OR 对应并集，NOT 相对检索全集取补。基本模型不规定命中项的先后。|有独立匹配语义，不以分值作为准入条件。
+ir-score ir 相关性评分 Relevance_Scoring 体系 IIR6 IIR11 IIR12|为查询与文档的匹配给出可排序的数值。|此处比较经典模型如何解释分值。神经模型也能打分，评估则另需判断标准。不同分值不能直接当同一概率。|保留几何、相关证据和生成解释，排除评价整张榜单的指标。
+vector-space-model ir-score 向量空间检索模型 VSM,Vector_Space_Model 检索模型 IIR6 COS|把查询与文档置于共享向量空间，通过几何相似程度排序。|经典词项空间可配 TF-IDF。对非零向量，余弦相似度消除长度尺度；换索引不会改变这一评分定义。|模型规定比较对象，区别于只执行近邻查找。
+probabilistic-relevance ir-score 概率相关性框架 PRF_模型,Probabilistic_Relevance_Framework 理论框架 IIR11 PRFramework|以文档相关与否为随机事件，利用观测证据比较相关优势。|可从词项是否出现扩展到出现次数及字段。BM25 分值用于排序，不宜直接解释为校准概率。|能比较证据假设，查询似然建模的事件不同。
+binary-independence probabilistic-relevance 二元独立模型 BIM,Binary_Independence_Model 检索模型 IIR11|用二元词项出现特征，并在给定相关类别下假设各项条件独立。|同一词重复十次仍只算出现。相关与非相关文档中出现概率的差异决定证据方向。|保留二元证据基线，布尔逻辑不估计相关优势。
+SU048 probabilistic-relevance BM25 Okapi_BM25 评分函数族 BM25 PRFramework|按词项累加匹配证据，典型形式结合逆文档频率、词频饱和及文长校正。|重复命中的边际贡献递减。k1 调节饱和，b 控制相对平均文长的校正力度。不同实现的 IDF 可能不同。|保留整族及其典型公式，不为每种参数组合造身份。
+bm25f SU048 BM25F 字段化BM25 评分方法 PRFramework|对不同字段分别做长度校正与加权，合并词频证据后再做非线性饱和。|标题和正文可有不同权重。先分别算完 BM25 再加分，通常得不到相同结果。|改变证据合并与饱和的次序，超出调节 b 的差别。
+query-likelihood ir-score 查询似然 Query_Likelihood,QL 检索模型 QL IIR12|用文档语言模型生成给定查询的似然为文档排序。|一元模型常累加各查询词的对数概率。用集合概率平滑可避免未见词让整项似然归零。|预测的是查询，区别于直接估计文档相关性。
+ir-index ir 检索索引技术 Retrieval_Indexing 体系 IIR1 IIR4 IIR5|研究为反复查找预先组织哪些记录，以及如何构建和紧凑保存它们。|本支深入文本倒排。词典可采用前缀树（Trie）或散列表；结构本身在数据结构样本。向量分区另从近邻问题进入。|结构、构造和编码各有独立设计，排除对结果重评分。
+SU046 ir-index 倒排索引 Inverted_Index,文本倒排 索引结构 INDEX POSITION|从词项定位包含它的文档记录，可附带频率和位置。|词典指向倒排表。文档号有序时可做归并求交，也可用跳跃指针越过一段记录。跳跃指针不自动构成跳表。|按词项反查是定义特征，向量 IVF 的分区键不同。
+positional-index SU046 位置倒排索引 Positional_Index 索引结构 POSITION|在倒排记录中保存词项在各文档内的出现位置。|验证“信息 检索”时，两个词同在一篇仍不够，还需检查位置差是否为一。|支持短语和邻近约束，单纯频率无法恢复相对位置。
+index-construction ir-index 索引构建 Index_Construction 专门问题 IIR4|把文档流变成可查索引，处理内存上限、外存访问与合并代价。|大集合常分块落盘。可先排序词项和文档编号对，也可先在内存中按词聚集。动态更新还涉及增量合并。|比较中间表示及资源约束，不吸收通用外部排序。
+bsbi index-construction 分块排序建索引 BSBI,Blocked_Sort-Based_Indexing 算法 IIR4|分块收集词项编号与文档编号对，块内排序、倒排，再合并块索引。|每次处理可装入内存的块，最终按词项归并各块记录。词项编号的全局映射也消耗内存。|排序对象是成对记录，区别于直接追加倒排表。
+spimi index-construction 单遍内存建索引 SPIMI,Single-Pass_In-Memory_Indexing 算法 IIR4|在块内按词直接增长倒排表，内存紧张时排序词典并写出块索引。|避免对全部词项文档对排序。单遍指读取输入生成块，多个块仍须合并。|改变块内组织方式，不是把 BSBI 块变大。
+index-compression ir-index 索引压缩 Index_Compression 技术体系 IIR5|利用词典和倒排记录的规律，减少存储与读取代价。|例如文档号 100、103、110 可记为首值及间隔 3、7。可变字节编码按字节解码，γ 编码按位表达正整数。|有空间与解码成本的独立取舍，通用整数编码暂留说明。
+query-evaluation ir 查询求值 Query_Evaluation,检索执行 体系 IIR1 IIR7 BMW|在给定匹配与打分规则下，计算命中集合或靠前结果。|可归并有序表，也可维护当前前 k 名的门槛。维护候选常用优先队列，接口和二叉堆实现可在数据结构中比较。|执行策略可以换，评分定义保持不变；排除查询改写。
+postings-intersection query-evaluation 倒排表求交 Postings_Intersection 算法 IIR1|沿有序文档号推进多个游标，找出各表共有的文档。|两个游标相等时输出并同时推进，否则推进较小者。多词合取可先处理短表以压缩中间结果。|有序同步扫描可独立比较，区别于逻辑 AND 本身。
+wand query-evaluation WAND Weak_AND,动态剪枝 算法 BMW|在加性评分下累积词项贡献上界，确定哪些候选仍可能进入前 k 名。|按当前文档号排列游标，找出可能达到门槛的枢轴。精确剪枝依赖安全上界，并要遵守并列处理约定。|阈值随候选变化，区别于无条件截短倒排表。
+block-max-wand wand Block-Max_WAND BMW,BlockMax_WAND 算法 BMW|在 WAND 求值中利用局部块的贡献上界，跳过不具竞争力的范围。|某词在全库有极高贡献，当前块却可能很低。块界更紧，同时需存储和读取额外元数据。|改变界的作用范围，块长本身仅是配置。
+ir-vector ir 向量近邻检索 Vector_Search,向量检索,SU059,Nearest_Neighbor_Search 专门问题 FAISS HNSW LSH|在给定向量集合和距离或相似度下，寻找最接近查询的对象。|比较精确扫描、分区、哈希和图导航。乘积量化（PQ）将子向量编码为码字，可与分区组合。Faiss 是实现库。|精确和近似共用问题定义，不要求语义编码；跨算法体系暂放。
+flat ir-vector 原向量穷举 Flat,IndexFlat 精确方法 FAISS|逐个计算原向量与查询的距离或相似度，选出最优项。|对同一度量可作近似查找的对照。穷举压缩码仍可能有量化误差，不能直接套用精确保证。|无候选裁剪的基线，不归分区索引。
+ivf ir-vector 向量倒排分区 IVF,Inverted_File_Index 索引族 FAISS|通过粗量化把向量分配给分区，查询时在选中分区里找近邻。|IVFFlat 保存原向量，少探测分区仍会漏检。IVFPQ 还压缩向量，另有近似误差。|按粗分区反查，不并入文本倒排索引。
+lsh ir-vector 局部敏感哈希 LSH,Locality_Sensitive_Hashing 方法族 LSH|针对给定相似性，让近对象比远对象更可能发生哈希碰撞。|可串联多个哈希以过滤远点，使用多张表增加找到近点的机会。相似性不同需要不同构造。|主动利用碰撞，区别于普通散列表的键相等查找。
+SU050 ir-vector HNSW Hierarchical_Navigable_Small_World,分层可导航小世界图 近邻索引 HNSW|用多层邻近图从稀疏上层逐步导航到底层，近似寻找近邻。|上层快速靠近目标，底层扩大候选搜索。提高 efSearch 会增加探索成本，不能据此承诺全局精确。图结构见数据结构样本。|分层近邻导航定义算法，普通图没有这种搜索职责。
+neural-ir ir 神经检索 Neural_Retrieval,Neural_IR 技术体系 Survey DPR SPLADE COLBERT|利用神经网络学习查询与材料的表示或交互函数，决定匹配程度。|比较单向量、词表稀疏权重与多向量后期交互。此处展开候选检索，联合编码候选另见重排。|保留学习到的匹配机制，排除仅在界面使用神经网络的系统。
+dense-retrieval neural-ir 稠密检索 Dense_Retrieval 方法体系 DPR ANCE Survey|用学习到的稠密向量匹配查询与材料。|此处分支展开单向量双编码路线。也有稠密多向量模型，若核心是逐词延迟交互，见后期交互。|比较整体表示和训练策略，不绑定 HNSW。
+dpr dense-retrieval DPR Dense_Passage_Retrieval,稠密段落检索 检索方案 DPR|原始开放域问答方案用问题与段落编码器分别产生向量，通过内积选段落。|段落可离线编码。训练提高正例相对负例的得分。BERT 初始化不代表两个输入必须拼接。|独立检索模型，不能降为 RAG 的一个组件名。
+ance dense-retrieval ANCE Approximate_Nearest_Neighbor_Negative_Contrastive_Estimation 训练机制 ANCE|从随模型更新的全库近邻索引中挖掘容易混淆的负例，训练稠密检索器。|异步刷新索引以控制成本，旧索引可能反映较早的编码器状态。|可替换训练负例来源，非新的近邻索引结构。
+learned-sparse neural-ir 学习式稀疏检索 Learned_Sparse_Retrieval 方法体系 SPLADE Impact|学习少量活跃词项及其权重，用稀疏匹配实现检索。|可以沿用倒排表。与经典 TF-IDF 的差别是权重或扩展由模型学习，稀疏并不意味着只用原文词项。|倒排是执行条件之一，不能解释权重的来源。
+splade learned-sparse SPLADE_2021 SPLADE,Sparse_Lexical_and_Expansion_Model 检索方案 SPLADE|通过掩码语言模型的词表输出学习词项扩展和稀疏权重。|原方案对词项激活施加对数饱和，训练时约束稀疏性。词表中未在原文出现的词也可能激活。|可对照显式文档扩展方案，限定首篇。
+deepimpact learned-sparse DeepImpact Deep_Impact 检索方案 Impact|针对扩展后的段落学习上下文化词项影响分，将其存入倒排索引。|查询时累加匹配词项的影响分。文档扩展提供候选词，学习模块决定贡献。|区分预先扩展再赋权与从词表联合学习扩展。
+late-interaction neural-ir 后期交互检索 Late_Interaction 方法体系 COLBERT ColV2|先独立编码查询和文档的细粒度表示，匹配时再进行跨输入交互。|文档端向量可预计算。相比单向量点积保留更多局部匹配证据，相比联合编码推迟交互。|看交互时机与粒度，不按是否使用 BERT 分组。
+colbert late-interaction ColBERT_2020 ColBERT 检索方案 COLBERT|分别编码查询与文档词元，对每个查询向量取最相似的文档向量得分再求和。|MaxSim 允许不同查询词匹配不同位置。可用于全库检索或候选重排，二者沿用同一身份。|原型保留细粒度对齐，不能泛指所有后期交互。
+colbert-v2 late-interaction ColBERTv2 ColBERT_v2 检索方案 ColV2|在后期交互中结合残差压缩与降噪监督，降低多向量表示的空间代价。|用中心和压缩残差近似词元向量。保留相似度交互，与把整段压成单向量不同。|保留索引表示与监督的联合改动，版本号本身不构成理由。
+reranking ir 候选重排 Reranking,Re-ranking,排序与重排 专门问题 RERANK Mono|在已有候选集合中重新估计相关性并改变先后。|候选外的材料无法靠纯重排找回。这里比较分类输出与生成标签两种实现，不限定模型训练方式。|初始候选是定义条件，排除任意从零生成排名的任务。
+bert-reranker reranking BERT_段落重排 BERT_Passage_Reranker,monoBERT 检索方案 RERANK|2019 方案把查询与候选段落拼接交给 BERT，预测相关性再重排。|联合编码允许早期跨文本交互。可搜索“仅编码器型”看骨架，DPR 使用类似骨架却能预编码段落。|独立的查询段落评分方案，与 BERT 预训练模型消歧。
+mono-t5 reranking monoT5 MonoT5 检索方案 Mono|用序列到序列模型为查询和候选文档生成相关标签，依据标签概率重排。|可在 true 与 false 两个输出的分数间归一化。生成的是判断标签，不要求生成问题答案。|对照联合分类头，不能等同 T5 本身。
+learning-to-rank ir 学习排序 Learning_to_Rank,LTR 方法体系 LTR Course|从标注或偏好数据学习能产生有用顺序的打分或排序函数。|可从单项标签、成对偏好或整张列表学习。此处比较偏好梯度及其与指标的结合；训练目标不限定部署阶段。|排除手写固定打分公式，跨机器学习的默认入口待审。
+ranknet learning-to-rank RankNet Rank_Net 排序算法 LTR|把两个文档分数之差映射为偏好概率，用成对交叉熵学习打分函数。|训练时比较文档对，部署时仍可逐个打分。相同分差并不体现交换发生在榜首还是末尾。|明确偏好概率目标，便于对照指标加权梯度。
+lambdarank learning-to-rank LambdaRank Lambda_Rank 排序方法 LTR|按交换文档对引起的排序指标变化调整更新信号。|若交换对 nDCG 影响大，相应梯度可更强。无需把离散排序直接当成可微运算。|指标敏感的梯度构造可脱离某个具体学习器。
+lambdamart lambdarank LambdaMART Lambda_MART 排序算法 LTR|用梯度提升回归树拟合 LambdaRank 式更新信号，逐轮改进排序。|每轮依据当前排序重算信号，再由树拟合。树的棵数和深度是训练配置。|保留梯度机制与树提升的组合，不能把所有提升树收进来。
+rank-fusion ir 检索结果融合 Rank_Fusion,Data_Fusion 方法体系 Fusion RRF|把多个检索结果列表的证据合成统一排名。|混合检索可融合词项与稠密结果，同类检索器也能融合。比较使用名次还是保留分数间距。|以多路结果为前提，区别于单路重排。
+rrf rank-fusion 倒数排名融合 RRF,Reciprocal_Rank_Fusion 融合算法 RRF Fusion|对每个文档累加其在各返回列表中的 1/(常数+名次)。|未进入某路窗口就没有该路贡献。无需原始分数同尺度，但会舍弃相邻名次间的分差。|用于产生新顺序，与评价首个相关项的 MRR 消歧。
+convex-fusion rank-fusion 凸组合融合 Convex_Combination,线性分数融合 融合方法 Fusion|用非负且总和为一的权重组合多路匹配分数。|两路可写为 αs₁+(1−α)s₂。分数尺度和缺失项处理会改变结果，需要明确归一化约定。|利用分差，区别于只看名次的 RRF。
+ir-evaluation ir 检索评估 IR_Evaluation,检索评价 体系 IREVAL TREC|依据任务和相关判断，检验检索结果满足需求的程度。|本轮以离线集合为主。相同查询、语料和判断下比较系统，同时注明截断深度。线上点击还会受展示位置影响。|区分证据怎样收集和怎样计分，排除用于检索的匹配分。
+trec-pooling ir-evaluation 汇集评判 Pooling,文档池法 评测方法 TREC|合并多个系统的靠前结果，去重后交给评审员判断相关性。|得到查询与文档的判断记录（qrels）。未入池的文档可能相关，未判定和已判不相关是不同状态。|改变可用证据的范围，不能简化为评价指标。
+precision-recall ir-evaluation 查准率与查全率 Precision,Recall,精确率,召回率,Precision_/_Recall 对照指标 IREVAL|以检出的相关项为共同分子，分别除以检出数和全部相关项数。|共 8 篇相关，取回 10 篇其中 4 篇相关，查准率 40%，查全率 50%。需注明截断和空集约定。|沿用原成对比较身份，两者不可互换。
+mean-average-precision ir-evaluation 平均精度均值 MAP,Mean_Average_Precision,检索mAP 评价指标 IREVAL|对单个查询，在各相关命中处累加截至该位的查准率，除以相关总数得 AP，再跨查询平均。|两篇相关位于第 1、4 位，AP 为 (1+2/4)/2=0.75。漏检的相关项没有贡献，仍计入分母。|强调多次命中的位置，区别于目标检测中的同名口径。
+mrr ir-evaluation 平均倒数排名 MRR,Mean_Reciprocal_Rank 评价指标 TRECMRR|对每个查询取首个相关结果名次的倒数，再跨查询平均。|首个相关排第 4 得 0.25，窗口内未命中得 0。之后再出现多少相关项都不改变此项得分。|适合关注首个命中的任务，区别于 MAP。
+ndcg ir-evaluation 归一化折损累计增益 nDCG,Normalized_Discounted_Cumulative_Gain 评价指标 IREVAL|按名次折损相关等级对应的增益并累加，再除以同一截断处理想排序的增益。|比较 nDCG@10 时需统一增益函数、折损和理想增益为零的约定。高相关材料排在后面通常损失更大。|保留分级相关性与位置价值，非学习排序算法。
+web-retrieval ir Web检索 Web_Search,网页检索 子领域 IIR19 IIR20 IIR21|研究在开放、互链且不断变化的网页集合中查找信息。|抓取决定可见集合，重复页会挤占结果。此处分支只展开链接信号，不把网络协议纳入。|网页集合的获取和链接证据共同构成独立问题。
+link-analysis web-retrieval 链接分析 Link_Analysis,超链接分析 技术体系 IIR21|从页面之间的指向关系估计重要性或主题权威。|同一条入链从哪里来很重要。可比较随机访问的稳定概率与枢纽、权威两个角色的相互强化。|去层会混淆页面内容匹配与链接证据，排除普通图存储。
+pagerank link-analysis PageRank Page_Rank 算法 IIR21|在带随机跳转的链接游走中，以稳定访问概率衡量节点重要性。|经典全局分数不依赖某次查询。无出链节点需约定转移方式，跳转可防止概率困在局部。|比较单一重要性和双角色，通用图算法归属待审。
+hits-web link-analysis HITS Hyperlink-Induced_Topic_Search 算法 IIR21|让指向优质权威页的枢纽和被优质枢纽指向的权威相互强化。|经典做法从查询结果扩展基础集合，交替更新并归一化两种分数。枢纽高不保证权威也高。|区分两类链接角色，不能简化成入度排名。

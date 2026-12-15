@@ -1,0 +1,131 @@
+data-structures 数据结构
+  adt 抽象数据类型
+    list-adt 列表
+    stack 栈
+    queue 队列
+    deque 双端队列
+    priority-queue 优先队列
+    set-adt 集合
+      ordered-set 有序集合
+    multiset 多重集合
+    dictionary-adt 字典 / 映射
+  array 数组
+    dynamic-array 动态数组
+    segmented-array 分块数组
+      rootish-array Rootish Array Stack
+    bit-vector 位数组
+      rank-select-vector 秩选位向量
+        rrr-vector RRR 位向量
+      compressed-bitmap 压缩位图
+        roaring-bitmap Roaring Bitmap
+  linked-list 链表
+    singly-linked-list 单向链表
+    doubly-linked-list 双向链表
+    circular-list 循环链表
+    unrolled-linked-list 展开链表
+  tree 树
+    binary-tree 二叉树
+      binary-search-tree 二叉搜索树
+        balanced-bst 平衡二叉搜索树
+          avl-tree AVL Tree
+          red-black-tree Red-Black Tree
+          wavl-tree WAVL Tree
+          scapegoat-tree Scapegoat Tree
+        splay-tree Splay Tree
+        treap Treap
+        augmented-bst 增广二叉搜索树
+          order-statistic-tree Order-Statistic Tree
+          interval-search-tree Interval Search Tree
+      threaded-binary-tree 线索二叉树
+    multiway-search-tree 多路搜索树
+      b-tree B-tree 家族
+        b-tree B-tree
+        b-plus-tree B+ Tree
+        b-star-tree B* Tree
+        two-three-tree 2-3 Tree
+        two-three-four-tree 2-3-4 Tree
+        be-tree Bε-tree
+    trie 前缀树
+      compact-trie 压缩前缀树
+        adaptive-radix-tree Adaptive Radix Tree
+        suffix-tree 后缀树
+          compressed-suffix-tree Compressed Suffix Tree
+      binary-trie Binary Trie
+        x-fast-trie X-fast Trie
+      y-fast-trie Y-fast Trie
+      ternary-search-trie Ternary Search Trie
+      hamt HAMT
+    segment-tree 线段树
+      persistent-segment-tree Persistent Segment Tree
+      merge-sort-tree Merge Sort Tree
+    space-partition 空间划分树
+      quadtree 四叉树
+      octree 八叉树
+      kd-tree KD Tree
+      bsp-tree BSP Tree
+    r-tree R-tree 家族
+      r-tree R-tree
+      r-plus-tree R+ Tree
+      r-star-tree R* Tree
+    sequence-trees 树形序列结构
+      text-rope Rope
+      piece-tree Piece Tree
+      finger-tree Finger Tree
+      rrb-tree RRB Tree
+    bvh 包围体层次结构
+      aabb-tree AABB Tree
+    ball-tree Ball Tree
+    range-tree Range Tree
+    wavelet-tree Wavelet Tree
+    veb-tree van Emde Boas Tree
+    fusion-tree Fusion Tree
+    succinct-tree 简洁树
+    link-cut-tree Link-Cut Tree
+    euler-tour-tree Euler Tour Tree
+  heap-family 堆
+    binary-heap Binary Heap
+    d-ary-heap D-ary Heap
+    weak-heap Weak Heap
+    min-max-heap Min-Max Heap
+    binomial-heap Binomial Heap
+    fibonacci-heap Fibonacci Heap
+    leftist-heap Leftist Heap
+    skew-heap Skew Heap
+    pairing-heap Pairing Heap
+    randomized-meldable-heap Randomized Meldable Heap
+    hollow-heap Hollow Heap
+  hash-table 散列表
+    cuckoo-hashing Cuckoo Hashing
+    swiss-table Swiss Table
+    dynamic-hashing 动态散列
+      extendible-hashing Extendible Hashing
+      linear-hashing Linear Hashing
+  graph 图
+    graph-representation 图的存储表示
+      adjacency-matrix 邻接矩阵
+      adjacency-list 邻接表
+      edge-list 边列表
+    dcel 双向连接边表
+  skip-list 跳表
+  dsu 并查集
+  buffer-structures 缓冲区结构
+    ring-buffer Circular Buffer
+    gap-buffer Gap Buffer
+  prefix-sums 前缀和数组
+  sparse-table 稀疏表
+  fenwick-tree 树状数组
+  suffix-array 后缀数组
+    compressed-suffix-array Compressed Suffix Array
+  wavelet-matrix Wavelet Matrix
+  fm-index FM-index
+  cache-oblivious-btree Cache-Oblivious B-tree
+  elias-fano Elias-Fano Representation
+  probabilistic-structures 概率数据结构
+    bloom-filter Bloom Filter
+    cuckoo-filter Cuckoo Filter
+    count-min-sketch Count-Min Sketch
+    hyperloglog HyperLogLog
+    theta-sketch Theta Sketch
+    minhash MinHash
+    kll-sketch KLL Sketch
+  t-digest t-digest

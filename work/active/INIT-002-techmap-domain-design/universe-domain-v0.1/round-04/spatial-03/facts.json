@@ -1,0 +1,16 @@
+[
+ ["mysql","innodb","默认采用","MySQL 8.4 在未更改默认引擎且建表未另行指定时使用 InnoDB。","MySQL 8.4 · §18.1","https://dev.mysql.com/doc/refman/8.4/en/storage-engine-setting.html"],
+ ["postgresql","sql","支持","可以用 SQL 在 PostgreSQL 中创建表、写入和查询订单。这里只说明接口支持。","PostgreSQL · SQL 教程","https://www.postgresql.org/docs/current/tutorial.html"],
+ ["glue","spark","可使用","AWS Glue 的 Spark 作业使用 Spark 运行数据处理逻辑。其他类型作业不据此推断。","AWS Glue · Spark jobs","https://docs.aws.amazon.com/glue/latest/dg/aws-glue-programming-etl-libraries.html"],
+ ["iceberg","parquet","可管理","Iceberg 表可以记录 Parquet 数据文件。前者维护表状态，后者组织文件内容，也可选其他格式。","Iceberg · Data Files","https://iceberg.apache.org/spec/"],
+ ["array","list-adt","可实现","教材的 ArrayStack 用数组实现列表接口。列表约定操作，数组提供具体存法。","Open Data Structures · §2.1","https://opendatastructures.org/newhtml/ods/latex/arrays.html"],
+ ["binary-heap","priority-queue","可实现","教材的二叉堆实现优先队列。优先队列要求按优先级取出，具体实现还有其他选择。","Open Data Structures · §10.1","https://opendatastructures.org/newhtml/ods/latex-saved-html/heaps.html"],
+ ["binary-heap","array","可用作存储","完全二叉树的节点按层放入数组，可从下标计算父子位置。这是教材的一种实现。","Open Data Structures · §10.1","https://opendatastructures.org/newhtml/ods/latex-saved-html/heaps.html"],
+ ["SU019","SU017","对照","原论文对照循环序列模型。Transformer 原型用注意力组织位置交互，避免逐步传递循环状态。","Attention Is All You Need · §1、§4","https://arxiv.org/pdf/1706.03762"],
+ ["vit","SU016","对照","原始 ViT 论文比较图像分类中的视觉 Transformer 与卷积模型。前者把图块作为序列输入，并非所有视觉模型都排斥卷积。","ViT · §4","https://arxiv.org/pdf/2010.11929"],
+ ["inception-resnet","resnet","借鉴","Inception-ResNet 把多分支变换与残差连接结合，借鉴残差网络的捷径设计，不表示它属于 ResNet 家族。","Inception-v4, Inception-ResNet · §3","https://arxiv.org/pdf/1602.07261"],
+ ["densenet","resnet","对照","DenseNet 论文比较两种跨层设计。密集块拼接此前特征，典型残差块把变换结果与捷径相加。","Densely Connected Convolutional Networks · §3","https://arxiv.org/pdf/1608.06993"],
+ ["boolean-retrieval","SU046","可借助","布尔检索可以访问倒排索引，找出包含查询词的文档。只说明一种求解途径。","IIR · §1.3","https://nlp.stanford.edu/IR-book/html/htmledition/processing-boolean-queries-1.html"],
+ ["postings-intersection","boolean-retrieval","可求解","查询要求两个词同时出现时，对应倒排表的交集给出匹配文档。此例限于合取条件。","IIR · §1.3","https://nlp.stanford.edu/IR-book/html/htmledition/processing-boolean-queries-1.html"],
+ ["bert-reranker","SU048","重排其候选","论文的两阶段方案先用 BM25 取候选，再由 BERT 重新排序。连线从重排者指向候选来源，不表示时间顺序。","Passage Re-ranking with BERT · §2","https://arxiv.org/pdf/1901.04085"]
+]

@@ -1,0 +1,8 @@
+mysql|MySQL|MySQL Server|产品|MySQL|https://dev.mysql.com/doc/refman/8.4/en/what-is-mysql.html|提供 SQL 接口的关系数据库管理系统，常以客户端和服务器方式部署。|比较服务进程与嵌入式引擎。InnoDB 是存储引擎，不能用它替代整个 MySQL 的身份。|补充常用服务式关系系统，不按存储引擎建多个 MySQL。
+sqlite|SQLite|SQLite 3|数据库引擎|SQLite|https://www.sqlite.org/about.html|嵌入应用进程、自包含的事务型 SQL 数据库引擎。|应用调用库即可访问数据库文件，通常无需单独运行数据库服务器。嵌入与是否支持事务相互独立。|与 DuckDB 共同检验嵌入方式和分析取向能否区分。
+cassandra|Apache Cassandra|Cassandra|产品|Cassandra|https://cassandra.apache.org/doc/latest/cassandra/architecture/overview.html|采用分区宽列模型的分布式数据库，按分区键分布数据。|同一分区内可通过聚簇列组织记录。比较 Bigtable 的有序行键范围，别把宽列理解为逐列扫描。|使宽列类别可比较不同分区设计，不按分布式部署复制。
+debezium|Debezium|Debezium CDC|工具|Debezium|https://debezium.io/documentation/reference/2.7/features.html|通过面向不同数据库的连接器捕获行级变化并输出变更事件。|典型日志型连接器可衔接快照和持续读取。事件到达下游后怎样聚合是另一项工作。|让 CDC 能找到具体实现，排除仅消费事件的应用。
+bigquery|BigQuery|Google BigQuery|托管仓库|BigQuery|https://docs.cloud.google.com/bigquery/docs/introduction|提供托管分析与 SQL 查询的无服务器云数据仓库。|存储与计算分开管理，可在不自行维护数据库服务器的情况下分析数据。无服务器描述运维接口。|提供仓库的具体服务实例，保留其他分析能力。
+redshift|Amazon Redshift|Redshift|托管仓库|Redshift|https://docs.aws.amazon.com/redshift/latest/dg/c_high_level_system_architecture.html|面向分析查询的托管数据仓库，利用并行执行和列式存储处理大规模数据。|查询计划可分配给多个计算单元并行完成。并行和无服务器并非互斥属性。|补充可核对并行架构的仓库，避免把数据仓库等同维度建模。
+flink|Apache Flink|Flink|执行引擎|Flink|https://flink.apache.org/what-is-flink/flink-architecture/|在有界或无界数据流上执行有状态计算的分布式处理框架与引擎。|可跨并行任务维护状态。处理有界输入也成立，不能把持续运行当成唯一准入条件。|与嵌入式流处理库对照执行边界，保留批处理语义。
+kafka-streams|Kafka Streams|Kafka Streams API|客户端库|KafkaStreams|https://kafka.apache.org/35/documentation/streams/core-concepts/|嵌入应用、围绕 Kafka 输入输出构建流处理拓扑的客户端库。|应用实例执行处理逻辑并管理局部状态。库与承载消息的 Kafka 集群有不同部署边界。|比较引擎与应用内库，不因同名把整个消息系统收进来。

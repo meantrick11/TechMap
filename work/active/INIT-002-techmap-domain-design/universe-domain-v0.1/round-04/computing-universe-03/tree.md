@@ -1,0 +1,419 @@
+# Computing Universe 03 · 实际聚合树
+
+根是导航范围。首层是宏观候选和共享窗口。子项包括分支、代表实例与组成，不能一概解读成子类。SU064 仅为主题索引。
+
+- 计算宇宙 · `@`
+  - 数学基础 · `macro-math`
+    - 线性代数 · `linear-algebra`
+      - Vector · `vector`
+      - Matrix · `matrix`
+      - 矩阵乘法 · `matrix-product`
+      - 内积 · `inner-product`
+      - SVD · `svd`
+      - 向量范数 · `norm`
+      - 余弦相似度 · `SU049`
+    - 微分学 · `calculus`
+      - Gradient · `gradient`
+      - 链式法则 · `chain-rule`
+      - 偏导数 · `partial-derivative`
+      - 自动微分 · `autodiff`
+        - 反向传播 · `SU013`
+        - 反向模式自动微分 · `reverse-ad`
+    - 概率论 · `probability`
+      - 条件概率 · `conditional-probability`
+      - 贝叶斯定理 · `SU040`
+      - Entropy · `entropy`
+      - Expectation · `expectation`
+      - KL散度 · `kl`
+    - 数值优化 · `opt`
+      - 梯度下降 · `SU010`
+      - 随机梯度下降 · `SU011`
+      - Adam · `SU012`
+    - 离散数学 · `discrete-math`
+      - 图论 · `graph-theory`
+      - 命题逻辑 · `propositional-logic`
+    - 统计学 · `statistics`
+  - 计算基础 · `foundations`
+    - 计算理论 · `computation-theory`
+      - 有限自动机 · `finite-automata`
+      - 图灵机 · `turing-machine`
+      - 计算复杂性理论 · `computational-complexity`
+    - 算法 · `algorithms`
+      - 搜索算法 · `search`
+        - 无启发式路径搜索 · `search-uninformed`
+          - BFS，广度优先搜索 · `SU029`
+          - DFS，深度优先搜索 · `SU030`
+          - 一致代价搜索 · `SU031`
+        - 启发式路径搜索 · `search-informed`
+          - A* · `SU032`
+          - 贪心最佳优先搜索 · `greedy-search`
+        - MCTS · `SU034`
+        - 约束求解方法 · `constraint-solving`
+          - 约束赋值 · `backtracking`
+          - 弧一致性 · `arc-consistency`
+      - 排序算法 · `sorting-algorithms`
+        - 归并排序 · `merge-sort`
+        - 计数排序 · `counting-sort`
+    - 数据结构 · `data-structures`
+      - 图 · `graph`
+        - 邻接表 · `adjacency-list`
+      - 数组 · `array`
+      - 树 · `tree`
+        - 多路搜索树 · `multiway-search-tree`
+          - B 树 · `b-tree`
+      - 抽象数据类型 · `adt`
+        - 栈 · `stack`
+        - 队列 · `queue`
+        - 优先队列 · `priority-queue`
+  - 计算机硬件 · `macro-hardware`
+    - 数字逻辑 · `digital-logic`
+      - 组合逻辑电路 · `combinational-circuit`
+      - 时序逻辑电路 · `sequential-circuit`
+    - 计算机体系结构 · `computer-architecture`
+      - 指令集架构 · `instruction-set-architecture`
+      - 指令流水线 · `cpu-pipeline`
+      - 处理器缓存 · `cpu-cache`
+  - 计算机系统 · `systems`
+    - 操作系统 · `macro-os`
+      - 处理器调度 · `cpu-scheduling`
+      - 虚拟内存 · `virtual-memory`
+      - 文件系统 · `file-system`
+      - 操作系统内核 · `os-kernels`
+        - Linux 内核 · `linux-kernel`
+        - xv6 · `xv6`
+    - 并行计算 · `parallel-computing`
+      - 数据并行 · `data-parallelism`
+      - 任务并行 · `task-parallelism`
+    - 分布式计算 · `distributed-computing`
+      - 远程过程调用 · `rpc`
+      - Raft 共识算法 · `raft-consensus`
+  - 软件 · `software`
+    - 编程语言与实现 · `macro-programs`
+      - 编程语言 · `languages`
+        - C · `c-language`
+        - C++ · `cpp`
+        - Rust · `rust`
+        - Go · `go`
+        - Java 语言 · `java-language`
+        - Kotlin · `kotlin`
+        - C# · `csharp`
+        - Python · `python`
+        - Ruby · `ruby`
+        - JavaScript · `javascript`
+        - TypeScript · `typescript`
+        - Lisp 家族 · `lisp-family`
+          - Scheme · `scheme`
+          - Common Lisp · `common-lisp`
+          - Clojure · `clojure`
+        - Haskell · `haskell`
+      - 编译器 · `compiler`
+        - javac · `javac`
+        - Clang · `clang`
+        - rustc · `rustc`
+      - 语言运行时 · `runtime`
+        - Java 虚拟机 · `jvm`
+        - CLR · `clr`
+        - CPython · `cpython`
+        - Node.js · `nodejs`
+      - 类型系统 · `type-system`
+    - Web 开发 · `web`
+      - Web 界面开发 · `ui-web`
+        - React · UI · `react-ui`
+        - Vue · `vue`
+      - 服务端 Web 框架 · `web-frameworks`
+        - Django · `django`
+        - Flask · `flask`
+        - Express · `express`
+    - 应用开发框架 · `application-frameworks`
+      - Spring 技术体系 · `spring`
+        - Spring Framework · `spring-framework`
+          - Spring MVC · `spring-mvc`
+          - Spring IoC 容器 · `spring-container`
+        - Spring Boot · `spring-boot`
+        - Spring Data · `spring-data`
+          - Spring Data JPA · `spring-jpa`
+          - Spring Data Redis · `spring-redis`
+      - Quarkus · `quarkus`
+      - Micronaut · `micronaut`
+    - 构建工具 · `build-tools`
+      - Maven · `maven`
+      - Gradle · `gradle`
+    - 软件工程 · `macro-software`
+      - 需求工程 · `requirements-engineering`
+      - 软件架构 · `software-architecture`
+        - 微服务架构 · `microservices`
+        - 事件驱动架构 · `event-driven-architecture`
+      - 软件测试 · `software-testing`
+  - 计算机网络 · `macro-network`
+    - 网络协议 · `net-protocols`
+      - IPv6 · `ipv6`
+      - TCP · `tcp`
+      - UDP · `udp`
+      - QUIC · `quic`
+      - HTTP · `http`
+    - DNS · `dns`
+    - 路由器 · `router`
+  - 数据管理 · `data-management`
+    - 数据库管理系统 · `dbms`
+      - 关系数据库系统 · `relational-databases`
+        - MySQL · `mysql`
+        - PostgreSQL · `postgresql`
+        - SQLite · `sqlite`
+      - 文档数据库系统 · `document-db`
+        - MongoDB · `mongodb`
+      - 图数据库系统 · `graph-db`
+        - Neo4j · `neo4j`
+      - 向量数据库系统 · `vector-databases`
+        - Qdrant · `qdrant`
+        - Milvus · `milvus`
+    - 数据库存储引擎 · `storage-engines`
+      - InnoDB · `innodb`
+  - 信息检索 · `ir`
+    - 稠密检索 · `dense-retrieval`
+      - DPR · `dpr`
+    - 向量近邻检索 · `ir-vector`
+      - Flat · `flat`
+      - IVF · `ivf`
+      - HNSW · `SU050`
+    - BM25 · `SU048`
+    - 排序与重排 · `reranking`
+      - BERT 段落重排 · `bert-reranker`
+    - 倒排索引 · `SU046`
+  - 人工智能 · `macro-ai`
+    - 机器学习 · `ml`
+      - 经典预测模型 · `predictive-models`
+        - 线性回归 · `SU001`
+        - 二元逻辑回归 · `SU002`
+        - 预测决策树 · `SU003`
+        - SVM · `SU004`
+        - 集成学习 · `ensemble`
+          - 随机森林 · `random-forest`
+          - 梯度提升 · `gradient-boosting`
+          - Bagging · `bagging`
+        - 朴素贝叶斯 · `naive-bayes`
+          - 高斯朴素贝叶斯 · `gaussian-nb`
+          - 多项式朴素贝叶斯 · `multinomial-nb`
+        - 高斯过程回归 · `gp-regression`
+      - 深度学习 · `dl`
+        - 神经网络架构 · `nn`
+          - MLP · `SU015`
+            - MLP-Mixer · `mlp-mixer`
+            - gMLP · `gmlp`
+          - CNN · `SU016`
+            - AlexNet · `alexnet`
+            - VGG · `vgg`
+            - Inception 家族 · `inception-family`
+              - GoogLeNet · `googlenet`
+              - Inception-v3 · `inception-v3`
+              - Inception-ResNet · `inception-resnet`
+            - ResNet · `resnet`
+              - ResNeXt · `resnext`
+            - DenseNet · `densenet`
+            - MobileNet 家族 · `mobilenet-family`
+              - MobileNet V1 · `mobilenet-v1`
+              - MobileNet V2 · `mobilenet-v2`
+              - MobileNet V3 · `mobilenet-v3`
+            - U-Net · `unet`
+            - TCN · `tcn-bai`
+          - RNN · `SU017`
+            - LSTM · `SU018`
+              - ConvLSTM · `convlstm`
+              - Tree-LSTM · `tree-lstm`
+            - GRU · `gru`
+            - 双向 RNN · `bidirectional-rnn`
+            - 神经储备池网络 · `neural-reservoir`
+              - 回声状态网络 · `echo-state`
+              - 液体状态机 · `liquid-state`
+          - Transformer 架构族 · `transformer-family`
+            - 编码器–解码器型 · `encoder-decoder-transformer`
+              - Transformer 原型 · `SU019`
+              - Longformer 双栈版 · `longformer-encoder-decoder`
+            - 仅编码器型 · `encoder-transformer`
+              - ViT · `vit`
+              - Swin Transformer · `swin`
+              - Longformer 编码器 · `longformer-encoder`
+            - 仅解码器型 · `decoder-transformer`
+              - Transformer-XL · `transformer-xl`
+              - Sparse Transformer · `sparse-transformer`
+          - 图神经网络 · `gnn`
+            - GCN · `gcn`
+            - GAT · `gat`
+            - GraphSAGE · `graphsage`
+            - GIN · `gin`
+            - GGNN · `ggnn`
+            - STGCN（Yu 等） · `stgcn-yu`
+          - 状态空间序列网络 · `neural-ssm`
+            - S4 · `s4`
+              - S4D · `s4d`
+            - Mamba 架构族 · `mamba-family`
+              - Mamba · `mamba`
+              - Mamba-2 · `mamba-2`
+          - 径向基函数网络 · `rbf-network`
+          - Hopfield 网络 · `hopfield-family`
+            - 经典 Hopfield 网络 · `hopfield-classic`
+            - 现代 Hopfield 网络 · `hopfield-modern`
+          - 玻尔兹曼机 · `boltzmann-machine`
+            - 受限玻尔兹曼机 · `rbm`
+            - 深度玻尔兹曼机 · `dbm`
+          - 脉冲神经网络 · `spiking-nets`
+            - SEW-ResNet · `sew-resnet`
+            - Spikformer · `spikformer`
+          - 神经常微分方程 · `neural-ode`
+        - 模型微调 · `SU061`
+          - LoRA · `lora`
+          - DPO · `dpo`
+          - QLoRA · `qlora`
+        - 神经网络计算机制 · `mechanisms`
+          - 位置编码 · `SU023`
+          - 计算图 · `SU014`
+          - 注意力机制 · `SU054`
+            - 多头注意力 · `SU022`
+            - 缩放点积注意力 · `SU020`
+            - 自注意力 · `SU021`
+            - 原始方案 · `flash-attention`
+            - Cross-Attention · `cross-attention`
+            - 因果掩码 · `causal-mask`
+          - 编码器 · `SU055`
+          - 解码器 · `SU056`
+          - 残差连接 · `residual`
+          - Convolution · `convolution`
+          - Pooling · `pooling`
+          - 激活函数 · `activation`
+            - ReLU · `relu`
+            - Softmax · `softmax`
+            - GELU · `gelu`
+          - 归一化机制 · `normalization`
+            - 层归一化 · `SU053`
+            - 批归一化 · `batch-norm`
+            - RMSNorm · `rmsnorm`
+          - RoPE · `rope`
+          - 逐位置前馈网络 · `positionwise-ffn`
+        - 损失函数与学习目标 · `objectives`
+          - 经验风险最小化 · `SU007`
+          - 交叉熵损失 · `SU009`
+          - 掩码语言建模 · `SU025`
+        - 训练与正则化 · `regularization`
+          - L2 正则化 · `SU008`
+          - Dropout · `dropout`
+          - 早停 · `early-stopping`
+          - 交叉验证 · `cross-validation`
+          - 知识蒸馏 · `knowledge-distillation`
+        - 深度学习框架 · `dl-frameworks`
+          - PyTorch · `pytorch`
+          - TensorFlow · `tensorflow`
+      - 聚类与降维 · `unsupervised`
+        - PCA · `SU006`
+        - 聚类方法 · `cluster-methods`
+          - k-means · `SU005`
+          - DBSCAN · `dbscan`
+          - 凝聚聚类 · `agglomerative`
+          - 谱聚类 · `spectral-clustering`
+      - 表示学习 · `representation`
+        - Skip-gram · `SU027`
+        - 自编码器 · `SU028`
+        - 嵌入表示 · `SU057`
+        - Sentence-BERT · `sbert`
+        - CLIP · `clip`
+        - NMF · `nmf`
+        - 编码器解码器方法 · `seq2seq`
+        - 对比表示学习 · `contrastive-learning`
+      - 强化学习 · `rl`
+        - 人类反馈强化学习 · `SU063`
+        - 价值型方法 · `value-methods`
+          - Q-learning · `SU039`
+          - DQN · `dqn`
+          - SARSA · `sarsa`
+          - 时序差分学习 · `td-learning`
+        - 策略优化方法 · `policy-methods`
+          - PPO · `ppo`
+          - 策略梯度 · `policy-gradient`
+          - Actor-Critic 方法 · `actor-critic`
+            - A3C · `a3c`
+            - SAC · `sac`
+            - TD3 · `td3`
+      - 概率密度估计 · `density-estimation`
+        - GMM · `gmm`
+    - 生成模型 · `generation`
+      - 扩散模型 · `SU062`
+        - DDPM · `ddpm`
+        - 2022方案 · `latent-diffusion`
+        - DDIM · `ddim`
+      - VAE · `vae`
+      - GAN · `gan`
+      - 自回归生成模型 · `ar-generation`
+      - 归一化流 · `normalizing-flows`
+        - Real NVP · `real-nvp`
+      - 得分函数生成建模 · `score-modeling`
+        - Score-SDE · `score-sde`
+    - 规划与决策 · `decision-system`
+      - 贝尔曼最优方程 · `SU037`
+      - 价值迭代 · `SU038`
+      - 序贯决策模型 · `decision-models`
+        - 马尔可夫决策过程 · `SU035`
+        - 部分可观测决策过程 · `SU036`
+      - 经典确定性规划 · `classical-planning`
+        - STRIPS式动作表示 · `strips-style`
+        - 前向规划 · `forward-planning`
+        - 回归规划 · `regression-planning`
+    - 知识表示与规则推理 · `knowledge`
+      - 一阶逻辑 · `SU044`
+      - 前向推理 · `SU045`
+      - 知识图谱 · `SU058`
+    - 检索增强生成 · `SU064` （主题索引）
+      - RAG · 2020 · `rag-2020`
+      - FiD · `fid`
+      - Self-RAG · `self-rag`
+    - 自然语言处理 · `SU066`
+      - 语言建模 · `language-modeling`
+        - 自回归语言建模 · `SU026`
+        - BERT · `bert`
+        - BART · `bart`
+        - T5 · `t5`
+        - RoBERTa · `roberta`
+        - N 元语言模型 · `ngram-lm`
+        - 序列解码方法 · `decoding-methods`
+          - 贪心解码 · `greedy-decoding`
+          - 束搜索 · `beam-search`
+      - 文本分词与子词编码 · `tokenization`
+        - 子词 BPE · `SU024`
+        - WordPiece · `wordpiece`
+        - SentencePiece · `sentencepiece`
+      - 语言分析与转换任务 · `language-tasks`
+        - 词性标注 · `pos-tagging`
+        - NER · `named-entity-recognition`
+        - 依存句法分析 · `dependency-parsing`
+        - 机器翻译 · `machine-translation`
+        - 文本摘要 · `text-summarization`
+    - 语音处理 · `speech-processing`
+      - ASR · `asr`
+      - TTS · `tts`
+    - 计算机视觉 · `computer-vision`
+      - 视觉感知任务 · `vision`
+        - 图像分类 · `image-classification`
+        - 目标检测 · `SU051`
+          - YOLO · `yolo-v1`
+        - 语义分割 · `SU052`
+        - 实例分割 · `instance-segmentation`
+          - Mask R-CNN · `mask-rcnn`
+      - SAM · `sam`
+    - 智能体 · `SU065`
+      - Agent控制架构 · `agent-control`
+        - 反应式控制 · `reactive-agent`
+      - 语言模型驱动的Agent方法 · `llm-agent-methods`
+        - ReAct · `react`
+        - 结构化工具请求 · `tool-calling`
+  - 计算机图形学 · `computer-graphics`
+    - 光线追踪 · `ray-tracing`
+    - 体绘制 · `volume-rendering`
+  - 数据可视化 · `visualization`
+    - 散点图 · `scatter-plot`
+    - 节点链接图 · `node-link`
+  - 人机交互 · `macro-hci`
+    - 交互原型 · `ui-prototyping`
+    - 可用性测试 · `usability-testing`
+  - 计算机安全 · `computer-security`
+    - 身份验证 · `authentication`
+    - 访问控制 · `access-control`
+  - 信息隐私 · `information-privacy`
+    - 数据最小化 · `data-minimization`
+    - 差分隐私 · `differential-privacy`

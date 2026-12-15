@@ -6,6 +6,7 @@ Template 是项目级产出契约，规定最终文档的章节、模块组织�
 
 | Template | 用途 | 使用位置 |
 |---|---|---|
+| [Universe 知识批次](universe-knowledge.md) | 研究参照、处置和候选验证 | 当前工作项独立批次 |
 | [Discovery 模板](discovery.md) | 项目级探索记录：目标/背景、问题框定、事实/观点/推断/假设、研究来源、机会/候选方向、认知缺口与交接 | `work/active/<工作项 ID>/discovery.md`（按需） |
 | [Product Definition 模板](product-definition.md) | 产品顶层设计：愿景/战略/定位、用户/价值、原则/范围、能力地图/功能架构、信息架构/旅程/运行机制、MVP/演进/指标、评审与交接 | `work/active/<工作项 ID>/product-definition.md`（按需） |
 | [Domain Design 模板](domain-design.md) | 领域设计：范围/现有认知、建模范式、统一语言、概念/分类/关系、规则/不变量、生命周期/事件/过程、子域/限界上下文、模型验证、评审与交接 | `work/active/<工作项 ID>/domain-design.md`（按需） |

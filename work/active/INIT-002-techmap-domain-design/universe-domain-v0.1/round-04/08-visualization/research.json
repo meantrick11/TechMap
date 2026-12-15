@@ -1,0 +1,85 @@
+{
+  "domain": "数据可视化",
+  "depth": "L3",
+  "goal": "从一份小表出发，按问题选择图形，解释视觉编码和误读风险。",
+  "contrast": "画出图像、用图比较数据、验证人能否读懂是不同问题。",
+  "sources": {
+    "M": "https://www.cs.ubc.ca/~tmm/vadbook/",
+    "V": "https://vega.github.io/vega-lite/docs/encoding.html",
+    "A": "https://clauswilke.com/dataviz/visualizing-amounts.html",
+    "B": "https://clauswilke.com/dataviz/visualizing-associations.html",
+    "C": "https://clauswilke.com/dataviz/color-pitfalls.html"
+  },
+  "findings": [
+    {
+      "id": "data",
+      "topic": "数据对象与属性类型",
+      "source": "M",
+      "question": "表中的一行与一个字段怎样区分？",
+      "required": true
+    },
+    {
+      "id": "task",
+      "topic": "分析任务",
+      "source": "M",
+      "question": "比较类别数量与观察两个量一起变化需要读什么？",
+      "required": true
+    },
+    {
+      "id": "encoding",
+      "topic": "标记、通道与编码",
+      "source": "V",
+      "question": "哪个字段决定点的位置？点与位置有什么区别？",
+      "required": true
+    },
+    {
+      "id": "amount",
+      "topic": "类别比较",
+      "source": "A",
+      "question": "谁的数量最大，为什么柱长要有共同零点？",
+      "required": true
+    },
+    {
+      "id": "association",
+      "topic": "双变量关系",
+      "source": "B",
+      "question": "哪一项耗时最长，它的数量也最大吗？",
+      "required": true
+    },
+    {
+      "id": "color",
+      "topic": "感知与检查",
+      "source": "C",
+      "question": "无法区分颜色时还能找到对应类别吗？",
+      "required": true
+    },
+    {
+      "id": "network",
+      "topic": "网络与树布局",
+      "source": "M",
+      "question": "如何读出对象之间的连接？",
+      "required": false
+    },
+    {
+      "id": "interaction",
+      "topic": "交互与多视图",
+      "source": "M",
+      "question": "选择一个对象时怎样关联其他视图？",
+      "required": false
+    },
+    {
+      "id": "scope",
+      "topic": "空间数据、聚合简化与大规模显示",
+      "source": "M",
+      "question": "数据密集时怎样减少遮挡？",
+      "required": false
+    },
+    {
+      "id": "validation",
+      "topic": "设计验证",
+      "source": "M",
+      "question": "读者能正确完成预定任务吗？",
+      "required": false
+    }
+  ]
+}

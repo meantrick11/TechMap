@@ -1,0 +1,40 @@
+{
+  "status": "passed",
+  "date": "2026-12-11",
+  "checks": [
+    "140唯一单元",
+    "52既有身份保留",
+    "86关系端点与来源",
+    "展示聚合无循环",
+    "覆盖/基础/下一轮引用有效",
+    "生成审核页与JSON一致",
+    "标准名与别名无身份冲突（已区分MDP/POMDP）"
+  ],
+  "negativeChecks": [
+    {
+      "case": "重复身份",
+      "rejected": true
+    },
+    {
+      "case": "悬空端点",
+      "rejected": true
+    },
+    {
+      "case": "来源失效引用",
+      "rejected": true
+    },
+    {
+      "case": "聚合循环",
+      "rejected": true
+    },
+    {
+      "case": "继承身份改名",
+      "rejected": true
+    },
+    {
+      "case": "误标已审核",
+      "rejected": true
+    }
+  ],
+  "aliasCollisions": {}
+}
